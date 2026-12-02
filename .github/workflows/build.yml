@@ -23,6 +23,13 @@ jobs:
       - name: Setup NuGet  
         uses: NuGet/setup-nuget@v2  
   
+      - name: Download Bass.Net  
+        run: |  
+          Invoke-WebRequest -Uri "https://www.un4seen.com/files/z/4/Bass24.Net.zip" -OutFile bassnet.zip  
+          Expand-Archive -Path bassnet.zip -DestinationPath bassnet -Force  
+          New-Item -ItemType Directory -Force -Path Xrns2XMod\libs  
+          Copy-Item -Force (Get-ChildItem -Recurse -Filter Bass.Net.dll bassnet | Select-Object -First 1).FullName Xrns2XMod\libs\Bass.Net.dll  
+  
       - name: Select RenoiseSong version ${{ matrix.version }}  
         if: matrix.version != 65  
         run: |  
