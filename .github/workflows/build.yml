@@ -41,7 +41,7 @@ jobs:
   
       - name: Build solution  
         run: |  
-          msbuild Xrns2XMod.sln /p:Configuration=Release /p:Platform="Any CPU" /m /v:m  
+          msbuild Xrns2XMod.sln /p:Configuration=Release /p:Platform="Any CPU" /p:DefineConstants="TRACE;__MonoCS__" /m /v:m  
   
       - name: Upload artifact  
         uses: actions/upload-artifact@v4  
