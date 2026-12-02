@@ -24,8 +24,9 @@ jobs:
         uses: NuGet/setup-nuget@v2  
   
       - name: Select RenoiseSong version ${{ matrix.version }}  
+        if: matrix.version != 65  
         run: |  
-          copy /Y Xrns2XMod\schemas\RenoiseSong${{ matrix.version }}.cs Xrns2XMod\RenoiseSong65.cs  
+          Copy-Item -Force Xrns2XMod\RenoiseSong${{ matrix.version }}.cs Xrns2XMod\RenoiseSong65.cs  
   
       - name: Restore NuGet packages  
         run: |  
