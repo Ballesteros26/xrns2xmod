@@ -34,6 +34,13 @@ jobs:
         if: matrix.version != 65  
         run: |  
           Copy-Item -Force Xrns2XMod\RenoiseSong${{ matrix.version }}.cs Xrns2XMod\RenoiseSong65.cs  
+          [System.IO.File]::WriteAllText("Xrns2XMod\RenoiseSong65.cs", ((Get-Content Xrns2XMod\RenoiseSong65.cs -Raw) -replace 'RenoiseSong\d+', 'RenoiseSong'))  
+  
+      - name: Check required types  
+        run: |  
+          $src = Get-Content Xrns2XMod\RenoiseSong65.cs -Raw  
+          $types = @('RenoiseSong','GlobalSongData','SequencerTrack','SequencerMasterTrack','Pattern','Sample','RenoiseInstrument','PatternSequenceEntry','PatternPool','PatternSequence','RenoiseSongTracks','RenoiseSongInstruments')  
+          foreach ($t in $types) { if ($src -notmatch "class $t\b") { Write-Host "MISSING: $t" } }  
   
       - name: Restore NuGet packages  
         run: |  
