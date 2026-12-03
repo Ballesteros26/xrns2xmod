@@ -34,6 +34,7 @@ jobs:
         if: matrix.version != 65  
         run: |  
           Copy-Item -Force Xrns2XMod\RenoiseSong${{ matrix.version }}.cs Xrns2XMod\RenoiseSong65.cs  
+          [System.IO.File]::WriteAllText("Xrns2XMod\RenoiseSong65.cs", ((Get-Content Xrns2XMod\RenoiseSong65.cs -Raw) -replace 'RenoiseSong\d+', 'RenoiseSong'))  
   
       - name: Restore NuGet packages  
         run: |  
@@ -41,7 +42,7 @@ jobs:
   
       - name: Build solution  
         run: |  
-          msbuild Xrns2XMod.sln /p:Configuration=Release /p:Platform="Any CPU" /m /v:m  
+          msbuild Xrns2XMod.sln /p:Configuration=Release /p:Platform="Any CPU" /p:DefineConstants=TRACE%3B__MonoCS__ /m /v:m  
   
       - name: Upload artifact  
         uses: actions/upload-artifact@v4  
