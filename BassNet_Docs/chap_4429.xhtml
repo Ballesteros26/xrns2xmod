@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.RemoveMirror Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.RemoveMirror Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Removes a mirror set on the current ASIO <a href="chap_4397.xhtml">Channel</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">RemoveMirror</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">RemoveMirror</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LSTB4BF26CE_1"></span></span> is returned, else <span class="keyword"><span id="LSTB4BF26CE_2"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTB4BF26CE_3">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The mirror option must have been set before via <a href="chap_4433.xhtml">SetMirror(Int32)</a>.
+            <p>The following will be done internally:</p><p>1. The ASIO <a href="chap_4399.xhtml">Device</a> will be stopped (if already started).</p><p>2. The ASIO output <a href="chap_4410.xhtml">MirrorChannel</a> will be disabled.</p><p>3. The ASIO device will be started again (only, if it has been started before).</p><p>CAUTION: This method will always disable the <a href="chap_4410.xhtml">MirrorChannel</a>(s)!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

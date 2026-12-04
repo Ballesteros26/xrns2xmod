@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordGetInputName Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordGetInputName Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the text description of a recording input source.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span> <span class="identifier">BASS_RecordGetInputName</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordGetInputName</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">String</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF752A739_1">.</span>Int32</a><br />The input to get the description of... 0 = first, -1 = master.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><br />If succesful, then the description is returned, else <span class="keyword"><span id="LSTF752A739_2"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTF752A739_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">input</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>A master input is not available.</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>The returned string is in ANSI or UTF-8 form on Windows, depending on the BASS_CONFIG_UNICODE setting. It is in UTF-16 form ("WCHAR" rather than "char") on Windows CE, and in UTF-8 form on other platforms.</p><p>On OSX, there is no master input (-1).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the name of the first input:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">string</span> inputName = Bass.BASS_RecordGetInputName(<span class="highlight-number">0</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> inputName <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = Bass.BASS_RecordGetInputName(<span class="highlight-number">0</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

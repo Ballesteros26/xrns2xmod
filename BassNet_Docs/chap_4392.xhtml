@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler Constructor</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler Constructor</h1>
+<span class="introStyle"></span> <div class="summary">
+            Default constructor - leaving all defaults and not assigning any ASIO channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BassAsioHandler</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span></pre></div></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Use this constructor, if you for example want to leverage the <a href="chap_4422.xhtml">AsioToBassFullDuplexCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a>, <a href="chap_4419.xhtml">AsioInputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> or <a href="chap_4421.xhtml">AsioToAsioFullDuplexCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> callback methods.
+            In this case make sure to also set the <a href="chap_4411.xhtml">OutputChannel</a> property, since this member will be used in the mentioned default callback procedures.
+            Also make sure, that the ASIO channel use will use matches the samplerate and the format of the <a href="chap_4411.xhtml">OutputChannel</a>!
+            <div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Manual use of the BassAsioHandler:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> ASIOPROC _myAsioProc;
+<span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+  _asio = <span class="highlight-keyword">new</span> BassAsioHandler();
+  _asio.OutputChannel = stream;
+
+  <span class="highlight-comment">// now setup ASIO manually</span>
+  _myAsioProc = <span class="highlight-keyword">new</span> ASIOPROC(_asio.BassToAsioOutputCallback);
+  <span class="highlight-comment">// get the stream channel info</span>
+  BASS_CHANNELINFO info = Bass.BASS_ChannelGetInfo(stream);
+  <span class="highlight-comment">// enable 1st output channel...(0=first)</span>
+  BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, _myAsioProc, stream);
+  <span class="highlight-comment">// and join the next channels to it</span>
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">1</span>; a&lt;info.chans; a++)
+    BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">false</span>, a, <span class="highlight-number">0</span>);
+  <span class="highlight-comment">// since we joined the channels, the next commands will apply to all channles joined</span>
+  <span class="highlight-comment">// so setting the values to the first channels changes them all automatically</span>
+  <span class="highlight-comment">// set the source format (float, as the decoding channel is)</span>
+  BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT);
+  <span class="highlight-comment">// set the source rate</span>
+  BassAsio.BASS_ASIO_ChannelSetRate(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, (<span class="highlight-keyword">double</span>)info.freq);
+  <span class="highlight-comment">// try to set the device rate too (saves resampling)</span>
+  BassAsio.BASS_ASIO_SetRate( (<span class="highlight-keyword">double</span>)info.freq );
+  <span class="highlight-comment">// and start playing it...start output using default buffer/latency</span>
+  _asio.Start(<span class="highlight-number">0</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myAsioProc <span class="highlight-keyword">As</span> ASIOPROC
+<span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  _asio = <span class="highlight-keyword">New</span> BassAsioHandler()
+  _asio.OutputChannel = stream
+
+  <span class="highlight-comment">' now setup ASIO manually</span>
+  _myAsioProc = <span class="highlight-keyword">New</span> ASIOPROC(<span class="highlight-keyword">AddressOf</span> _asio.BassToAsioOutputCallback)
+  <span class="highlight-comment">' get the stream channel info</span>
+  <span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> BASS_CHANNELINFO = Bass.BASS_ChannelGetInfo(stream)
+  <span class="highlight-comment">' enable 1st output channel...(0=first)</span>
+  BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, _myAsioProc, stream)
+  <span class="highlight-comment">' and join the next channels to it</span>
+  <span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">For</span> a = <span class="highlight-number">1</span> <span class="highlight-keyword">To</span> info.chans - <span class="highlight-number">1</span>
+    BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">False</span>, a, <span class="highlight-number">0</span>)
+  <span class="highlight-keyword">Next</span> a
+  <span class="highlight-comment">' since we joined the channels, the next commands will apply to all channles joined</span>
+  <span class="highlight-comment">' so setting the values to the first channels changes them all automatically</span>
+  <span class="highlight-comment">' set the source format (float, as the decoding channel is)</span>
+  BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT)
+  <span class="highlight-comment">' set the source rate</span>
+  BassAsio.BASS_ASIO_ChannelSetRate(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, <span class="highlight-keyword">CDbl</span>(info.freq))
+  <span class="highlight-comment">' try to set the device rate too (saves resampling)</span>
+  BassAsio.BASS_ASIO_SetRate(<span class="highlight-keyword">CDbl</span>(info.freq))
+  <span class="highlight-comment">' and start playing it...start output using default buffer/latency</span>
+  _asio.Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4391.xhtml">BassAsioHandler Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

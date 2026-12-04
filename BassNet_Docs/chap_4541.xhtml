@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapiHandler Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapiHandler Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class provides ready-made members for direct and more simple WASAPI usage together with BASS channels.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST43CDEA56_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.BassWasapi<span id="LST43CDEA56_1">.</span>BassWasapiHandler</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BassWasapiHandler</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BassWasapiHandler</span></pre></div></div><p>The <span class="selflink">BassWasapiHandler</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4543.xhtml">BassWasapiHandler(Int32, Boolean, Int32, Int32, Single, Single)</a></td><td><div class="summary">
+            Creates an instance of the WASAPI handler.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4544.xhtml">BassWasapiHandler(Int32, Boolean, Boolean, Int32, Int32, Single, Single)</a></td><td><div class="summary">
+            Creates an instance of the WASAPI handler.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4546.xhtml">BufferLength</a></td><td><div class="summary">
+            Gets the actual buffer length (in seconds) being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4547.xhtml">BypassFullDuplex</a></td><td><div class="summary">
+            Gets or Sets the bypass flag for full-duplex WASAPI output processing (default is <span class="keyword"><span id="LST43CDEA56_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4548.xhtml">Device</a></td><td><div class="summary">
+            Returns the WASAPI device (endpoint) being used by the Wasapi handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4549.xhtml">DeviceMute</a></td><td><div class="summary">
+            Gets or Sets the mute status of the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4550.xhtml">DeviceVolume</a></td><td><div class="summary">
+            Gets or Sets the linear volume of the <a href="chap_4548.xhtml">Device</a> between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4551.xhtml">EventSystem</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST43CDEA56_3"></span></span>, if the WASAPI event-driven system is used - else the standard push system is used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4552.xhtml">Exclusive</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST43CDEA56_4"></span></span>, if the WASAPI handler is used in exclusive mode - else shared mode is used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4553.xhtml">InputChannel</a></td><td><div class="summary">
+            Returns an input channel which allows you to retrieve the recorded sample data and/or apply any DSP/FX on Wasapi input.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4554.xhtml">InternalMixer</a></td><td><div class="summary">
+            Gets the internal mixer being used with this WASAPI handler (when used with an output device).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4555.xhtml">InternalWasapiProc</a></td><td><div class="summary">
+            Gets the <a href="chap_4592.xhtml">WASAPIPROC</a> currently being used by the Wasapi handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4556.xhtml">IsInput</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST43CDEA56_5"></span></span>, if the WASAPI handler is used with a WASAPI input device (capture or loopback endpoint).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4557.xhtml">IsInputFullDuplex</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST43CDEA56_6"></span></span>, if the WASAPI handler is used with an WASAPI input device and the full-duplex option was set via <a href="chap_4574.xhtml">SetFullDuplex(Int32, BASSFlag, Boolean)</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4558.xhtml">NumChans</a></td><td><div class="summary">
+            Gets the actual number of channels being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4559.xhtml">OutputChannel</a></td><td><div class="summary">
+            Gets the BASS output channel handle which is used with this WASAPI input handler in case of full-duplex monitoring.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4560.xhtml">Pan</a></td><td><div class="summary">
+            Gets or Sets the panning of the channels between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4561.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets the actual sample rate in Hz which is being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4562.xhtml">SessionMute</a></td><td><div class="summary">
+            Gets or Sets the mute status of the session.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4563.xhtml">SessionVolume</a></td><td><div class="summary">
+            Gets or Sets the session volume between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4564.xhtml">UpdatePeriod</a></td><td><div class="summary">
+            Gets the actual update period (in seconds) being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4565.xhtml">UseInput</a></td><td><div class="summary">
+            Enables the use of the <a href="chap_4553.xhtml">InputChannel</a> channel with WASAPI input (which is the default for Wasapi input).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4566.xhtml">Volume</a></td><td><div class="summary">
+            Gets or Sets the volume of the channels between 0 (silent) and 1 (full).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4568.xhtml">AddOutputSource</a></td><td><div class="summary">
+            Adds a new source to the WASAPI handler for output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4569.xhtml">Dispose</a></td><td><div class="summary">
+            Disposes an instance of this class also stops and frees the used WASAPI device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_4570.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST43CDEA56_7">.</span>Finalize<span id="LST43CDEA56_8">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4571.xhtml">Init</a></td><td><div class="summary">
+            Initialises the WASAPI <a href="chap_4548.xhtml">Device</a> (must be called before <a href="chap_4575.xhtml">Start<span id="LST43CDEA56_9">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4572.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or Unpauses the WASAPI <a href="chap_4548.xhtml">Device</a> being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4573.xhtml">RemoveFullDuplex</a></td><td><div class="summary">
+            Removes the full-duplex option from WASAPI input.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4574.xhtml">SetFullDuplex</a></td><td><div class="summary">
+            Sets the full-duplex option for WASAPI input using the given BASS output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4575.xhtml">Start</a></td><td><div class="summary">
+            Starts the WASAPI <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4576.xhtml">Stop</a></td><td><div class="summary">
+            Stops the WASAPI <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4577.xhtml">WasapiInputCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4592.xhtml">WASAPIPROC</a> callback procedure which might be used for WASAPI input.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4578.xhtml">WasapiOutputCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4592.xhtml">WASAPIPROC</a> callback procedure which might be used for WASAPI output.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_4580.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that an Wasapi handler notification event (sync) has occurred.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            You might use this class for almost all use cases in terms of Wasapi handling, e.g.:
+            <div class="tableSection"><table><tbody><tr><th>Scenario:</th><th>How-To:</th></tr><tr><td>Wasapi output</td><td>A Bass decoding channel feeding Wasapi output.
+            <p>Simply create an instance of this class using an output device endpoint and then call the <a href="chap_4568.xhtml">AddOutputSource(Int32, BASSFlag)</a> method to add your decoding channel(s) to be used for output.
+            Now you call the <a href="chap_4571.xhtml">Init(Boolean)</a> and <a href="chap_4575.xhtml">Start<span id="LST43CDEA56_10">()</span></a> methods to actually start the Wasapi output processing.
+            You might also use the <a href="chap_4554.xhtml">InternalMixer</a> property (which returns the internally used <a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a> mixer channel) to add or remove any decoding channel yourself.</p></td></tr><tr><td>Wasapi input</td><td>Directly record from Wasapi input.
+            <p>Simply create an instance of this class using an input device endpoint you want to record at (this automatically sets the <a href="chap_4565.xhtml">UseInput</a> property to <span class="keyword"><span id="LST43CDEA56_11"></span></span>).
+            To retrieve the input sample data use the <a href="chap_4553.xhtml">InputChannel</a> channel (e.g. setup an <a href="chap_0392.xhtml">own DSP</a>, use it with the <a href="chap_4218.xhtml">WaveWriter</a> or <a href="chap_2911.xhtml">Encoder Framework</a>).</p></td></tr><tr><td>Wasapi input, full-duplex to Wasapi</td><td>Monitor your Wasapi input on any Wasapi output.
+            <p>Not supported directly by this class (but you can simply do this yourself, by initializing an output device with a <span class="keyword"><span id="LST43CDEA56_12"></span></span><a href="chap_4592.xhtml">WASAPIPROC</a> and calling  from within your input devices <a href="chap_4592.xhtml">WASAPIPROC</a>).</p></td></tr><tr><td>Wasapi input, full-duplex to BASS</td><td>Monitor your Wasapi input on any BASS device.
+            <p>To enable full-duplex just call the <a href="chap_4574.xhtml">SetFullDuplex(Int32, BASSFlag, Boolean)</a> method (when done call <a href="chap_4573.xhtml">RemoveFullDuplex<span id="LST43CDEA56_13">()</span></a>).
+            Note: You might also specify the "no sound" BASS device (0) and use the <a href="chap_1112.xhtml">BASS_STREAM_DECODE</a> with the <a href="chap_4574.xhtml">SetFullDuplex(Int32, BASSFlag, Boolean)</a> call in order to retrieve a full-duplex decoding Bass stream, which you can now assign to an output instance of this class via <a href="chap_4568.xhtml">AddOutputSource(Int32, BASSFlag)</a> to preform a full-duplex Wasapi input to output monitoring.</p></td></tr><tr><td>DSP/FX</td><td>You can set any DSP/FX on either the input and/or the output (full-duplex).
+            <p>See <a href="chap_4553.xhtml">InputChannel</a> and <a href="chap_4554.xhtml">InternalMixer</a> for more details.</p></td></tr></tbody></table></div><p>You might use the <a href="chap_4566.xhtml">Volume</a> and <a href="chap_4560.xhtml">Pan</a> properties to easily control your Wasapi input/output settings.</p><p>Wasapi channels can be paused and resumed at any time by using the <a href="chap_4572.xhtml">Pause(Boolean)</a> method.
+            To physically start the Wasapi device the <a href="chap_4571.xhtml">Init(Boolean)</a> followed by <a href="chap_4575.xhtml">Start<span id="LST43CDEA56_14">()</span></a> methods might be used. <a href="chap_4576.xhtml">Stop<span id="LST43CDEA56_15">()</span></a> will disable and stop the Wasapi device (if really needed).</p><p>Caution: Once you created an instance of this class and called the <a href="chap_4571.xhtml">Init(Boolean)</a> method, the respective WASAPI device is enabled and a session is created.
+            The used WASAPI device will be disabled and freed automatically when an instance of this class is being disposed by the .Net Garbage Collector!
+            Call the <a href="chap_4569.xhtml">Dispose<span id="LST43CDEA56_16">()</span></a> method manually to free the WASAPI device, including any full-duplex options.</p><p>Note: This class internally uses <a href="chap_0304.xhtml">Un4seen.Bass</a> as well as the <a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a> add-on, so you need to provide the native bass.dll and the bassmix.dll as well when using this class.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassWasapiHandler (a Bass channel is feeding Wasapi output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassWasapiHandler _wasapi;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+    <span class="highlight-comment">// assign WASAPI output in shared-mode</span>
+    _wasapi = <span class="highlight-keyword">new</span> BassWasapiHandler(<span class="highlight-number">-1</span>, <span class="highlight-keyword">false</span>, <span class="highlight-number">48000</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>f, <span class="highlight-number">0</span>f);
+    <span class="highlight-comment">// add the source channel</span>
+    _wasapi.AddOutputSource(stream, BASSFlag.BASS_DEFAULT)
+    <span class="highlight-comment">// init and start WASAPI</span>
+    _wasapi.Init();
+    _wasapi.Start();
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBEABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _wasapi <span class="highlight-keyword">As</span> BassWasapiHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' assign WASAPI output in shared-mode</span>
+  _wasapi = <span class="highlight-keyword">new</span> BassWasapiHandler(<span class="highlight-number">-1</span>, <span class="highlight-keyword">false</span>, <span class="highlight-number">48000</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>f, <span class="highlight-number">0</span>f)
+  <span class="highlight-comment">' add the source channel</span>
+  _wasapi.AddOutputSource(stream, BASSFlag.BASS_DEFAULT)
+  <span class="highlight-comment">' init and start WASAPI</span>
+  _wasapi.Init()
+  _wasapi.Start()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Automatic use of the BassWasapiHandler (Wasapi recording input):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassWasapiHandler _wasapi;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+...
+<span class="highlight-comment">// assign WASAPI input in shared-mode</span>
+_wasapi = <span class="highlight-keyword">new</span> BassWasapiHandler(<span class="highlight-number">-2</span>, <span class="highlight-keyword">false</span>, <span class="highlight-number">48000</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>f, <span class="highlight-number">0</span>f);
+<span class="highlight-comment">// init and start WASAPI</span>
+_wasapi.Init();
+<span class="highlight-keyword">int</span> recordStream = _wasapi.InputChannel;
+<span class="highlight-comment">// double check, that the device is not muted externally</span>
+<span class="highlight-keyword">if</span> (_wasapi.DeviceMute)
+    _wasapi.DeviceMute = <span class="highlight-keyword">false</span>;
+_wasapi.Start();
+...
+<span class="highlight-comment">// now you can use recordStream to setup any DSP/FX etc.</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _wasapi <span class="highlight-keyword">As</span> BassWasapiHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+...
+<span class="highlight-comment">' assign WASAPI input in shared-mode</span>
+_wasapi = <span class="highlight-keyword">new</span> BassWasapiHandler(<span class="highlight-number">-2</span>, <span class="highlight-keyword">false</span>, <span class="highlight-number">48000</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>f, <span class="highlight-number">0</span>f)
+<span class="highlight-comment">' init and start WASAPI</span>
+_wasapi.Init()
+<span class="highlight-keyword">Dim</span> recordStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = _wasapi.InputChannel
+<span class="highlight-comment">' double check, that the device is not muted externally</span>
+<span class="highlight-keyword">If</span> _wasapi.DeviceMute <span class="highlight-keyword">Then</span>
+   _wasapi.DeviceMute = <span class="highlight-keyword">False</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+_wasapi.Start()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' now you can use recordStream to setup any DSP/FX etc.</span></pre></div></div>
+            Setup a full-duplex stream on Wasapi input and pass that to an Wasapi output instance:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// setup a full-duplex stream</span>
+_wasapiInput.SetFullDuplex(<span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE, <span class="highlight-keyword">false</span>, <span class="highlight-number">2000</span>);
+<span class="highlight-keyword">int</span> fullDuplexStream = _wasapiInput.OutputChannel;
+<span class="highlight-comment">// and assign it to an output</span>
+_wasapiOutput.AddOutputSource(fullDuplexStream, BASSFlag.BASS_DEFAULT);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' setup a full-duplex stream</span>
+_wasapiInput.SetFullDuplex(<span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE, <span class="highlight-keyword">False</span>, <span class="highlight-number">2000</span>)
+<span class="highlight-keyword">Dim</span> fullDuplexStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = _wasapiInput.OutputChannel
+<span class="highlight-comment">' and assign it to an output</span>
+_wasapiOutput.AddOutputSource(fullDuplexStream, BASSFlag.BASS_DEFAULT)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div><div class="seeAlsoStyle"><a href="chap_4524.xhtml">BassWasapi<span id="LST43CDEA56_17">.</span>BASS_WASAPI_PutData(IntPtr, Int32)</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSPPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSPPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined DSP callback function (to be used with <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">DSPPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">DSPPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST43BF7D1E_0">.</span>Int32</a><br />The DSP handle (as returned by <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a>).</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST43BF7D1E_1">.</span>Int32</a><br />Channel that the DSP is being applied to.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST43BF7D1E_2">.</span>IntPtr</a><br />The pointer to the buffer to apply the DSP to. The sample data is in standard Windows PCM format - 8-bit samples are unsigned, 16-bit samples are signed, 32-bit floating-point samples range from -1 to 1 (not clipped, so can actually be outside this range).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST43BF7D1E_3">.</span>Int32</a><br />The number of bytes to process.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST43BF7D1E_4">.</span>IntPtr</a><br />The user instance data given when <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>A DSP function should obviously be as quick as possible... playing streams, MOD musics and other DSP functions can not be processed until it has finished.</p><p>Some functions can cause problems if called from within a DSP (or stream) function. Do not call these functions from within a DSP callback:</p><p><a href="chap_0567.xhtml">BASS_Stop<span id="LST43BF7D1E_5">()</span></a>, <a href="chap_0407.xhtml">BASS_Free<span id="LST43BF7D1E_6">()</span></a>, <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a>, <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a> (or any other stream creation functions).</p><p>Also, do not call <a href="chap_0380.xhtml">BASS_ChannelRemoveDSP(Int32, Int32)</a> with the same DSP handle as received by the callback, or <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a>, <a href="chap_0491.xhtml">BASS_MusicFree(Int32)</a>, <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a> with the same channel handle as received by the callback.</p><p>If the BASS_CONFIG_FLOATDSP config option is set, then DSP callback functions will always be passed 32-bit floating-point sample data, regardless of what the channels' actual sample format is.</p><p>
+            It is clever to NOT alloc buffer data (e.g. a float[]) everytime within the callback method, since ALL callbacks should be really fast!
+            And if you would do a 'float[] data = new float[]' every time here...the GarbageCollector would never really clean up that memory.
+            Sideeffects might occure, due to the fact, that BASS will call this callback too fast and too often...
+            However, this is not always the case, so in most examples it'll work just fine - but if you got problems - try moving any memory allocation things outside any callbacks.
+            </p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            You might use this code as a starting reference (it assumes 32-bit floating-point sample data):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSPPROC _myDSPAddr; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">float</span>[] _data; <span class="highlight-comment">// local data buffer</span>
+...
+_myDSPAddr = <span class="highlight-keyword">new</span> DSPPROC(MyDSPCallback);
+Bass.BASS_ChannelSetDSP(_stream, _myDSPAddr, IntPtr.Zero, <span class="highlight-number">2</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSPCallback(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-comment">// number of bytes in 32-bit floats, since length is in bytes</span>
+  <span class="highlight-keyword">int</span> l4 = length/<span class="highlight-number">4</span>;
+  <span class="highlight-comment">// increase the data buffer as needed</span>
+  <span class="highlight-keyword">if</span> (_data == <span class="highlight-keyword">null</span> || _data.Length &lt; l4)
+    _data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[l4];
+  <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, l4);
+
+  <span class="highlight-comment">// ... do your processing here</span>
+
+  <span class="highlight-comment">// copy back from unmanaged to managed memory</span>
+  Marshal.Copy(_data, <span class="highlight-number">0</span>, buffer, l4);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBEABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myDSPAddr <span class="highlight-keyword">As</span> DSPPROC  <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>() = <span class="highlight-keyword">Nothing</span>  <span class="highlight-comment">' our local buffer</span>
+...
+_myDSPAddr = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyDSPCallback)
+Bass.BASS_ChannelSetDSP(_stream, _myDSPAddr, IntPtr.Zero, <span class="highlight-number">2</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyGain(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                   buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> length = <span class="highlight-number">0</span> <span class="highlight-keyword">OrElse</span> buffer = IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-comment">' number of bytes in 32-bit floats, since length is in bytes</span>
+  <span class="highlight-keyword">Dim</span> l4 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = length / <span class="highlight-number">4</span>
+  <span class="highlight-comment">' increase the data buffer as needed</span>
+  <span class="highlight-keyword">If</span> _data <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _data.Length &lt; l4 <span class="highlight-keyword">Then</span>
+    _data = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Single</span>(l4) {}
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-comment">' copy from unmanaged to managed memory</span>
+  Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, l4)
+
+  // ... <span class="highlight-keyword">do</span> your processing here
+
+  <span class="highlight-comment">' copy back from unmanaged to managed memory</span>
+  Marshal.Copy(_data, <span class="highlight-number">0</span>, buffer, l4)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            If you're using C# you might even use unsafe code blocks to directly access memory via pointers, like in C/C++:
+            <p>Note: such application must be compiled using the /unsafe compiler option!</p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">myDSPAddr = <span class="highlight-keyword">new</span> DSPPROC(MyDSPGainUnsafe);
+Bass.BASS_ChannelSetDSP(_stream, myDSPAddr, IntPtr.Zero, <span class="highlight-number">2</span>);
+...
+<span class="highlight-comment">// the unsafe callback</span>
+<span class="highlight-keyword">private</span> DSPPROC myDSPAddr; <span class="highlight-comment">// make it global, so that the Garbage Collector can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSPGainUnsafe(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_gainAmplification == <span class="highlight-number">1</span>f || length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-comment">// length is in bytes, so the number of floats to process is:</span>
+  <span class="highlight-comment">// length/4 : byte = 8-bit, float = 32-bit</span>
+  <span class="highlight-keyword">int</span> l4 = length/<span class="highlight-number">4</span>;
+  <span class="highlight-keyword">unsafe</span>
+  {
+    <span class="highlight-keyword">float</span> *data = (<span class="highlight-keyword">float</span>*)buffer;
+    <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;l4; a++)
+    {
+      data[a] *= _gainAmplification;
+    }
+  }
+}</pre></div></div>
+            Using unsafe code is fast and efficient (especially in DSP routines), but is not type safe (e.g. no overflow handling, no type checking etc.) - so you just need to know what you are doing.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

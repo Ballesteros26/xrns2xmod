@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.BassAsio Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.BassAsio Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bassasio.dll.
+BASSASIO makes it simple to use ASIO hardware, drivers, and can be used with or without BASS.
+<p>All BASSASIO API calls are contained in the main class <a href="chap_4327.xhtml">BassAsio</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_4327.xhtml">BassAsio</a> class!</p><p>All BASSASIO structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSASIO would expect. Those classes needs to be instantiated before their use.</p><p>Beside using the native BassAsio methods you might also use the <a href="chap_4390.xhtml">BassAsioHandler</a> class which contains ready-made members for direct and more simple ASIO usage together with a BASS channel.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4267.xhtml">ASIOChannelControls</a></td><td><div class="summary">
+            Used with <a href="chap_4352.xhtml">BASS_ASIO_Future(Int32, IntPtr)</a> and the Get/SetInput resp. Get/SetOutput selector.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4275.xhtml">ASIOInputMonitor</a></td><td><div class="summary">
+            Used with <a href="chap_4352.xhtml">BASS_ASIO_Future(Int32, IntPtr)</a> and the SetInputMonitor selector.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4283.xhtml">ASIOIoFormat</a></td><td><div class="summary">
+            Used with <a href="chap_4352.xhtml">BASS_ASIO_Future(Int32, IntPtr)</a> and the DSD IoFormat selector.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4290.xhtml">ASIOTransportParameters</a></td><td><div class="summary">
+            Used with <a href="chap_4352.xhtml">BASS_ASIO_Future(Int32, IntPtr)</a> and the Transport selector.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4298.xhtml">BASS_ASIO_CHANNELINFO</a></td><td><div class="summary">
+            Used with <a href="chap_4336.xhtml">BASS_ASIO_ChannelGetInfo(Boolean, Int32, BASS_ASIO_CHANNELINFO)</a> to retrieve information on the current device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4306.xhtml">BASS_ASIO_DEVICEINFO</a></td><td><div class="summary">
+            Used with <a href="chap_4359.xhtml">BASS_ASIO_GetDeviceInfo(Int32, BASS_ASIO_DEVICEINFO)</a> to retrieve information on an asio device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4313.xhtml">BASS_ASIO_INFO</a></td><td><div class="summary">
+            Used with <a href="chap_4363.xhtml">BASS_ASIO_GetInfo(BASS_ASIO_INFO)</a> to retrieve information on the current device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4327.xhtml">BassAsio</a></td><td><div class="summary">
+            .NET API wrapper for BASSASIO.DLL
+            <p>Requires: bassasio.dll - ASIO driver library - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4390.xhtml">BassAsioHandler</a></td><td><div class="summary">
+            This class provides ready-made members for direct and more simple ASIO usage together with BASS channels.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4443.xhtml">BassAsioHandlerEventArgs</a></td><td><div class="summary">
+            EventArgs class to be passed as the second parameter of a <a href="chap_4439.xhtml">Notification</a> event handler.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4288.xhtml">ASIONOTIFYPROC</a></td><td><div class="summary">
+            User defined notification callback function (to be used with <a href="chap_4375.xhtml">BASS_ASIO_SetNotify(ASIONOTIFYPROC, IntPtr)</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4289.xhtml">ASIOPROC</a></td><td><div class="summary">
+            User defined ASIO channel callback function (to be used with <a href="chap_4330.xhtml">BASS_ASIO_ChannelEnable(Boolean, Int32, ASIOPROC, IntPtr)</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4442.xhtml">BassAsioHandler<span id="LST846F5B_0">.</span>BassAsioHandlerEventHandler</a></td><td><div class="summary">
+            Definition of the <a href="chap_4439.xhtml">Notification</a> event handler.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4387.xhtml">BASSASIOActive</a></td><td><div class="summary">
+            BassAsio active values return by <a href="chap_4340.xhtml">BASS_ASIO_ChannelIsActive(Boolean, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4388.xhtml">BASSASIOFormat</a></td><td><div class="summary">
+            BassAsio sample formats to be used with <a href="chap_4298.xhtml">BASS_ASIO_CHANNELINFO</a> and <a href="chap_4336.xhtml">BASS_ASIO_ChannelGetInfo(Boolean, Int32, BASS_ASIO_CHANNELINFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4389.xhtml">BASSASIOFuture</a></td><td><div class="summary">
+            BassAsio Future values that might be used with the <a href="chap_4352.xhtml">BASS_ASIO_Future(Int32, IntPtr)</a> method.
+            <p>Note: Other/Additional values might be possible - see your drivers manual for details.</p></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4448.xhtml">BassAsioHandlerSyncType</a></td><td><div class="summary">
+            Types of event that has occurred with the <a href="chap_4390.xhtml">BassAsioHandler</a> class.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4449.xhtml">BASSASIOInit</a></td><td><div class="summary">
+            Initialization flags to be used with <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4450.xhtml">BASSASIOLevel</a></td><td><div class="summary">
+            Level retrieval flags (to be used with <a href="chap_4337.xhtml">BASS_ASIO_ChannelGetLevel(Boolean, Int32)</a>).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4451.xhtml">BASSASIONotify</a></td><td><div class="summary">
+            BassAsio notify values as used in the <a href="chap_4288.xhtml">ASIONOTIFYPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4452.xhtml">BASSASIOReset</a></td><td><div class="summary">
+            BassAsio attributes to be used when to reset a channel with <a href="chap_4343.xhtml">BASS_ASIO_ChannelReset(Boolean, Int32, BASSASIOReset)</a>.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

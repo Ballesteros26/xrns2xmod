@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.GetCuePoints Method (Int64, Int64, Double, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.GetCuePoints Method (Int64, Int64, Double, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">GetCuePoints</span>(
+	<span class="keyword">ref</span> <span class="identifier">long</span> <span class="parameter">startpos</span>,
+	<span class="keyword">ref</span> <span class="identifier">long</span> <span class="parameter">endpos</span>,
+	<span class="identifier">double</span> <span class="parameter">threshold</span>,
+	<span class="identifier">int</span> <span class="parameter">frameStart</span>,
+	<span class="identifier">int</span> <span class="parameter">frameEnd</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetCuePoints</span> ( 
+	<span class="keyword">ByRef</span> <span class="parameter">startpos</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">endpos</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">threshold</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">frameStart</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameEnd</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">startpos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST15749C16_3">.</span>Int64</a><span id="LST15749C16_4"></span><br />Returns the position in bytes where the sound begins (cue-in position).</dd><dt><span class="parameter">endpos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST15749C16_5">.</span>Int64</a><span id="LST15749C16_6"></span><br />Returns the position in bytes where the sound ends (cue-out position).</dd><dt><span class="parameter">threshold</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST15749C16_7">.</span>Double</a><br />The threshold in dB (e.g. -24.0dB) which should be used to detect silence resp. sound at the beginning and end of the track.</dd><dt><span class="parameter">frameStart</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST15749C16_8">.</span>Int32</a><br />The frame position where to start the silence detection (between 0 and <a href="chap_4072.xhtml">FramesRendered</a>, or -1 to scan from the beginning).</dd><dt><span class="parameter">frameEnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST15749C16_9">.</span>Int32</a><br />The frame position til where to perform the silence detection  (between 0 and <a href="chap_4072.xhtml">FramesRendered</a>, or -1 to scan til the end; must be bigger than frameStart).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST15749C16_10"></span></span> on success, else <span class="keyword"><span id="LST15749C16_11"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>If your rendering method and your playback stream used different flags during creation (e.g. rendering was done using the BASS_DEFAULT flag whereas your playback stream uses BASS_SAMPLE_FLOAT)
+            getting the cue points might result in different positions, meaning the positions would reflect a different value during playback.
+            But if you called the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> method this will ensure, that the position will be converted accordingly.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">long</span> startpos = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">long</span> endpos   = <span class="highlight-number">0</span>;
+WF.GetCuePoints(<span class="highlight-keyword">ref</span> startpos, <span class="highlight-keyword">ref</span> endpos, <span class="highlight-number">-40.0</span>, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>);
+WF.AddMarker( <span class="highlight-literal">"CUE"</span>, startpos );
+WF.AddMarker( <span class="highlight-literal">"END"</span>, endpos );
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> startpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> endpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = <span class="highlight-number">0</span>
+WF.GetCuePoints(startpos, endpos, <span class="highlight-number">-40.0</span>, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>)
+WF.AddMarker(<span class="highlight-literal">"CUE"</span>, startpos)
+WF.AddMarker(<span class="highlight-literal">"END"</span>, endpos)
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4109.xhtml">GetCuePoints Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

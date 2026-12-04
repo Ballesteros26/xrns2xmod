@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_DX8_I3DL2REVERB Constructor (Int32, Int32, Single, Single, Single, Int32, Single, Int32, Single, Single, Single, Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_DX8_I3DL2REVERB Constructor (Int32, Int32, Single, Single, Single, Int32, Single, Int32, Single, Single, Single, Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            constructor already setting the members
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BASS_DX8_I3DL2REVERB</span>(
+	<span class="identifier">int</span> <span class="parameter">Room</span>,
+	<span class="identifier">int</span> <span class="parameter">RoomHF</span>,
+	<span class="identifier">float</span> <span class="parameter">RoomRolloffFactor</span>,
+	<span class="identifier">float</span> <span class="parameter">DecayTime</span>,
+	<span class="identifier">float</span> <span class="parameter">DecayHFRatio</span>,
+	<span class="identifier">int</span> <span class="parameter">Reflections</span>,
+	<span class="identifier">float</span> <span class="parameter">ReflectionsDelay</span>,
+	<span class="identifier">int</span> <span class="parameter">Reverb</span>,
+	<span class="identifier">float</span> <span class="parameter">ReverbDelay</span>,
+	<span class="identifier">float</span> <span class="parameter">Diffusion</span>,
+	<span class="identifier">float</span> <span class="parameter">Density</span>,
+	<span class="identifier">float</span> <span class="parameter">HFReference</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">Room</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">RoomHF</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">RoomRolloffFactor</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">DecayTime</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">DecayHFRatio</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Reflections</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">ReflectionsDelay</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Reverb</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">ReverbDelay</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Diffusion</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Density</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">HFReference</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">Room</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7B870583_0">.</span>Int32</a><br />Attenuation of the room effect, in millibels (mB), in the range from -10000 to 0.</dd><dt><span class="parameter">RoomHF</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7B870583_1">.</span>Int32</a><br />Attenuation of the room high-frequency effect, in mB, in the range from -10000 to 0.</dd><dt><span class="parameter">RoomRolloffFactor</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_2">.</span>Single</a><br />Rolloff factor for the reflected signals, in the range from 0 to 10.</dd><dt><span class="parameter">DecayTime</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_3">.</span>Single</a><br />Decay time, in seconds, in the range from 0.1 to 20.</dd><dt><span class="parameter">DecayHFRatio</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_4">.</span>Single</a><br />Ratio of the decay time at high frequencies to the decay time at low frequencies, in the range from 0.1 to 2.</dd><dt><span class="parameter">Reflections</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7B870583_5">.</span>Int32</a><br />Attenuation of early reflections relative to lRoom, in mB, in the range from -10000 to 1000.</dd><dt><span class="parameter">ReflectionsDelay</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_6">.</span>Single</a><br />Delay time of the first reflection relative to the direct path, in seconds, in the range from 0 to 0.3.</dd><dt><span class="parameter">Reverb</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7B870583_7">.</span>Int32</a><br />Attenuation of late reverberation relative to lRoom, in mB, in the range from -10000 to 2000.</dd><dt><span class="parameter">ReverbDelay</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_8">.</span>Single</a><br />Time limit between the early reflections and the late reverberation relative to the time of the first reflection, in seconds, in the range from 0 to 0.1.</dd><dt><span class="parameter">Diffusion</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_9">.</span>Single</a><br />Echo density in the late reverberation decay, in percent, in the range from 0 to 100.</dd><dt><span class="parameter">Density</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_10">.</span>Single</a><br />Modal density in the late reverberation decay, in percent, in the range from 0 to 100.</dd><dt><span class="parameter">HFReference</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7B870583_11">.</span>Single</a><br />Reference high frequency, in hertz, in the range from 20 to 20000.</dd></dl><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0739.xhtml">BASS_DX8_I3DL2REVERB Class</a></div><div class="seeAlsoStyle"><a href="chap_0740.xhtml">BASS_DX8_I3DL2REVERB Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

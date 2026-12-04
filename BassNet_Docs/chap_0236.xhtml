@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.BuildMessage Method (Byte, Int32, Int64)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.BuildMessage Method (Byte, Int32, Int64)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Constructs a new Midi data message.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">BuildMessage</span>(
+	<span class="identifier">byte</span> <span class="parameter">status</span>,
+	<span class="identifier">int</span> <span class="parameter">data</span>,
+	<span class="identifier">long</span> <span class="parameter">timestamp</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">BuildMessage</span> ( 
+	<span class="parameter">status</span> <span class="keyword">As</span> <span class="identifier">Byte</span>,
+	<span class="parameter">data</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">timestamp</span> <span class="keyword">As</span> <span class="identifier">Long</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">status</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST4E034892_1">.</span>Byte</a><br />The Midi status byte value to use.</dd><dt><span class="parameter">data</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4E034892_2">.</span>Int32</a><br />The data value to use (autofils Data1, Data2 and optionally Data3).</dd><dt><span class="parameter">timestamp</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST4E034892_3">.</span>Int64</a><br />The time stamp to use (expressed in milliseconds or 0 if not applicable).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>You might use this to construct for example a channel message.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0233.xhtml">BuildMessage Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

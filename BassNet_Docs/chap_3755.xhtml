@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWavPack Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWavPack Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3742.xhtml">EncoderWavPack</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3756.xhtml">WV_CalcAvgPeakQuant</a></td><td><div class="summary">
+            -n: Calculate average and peak quantization noise (hybrid only, default is <span class="keyword"><span id="LSTFBCB692F_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3757.xhtml">WV_ComputeMD5</a></td><td><div class="summary">
+            -m: Compute and store MD5 signature of raw audio data (default is <span class="keyword"><span id="LSTFBCB692F_1"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3758.xhtml">WV_CopyTimestamp</a></td><td><div class="summary">
+            -t: Copy input file's time stamp to output file (default is <span class="keyword"><span id="LSTFBCB692F_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3759.xhtml">WV_CreateCorrectionFile</a></td><td><div class="summary">
+            -c: Create correction file (.wvc) for hybrid mode (=lossless, default is <span class="keyword"><span id="LSTFBCB692F_3"></span></span>)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3760.xhtml">WV_CustomOptions</a></td><td><div class="summary">
+            The custom parameter string, which should be used, if the <a href="chap_3772.xhtml">WV_UseCustomOptionsOnly</a> property is set to <span class="keyword"><span id="LSTFBCB692F_4"></span></span>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3761.xhtml">WV_ExtraProcessing</a></td><td><div class="summary">
+            -x: Extra encode processing (optional n = 1-6 for more/less, 0 = default).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3762.xhtml">WV_FastMode</a></td><td><div class="summary">
+            -f: Fast mode (fast, but some compromise in compression ratio, default is <span class="keyword"><span id="LSTFBCB692F_5"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3763.xhtml">WV_HighQuality</a></td><td><div class="summary">
+            -h: High quality (best compression in all modes, but slower, default is <span class="keyword"><span id="LSTFBCB692F_6"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3764.xhtml">WV_HybridBitrate</a></td><td><div class="summary">
+            -b: Hybrid compression, 24 - 9600 kbits/second (default is 1024 kbps).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3765.xhtml">WV_IgnoreLength</a></td><td><div class="summary">
+            -i: Ignore length in wav header (no pipe output allowed, default is <span class="keyword"><span id="LSTFBCB692F_7"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3766.xhtml">WV_JointStereo</a></td><td><div class="summary">
+            -j0: Joint-stereo override (<span class="keyword"><span id="LSTFBCB692F_8"></span></span> = left/right, <span class="keyword"><span id="LSTFBCB692F_9"></span></span> = mid/side, default is <span class="keyword"><span id="LSTFBCB692F_10"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3767.xhtml">WV_LowPriority</a></td><td><div class="summary">
+            -l: Run at low priority (for smoother multitasking, default is <span class="keyword"><span id="LSTFBCB692F_11"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3768.xhtml">WV_MaximumHybridCompression</a></td><td><div class="summary">
+            -cc: Maximum hybrid compression (hurts lossy quality and decode speed, default is <span class="keyword"><span id="LSTFBCB692F_12"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3769.xhtml">WV_NewRiffHeader</a></td><td><div class="summary">
+            -r: Generate new RIFF wav header (removing extra chunk info, default is <span class="keyword"><span id="LSTFBCB692F_13"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3770.xhtml">WV_NoiseShaping</a></td><td><div class="summary">
+            -s: noise shaping override (hybrid only, -1.0 to 1.0, 0.0 = off = default)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3771.xhtml">WV_PracticalFloat</a></td><td><div class="summary">
+            -p = practical float storage (also 32-bit ints, not lossless, default is <span class="keyword"><span id="LSTFBCB692F_14"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3772.xhtml">WV_UseCustomOptionsOnly</a></td><td><div class="summary">
+            Use the <a href="chap_3760.xhtml">WV_CustomOptions</a> parameter string only (default=<span class="keyword"><span id="LSTFBCB692F_15"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3773.xhtml">WV_UseHybrid</a></td><td><div class="summary">
+            Enable hybrid compression? (default is <span class="keyword"><span id="LSTFBCB692F_16"></span></span>)
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3742.xhtml">EncoderWavPack Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

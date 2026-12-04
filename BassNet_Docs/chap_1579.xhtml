@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_GetCount Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_GetCount Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the amount of data queued, sent to or received from an encoder, or sent to a cast server.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassenc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">BASS_Encode_GetCount</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSEncodeCount</span> <span class="parameter">count</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassenc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_GetCount</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">count</span> <span class="keyword">As</span> <span class="identifier">BASSEncodeCount</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6A744C10_1">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">count</span></dt><dd>Type:&#160;<a href="chap_1622.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST6A744C10_2">.</span>BASSEncodeCount</a><br />The count to retrieve. One of the following (see <a href="chap_1622.xhtml">BASSEncodeCount</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_COUNT_IN</td><td>Data sent to the encoder.</td></tr><tr><td>BASS_ENCODE_COUNT_IN_FP</td><td>Data sent to the encoder before any floating-point conversion.</td></tr><tr><td>BASS_ENCODE_COUNT_OUT</td><td>Data received from the encoder. This only applies when the encoder outputs to STDOUT or it is an ACM encoder.</td></tr><tr><td>BASS_ENCODE_COUNT_CAST</td><td>Data sent to a cast server.</td></tr><tr><td>BASS_ENCODE_COUNT_QUEUE</td><td>Data currently in the queue, waiting to be sent to the encoder, if async encoding is enabled (i.e. the <a href="chap_1620.xhtml">BASS_ENCODE_QUEUE</a> flag was used with <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>).</td></tr><tr><td>BASS_ENCODE_COUNT_QUEUE_LIMIT</td><td>The queue's size limit.</td></tr><tr><td>BASS_ENCODE_COUNT_QUEUE_FAIL</td><td>Data not queued due to the queue being full or out of memory.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If successful, the requested count (in bytes) is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6A744C10_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><p>The BASS_ENCODE_COUNT_IN_FP and queue counts are based on the channel's sample format (floating-point if the BASS_CONFIG_FLOATDSP option is enabled), while the BASS_ENCODE_COUNT_IN count is based on the sample format used by the encoder, which could be different if one of the BASS_ENCODE_FP flags is active or the encoder is using an ACM codec (which take 16-bit data).</p><p>When the encoder output is being sent to a cast server, the BASS_ENCODE_COUNT_CAST count will match the BASS_ENCODE_COUNT_OUT count, unless there have been problems (eg. network timeout) that have caused data to be dropped.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The encoder does not have a queue.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">count</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4390.xhtml">BassAsioHandler</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4396.xhtml">BypassFullDuplex</a></td><td><div class="summary">
+            Gets or Sets the bypass flag for full-duplex ASIO output processing (default is <span class="keyword"><span id="LST5B3400B_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4397.xhtml">Channel</a></td><td><div class="summary">
+            Returns the first ASIO channel being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4398.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            Gets the total number of ASIO channel which are joined together, starting with <a href="chap_4397.xhtml">Channel</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4399.xhtml">Device</a></td><td><div class="summary">
+            Returns the ASIO device being used by the Asio handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4400.xhtml">DeviceVolume</a></td><td><div class="summary">
+            Gets or Sets the master volume of the <a href="chap_4399.xhtml">Device</a> between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4401.xhtml">Format</a></td><td><div class="summary">
+            Gets or Sets the actual ASIO channel format (default is BASS_ASIO_FORMAT_FLOAT).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4402.xhtml">FullDuplexChannel</a></td><td><div class="summary">
+            Returns the first full-duplex ASIO output channel being used (or -1, if not used).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4403.xhtml">FullDuplexDevice</a></td><td><div class="summary">
+            Returns the full-duplex ASIO output device being used (or -1, if not used).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4404.xhtml">InputChannel</a></td><td><div class="summary">
+            Returns an input channel which allows you to retrieve the recorded sample data and/or apply any DSP/FX on Asio input.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4405.xhtml">InternalAsioProc</a></td><td><div class="summary">
+            Gets the <a href="chap_4289.xhtml">ASIOPROC</a> currently being used by the Asio handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4406.xhtml">IsInput</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST5B3400B_1"></span></span>, if the ASIO handler is used with an ASIO input device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4407.xhtml">IsInputFullDuplex</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST5B3400B_2"></span></span>, if the ASIO handler is used with an ASIO input device and the full-duplex option was set via <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4408.xhtml">IsMirrored</a></td><td><div class="summary">
+            Returns if the ASIO <a href="chap_4397.xhtml">Channel</a> is being mirrored to another output channel.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4409.xhtml">IsResampling</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST5B3400B_3"></span></span>, if resampling takes place on the used <a href="chap_4397.xhtml">Channel</a> and <a href="chap_4399.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4410.xhtml">MirrorChannel</a></td><td><div class="summary">
+            Gets the first ASIO mirror channel (or -1 if not mirrored).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4411.xhtml">OutputChannel</a></td><td><div class="summary">
+            Gets or Sets the BASS output channel handle which is used with this ASIO handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4412.xhtml">Pan</a></td><td><div class="summary">
+            Gets or Sets the panning of the <a href="chap_4397.xhtml">Channel</a> (and all joined <a href="chap_4398.xhtml">ChannelNumChans</a>) between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4413.xhtml">PanMirror</a></td><td><div class="summary">
+            Gets or Sets the panning of the <a href="chap_4410.xhtml">MirrorChannel</a> (and all attached <a href="chap_4398.xhtml">ChannelNumChans</a>) between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4414.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets or Sets the actual ASIO channel sample rate in Hz (default is 48000).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4415.xhtml">UseInput</a></td><td><div class="summary">
+            Enables the use of the <a href="chap_4404.xhtml">InputChannel</a> channel with ASIO input (which is the default for Asio input).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4416.xhtml">Volume</a></td><td><div class="summary">
+            Gets or Sets the volume of the <a href="chap_4397.xhtml">Channel</a> (and all joined <a href="chap_4398.xhtml">ChannelNumChans</a>) between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4417.xhtml">VolumeMirror</a></td><td><div class="summary">
+            Gets or Sets the volume of the <a href="chap_4410.xhtml">MirrorChannel</a> (and all attached <a href="chap_4398.xhtml">ChannelNumChans</a>) between 0 (silent) and 1 (full).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

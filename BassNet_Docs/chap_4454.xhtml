@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_WASAPI_DEVICEINFO Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_WASAPI_DEVICEINFO Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a> to retrieve information on a Wasapi device.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTC40AA2D8_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.BassWasapi<span id="LSTC40AA2D8_1">.</span>BASS_WASAPI_DEVICEINFO</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_WASAPI_DEVICEINFO</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_WASAPI_DEVICEINFO</span></pre></div></div><p>The <span class="selflink">BASS_WASAPI_DEVICEINFO</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4455.xhtml">BASS_WASAPI_DEVICEINFO</a></td><td><div class="summary">
+            Default constructor.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4457.xhtml">IsDefault</a></td><td><div class="summary">
+            The device is the system default device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4458.xhtml">IsDisabled</a></td><td><div class="summary">
+            The device is plugged but disabled (in the windows sound control panel) and can not be used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4459.xhtml">IsEnabled</a></td><td><div class="summary">
+            The device is enabled and can be used (i.e. it is active).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4460.xhtml">IsInitialized</a></td><td><div class="summary">
+            The device is already initialized.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4461.xhtml">IsInput</a></td><td><div class="summary">
+            The device is an input (capture) device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4462.xhtml">IsLoopback</a></td><td><div class="summary">
+            The device is a loopback device (capturing from output).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4463.xhtml">IsUnplugged</a></td><td><div class="summary">
+            The device is unplugged and can not be used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4464.xhtml">SupportsRecording</a></td><td><div class="summary">
+            The device supportes recording (either an INPUT or LOOPBACK device).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4466.xhtml">ToString</a></td><td><div class="summary">
+            A description of the decive info object (name).
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTC40AA2D8_2">.</span>ToString<span id="LSTC40AA2D8_3">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4468.xhtml">defperiod</a></td><td><div class="summary">
+            The default update period (in seconds) of the device.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4469.xhtml">flags</a></td><td><div class="summary">
+            The device's current and input/output status. Any combination of <a href="chap_4538.xhtml">BASSWASAPIDeviceInfo</a>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4470.xhtml">id</a></td><td><div class="summary">
+            The ID of the driver being used.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4471.xhtml">minperiod</a></td><td><div class="summary">
+            The minimum update period (in seconds) of the device.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4472.xhtml">mixchans</a></td><td><div class="summary">
+            The shared-mode format mixers number of channels.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4473.xhtml">mixfreq</a></td><td><div class="summary">
+            The shared-mode format mixers sample rate.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4474.xhtml">name</a></td><td><div class="summary">
+            The description of the device.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4475.xhtml">type</a></td><td><div class="summary">
+            The type of the devices. One of the <a href="chap_4539.xhtml">BASSWASAPIDeviceType</a> values.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

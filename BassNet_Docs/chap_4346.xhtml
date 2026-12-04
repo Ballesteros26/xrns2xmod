@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelSetVolume Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelSetVolume Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets a channel's volume.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelSetVolume</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">float</span> <span class="parameter">volume</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelSetVolume</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">volume</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST680A59CB_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LST680A59CB_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST680A59CB_3">.</span>Int32</a><br />The input/output channel number... 0 = first, -1 = master.</dd><dt><span class="parameter">volume</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST680A59CB_4">.</span>Single</a><br />The volume level... 0 (silent)...1.0 (normal). Above 1.0 amplifies the sound.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST680A59CB_5"></span></span> is returned, else <span class="keyword"><span id="LST680A59CB_6"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST680A59CB_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><p>Apart from the master volume (channel = -1), this function applies a volume level to a single channel, and does not affect any other channels that are joined with it. 
+            This allows balance control over joined channels, by setting the individual volume levels accordingly. The final level of a channel is <i>master volume x channel volume</i>.</p><p>The volume "curve" is linear, but logarithmic levels can be easily used. See the example below.</p><p>ASIO drivers do not provide volume control themselves, so the volume adjustments are applied to the sample data by BASSASIO. 
+            This also means that changes do not persist across sessions, and the channel volume levels will always start at 1.0.</p><p>When the channel's sample format is DSD, a 0 volume setting will mute the channel and anything else will be treated as 1.0 (normal).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid, or <span class="parameter">volume</span> is below 0.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Set a logarithmic volume level:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// translate logarithmic dB level to linear</span>
+<span class="highlight-keyword">float</span> volume = (<span class="highlight-keyword">float</span>)Math.Pow(<span class="highlight-number">10</span>d, db / <span class="highlight-number">20</span>d);
+<span class="highlight-comment">// apply it</span>
+BassAsio.BASS_ASIO_ChannelSetVolume(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span> , volume);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' translate logarithmic dB level to linear</span>
+<span class="highlight-keyword">Dim</span> volume <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-keyword">CSng</span>(Math.Pow(<span class="highlight-number">10.0</span>, db / <span class="highlight-number">20.0</span>))
+<span class="highlight-comment">' apply it</span>
+BassAsio.BASS_ASIO_ChannelSetVolume(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, volume)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

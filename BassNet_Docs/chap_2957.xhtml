@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BPMCounter Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BPMCounter Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Provides general methods to detect beats live in an audio signal and to calculate the resulting Beats Per Minute (BPM).
+            <p>Requires: bass.dll - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST6B475C5C_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST6B475C5C_1">.</span>BPMCounter</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BPMCounter</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BPMCounter</span></pre></div></div><p>The <span class="selflink">BPMCounter</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2958.xhtml">BPMCounter</a></td><td><div class="summary">
+            The contructor of the beat detection class.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2960.xhtml">BPM</a></td><td><div class="summary">
+            Gets or sets the currently detected live BPM value (detected via <a href="chap_2966.xhtml">ProcessAudio(Int32, Boolean)</a>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2961.xhtml">BPMHistorySize</a></td><td><div class="summary">
+            Gets or Sets the BPM history buffer size (Minimum=2, Maximum=50, Default=10).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2962.xhtml">MaxBPM</a></td><td><div class="summary">
+            Gets or sets the maximum BPM value (default is 180, maximum is 250).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2963.xhtml">MinBPM</a></td><td><div class="summary">
+            Gets or sets the minimum BPM value (default is 60, minimum is 30).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2964.xhtml">TappedBPM</a></td><td><div class="summary">
+            Gets or sets the manually tapped BPM value (detected via <a href="chap_2969.xhtml">TapBeat<span id="LST6B475C5C_2">()</span></a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2966.xhtml">ProcessAudio</a></td><td><div class="summary">
+            Processes the audio data (gets instant FFT samples) and calculates the live BPM. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2967.xhtml">Reset</a></td><td><div class="summary">
+            Call this to reset all internal buffers and/or to change the current samplerate of the audio signal to be processed.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2968.xhtml">SetSamperate</a></td><td><div class="summary">
+            Call this method to change the current samplerate of the audio signal to be processed.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2969.xhtml">TapBeat</a></td><td><div class="summary">
+            Call this to set (tap) a beat manually (e.g. on a mouse click event).
+            The resulting (tapped) BPM value is available at <a href="chap_2964.xhtml">TappedBPM</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The BPMCounter class is an internal implementation of the BASS.NET API and does not require any additional extension or add-on to the BASS audio library, meaning only bass.dll is required.</p><p>However, <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> must have been called before using any method within this class!</p><p>NOTE: When using the BPMCounter class with an already existing decoding channel (created with the BASS_STREAM_DECODE flag) the data will be retrieved from that channel, meaning the data will be 'stolen'.
+            So it is NOT recommended to use this class with any decoding streams.</p><p>Internally the algo is based on human ear simulation - meaning an average energy history of 1 second is used, since this is what the human ear can keep - so the BPM results might change and vary more often as with systems scanning the whole file or bigger parts of it. 
+            The advantage is therefore that this system might be used with live data and has a fast reaction time of about 1 second only - like our human ear.</p><p>The typical use of this class is as followed:</p><p>a) create an instance of this class (e.g. at the beginning of your application)</p><p>b) use a timer callback (e.g. every 20ms or every 25ms) to process the audio signal (the timer frequency must be specified when creating the class instance).</p><p>c) in the timer callback call <a href="chap_2966.xhtml">ProcessAudio(Int32, Boolean)</a> to detect a beat.</p><p>d) retrieve the <a href="chap_2960.xhtml">BPM</a> propertiy to get the calculated Beats Per Minute value.</p><p>You should call the <a href="chap_2967.xhtml">Reset(Int32)</a> method whenever you play another stream or if the returned BPM looks completely wrong.</p><p>There are also methods to calculate the BPM manually using a TAP click button. E.g. call <a href="chap_2969.xhtml">TapBeat<span id="LST6B475C5C_3">()</span></a> on a mouse click event to tap (set) a beat manually and call <a href="chap_2964.xhtml">TappedBPM</a> to retrieve the manually tapped BPM value.</p><p>Beat detection is a very very complex task and it is almost impossible to implement it matching for any kind of audio signal. So please note, that it might NOT work with all tracks in the same way - with some tracks it might return really bad results.
+            This implementation is a 'simple' one (not needing too much CPU power). It is based on instant energy calculation on 128 frequency bands and comparing them with it's average engery for that band.
+            The variation of the energy of each frequency band is used as a dynamic sensitivity factor. The peak detector uses an attack time of 0ms and there is a dynamic release envelop for the release time - plus we have a Schmitt triggers and a rising edge detectors implemented for each frequency band.
+            The low pass frequency has a fixed value of 350Hz (for detecting bass drums) and the mid range frequency is set to be between 1500Hz and 4000Hz (to detect e.g. snare drums). This to calculate an overall trigger value for all frequency bands.
+            Finally there is a Schmitt trigger again to detect the final beat for each call to the audio signal processing.</p><p>You might notice, that often more beats are detected as you would recognize them with your ear (when doing manual tapping). These are intermediate beats or simply lound noise in the signal (which the algo did not filter good enough).
+            So the BPM calculation uses a time spotting approximation to determine when a beat is a good beat to count. 'No-good' beats are simply not counted. So it sometimes might take some time until the live BPM value reaches a good value!</p><p>The default BPM value range is between 60 and 180 BPM. But this might be changed using the <a href="chap_2963.xhtml">MinBPM</a> or <a href="chap_2962.xhtml">MaxBPM</a> properties.</p><p>Note: 1 BPM is worth about 5ms (at 120BMP) - or in other words: if your time intervall differs in 5ms the resulting BPM might have a difference of about 1 BPM.
+            Therefor we use a BPM history buffer which we interleave and calculate the average to equalize this effect.</p><p>The BPM results are not equally good for all music tracks and genres. However, beat detection and BPM calculation is mostly needed for DJ applications with music having mostly clear and distinct beats and for this kind of music the class produces very good results.
+            Also keep in mind, that when working with highly compressed or equalized tracks (e.g. badly encoded MP3 tracks) the quality might also suffer - so for best results use good audio material.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

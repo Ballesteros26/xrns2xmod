@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelIsActive Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelIsActive Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Checks if a mixer source channel is active.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSActive</span> <span class="identifier">BASS_Mixer_ChannelIsActive</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelIsActive</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASSActive</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB780F456_1">.</span>Int32</a><br />The handle of the mixer source channel to check (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1077.xhtml">BASSActive</a><br />The return value is one of the folowing (see <a href="chap_1077.xhtml">BASSActive</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ACTIVE_STOPPED</td><td>The source is not active, or handle is not a valid mixer source channel.</td></tr><tr><td>BASS_ACTIVE_PLAYING</td><td>The source is playing.</td></tr><tr><td>BASS_ACTIVE_PAUSED</td><td>The source is paused.</td></tr><tr><td>BASS_ACTIVE_STALLED</td><td>The source is paused.</td></tr><tr><td>BASS_ACTIVE_WAITING</td><td>The channel is waiting to start because it was delayed by <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>.</td></tr><tr><td>BASS_ACTIVE_QUEUED</td><td>The channel is waiting in a queue.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function gives the status of a source channel as the mixer currently sees it, which may be ahead of what is heard if the mixer is playing due to buffering. The source channel's status is unaffected by the mixer's status, eg. whether it is playing or stopped.</p><p>A BASS_SYNC_STALL sync can be set via <a href="chap_2318.xhtml">BASS_Mixer_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> to be notified when a channel stalls/resumes.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The channel is not plugged into a mixer.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

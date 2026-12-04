@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BaseEncoder.ChannelBitwidth Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BaseEncoder.ChannelBitwidth Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span> <span class="identifier">ChannelBitwidth</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">ChannelBitwidth</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><h4 class="subHeading">Implements</h4><a href="chap_3848.xhtml">IBaseEncoder<span id="LSTFFF6839A_1">.</span>ChannelBitwidth</a><br /><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>BASS supports 8/16/32-bit sample data, so if a WAV file, for example, uses another sample resolution, it'll have to be converted by BASS.
+            This bitwidth represents the bitwidth which is used by BASS (e.g. in a DSP callback delegate) and does not represent the original bitwidth of the stream.
+            The bitwidth used by BASS is determined how the underlying channel handle was created (e.g. using <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> with the <a href="chap_1112.xhtml">BASS_SAMPLE_8BITS</a> or <a href="chap_1112.xhtml">BASS_SAMPLE_FLOAT</a> flag)
+            and if the <a href="chap_1104.xhtml">BASS_CONFIG_FLOATDSP</a> option has been set.
+            If non of the above was used, by default 16 bits per sample are used.
+            <p>However this bitwidth is the bitwidth in use when sending sample data to an encoder.
+            If for example the <a href="chap_1104.xhtml">BASS_CONFIG_FLOATDSP</a> or the <a href="chap_1112.xhtml">BASS_SAMPLE_FLOAT</a> option have been used,
+            the encoder would receive 32-bit float samples. If the derived encoder implementation does not support floating-point sample data, 
+            the encoder implementation should use one of the <a href="chap_1620.xhtml">BASSEncode</a> flags: BASS_ENCODE_FP_8BIT, BASS_ENCODE_FP_16BIT, BASS_ENCODE_FP_24BIT, BASS_ENCODE_FP_32BIT.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2911.xhtml">BaseEncoder Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

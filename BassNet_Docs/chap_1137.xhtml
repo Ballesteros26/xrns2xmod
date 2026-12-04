@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSStreamSystem Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSStreamSystem Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            User file system flag to be used with <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSStreamSystem</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSStreamSystem</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamSystem.STREAMFILE_NOBUFFER"><span class="selflink">STREAMFILE_NOBUFFER</span></td><td>0</td><td>
+            Unbuffered file system (like also used by <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>).
+            <p>The unbuffered file system is what is used by <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>. In this system, BASS does not do any intermediate buffering - 
+            it simply requests data from the file as and when it needs it. This means that reading (<a href="chap_1161.xhtml">FILEREADPROC</a>) must be quick, 
+            otherwise the decoding will be delayed and playback buffer underruns (old data repeated) are a possibility. 
+            It's not so important for seeking (<a href="chap_1162.xhtml">FILESEEKPROC</a>) to be fast, as that is generally not required during decoding, except when looping a file.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamSystem.STREAMFILE_BUFFER"><span class="selflink">STREAMFILE_BUFFER</span></td><td>1</td><td>
+            Buffered file system (like also used by <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>).
+            <p>The buffered file system is what is used by <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>. 
+            As the name suggests, data from the file is buffered so that it's readily available for decoding - 
+            BASS creates a thread dedicated to "downloading" the data. This is ideal for when the data is coming from a source that has high latency, like the internet. 
+            It's not possible to seek in buffered file streams, until the download has reached the requested position - it's not possible to seek at all if it's being streamed in blocks.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamSystem.STREAMFILE_BUFFERPUSH"><span class="selflink">STREAMFILE_BUFFERPUSH</span></td><td>2</td><td>
+            Buffered, with the data pushed to BASS via <a href="chap_0595.xhtml">BASS_StreamPutFileData(Int32, IntPtr, Int32)</a>.
+            <p>The push buffered file system is the same as STREAMFILE_BUFFER, except that instead of the file data being pulled from the <a href="chap_1161.xhtml">FILEREADPROC</a> function in a "download" thread, 
+            the data is pushed to BASS via <a href="chap_0595.xhtml">BASS_StreamPutFileData(Int32, IntPtr, Int32)</a>. A <a href="chap_1161.xhtml">FILEREADPROC</a> function is still required, to get the initial data used in the creation of the stream.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

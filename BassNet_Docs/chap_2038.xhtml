@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASS_FX.DLL
+            <p>Requires: bass_fx.dll - DSP and Effect support Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST54A56128_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Fx<span id="LST54A56128_1">.</span>BassFx</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassFx</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassFx</span></pre></div></div><p>The <span class="selflink">BassFx</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2040.xhtml">BASS_FX_BPM_BeatCallbackReset</a></td><td><div class="summary">
+            Resets the internal buffers.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2041.xhtml">BASS_FX_BPM_BeatCallbackSet</a></td><td><div class="summary">
+            Enable getting Beat position in seconds in real-time.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2042.xhtml">BASS_FX_BPM_BeatDecodeGet</a></td><td><div class="summary">
+            Enable getting Beat position in seconds of the decoded channel using a callback function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2043.xhtml">BASS_FX_BPM_BeatFree</a></td><td><div class="summary">
+            Free all resources used by a given handle (decode or callback beat).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2045.xhtml">BASS_FX_BPM_BeatGetParameters(Int32, Object, Object, Object)</a></td><td><div class="summary">
+            Gets the current beat parameter values.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2046.xhtml">BASS_FX_BPM_BeatGetParameters(Int32, Single<span id="LST54A56128_2"></span>, Single<span id="LST54A56128_3"></span>, Single<span id="LST54A56128_4"></span>)</a></td><td><div class="summary">
+            Gets the current beat detection parameter values.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2047.xhtml">BASS_FX_BPM_BeatSetParameters</a></td><td><div class="summary">
+            Set new values for beat detection parameters.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2048.xhtml">BASS_FX_BPM_CallbackReset</a></td><td><div class="summary">
+            Reset the BPM buffers.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2049.xhtml">BASS_FX_BPM_CallbackSet</a></td><td><div class="summary">
+            Enable getting BPM value by period of time in seconds.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2050.xhtml">BASS_FX_BPM_DecodeGet</a></td><td><div class="summary">
+            Get the original BPM of a decoding channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2051.xhtml">BASS_FX_BPM_Free</a></td><td><div class="summary">
+            Frees all resources used by a given handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2052.xhtml">BASS_FX_BPM_Translate</a></td><td><div class="summary">
+            Translate the given BPM to FREQ/PERCENT and vice versa or multiply BPM by 2.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2054.xhtml">BASS_FX_GetVersion<span id="LST54A56128_5">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASS_FX.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2055.xhtml">BASS_FX_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASS_FX.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2056.xhtml">BASS_FX_ReverseCreate</a></td><td><div class="summary">
+            Creates a reversed stream from a decoding channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2057.xhtml">BASS_FX_ReverseGetSource</a></td><td><div class="summary">
+            Get the source channel handle of the reversed stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2058.xhtml">BASS_FX_TempoCreate</a></td><td><div class="summary">
+            Creates a resampling stream from a decoding channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2059.xhtml">BASS_FX_TempoGetRateRatio</a></td><td><div class="summary">
+            Get the ratio of the resulting rate and source rate (the resampling ratio).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2060.xhtml">BASS_FX_TempoGetSource</a></td><td><div class="summary">
+            Get the source channel handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2061.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2063.xhtml">LoadMe<span id="LST54A56128_6">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2063.xhtml">LoadMe<span id="LST54A56128_7">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2064.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2066.xhtml">BASSFXVERSION</a></td><td><div class="summary">
+            Current BASS_FX version (without minor revision).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASS_FX is an extension to the BASS audio library, providing a complete set of DSP functions to start programming your own DJ software. 
+            Programmed to enable the simple and even the advanced programmers/users to have in their programs some sound effects without knowing any DSP at all.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

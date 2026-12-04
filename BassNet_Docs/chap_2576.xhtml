@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_VST_AEFFECT.GetProgramNames Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_VST_AEFFECT.GetProgramNames Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns an array of strings representing the available program names.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">string</span>[] <span class="identifier">GetProgramNames</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetProgramNames</span> <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTBA602C8F_1"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTBA602C8F_2"></span><br />An array of strings representing the available program names.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Retrieving a program name other than the current one enforces to change the current program inernally. 
+            So this method first retrieves the current program number, then changes the program in order to get that name and afterwards restores the currect selected program.
+            But since changing the program is enforced even for a short period of time, calling this method on a channel based VST effect might produce some sound disturbance.
+            So it is a good idea to either call this method on a non-channel vstHandle (<a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a> called with chan=0) or make sure the channel is currently not playing.
+            <div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Calling on a non-channel vstHandle:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">vstHandle = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+                    <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">0</span>);
+BASS_VST_INFO vstInfo = <span class="highlight-keyword">new</span> BASS_VST_INFO();
+<span class="highlight-keyword">if</span> (BassVst.BASS_VST_GetInfo(vstHandle, vstInfo))
+{
+  <span class="highlight-keyword">if</span> (vstInfo.aeffect != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// get all available programs</span>
+    <span class="highlight-keyword">string</span>[] progs = aeffect.GetProgramNames();
+    <span class="highlight-keyword">if</span> (progs != <span class="highlight-keyword">null</span>)
+    {
+      <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> i = <span class="highlight-number">0</span>; i &lt; progs.Length; i++)
+        Console.WriteLine(String.Format( <span class="highlight-literal">"{0}: {1}"</span>, i, progs[i]));
+    }
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">vstHandle = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+                    <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">0</span>)
+<span class="highlight-keyword">Dim</span> vstInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_VST_INFO()
+<span class="highlight-keyword">If</span> BassVst.BASS_VST_GetInfo(vstHandle, vstInfo) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">If</span> vstInfo.aeffect &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' get all available programs</span>
+    <span class="highlight-keyword">Dim</span> progs <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>() = aeffect.GetProgramNames()
+    <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (progs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+      <span class="highlight-keyword">Dim</span> i <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+      <span class="highlight-keyword">For</span> i = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> progs.Length - <span class="highlight-number">1</span>
+        Console.WriteLine([<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"{0}: {1}"</span>, i, progs(i)))
+      <span class="highlight-keyword">Next</span> i
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2569.xhtml">BASS_VST_AEFFECT Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

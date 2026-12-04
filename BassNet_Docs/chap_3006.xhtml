@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCastEventType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCastEventType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Types of event that has occurred with the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BroadCastEventType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BroadCastEventType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.Connected"><span class="selflink">Connected</span></td><td>0</td><td>
+            A connection to the server was successfully established.
+            <p>Object data: DateTime (start of connection).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.Disconnected"><span class="selflink">Disconnected</span></td><td>1</td><td>
+            The server was disconnected (either by user request or due to a connection error).
+            <p>Object data: DateTime (time of disconnect).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.DisconnectError"><span class="selflink">DisconnectError</span></td><td>2</td><td>
+            An error occurred during the disconnect (the server might still be connected).
+            <p>Object data: DateTime (time of disconnect).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.ConnectionLost"><span class="selflink">ConnectionLost</span></td><td>3</td><td>
+            The connection was lost (can only be discovered at <a href="chap_2990.xhtml">SendData(IntPtr, Int32)</a>).
+            <p>Object data: DateTime (time of lost connection).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.ConnectionError"><span class="selflink">ConnectionError</span></td><td>4</td><td>
+            A connection to the server could not be established (will only be raised at <a href="chap_2986.xhtml">Connect<span id="LSTE47C2A8E_0">()</span></a> or <a href="chap_2985.xhtml">AutoConnect<span id="LSTE47C2A8E_1">()</span></a>).
+            <p>Object data: DateTime (time of lost connection).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.ReconnectTry"><span class="selflink">ReconnectTry</span></td><td>5</td><td>
+            A reconnect will be tried (after the <a href="chap_2979.xhtml">ReconnectTimeout</a>).
+            <p>Object data: DateTime (time of reconnect try).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.UnsuccessfulReconnectTry"><span class="selflink">UnsuccessfulReconnectTry</span></td><td>6</td><td>
+            A reconnect was unsuccessfully tried.
+            <p>Object data: DateTime (time of unsuccessful reconnect try).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.EncoderStarted"><span class="selflink">EncoderStarted</span></td><td>7</td><td>
+            The encoder was started successfully (will only be raised in <a href="chap_2973.xhtml">AutomaticMode</a>).
+            <p>Object data: <a href="chap_2911.xhtml">BaseEncoder</a> (the encoder instance which needs to be restarted).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.EncoderStartError"><span class="selflink">EncoderStartError</span></td><td>8</td><td>
+            The encoder could not be started  (will only be raised in <a href="chap_2973.xhtml">AutomaticMode</a>).
+            <p>Object data: <a href="chap_2911.xhtml">BaseEncoder</a> (the encoder instance which needs to be restarted).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.EncoderStopped"><span class="selflink">EncoderStopped</span></td><td>9</td><td>
+            The encoder was stopped (will only be raised in <a href="chap_2973.xhtml">AutomaticMode</a>).
+            <p>Object data: <a href="chap_2911.xhtml">BaseEncoder</a> (the encoder instance which needs to be restarted).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.EncoderStopError"><span class="selflink">EncoderStopError</span></td><td>10</td><td>
+            The encoder could not be stopped (will only be raised during <a href="chap_2987.xhtml">Disconnect<span id="LSTE47C2A8E_2">()</span></a> - the disconnect might fail and might still be connected).
+            <p>Object data: <a href="chap_2911.xhtml">BaseEncoder</a> (the encoder instance which needs to be restarted).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.EncoderRestartRequired"><span class="selflink">EncoderRestartRequired</span></td><td>11</td><td>
+            The underlying encoder is not active and needs to be started again.
+            <p>Object data: <a href="chap_2911.xhtml">BaseEncoder</a> (the encoder instance which needs to be restarted).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.DataSend"><span class="selflink">DataSend</span></td><td>12</td><td>
+            All data was send to the server successfully (will only be raised when <a href="chap_2977.xhtml">NotificationSuppressDataSend</a> is <span class="keyword"><span id="LSTE47C2A8E_3"></span></span> and <a href="chap_3980.xhtml">UseBASS</a> is set to <span class="keyword"><span id="LSTE47C2A8E_4"></span></span>).
+            <p>Object data: long (number of bytes send).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.LessDataSend"><span class="selflink">LessDataSend</span></td><td>13</td><td>
+            Data was send to the server, but not all data was send (will only be raised when <a href="chap_3980.xhtml">UseBASS</a> is set to <span class="keyword"><span id="LSTE47C2A8E_5"></span></span>).
+            <p>Object data: int (number of bytes not send).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.IsAlive"><span class="selflink">IsAlive</span></td><td>14</td><td>
+            The broadcast connection is alive and streaming is active (will only be raised when <a href="chap_2974.xhtml">AutoReconnect</a> is <span class="keyword"><span id="LSTE47C2A8E_6"></span></span> and <a href="chap_2978.xhtml">NotificationSuppressIsAlive</a> is <span class="keyword"><span id="LSTE47C2A8E_7"></span></span> and <a href="chap_3980.xhtml">UseBASS</a> is set to <span class="keyword"><span id="LSTE47C2A8E_8"></span></span>).
+            <p>Object data: DateTime (time of is alive signal).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.TitleUpdated"><span class="selflink">TitleUpdated</span></td><td>15</td><td>
+            The song title was updated.
+            <p>Object data: string (song title).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.TitleUpdateError"><span class="selflink">TitleUpdateError</span></td><td>16</td><td>
+            The song title was not updated.
+            <p>Object data: string (song title).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.BroadCastEventType.Reconnected"><span class="selflink">Reconnected</span></td><td>17</td><td>
+            A reconnect was successfull.
+            <p>Object data: DateTime (time of reconnect).</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A variable of this type is passed inside the <a href="chap_2999.xhtml">BroadCastEventArgs</a> object 
+            for the <a href="chap_2997.xhtml">Notification</a> event.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_StreamGetTrack Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_StreamGetTrack Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the drive and track number of a CD stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basscd")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_CD_StreamGetTrack</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basscd"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_StreamGetTrack</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE6AF4D2A_1">.</span>Int32</a><br />The CD stream handle.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If an error occurs, -1 is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTE6AF4D2A_2">()</span></a> to get the error code. 
+            If successful, the track number is returned in the low word (low 16-bits), and the drive is returned in the high word (high 16-bits).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            If the track has just changed, this function will give the new track number even if the old track is still being heard due to buffering.
+            The BASS_POS_CD_TRACK 'mode' can be used with <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a> to get the track currently being heard.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Check if a channel is a CD stream, and then get it's drive and track number.
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> track = BassCd.BASS_CD_StreamGetTrack(channel);
+<span class="highlight-keyword">if</span> (track != <span class="highlight-number">-1</span>)
+{
+  <span class="highlight-keyword">int</span> drive = Utils.HighWord32(track);
+  track = Utils.LowWord32(track);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> track <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassCd.BASS_CD_StreamGetTrack(channel)
+<span class="highlight-keyword">If</span> track &lt;&gt; - <span class="highlight-number">1</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> drive <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Utils.HighWord32(track)
+  track = Utils.LowWord32(track)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

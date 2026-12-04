@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ENCODERPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ENCODERPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to encode sample data. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">int</span> <span class="identifier">ENCODERPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">int</span> <span class="parameter">maxout</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">ENCODERPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">maxout</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4587D70D_0">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4587D70D_1">.</span>Int32</a><br />The channel that the encoder is set on.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST4587D70D_2">.</span>IntPtr</a><br />Buffer containing the sample data on input, and containing the encoded data on output.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4587D70D_3">.</span>Int32</a><br />The number of bytes in the buffer... -1 = the encoder is being freed (no data in the buffer).</dd><dt><span class="parameter">maxout</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4587D70D_4">.</span>Int32</a><br />The maximum amount of encoded data that can be placed in the buffer.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST4587D70D_5">.</span>IntPtr</a><br />The user instance data given when <a href="chap_1600.xhtml">BASS_Encode_StartUser(Int32, String, BASSEncode, ENCODERPROC, IntPtr)</a> was called.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes of encoded data placed in buffer... -1 = stop encoding.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>If the encoder output exceeds the outmax value, then only the first outmax bytes should be delivered and the remainder retained. The function will be called again immediately to get the remainder.</p><p>Instead of returning the data in buffer, it is also possible to provide the encoded data via <a href="chap_1603.xhtml">BASS_Encode_UserOutput(Int32, Int64, IntPtr, Int32)</a>, which also adds the ability to update previous data (eg. headers).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

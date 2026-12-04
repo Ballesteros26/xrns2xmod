@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCast Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCast Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enables streaming of audio content to the internet.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTFF36BEDA_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTFF36BEDA_1">.</span>BroadCast</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BroadCast</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BroadCast</span></pre></div></div><p>The <span class="selflink">BroadCast</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2971.xhtml">BroadCast</a></td><td><div class="summary">
+            Creates an instance of the broadcasting class using the specified streaming server.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2973.xhtml">AutomaticMode</a></td><td><div class="summary">
+            Gets if the automatic mode was used (<span class="keyword"><span id="LSTFF36BEDA_2"></span></span>, if <a href="chap_2985.xhtml">AutoConnect<span id="LSTFF36BEDA_3">()</span></a> was called, else <span class="keyword"><span id="LSTFF36BEDA_4"></span></span> meaning <a href="chap_2986.xhtml">Connect<span id="LSTFF36BEDA_5">()</span></a> was used instead).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2974.xhtml">AutoReconnect</a></td><td><div class="summary">
+            Gets or Sets if the broadcast connection should automatically be reconnected in case of a connection or encoder error (default=<span class="keyword"><span id="LSTFF36BEDA_6"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2975.xhtml">IsConnected</a></td><td><div class="summary">
+            Connected to the server? (<span class="keyword"><span id="LSTFF36BEDA_7"></span></span>=connected).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2976.xhtml">IsStarted</a></td><td><div class="summary">
+            Is the server started? (<span class="keyword"><span id="LSTFF36BEDA_8"></span></span>=started).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2977.xhtml">NotificationSuppressDataSend</a></td><td><div class="summary">
+            Gets or Sets, if the <a href="chap_3006.xhtml">DataSend</a> event will be raised when subscribed to the <a href="chap_2997.xhtml">Notification</a> event handler (default is <span class="keyword"><span id="LSTFF36BEDA_9"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2978.xhtml">NotificationSuppressIsAlive</a></td><td><div class="summary">
+            Gets or Sets, if the <a href="chap_3006.xhtml">IsAlive</a> event will be raised when subscribed to the <a href="chap_2997.xhtml">Notification</a> event handler and <a href="chap_2974.xhtml">AutoReconnect</a> is enabled (default is <span class="keyword"><span id="LSTFF36BEDA_10"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2979.xhtml">ReconnectTimeout</a></td><td><div class="summary">
+            Gets or Sets the reconnect timeout in seconds (default is 5sec.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2980.xhtml">Server</a></td><td><div class="summary">
+            Returns the streaming server interface which is used with this instance.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2981.xhtml">Status</a></td><td><div class="summary">
+            Gets the current broadcast status.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2982.xhtml">TotalBytesSend</a></td><td><div class="summary">
+            Returns the total number of bytes send to the server during a broadcast.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2983.xhtml">TotalConnectionTime</a></td><td><div class="summary">
+            Returns the total online connection time (for how long the broadcast is already running since it was connected).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2985.xhtml">AutoConnect</a></td><td><div class="summary">
+            Connects automatically to a broadcast server (performs a <a href="chap_3982.xhtml">Connect<span id="LSTFF36BEDA_11">()</span></a> and <a href="chap_3989.xhtml">Login<span id="LSTFF36BEDA_12">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2986.xhtml">Connect</a></td><td><div class="summary">
+            Connects manually to a broadcast server (performs a <a href="chap_3982.xhtml">Connect<span id="LSTFF36BEDA_13">()</span></a> and <a href="chap_3989.xhtml">Login<span id="LSTFF36BEDA_14">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2987.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects from the broadcast server calling <a href="chap_3983.xhtml">Disconnect<span id="LSTFF36BEDA_15">()</span></a> (also stops the encoder using <a href="chap_2952.xhtml">Stop<span id="LSTFF36BEDA_16">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2988.xhtml">GetListeners</a></td><td><div class="summary">
+            Returns the number of listeners currently connected.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2989.xhtml">GetStats</a></td><td><div class="summary">
+            Returns the XML stats of the server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2990.xhtml">SendData</a></td><td><div class="summary">
+            Sends encoded sample data manually to the broadcast server (e.g. the data as received in an own <a href="chap_1629.xhtml">ENCODEPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2991.xhtml">StartEncoder</a></td><td><div class="summary">
+            Starts the underlying encoder (see <a href="chap_3972.xhtml">Encoder</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2992.xhtml">StopEncoder</a></td><td><div class="summary">
+            Stops the <a href="chap_3972.xhtml">Encoder</a></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2994.xhtml">UpdateTitle(String, String)</a></td><td><div class="summary">
+            Updates the title of the playing song on a broadcast server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2995.xhtml">UpdateTitle(TAG_INFO, String)</a></td><td><div class="summary">
+            Updates the title of the playing song on a broadcast server.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2997.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the BroadCast status has changed or that a BroadCast event has occurred.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>To setup broadcast streaming you first need to create an instance of a class, which is derived from the <a href="chap_3967.xhtml">StreamingServer</a> class (e.g. <a href="chap_3928.xhtml">SHOUTcast</a> or <a href="chap_3872.xhtml">ICEcast</a>).
+            These classes will contain all necessary configuration data (e.g. server address an port, username and password, station description etc., as well as an <a href="chap_3846.xhtml">IBaseEncoder</a> instance, which defines the target broadcasting encoder format).</p><p>The BroadCast class support manual streaming (e.g. in your own <a href="chap_1157.xhtml">DSPPROC</a> or <a href="chap_1629.xhtml">ENCODEPROC</a>) as well as
+            automatic streaming. Automatic streaming is implemented internally also via a user DSP.</p><p>If you want to broadcast to multiple outputs (multiple servers) you need to create an instance for each output seperately.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following example uses the generic Encoder-Framework with the generic StreamingServer-Framework 
+            to implement streaming of any recording data (here uing LAME MP3 encoding to a SHOUTcast server):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _recHandle;
+<span class="highlight-keyword">private</span> BroadCast _broadCast;
+...
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// create an encoder instance (e.g. for MP3 use EncoderLAME):</span>
+EncoderLAME lame = <span class="highlight-keyword">new</span> EncoderLAME(_recHandle);
+lame.InputFile = <span class="highlight-keyword">null</span>;    <span class="highlight-comment">//STDIN</span>
+lame.OutputFile = <span class="highlight-keyword">null</span>;    <span class="highlight-comment">//STDOUT</span>
+lame.LAME_Bitrate = (<span class="highlight-keyword">int</span>)EncoderLAME.BITRATE.kbps_56;
+lame.LAME_Mode = EncoderLAME.LAMEMode.Mono;
+lame.LAME_TargetSampleRate = (<span class="highlight-keyword">int</span>)EncoderLAME.SAMPLERATE.Hz_22050;
+lame.LAME_Quality = EncoderLAME.LAMEQuality.Quality;
+
+<span class="highlight-comment">// create a StreamingServer instance (e.g. SHOUTcast) using the encoder:</span>
+SHOUTcast shoutcast = <span class="highlight-keyword">new</span> SHOUTcast(lame);
+shoutcast.ServerAddress = <span class="highlight-literal">"localhost"</span>;
+shoutcast.ServerPort = <span class="highlight-number">8000</span>;
+shoutcast.Password = <span class="highlight-literal">"changeme"</span>;
+shoutcast.PublicFlag = <span class="highlight-keyword">true</span>;
+
+<span class="highlight-comment">// use the BroadCast class to control streaming:</span>
+_broadCast = <span class="highlight-keyword">new</span> BroadCast(shoutcast);
+_broadCast.AutoReconnect = <span class="highlight-keyword">true</span>;
+_broadCast.Notification += <span class="highlight-keyword">new</span> BroadCastEventHandler(OnBroadCast_Notification);
+_broadCast.AutoConnect();
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OnBroadCast_Notification(<span class="highlight-keyword">object</span> sender, BroadCastEventArgs e)
+{
+  <span class="highlight-comment">// Note: this method might be called from another thread (non UI thread)!</span>
+  <span class="highlight-keyword">if</span> (_broadCast == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-keyword">if</span> (_broadCast.IsConnected)
+  {
+    <span class="highlight-comment">// we are connected...</span>
+  }
+  <span class="highlight-keyword">else</span>
+  {
+    <span class="highlight-comment">// we are not connected...</span>
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">Private</span> _broadCast <span class="highlight-keyword">As</span> BroadCast
+...
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' create an encoder instance (e.g. for MP3 use EncoderLAME):</span>
+<span class="highlight-keyword">Dim</span> lame <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderLAME(_recHandle)
+lame.InputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDIN</span>
+lame.OutputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDOUT</span>
+lame.LAME_Bitrate = <span class="highlight-keyword">CInt</span>(EncoderLAME.BITRATE.kbps_56)
+lame.LAME_Mode = EncoderLAME.LAMEMode.Mono
+lame.LAME_TargetSampleRate = <span class="highlight-keyword">CInt</span>(EncoderLAME.SAMPLERATE.Hz_22050)
+lame.LAME_Quality = EncoderLAME.LAMEQuality.Quality
+
+<span class="highlight-comment">' create a StreamingServer instance (e.g. SHOUTcast) using the encoder:</span>
+<span class="highlight-keyword">Dim</span> shoutcast <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> SHOUTcast(lame)
+shoutcast.ServerAddress = <span class="highlight-literal">"localhost"</span>
+shoutcast.ServerPort = <span class="highlight-number">8000</span>
+shoutcast.Password = <span class="highlight-literal">"changeme"</span>
+shoutcast.PublicFlag = <span class="highlight-keyword">True</span>
+
+<span class="highlight-comment">' use the BroadCast class to control streaming:</span>
+_broadCast = <span class="highlight-keyword">New</span> BroadCast(shoutcast)
+_broadCast.AutoReconnect = <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">AddHandler</span> _broadCast.Notification, <span class="highlight-keyword">AddressOf</span> OnBroadCast_Notification
+_broadCast.AutoConnect()
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OnBroadCast_Notification(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> BroadCastEventArgs)
+  <span class="highlight-comment">' Note: this method might be called from another thread (non UI thread)!</span>
+  <span class="highlight-keyword">If</span> _broadCast <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">If</span> _broadCast.IsConnected <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' we are connected...</span>
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-comment">' we are not connected...</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

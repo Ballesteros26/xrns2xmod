@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc_Ogg.BASS_Encode_OGG_NewStream Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc_Ogg.BASS_Encode_OGG_NewStream Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts a new bitstream in an Ogg Vorbis encoder's output.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1675.xhtml">Un4seen.Bass.AddOn.EncOgg</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Encode_OGG_NewStream</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">string</span> <span class="parameter">options</span>,
+	<span class="identifier">BASSEncode</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_OGG_NewStream</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">options</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSEncode</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6C4CDD3F_1">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">options</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST6C4CDD3F_2">.</span>String</a><br />The new bitstream's options. The same options as with <a href="chap_1682.xhtml">BASS_Encode_OGG_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> and <a href="chap_1683.xhtml">BASS_Encode_OGG_StartFile(Int32, String, BASSEncode, String)</a> are available here.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1620.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST6C4CDD3F_3">.</span>BASSEncode</a><br />A combination of these flags (see <a href="chap_1620.xhtml">BASSEncode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_OGG_RESET</td><td>Reset all settings to defaults before processing the new options, else start with the encoder's current settings. Metadata/tag settings are always reset.</td></tr><tr><td>BASS_UNICODE</td><td>options is Unicode (16-bit characters) (not needed here, since the overloads already take care of it).</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />The encoder handle is returned if the encoder is successfully started, else 0 is returned (use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6C4CDD3F_4">()</span></a> to get the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function ends the encoder's current bitstream and starts a new one with the specified settings. This is mainly useful for metadata changes when streaming, eg. with BASS_Encode_ServerInit. Starting a new bitstream involves writing new headers, which can be quite large (usually around 4KB), so new bitstreams should not be used too frequently to avoid excessive overhead.</p><p>Tags/comments should be in UTF-8 form. This function will take care of that when the BASS_UNICODE flag is used, but otherwise you will need to make sure that any tags included in options are UTF-8 (not ISO-8859-1/etc).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The channel's sample format is not supported by the encoder.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">options</span> contains an invalid setting.</td></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>A '--picture' option file could not be opened.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>A '--picture' option file has an invalid format. It needs to be JPEG, PNG, or GIF.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1676.xhtml">BassEnc_Ogg Class</a></div><div class="seeAlsoStyle"><a href="chap_1675.xhtml">Un4seen.Bass.AddOn.EncOgg Namespace</a></div>
+  </div>
+</body>
+</html>

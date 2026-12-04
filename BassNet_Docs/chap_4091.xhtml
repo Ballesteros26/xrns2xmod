@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.AddMarker Method (String, Int64)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.AddMarker Method (String, Int64)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Add or replace a marker to the WaveForm.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">AddMarker</span>(
+	<span class="identifier">string</span> <span class="parameter">name</span>,
+	<span class="identifier">long</span> <span class="parameter">position</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">AddMarker</span> ( 
+	<span class="parameter">name</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">position</span> <span class="keyword">As</span> <span class="identifier">Long</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">name</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST1E066177_1">.</span>String</a><br />The name of the marker to add or replace.
+            <p>You might specify an optional marker color by adding the following string to the end of the name: "{Color=colorname}" or "{Color=0xhexcolor}"
+            Example: "My Marker1{Color=Gray}", "My Marker2{Color=0x78FF0000}"</p><p>Note: On the CE version of BASS.NET you can only specify a hex color value.</p><p>You might specify an optional marker alignment by adding the following string to the end of the name: "{Align=Left|Right|Center|Auto} (the default is Auto)."
+            Example: "My Marker1{Align=Center}", "My Marker2{Color=0x78FF0000}{Align=Right}"</p></dd><dt><span class="parameter">position</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST1E066177_2">.</span>Int64</a><br />The position (in bytes) of the marker (e.g. as returned by <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST1E066177_3"></span></span>, if the marker was added or replaced successfully, else <span class="keyword"><span id="LST1E066177_4"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Markers might be used to highlight certain positions within a WaveForm, e.g. Cue-, Ramp-, Fade- or Mix-Points.
+            <p>Use the <a href="chap_4067.xhtml">DrawMarker</a> property to define if and how markers should be drawn within the WaveForm. The <a href="chap_4055.xhtml">ColorMarker</a> property will be used as the the drawing color.</p><p>In order to remove a marker use the <a href="chap_4148.xhtml">RemoveMarker(String)</a> or <a href="chap_4095.xhtml">ClearAllMarker<span id="LST1E066177_5">()</span></a> methods.</p><p>Before adding markers the <a href="chap_4086.xhtml">Wave</a> buffer must have been created. So make sure this method is only called after <a href="chap_4178.xhtml">WaveFormLoadFromFile(String)</a>, <a href="chap_4166.xhtml">RenderStartRecording(Int32, Int32, Int32)</a> or <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.</p><p>Use the <a href="chap_4124.xhtml">GetMarker(String)</a> method to retrive a certain marker position. To obtain a list of all markers you might use the <a href="chap_4126.xhtml">GetMarkers<span id="LST1E066177_6">()</span></a> or <a href="chap_4125.xhtml">GetMarkerCount<span id="LST1E066177_7">()</span></a> methods.</p><p>If your rendering method and your playback stream used different flags during creation (e.g. rendering was done using the BASS_DEFAULT flag whereas your playback stream uses BASS_SAMPLE_FLOAT)
+            adding markers might result in a different position, meaning the position would reflect a different value during playback.
+            In such case call the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> method to ensure, that the position will be converted accordingly.</p><p>Note: The byte position will be converted to the original rendering resolution according the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a>.
+            So if your playback stream has a different resolution never add marker positions without first calling <a href="chap_4176.xhtml">SyncPlayback(Int32)</a>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> Un4seen.Bass.Misc.WaveForm WF = <span class="highlight-keyword">null</span>;
+...
+<span class="highlight-comment">// render a wave form</span>
+WF = <span class="highlight-keyword">new</span> WaveForm(_fileName, <span class="highlight-keyword">new</span> WAVEFORMPROC(MyWaveFormCallback), <span class="highlight-keyword">this</span>);
+WF.FrameResolution = <span class="highlight-number">0.01</span>f; <span class="highlight-comment">// 10ms are nice</span>
+WF.CallbackFrequency = <span class="highlight-number">500</span>; <span class="highlight-comment">// every 5 seconds rendered (500*10ms=5sec)</span>
+WF.DrawMarker = WaveForm.MARKERDRAWTYPE.Line | 
+                WaveForm.MARKERDRAWTYPE.Name | 
+                WaveForm.MARKERDRAWTYPE.NamePositionAlternate;
+<span class="highlight-comment">// it is important to use the same resolution flags as for the playing stream!</span>
+<span class="highlight-comment">// our already playing stream is 32-bit float - so this one will also need to be...</span>
+WF.RenderStart( <span class="highlight-keyword">false</span>, BASSFlag.BASS_SAMPLE_FLOAT );
+<span class="highlight-comment">// from here on we might add markers...just examples here...</span>
+WF.AddMarker( <span class="highlight-literal">"CueIn"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">2.0</span>) );
+WF.AddMarker( <span class="highlight-literal">"RampUp"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">17.5</span>));
+WF.AddMarker( <span class="highlight-literal">"Outro"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">100.7</span>));
+WF.AddMarker( <span class="highlight-literal">"Mix"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">130.3</span>));
+WF.AddMarker( <span class="highlight-literal">"End"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">136.9</span>));
+...
+<span class="highlight-comment">// this will replace the 'RampUp' marker</span>
+WF.AddMarker( <span class="highlight-literal">"RampUp"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">19.2</span>));</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> WF <span class="highlight-keyword">As</span> Un4seen.Bass.Misc.WaveForm = <span class="highlight-keyword">Nothing</span>
+...
+<span class="highlight-comment">' render a wave form</span>
+WF = <span class="highlight-keyword">New</span> WaveForm(_fileName, <span class="highlight-keyword">New</span> WAVEFORMPROC(<span class="highlight-keyword">AddressOf</span> MyWaveFormCallback), <span class="highlight-keyword">Me</span>)
+WF.FrameResolution = <span class="highlight-number">0.01</span>F <span class="highlight-comment">' 10ms are nice</span>
+WF.CallbackFrequency = <span class="highlight-number">500</span> <span class="highlight-comment">' every 5 seconds rendered (500*10ms=5sec)</span>
+WF.DrawMarker = WaveForm.MARKERDRAWTYPE.Line <span class="highlight-keyword">Or</span> 
+                WaveForm.MARKERDRAWTYPE.Name <span class="highlight-keyword">Or</span> 
+                WaveForm.MARKERDRAWTYPE.NamePositionAlternate
+<span class="highlight-comment">' it is important to use the same resolution flags as for the playing stream!</span>
+<span class="highlight-comment">' our already playing stream is 32-bit float - so this one will also need to be...</span>
+WF.RenderStart(<span class="highlight-keyword">False</span>, BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-comment">' from here on we might add markers...just examples here...</span>
+WF.AddMarker(<span class="highlight-literal">"CueIn"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">2.0</span>))
+WF.AddMarker(<span class="highlight-literal">"RampUp"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">17.5</span>))
+WF.AddMarker(<span class="highlight-literal">"Outro"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">100.7</span>))
+WF.AddMarker(<span class="highlight-literal">"Mix"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">130.3</span>))
+WF.AddMarker(<span class="highlight-literal">"End"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">136.9</span>))
+...
+<span class="highlight-comment">' this will replace the 'RampUp' marker</span>
+WF.AddMarker(<span class="highlight-literal">"RampUp"</span>, Bass.BASS_ChannelSeconds2Bytes(_stream, <span class="highlight-number">19.2</span>))</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4089.xhtml">AddMarker Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

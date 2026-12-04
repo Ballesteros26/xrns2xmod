@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>SHOUTcast Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>SHOUTcast Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            SHOUTcast streaming parameter class.
+            To be used when creating an instance of the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTEB446371_0">.</span>Object</a><br />&#160;&#160;<a href="chap_3967.xhtml">Un4seen.Bass.Misc<span id="LSTEB446371_1">.</span>StreamingServer</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTEB446371_2">.</span>SHOUTcast</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">SHOUTcast</span> : <span class="identifier">StreamingServer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">SHOUTcast</span>
+	<span class="keyword">Inherits</span> <span class="identifier">StreamingServer</span></pre></div></div><p>The <span class="selflink">SHOUTcast</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3930.xhtml">SHOUTcast(IBaseEncoder)</a></td><td><div class="summary">
+            Creates an instance for a SHOUTcast configuration parameter setting.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3931.xhtml">SHOUTcast(IBaseEncoder, Boolean)</a></td><td><div class="summary">
+            Creates an instance for a SHOUTcast configuration parameter setting.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3933.xhtml">AdminPassword</a></td><td><div class="summary">
+            SHOUTcast server admin password (the "AdminPassword" config item on the server's config file).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3934.xhtml">AdminUsername</a></td><td><div class="summary">
+            SHOUTcast server admin user name (the "admin" username which should be used for certain actions).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3972.xhtml">Encoder</a></td><td><div class="summary">
+            Returns the encoder interface which is used with this instance.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3973.xhtml">ForceUTF8TitleUpdates</a></td><td><div class="summary">
+            Gets or Sets if title updates (via <a href="chap_3992.xhtml">UpdateTitle(String, String)</a>) should in any case use UTF-8 (default is <span class="keyword"><span id="LSTEB446371_3"></span></span>).
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3935.xhtml">IsConnected</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTEB446371_4"></span></span>, if connected and logged into the SHOUTcast server - else <span class="keyword"><span id="LSTEB446371_5"></span></span>.
+            </div> (Overrides <a href="chap_3974.xhtml">StreamingServer<span id="LSTEB446371_6">.</span>IsConnected</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3975.xhtml">LastError</a></td><td><div class="summary">
+            Gets or Sets the last streaming error.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3976.xhtml">LastErrorMessage</a></td><td><div class="summary">
+            Gets or Sets the last streaming error message.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3977.xhtml">LocalNetworkCardIPAddress</a></td><td><div class="summary">
+            Gets or Sets a local IP address to use for cast server connections (<span class="keyword"><span id="LSTEB446371_7"></span></span>=any, default):
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3978.xhtml">SongTitle</a></td><td><div class="summary">
+            The current/last song title.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3979.xhtml">SongUrl</a></td><td><div class="summary">
+            The current/last song url.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3980.xhtml">UseBASS</a></td><td><div class="summary">
+            Gets if native BASSenc should be used to connect and stream to the server (as specified in the constructor).
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3936.xhtml">UseSHOUTcastv2</a></td><td><div class="summary">
+            Gets or sets, if the SHOUTcast v2 protocol should be used?
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3938.xhtml">Connect</a></td><td><div class="summary">
+            Establishes a TCP socket connection to the SHOUTcast server.
+            </div> (Overrides <a href="chap_3982.xhtml">StreamingServer<span id="LSTEB446371_8">.</span>Connect<span id="LSTEB446371_9">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3939.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects from a SHOUTcast server.
+            </div> (Overrides <a href="chap_3983.xhtml">StreamingServer<span id="LSTEB446371_10">.</span>Disconnect<span id="LSTEB446371_11">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3984.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_3985.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3940.xhtml">GetListeners</a></td><td><div class="summary">
+            Returns the number of listeners currently connected.
+            </div> (Overrides <a href="chap_3987.xhtml">StreamingServer<span id="LSTEB446371_12">.</span>GetListeners(String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3941.xhtml">GetStats</a></td><td><div class="summary">
+            Returns the XML stats of the server.
+            </div> (Overrides <a href="chap_3988.xhtml">StreamingServer<span id="LSTEB446371_13">.</span>GetStats(String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3942.xhtml">Login</a></td><td><div class="summary">
+            Performs a login and initializes the SHOUTcast server.
+            </div> (Overrides <a href="chap_3989.xhtml">StreamingServer<span id="LSTEB446371_14">.</span>Login<span id="LSTEB446371_15">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3943.xhtml">SendData</a></td><td><div class="summary">
+            Sends encoded sample data to the SHOUTcast server (e.g. the data as received in an own <a href="chap_1629.xhtml">ENCODEPROC</a>).
+            </div> (Overrides <a href="chap_3990.xhtml">StreamingServer<span id="LSTEB446371_16">.</span>SendData(IntPtr, Int32)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3944.xhtml">UpdateStationArtwork</a></td><td><div class="summary">
+            Updates the station logo picture of the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3946.xhtml">UpdateTitle(String, String)</a></td><td><div class="summary">
+            Updates the song title of the streaming server.
+            </div> (Overrides <a href="chap_3992.xhtml">StreamingServer<span id="LSTEB446371_17">.</span>UpdateTitle(String, String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3947.xhtml">UpdateTitle(TAG_INFO, String)</a></td><td><div class="summary">
+            Updates the song title of the streaming server.
+            </div> (Overrides <a href="chap_3993.xhtml">StreamingServer<span id="LSTEB446371_18">.</span>UpdateTitle(TAG_INFO, String)</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3949.xhtml">Aim</a></td><td><div class="summary">
+            Your AOL Instant Messenger (AIM) name for listeners to interact with you. (aim.aol.com)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3950.xhtml">Genre</a></td><td><div class="summary">
+            A genre list of the variety of content you're providing (usually 1-3 words like Rock, 80s, etc.)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3951.xhtml">Icq</a></td><td><div class="summary">
+            If you have one, your ICQ number for listeners to interact with you through. (www.icq.com)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3952.xhtml">Irc</a></td><td><div class="summary">
+            A channel on Efnet IRC for your listeners to interact with (don't worry if you don't understand this).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3953.xhtml">Password</a></td><td><div class="summary">
+            SHOUTcast server broadcast password (the "Password" config item on the server's config file).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3954.xhtml">PublicFlag</a></td><td><div class="summary"><span class="keyword"><span id="LSTEB446371_19"></span></span>, if you want your broadcast to be listed in the public directory of SHOUTcast broadcasts (default).
+            Else <span class="keyword"><span id="LSTEB446371_20"></span></span>, which means private.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3955.xhtml">ServerAddress</a></td><td><div class="summary">
+            SHOUTcast server address (of the form 192.168.1.100 or shoutcast-server.domain.com).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3956.xhtml">ServerPort</a></td><td><div class="summary">
+            SHOUTcast server TCP port (usually 8000).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3957.xhtml">SID</a></td><td><div class="summary">
+            SHOUTcast v2 SID.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3958.xhtml">StationName</a></td><td><div class="summary">
+            A brief description of your station or of what content you'll be broadcasting (usually 10-20 words).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3959.xhtml">Url</a></td><td><div class="summary">
+            A URL of a website that contains information about your broadcast.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3960.xhtml">Username</a></td><td><div class="summary">
+            SHOUTcast server broadcast user name (the "source" username which should be used).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3961.xhtml">UseSSL</a></td><td><div class="summary">
+            Use SSL/TLS encryption.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3962.xhtml">v2SendArtwork</a></td><td><div class="summary">
+            Should in-stream artwork be send to a SHOUTcast v2 server?
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3963.xhtml">v2SendSongTitleOnly</a></td><td><div class="summary">
+            Should SHOUTcast v2 metadata updates only use the <a href="chap_3978.xhtml">SongTitle</a> value?
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3964.xhtml">v2SongTitleNext</a></td><td><div class="summary">
+            The next song title ('artist - title') to report within the SHOUTcast v2 metadata.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3965.xhtml">v2StationArtwork</a></td><td><div class="summary">
+            Fully qualified path and file name of the station logo picture.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3966.xhtml">v2StreamArtwork</a></td><td><div class="summary">
+            Fully qualified path and file name of an alternative artwork picture.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>An instance of the class will providing all necessary setup and configuration data in order to connect to a SHOUTcast v1 or v2 server.
+            <p>For more information about the SHOUTcast streaming parameters take a look to the <a href="http://www.shoutcast.com/">www.shoutcast.com</a> documentation.</p><p>Note: in order to use the SHOUTcast v2 protocol the <a href="chap_3957.xhtml">SID</a> property must be set!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

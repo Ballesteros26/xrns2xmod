@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_CastSetTitle Method (Int32, Byte[], Byte[])</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_CastSetTitle Method (Int32, Byte[], Byte[])</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the title of a cast stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassenc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Encode_CastSetTitle</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">byte</span>[] <span class="parameter">title</span>,
+	<span class="identifier">byte</span>[] <span class="parameter">url</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassenc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_CastSetTitle</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">title</span> <span class="keyword">As</span> <span class="identifier">Byte</span>(),
+	<span class="parameter">url</span> <span class="keyword">As</span> <span class="identifier">Byte</span>()
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST702F0B05_5">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">title</span></dt><dd>Type:&#160;<span id="LST702F0B05_6"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST702F0B05_7">.</span>Byte</a><span id="LST702F0B05_8"></span><br />The encoded byte array containing the title to set.</dd><dt><span class="parameter">url</span></dt><dd>Type:&#160;<span id="LST702F0B05_9"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST702F0B05_10">.</span>Byte</a><span id="LST702F0B05_11"></span><br />The encoded byte array containing the URL to go with the title... <span class="keyword"><span id="LST702F0B05_12"></span></span> = no URL. This applies to Shoutcast only (not Shoutcast 2).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST702F0B05_13"></span></span> is returned, else <span class="keyword"><span id="LST702F0B05_14"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST702F0B05_15">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This overload allows you to pass an encoded byte array to update the title/url (e.g. when the server expects a specific codepage/character set).
+            <p>The ISO-8859-1 (Latin-1) character set should be used with Shoutcast and non-Ogg Icecast servers, and UTF-8 with Shoutcast 2 and Ogg Icecast servers.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There isn't a cast set on the encoder.</td></tr><tr><td>BASS_ERROR_TIMEOUT</td><td>The server did not respond to the request within the timeout period, as set with the BASS_CONFIG_NET_TIMEOUT config option.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Sets a song title using UTF-8:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Encoding utf8 = Encoding.UTF8;
+BassEnc.BASS_Encode_CastSetTitle(encoder, utf8.GetBytes(song+<span class="highlight-literal">"\0"</span>), <span class="highlight-keyword">null</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> utf8 <span class="highlight-keyword">As</span> Encoding = Encoding.UTF8
+BassEnc.BASS_Encode_CastSetTitle(encoder, utf8.GetBytes(song+<span class="highlight-literal">"\0"</span>), <span class="highlight-keyword">Nothing</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1569.xhtml">BASS_Encode_CastSetTitle Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_ReverseCreate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_ReverseCreate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a reversed stream from a decoding channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_FX_ReverseCreate</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">float</span> <span class="parameter">dec_block</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_ReverseCreate</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">dec_block</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAA4A14A9_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format using a decoding channel.</dd><dt><span class="parameter">dec_block</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTAA4A14A9_2">.</span>Single</a><br />Length of decoding blocks in seconds. Larger blocks means less seeking overhead but larger spikes.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTAA4A14A9_3">.</span>BASSFlag</a><br />A combination of the following flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_LOOP</td><td>Looped? Note that only complete sample loops are allowed by DirectSound (ie. you can't loop just part of a sample).</td></tr><tr><td>BASS_SAMPLE_SOFTWARE</td><td>Force the sample to not use hardware mixing.</td></tr><tr><td>BASS_SAMPLE_3D</td><td>Use 3D functionality. This is ignored if BASS_DEVICE_3D wasn't specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 3D samples must be mono (use BASS_SAMPLE_MONO).</td></tr><tr><td>BASS_SAMPLE_FX</td><td>Requires DirectX 8 or above: Enable the old implementation of DirectX 8 effects. See the <a>DX8 effect implementations</a> section for details. Use <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a> to add effects to the stream.</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the stream's resources when it has reached the end, or when <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> (or <a href="chap_0567.xhtml">BASS_Stop<span id="LSTAA4A14A9_4">()</span></a>) is called.</td></tr><tr><td>BASS_STREAM_DECODE</td><td>Decode the sample data, without outputting it. Use <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> to retrieve decoded sample data. The BASS_SAMPLE_SOFTWARE, BASS_SAMPLE_3D, BASS_SAMPLE_FX, BASS_STREAM_AUTOFREE and SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_SPEAKER_xxx</td><td><a>Speaker assignment flags</a>.</td></tr><tr><td>BASS_FX_FREESOURCE</td><td>Free the source handle as well when the reverse channel is freed.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the handle of the reversed stream is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTAA4A14A9_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>MODs are supported, if BASS_MUSIC_PRESCAN flag was applied to a source handle. Enable reverse supported flags in <span class="selflink">BASS_FX_ReverseCreate(Int32, Single, BASSFlag)</span> and the others to source handle. 
+            <p>For better MP3/2/1 reverse playback create the source stream using the BASS_STREAM_PRESCAN flag.</p><p>Use <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>/<a href="chap_0320.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, Single<span id="LSTAA4A14A9_6"></span>)</a> to get or set the attributes of a reverse stream:
+            </p><div class="tableSection"><table><tbody><tr><td>BASS_ATTRIB_REVERSE_DIR</td><td>The playback direction of a reverse channel (-1(less than 0)=reverse, 1(greater or equal 0)=forward, or use one of the <a href="chap_2070.xhtml">BASSFXReverse</a> flags).</td></tr></tbody></table></div>
+            These attributes can either be applied to the reverse channel or the underlying decoding source channel.
+            Note, that when playing the channel reverse, the end of a reverse stream is reached at the logial beginning of the stream (this also applies to BASS_SYNC_END).
+            <p></p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">channel</span> is not valid.</td></tr><tr><td>BASS_ERROR_DECODE</td><td>The <span class="parameter">channel</span> is not a decoding channel. Make sure the channel was created using the BASS_STREAM_DECODE or BASS_MUSIC_DECODE flag.</td></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">channel</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create a reverse stream with 2 seconds decoding blocks:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// the source channel</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE | 
+                                                            BASSFlag.BASS_STREAM_PRESCAN);
+<span class="highlight-comment">// the reverse channel</span>
+<span class="highlight-keyword">int</span> streamFX = BassFx.BASS_FX_ReverseCreate(stream, <span class="highlight-number">2</span>f, BASSFlag.BASS_FX_FREESOURCE);
+...
+<span class="highlight-comment">// play the channel reverse</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-number">-1</span>f);
+<span class="highlight-comment">// or</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, (<span class="highlight-keyword">float</span>)BASSFXReverse.BASS_FX_RVS_REVERSE);
+
+<span class="highlight-comment">// play the channel forward</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-number">1</span>f);
+<span class="highlight-comment">// or</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, (<span class="highlight-keyword">float</span>)BASSFXReverse.BASS_FX_RVS_FORWARD);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' the source channel</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span>
+                                                                       BASSFlag.BASS_STREAM_PRESCAN)
+<span class="highlight-comment">' the tempo channel</span>
+<span class="highlight-keyword">Dim</span> streamFX <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassFx.BASS_FX_ReverseCreate(stream, <span class="highlight-number">2</span>F, BASSFlag.BASS_FX_FREESOURCE)
+...
+<span class="highlight-comment">' play the channel reverse</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-number">-1</span>F)
+<span class="highlight-comment">' or</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-keyword">CSng</span>(BASSFXReverse.BASS_FX_RVS_REVERSE))
+
+<span class="highlight-comment">' play the channel forward</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-number">1</span>F)
+<span class="highlight-comment">' or</span>
+Bass.BASS_ChannelSetAttribute(streamFX, BASSAttribute.BASS_ATTRIB_REVERSE_DIR, <span class="highlight-keyword">CSng</span>(BASSFXReverse.BASS_FX_RVS_FORWARD))</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

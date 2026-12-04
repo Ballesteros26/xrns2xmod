@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_Analog_PlayFile Method (String, Double)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_Analog_PlayFile Method (String, Double)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts analog playback of an audio CD track, using a CDA file on the CD.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_CD_Analog_PlayFile</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>,
+	<span class="identifier">double</span> <span class="parameter">seconds</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_Analog_PlayFile</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">seconds</span> <span class="keyword">As</span> <span class="identifier">Double</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST849945B1_1">.</span>String</a><br />The CDA filename... for example, "D:\Track01.cda".</dd><dt><span class="parameter">seconds</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST849945B1_2">.</span>Double</a><br />Position (in seconds) to start playback from (automatically converted to frames internally).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the number of the drive being used is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST849945B1_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Some old CD drives may not be able to digitally extract audio data (or not quickly enough to sustain playback), so that it's not possible to use <a href="chap_1493.xhtml">BASS_CD_StreamCreate(Int32, Int32, BASSFlag)</a> to stream CD tracks. 
+            This is where the analog playback option can come in handy.</p><p>In analog playback, the sound bypasses BASS - it goes directly from the CD drive to the soundcard (assuming the drive is cabled up to the soundcard). 
+            This means that BASS output does not need to be initialized to use analog playback. It also means it's not possible to apply any DSP/FX to the sound, and nor is it possible to visualise it (unless you record the sound from the soundcard).</p><p>Analog playback is not possible while digital streaming is in progress - the streaming will kill the analog playback. So if you wish to switch from digital to analog playback, you should first free the stream using <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a>.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>The file could not be opened.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>The file was not recognised as a CDA file.</td></tr><tr><td>BASS_ERROR_DEVICE</td><td>The drive could not be found.</td></tr><tr><td>BASS_ERROR_POSITION</td><td><span class="parameter">seconds</span> is invalid.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Play track 3 on drive D:, starting at the 10 second point:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> drive = BassCd.BASS_CD_Analog_PlayFile(<span class="highlight-literal">"D:\Track03.cda"</span>, <span class="highlight-number">10.0</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> drive <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassCd.BASS_CD_Analog_PlayFile(<span class="highlight-literal">"D:\Track03.cda"</span>, <span class="highlight-number">10.0</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1455.xhtml">BASS_CD_Analog_PlayFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

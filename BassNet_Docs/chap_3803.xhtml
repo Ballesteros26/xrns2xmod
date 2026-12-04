@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWMA Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWMA Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encoder class implementation for the Windows Media Audio codec using <a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a>.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST5DF1F0D0_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2911.xhtml">Un4seen.Bass.Misc<span id="LST5DF1F0D0_1">.</span>BaseEncoder</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST5DF1F0D0_2">.</span>EncoderWMA</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">EncoderWMA</span> : <span class="identifier">BaseEncoder</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">EncoderWMA</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseEncoder</span></pre></div></div><p>The <span class="selflink">EncoderWMA</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3804.xhtml">EncoderWMA</a></td><td><div class="summary">
+            Creates an instance of a Windows Media Audio encoder implementation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3806.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This return the default extension of an output file for this encoder (".wma").
+            </div> (Overrides <a href="chap_2919.xhtml">BaseEncoder<span id="LST5DF1F0D0_3">.</span>DefaultOutputExtension</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3807.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div> (Overrides <a href="chap_2920.xhtml">BaseEncoder<span id="LST5DF1F0D0_4">.</span>EffectiveBitrate</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3808.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            Returns an empty string, since WMA does not use any command-line tool, but instead directly uses the <a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a> add-on.
+            </div> (Overrides <a href="chap_2921.xhtml">BaseEncoder<span id="LST5DF1F0D0_5">.</span>EncoderCommandLine</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3809.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property always return <span class="keyword"><span id="LST5DF1F0D0_6"></span></span>, since we use the native BASSWMA add-on.
+            </div> (Overrides <a href="chap_2923.xhtml">BaseEncoder<span id="LST5DF1F0D0_7">.</span>EncoderExists</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3810.xhtml">EncoderType</a></td><td><div class="summary">
+            Gets a value indicating the type of content. Here BASS_CTYPE_STREAM_WAV is always returned.
+            </div> (Overrides <a href="chap_2925.xhtml">BaseEncoder<span id="LST5DF1F0D0_8">.</span>EncoderType</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3811.xhtml">Force16Bit</a></td><td><div class="summary">
+            Always returns false, since this encoder doesn't supports this flag. Use the <a href="chap_3833.xhtml">WMA_Use24Bit</a> property instead.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3812.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_3820.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LST5DF1F0D0_9"></span></span> will be returned.
+            </div> (Overrides <a href="chap_2928.xhtml">BaseEncoder<span id="LST5DF1F0D0_10">.</span>IsActive</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3813.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_3817.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LST5DF1F0D0_11"></span></span> will be returned.
+            </div> (Overrides <a href="chap_2929.xhtml">BaseEncoder<span id="LST5DF1F0D0_12">.</span>IsPaused</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3814.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            WMA does implement STDOUT, so <span class="keyword"><span id="LST5DF1F0D0_13"></span></span> is always returned.
+            </div> (Overrides <a href="chap_2933.xhtml">BaseEncoder<span id="LST5DF1F0D0_14">.</span>SupportsSTDOUT</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3815.xhtml">WMA_Notify</a></td><td><div class="summary">
+            Gets ot Sets a <a href="chap_1628.xhtml">ENCODENOTIFYPROC</a> on the WMA encoder.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2937.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2947.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3817.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or resumes an encoder
+            </div> (Overrides <a href="chap_2948.xhtml">BaseEncoder<span id="LST5DF1F0D0_15">.</span>Pause(Boolean)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3818.xhtml">SetTag</a></td><td><div class="summary">
+            Sets a tag in a WMA encoding.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3819.xhtml">SettingsString</a></td><td><div class="summary">
+            Returns the string representation of the current encoder settings.
+            </div> (Overrides <a href="chap_2949.xhtml">BaseEncoder<span id="LST5DF1F0D0_16">.</span>SettingsString<span id="LST5DF1F0D0_17">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3820.xhtml">Start</a></td><td><div class="summary">
+            This method starts the actual WMA encoder. 
+            </div> (Overrides <a href="chap_2950.xhtml">BaseEncoder<span id="LST5DF1F0D0_18">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3822.xhtml">Stop<span id="LST5DF1F0D0_19">()</span></a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div> (Overrides <a href="chap_2952.xhtml">BaseEncoder<span id="LST5DF1F0D0_20">.</span>Stop<span id="LST5DF1F0D0_21">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2953.xhtml">Stop(Boolean)</a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3823.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the Encoder.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST5DF1F0D0_22">.</span>ToString<span id="LST5DF1F0D0_23">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3825.xhtml">WMA_Bitrate</a></td><td><div class="summary">
+            Choose a total bitrate to encode at. Takes an argument in kbps (default is 128 kbps).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3826.xhtml">WMA_ForceStandard</a></td><td><div class="summary">
+            When set to <span class="keyword"><span id="LST5DF1F0D0_24"></span></span>, the WMA standard codec (WMA 9) will be forced to use (default is <span class="keyword"><span id="LST5DF1F0D0_25"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3827.xhtml">WMA_MultiBitrate</a></td><td><div class="summary">
+            Here you can specify an array of encoding bitrates (in bits per second!) to use in case you selected <a href="chap_3834.xhtml">WMA_UseNetwork</a> or <a href="chap_3836.xhtml">WMA_UsePublish</a> - default is <span class="keyword"><span id="LST5DF1F0D0_26"></span></span>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3828.xhtml">WMA_NetworkClients</a></td><td><div class="summary">
+            The maximum number of clients (up to 50) that can be connected (only used, if <a href="chap_3834.xhtml">WMA_UseNetwork</a> is set to <span class="keyword"><span id="LST5DF1F0D0_27"></span></span> and <a href="chap_3836.xhtml">WMA_UsePublish</a> is set to <span class="keyword"><span id="LST5DF1F0D0_28"></span></span>) - default is 1.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3829.xhtml">WMA_NetworkPort</a></td><td><div class="summary">
+            The network port number for clients to conenct to (only used, if <a href="chap_3834.xhtml">WMA_UseNetwork</a> is set to <span class="keyword"><span id="LST5DF1F0D0_29"></span></span> and <a href="chap_3836.xhtml">WMA_UsePublish</a> is set to <span class="keyword"><span id="LST5DF1F0D0_30"></span></span>) - default is 8080.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3830.xhtml">WMA_PublishPassword</a></td><td><div class="summary">
+            Password to use in connecting to the server.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3831.xhtml">WMA_PublishUrl</a></td><td><div class="summary">
+            URL of the publishing point on the Windows Media server.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3832.xhtml">WMA_PublishUsername</a></td><td><div class="summary">
+            Username to use in connecting to the server.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3833.xhtml">WMA_Use24Bit</a></td><td><div class="summary">
+            Use 24-bit encoding? (Default is <span class="keyword"><span id="LST5DF1F0D0_31"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3834.xhtml">WMA_UseNetwork</a></td><td><div class="summary">
+            Enables WMA encoding to the network (default is <span class="keyword"><span id="LST5DF1F0D0_32"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3835.xhtml">WMA_UsePro</a></td><td><div class="summary">
+            Use the WMA 10 Professional format? (Default is <span class="keyword"><span id="LST5DF1F0D0_33"></span></span> = WMA 9 format).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3836.xhtml">WMA_UsePublish</a></td><td><div class="summary">
+            Enables WMA encoding to a publishing point on a Windows Media server.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3837.xhtml">WMA_UseVBR</a></td><td><div class="summary">
+            Enable the VBR (variable bitrate) mode (default is <span class="keyword"><span id="LST5DF1F0D0_34"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3838.xhtml">WMA_VBRQuality</a></td><td><div class="summary">
+            Set a VBR quality level from 1 (very low) to 100 (lossless).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This class uses the <a href="chap_1103.xhtml">BASS_CTYPE_STREAM_WMA</a> encoder type.
+            <p>Since WMA does support 8-, 16-, and 32-bit(IEEE float) sample data as input, no BASS_ENCODE_FP_ flag will be used.</p><p>Make sure to set the WMA_xxx flags before calling <a href="chap_3820.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>.</p><p>As with all encoders in this framework also this WMA encoder always automatically encodes sample data (by using a DSP callback). So there is no need to manually send any sample data to the encoder.</p><p>The <a href="chap_3815.xhtml">WMA_Notify</a> property can be used to setup a <a href="chap_1628.xhtml">ENCODENOTIFYPROC</a> to receive notifications about the encoder status (e.g. when the encoder died).</p><p>IMPORTANT NOTE: This implementation uses BASSwma. So make sure the BASSwma add-on and dll is available.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Manual encoding of a stream (here in lossless format):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE);
+EncoderWMA wma = <span class="highlight-keyword">new</span> EncoderWMA(stream);
+wma.WMA_UseVBR = <span class="highlight-keyword">true</span>;
+wma.WMA_VBRQuality = <span class="highlight-number">100</span>; <span class="highlight-comment">// lossless</span>
+wma.InputFile = <span class="highlight-keyword">null</span>;      <span class="highlight-comment">//STDIN</span>
+wma.OutputFile = <span class="highlight-literal">"test.wma"</span>;
+wma.Start(<span class="highlight-keyword">null</span>, IntPtr.Zero, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// encode all the data right away</span>
+Utils.DecodeAllData(stream, <span class="highlight-keyword">true</span>);
+wma.Stop();</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE)
+<span class="highlight-keyword">Dim</span> wma <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderWMA(stream)
+wma.WMA_UseVBR = <span class="highlight-keyword">True</span>
+wma.WMA_VBRQuality = <span class="highlight-number">100</span> <span class="highlight-comment">' lossless</span>
+wma.InputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDIN</span>
+wma.OutputFile = <span class="highlight-literal">"test.wma"</span>
+wma.Start(<span class="highlight-keyword">Nothing</span>, IntPtr.Zero, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' encode all the data right away</span>
+Utils.DecodeAllData(stream, <span class="highlight-keyword">True</span>)
+wma.<span class="highlight-keyword">Stop</span>()</pre></div></div>
+            Automatic encoding to the local network (using a recording handle):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderWMA wma = <span class="highlight-keyword">new</span> EncoderWMA(_recHandle);
+wma.WMA_UseVBR = <span class="highlight-keyword">false</span>;
+wma.WMA_Bitrate = <span class="highlight-number">64</span>;
+wma.WMA_UsePro = <span class="highlight-keyword">true</span>;
+wma.WMA_UseNetwork = <span class="highlight-keyword">true</span>;
+wma.WMA_NetworkPort = <span class="highlight-number">80</span>;
+wma.WMA_NetworkClients = <span class="highlight-number">10</span>;
+wma.InputFile = <span class="highlight-keyword">null</span>;  <span class="highlight-comment">//STDIN</span>
+wma.OutputFile = <span class="highlight-keyword">null</span>; <span class="highlight-comment">//STDOUT</span>
+wma.Start(<span class="highlight-keyword">null</span>, IntPtr.Zero, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// encodes until this is called</span>
+wma.Stop();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> wma <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderWMA(_recHandle)
+wma.WMA_UseVBR = <span class="highlight-keyword">False</span>
+wma.WMA_Bitrate = <span class="highlight-number">64</span>
+wma.WMA_UsePro = <span class="highlight-keyword">True</span>
+wma.WMA_UseNetwork = <span class="highlight-keyword">True</span>
+wma.WMA_NetworkPort = <span class="highlight-number">80</span>
+wma.WMA_NetworkClients = <span class="highlight-number">10</span>
+wma.InputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDIN</span>
+wma.OutputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDOUT</span>
+wma.Start(<span class="highlight-keyword">Nothing</span>, IntPtr.Zero, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' encodes until this is called</span>
+wma.<span class="highlight-keyword">Stop</span>()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

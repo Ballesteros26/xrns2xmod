@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.WaDsp Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.WaDsp Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bass_wadsp.dll.
+BASS_WADSP is an extension enabling the use of Winamp DSP plugins with BASS.
+<p>All BASS_WADSP API calls are contained in the main class <a href="chap_2705.xhtml">BassWaDsp</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_2705.xhtml">BassWaDsp</a> class!</p><p>All BASS_WADSP structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASS_WADSP would expect. Those classes needs to be instantiated before their use.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2705.xhtml">BassWaDsp</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASS_WADSP.DLL
+            <p>Requires: bass_wadsp.dll - Winamp DSP plugin support Add-On - shipped with the BASS.NET API.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2753.xhtml">WINAMP_DSP</a></td><td><div class="summary">
+            General helper class to retrieve information about a Winamp DSP.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2774.xhtml">WINAMPWINPROC</a></td><td><div class="summary">
+            User defined Window Message Process Handler (to be used with <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).
+            <p>Normally this is not needed, since BASS_WADSP implements a default handler which emulates most functions needed by Winamp DSPs.
+            However, some very special Winamp DSPs might require something special. So you might implement your own windows message handler here.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2752.xhtml">BASSWADSPIpc</a></td><td><div class="summary">
+            Communication to Winamp is done via the classic Win32 Message API. Most DSP plugins use this to ask for certain values.
+            These definitions are the most commonly used messages, which might be handled by the fake winamp window which we create.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

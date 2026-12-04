@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSCDInterface Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSCDInterface Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The interface to use to access CD drives (used with <a href="chap_1488.xhtml">BASS_CD_SetInterface(BASSCDInterface)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSCDInterface</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSCDInterface</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDInterface.BASS_CD_IF_AUTO"><span class="selflink">BASS_CD_IF_AUTO</span></td><td>0</td><td>
+            Automatically detect an available interface. The interfaces are checked in the order that they are listed here. For example, if both SPTI and ASPI are available, SPTI will be used.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDInterface.BASS_CD_IF_SPTI"><span class="selflink">BASS_CD_IF_SPTI</span></td><td>1</td><td>
+            SCSI Pass-Through Interface. This is only available on NT-based Windows, not Windows 9x, and generally only to administrator user accounts, not limited/restricted user accounts.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDInterface.BASS_CD_IF_ASPI"><span class="selflink">BASS_CD_IF_ASPI</span></td><td>2</td><td>
+            Advanced SCSI Programming Interface. This is the only interface available on Windows 9x, and can also be installed on NT-based Windows.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDInterface.BASS_CD_IF_WIO"><span class="selflink">BASS_CD_IF_WIO</span></td><td>3</td><td>
+            Windows I/O. Like SPTI, this is only available on NT-based Windows, but it is also available to limited/restricted user accounts. Some features are not available via this interface, notably sub-channel data reading and read speed control (except on Vista or newer). Door status detection is also affected.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDInterface.BASS_CD_IF_LINUX"><span class="selflink">BASS_CD_IF_LINUX</span></td><td>4</td><td>
+            Linux interface.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

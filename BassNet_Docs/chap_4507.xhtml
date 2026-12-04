@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_GetInfo Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_GetInfo Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on the Wasapi device being used.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASS_WASAPI_INFO</span> <span class="identifier">BASS_WASAPI_GetInfo</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_GetInfo</span> <span class="keyword">As</span> <span class="identifier">BASS_WASAPI_INFO</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_4476.xhtml">BASS_WASAPI_INFO</a><br />An instance of the <a href="chap_4476.xhtml">BASS_WASAPI_INFO</a> class on success - else <span class="keyword"><span id="LSTAF9140F9_1"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method can be used to get the effective settings used with an initialized WASAPI device (endpoint).
+            <p>When using multiple devices, the current thread's device setting (as set with <a href="chap_4526.xhtml">BASS_WASAPI_SetDevice(Int32)</a>) determines which device this function call applies to.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a> has not been successfully called.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4506.xhtml">BASS_WASAPI_GetInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

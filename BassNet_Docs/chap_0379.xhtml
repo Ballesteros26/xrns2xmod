@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelRef Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelRef Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Changes the reference count of a stream, MOD music or recording channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass", CharSet = CharSet.Unicode)]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelRef</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">bool</span> <span class="parameter">inc</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass", CharSet := CharSet.Unicode&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelRef</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">inc</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST18E6236E_1">.</span>Int32</a><br />The channel handle... a HMUSIC, HSTREAM or HRECORD handle.</dd><dt><span class="parameter">inc</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST18E6236E_2">.</span>Boolean</a><br />Increment or decrement the reference count... <span class="keyword"><span id="LST18E6236E_3"></span></span> = increment, u<span class="keyword"><span id="LST18E6236E_4"></span></span> = decrement.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST18E6236E_5"></span></span> is returned, else <span class="keyword"><span id="LST18E6236E_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST18E6236E_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Increasing a channel's reference count prevents it being freed. When <a href="chap_0314.xhtml">BASS_ChannelFree(Int32)</a> or similar is called to free a channel that does not have a 0 reference count, the channel will be invalidated so that only this function and <a href="chap_0376.xhtml">BASS_ChannelLock(Int32, Boolean)</a> can subsequently be called on it; other functions will fail with a BASS_ERROR_FREEING error. 
+            The channel will be freed asynchronously (in another thread) once it has a 0 reference count (and it is unlocked).
+            <p>This can be useful when accessing the channel's memory (eg. tags) to ensure that it is not freed in the meantime by another thread. The reference count can be incremented and decremented by different threads.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>The channel already has a 0 reference count so cannot be decremented.</td></tr><tr><td>BASS_ERROR_FREEING</td><td>The channel's reference count cannot be incremented because it is being freed.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

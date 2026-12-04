@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSVSTAction Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSVSTAction Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            VST action parameters as used within the <a href="chap_2703.xhtml">VSTPROC</a> callback.
+            <p>See also <a href="chap_2679.xhtml">BASS_VST_SetCallback(Int32, VSTPROC, IntPtr)</a>.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSVSTAction</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSVSTAction</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAction.BASS_VST_PARAM_CHANGED"><span class="selflink">BASS_VST_PARAM_CHANGED</span></td><td>1</td><td>
+            Some parameters are changed by the editor opened by <a href="chap_2655.xhtml">BASS_VST_EmbedEditor(Int32, IntPtr)</a>, NOT called if you call <a href="chap_2682.xhtml">BASS_VST_SetParam(Int32, Int32, Single)</a>.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAction.BASS_VST_EDITOR_RESIZED"><span class="selflink">BASS_VST_EDITOR_RESIZED</span></td><td>2</td><td>
+            The embedded editor window should be resized, the new width/height can be found in param1/param2 and in <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAction.BASS_VST_AUDIO_MASTER"><span class="selflink">BASS_VST_AUDIO_MASTER</span></td><td>3</td><td>
+            Can be used to subclass the audioMaster callback (see the VST SDK), param1 is a pointer to a instance of the <a href="chap_2604.xhtml">BASS_VST_AUDIO_MASTER_PARAM</a> class.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

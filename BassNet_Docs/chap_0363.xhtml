@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetTagsID3V1 Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetTagsID3V1 Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the ID3v1 tags from a channel, if they are available.
+            <p>This special helper method already evaluates the 128-byte ID3v3 data block.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span>[] <span class="identifier">BASS_ChannelGetTagsID3V1</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetTagsID3V1</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTA22ED3DA_1">.</span>Int32</a><br />The channel handle...a HSTREAM.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTA22ED3DA_2"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTA22ED3DA_3"></span><br /><span class="keyword"><span id="LSTA22ED3DA_4"></span></span> or an array of strings with exactly 7 elements:
+            <p>string[0] = 'song title' (max. 30 chars)</p><p>string[1] = 'artist' (max. 30 chars)</p><p>string[2] = 'album' (max. 30 chars)</p><p>string[3] = 'year' (yyyy)</p><p>string[4] = 'comment' (max. 28 chars)</p><p>string[5] = 'genre-id'</p><p>string[6] = 'track' (0-255)</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            ID3v1 tags are located at the end of the file, so when streaming an MPEG file with ID3v1 tags from the internet, the tags will not be available until the download is complete. 
+            A BASS_SYNC_DOWNLOAD sync can be set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>, to be informed of when the download is complete.
+            <p>In addition you might also use the <a href="chap_2448.xhtml">BassTags</a> class, which provides extended TAG reading support.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The requested tags are not available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+<span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsID3V1(stream);
+<span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> tag <span class="highlight-keyword">in</span> tags)
+  Console.WriteLine(tag);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-keyword">Dim</span> tags <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>() = Bass.BASS_ChannelGetTagsID3V1(stream)
+<span class="highlight-keyword">Dim</span> tag <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+<span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> tag <span class="highlight-keyword">In</span> tags
+  Console.WriteLine(tag)
+<span class="highlight-keyword">Next</span> tag</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

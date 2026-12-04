@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiInputDevice.MessageFilter Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiInputDevice.MessageFilter Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets or Sets the filter to be applied (messages types which should be suppressed).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">MIDIMessageType</span> <span class="identifier">MessageFilter</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">MessageFilter</span> <span class="keyword">As</span> <span class="identifier">MIDIMessageType</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="chap_0155.xhtml">MIDIMessageType</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>By default all <a href="chap_0155.xhtml">MIDIMessageType</a> messages will raise the <a href="chap_0139.xhtml">MessageReceived</a> event.
+            <p>You might combine any value of the <a href="chap_0155.xhtml">MIDIMessageType</a> enumeration in order to suppresses certain messages (e.g. to not process real-time messages).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Suppress all real-time and system-exclusive messages:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiInputDevice _inDevice = <span class="highlight-keyword">null</span>;
+...
+_inDevice = <span class="highlight-keyword">new</span> MidiInputDevice(<span class="highlight-number">0</span>);
+_inDevice.AutoPairController = <span class="highlight-keyword">true</span>;
+_inDevice.MessageFilter = MIDIMessageType.SystemRealtime | MIDIMessageType.SystemExclusive;
+_inDevice.MessageReceived += <span class="highlight-keyword">new</span> MidiMessageEventHandler(InDevice_MessageReceived);
+<span class="highlight-keyword">if</span> ( _inDevice.Open() )
+    _inDevice.Start();
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _inDevice <span class="highlight-keyword">As</span> MidiInputDevice = <span class="highlight-keyword">Nothing</span>
+...
+_inDevice = <span class="highlight-keyword">New</span> MidiInputDevice(<span class="highlight-number">0</span>)
+_inDevice.AutoPairController = <span class="highlight-keyword">True</span>
+_inDevice.MessageFilter = MIDIMessageType.SystemRealtime <span class="highlight-keyword">Or</span> MIDIMessageType.SystemExclusive
+<span class="highlight-keyword">AddHandler</span> _inDevice.MessageReceived, <span class="highlight-keyword">AddressOf</span> InDevice_MessageReceived
+<span class="highlight-keyword">If</span> _inDevice.Open() <span class="highlight-keyword">Then</span>
+  _inDevice.Start()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0103.xhtml">MidiInputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

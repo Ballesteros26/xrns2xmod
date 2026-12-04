@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.GetLevel2 Method (Int16[], Int32, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.GetLevel2 Method (Int16[], Int32, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">GetLevel2</span>(
+	<span class="identifier">short</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">int</span> <span class="parameter">startIndex</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">GetLevel2</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Short</span>(),
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">startIndex</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST123CB6E8_3"></span><a href="http://msdn2.microsoft.com/en-us/library/e07e6fds">System<span id="LST123CB6E8_4">.</span>Int16</a><span id="LST123CB6E8_5"></span><br />The 16-bit buffer to get the level from.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST123CB6E8_6">.</span>Int32</a><br />The number of channels to use (1=mono, 2=stereo). In case of mono the left and right channel will contain the same value.</dd><dt><span class="parameter">startIndex</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST123CB6E8_7">.</span>Int32</a><br />The starting index (sample offset, not byte offset!) within the buffer from where to to get the level (use -1 to start from the beginning).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST123CB6E8_8">.</span>Int32</a><br />Number of samples (not bytes!) to use (startIndex + length must be less than the buffer size, use -1 to scan the whole buffer size).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If successful, the level of the left channel is returned in the low Dword (low 32-bits), and the level of the right channel is returned in the high Dword (high 32-bits).
+            Each Dword (32-bit) carries the maximum peak level value in the high word (high 16-bit) and the the minimum peak level value in the low word (low 16-bit).
+            If the channel is mono, then the low Dword is duplicated in the high Dword.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Structure of one element (long = 64-bit):
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">|               64-bit              |
+|      right       |      left      |
+|max.peak|min.peak|max.peak|min.peak|</pre></div></div><p></p><p>Each peak level ranges linearly from -32768 to 0 (silent) to +32767.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_1213.xhtml">GetLevel2 Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

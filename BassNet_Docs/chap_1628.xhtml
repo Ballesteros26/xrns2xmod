@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ENCODENOTIFYPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ENCODENOTIFYPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to receive notifications on an encoder's status.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">ENCODENOTIFYPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSEncodeNotify</span> <span class="parameter">status</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">ENCODENOTIFYPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">status</span> <span class="keyword">As</span> <span class="identifier">BASSEncodeNotify</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6DA4F53E_0">.</span>Int32</a><br />The encoder that the notification is from (as returned by <a href="chap_1587.xhtml">BASS_Encode_SetNotify(Int32, ENCODENOTIFYPROC, IntPtr)</a>).</dd><dt><span class="parameter">status</span></dt><dd>Type:&#160;<a href="chap_1624.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST6DA4F53E_1">.</span>BASSEncodeNotify</a><br />The encoder's status, one of the following (see <a href="chap_1624.xhtml">BASSEncodeNotify</a>):
+            <p>BASS_ENCODE_NOTIFY_ENCODER : The encoder died.</p><p>BASS_ENCODE_NOTIFY_CAST : Cast server connection died.</p><p>BASS_ENCODE_NOTIFY_CAST_TIMEOUT : Cast data sending timeout. The connection is not dead at this point, it may just be a temporary problem.</p><p>BASS_ENCODE_NOTIFY_QUEUE_FULL : The queue length has reached its limit (or out of memory) and data has been dropped. The total amount of dropped data is available from <a href="chap_1579.xhtml">BASS_Encode_GetCount(Int32, BASSEncodeCount)</a>.</p><p>BASS_ENCODE_NOTIFY_FREE : The encoder has been freed.</p></dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST6DA4F53E_2">.</span>IntPtr</a><br />The user instance data given when <a href="chap_1587.xhtml">BASS_Encode_SetNotify(Int32, ENCODENOTIFYPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>When setting a notification callback on a channel, it only applies to the encoders that are currently set on the channel. Subsequent encoders will not automatically have the notification callback set on them, this function will have to be called again to set them up.</p><p>An encoder can only have one notification callback set. Subsequent calls of this function can be used to change the callback function, or disable notifications (proc = <span class="keyword"><span id="LST6DA4F53E_3"></span></span>).</p><p>If the encoder is already dead when setting up a notification callback, the callback will be triggered immediately.</p><p>It is safe to call <a href="chap_1601.xhtml">BASS_Encode_Stop(Int32)</a> to free an encoder from within a notification callback.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Using the callback with a recording caster:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> ENCODENOTIFYPROC _myEndoderNotify;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _encoder = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _recChan = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> _autoreconnect = <span class="highlight-keyword">true</span>;
+...
+_recChan = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">20</span>, <span class="highlight-keyword">null</span>, IntPtr.Zero);
+Start();
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> Start()
+{
+  <span class="highlight-comment">// start an encoder</span>
+  _encoder = BassEnc.BASS_Encode_Start(_recChan, <span class="highlight-literal">"lame -r -x -s 44100 -b 128 -"</span>, 
+                     BASSEncode.BASS_ENCODE_NOHEAD, <span class="highlight-keyword">null</span>, IntPtr.Zero);
+  _myEndoderNotify = <span class="highlight-keyword">new</span> ENCODENOTIFYPROC(EncoderNotify);
+  <span class="highlight-comment">// start a caster</span>
+  BassEnc.BASS_Encode_CastInit(_encoder, <span class="highlight-literal">"server.com:8000"</span>, <span class="highlight-literal">"password"</span>, 
+          BassEnc.BASS_ENCODE_TYPE_MP3, <span class="highlight-literal">"name"</span>, <span class="highlight-literal">"url"</span>, <span class="highlight-literal">"genre"</span>, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, <span class="highlight-number">128</span>, <span class="highlight-keyword">true</span>);
+  <span class="highlight-comment">// notify on dead encoder/connection </span>
+  BassEnc.BASS_Encode_SetNotify(_encoder, _myEndoderNotify, IntPtr.Zero);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> Stop()
+{
+  <span class="highlight-keyword">if</span> (_encoder != <span class="highlight-number">0</span>)
+  {
+    BassEnc.BASS_Encode_SetNotify(_encoder, <span class="highlight-keyword">null</span>, IntPtr.Zero);
+    BassEnc.BASS_Encode_Stop(_encoder);
+    _encoder = <span class="highlight-number">0</span>;
+  }
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> EncoderNotify(<span class="highlight-keyword">int</span> handle, BASSEncodeNotify status, IntPtr user)
+{
+  <span class="highlight-comment">// encoder/connection lost</span>
+  Stop();
+  <span class="highlight-keyword">if</span> (_autoreconnect)
+  {
+    <span class="highlight-comment">// do auto-reconnect...</span>
+    Thread.Sleep(<span class="highlight-number">1000</span>); <span class="highlight-comment">// wait a sec</span>
+    Start();
+  } 
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myEndoderNotify <span class="highlight-keyword">As</span> ENCODENOTIFYPROC
+<span class="highlight-keyword">Private</span> _encoder <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _recChan <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _autoreconnect <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">True</span>
+...
+_recChan = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">20</span>, <span class="highlight-keyword">Nothing</span>, IntPtr.Zero)
+Start()
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> Start()
+  <span class="highlight-comment">' start an encoder</span>
+  _encoder = BassEnc.BASS_Encode_Start(_recChan, <span class="highlight-literal">"lame -r -x -s 44100 -b 128 -"</span>, 
+                     BASSEncode.BASS_ENCODE_NOHEAD, <span class="highlight-keyword">Nothing</span>, IntPtr.Zero)
+  _myEndoderNotify = <span class="highlight-keyword">New</span> ENCODENOTIFYPROC(<span class="highlight-keyword">AddressOf</span> EncoderNotify)
+  <span class="highlight-comment">' start a caster</span>
+  BassEnc.BASS_Encode_CastInit(_encoder, <span class="highlight-literal">"server.com:8000"</span>, <span class="highlight-literal">"password"</span>, 
+          Bass.BASS_ENCODE_TYPE_MP3, <span class="highlight-literal">"name"</span>, <span class="highlight-literal">"url"</span>, <span class="highlight-literal">"genre"</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">128</span>, <span class="highlight-keyword">True</span>)
+  <span class="highlight-comment">' notify on dead encoder/connection </span>
+  BassEnc.BASS_Encode_SetNotify(_encoder, _myEndoderNotify, IntPtr.Zero)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> <span class="highlight-keyword">Stop</span>()
+  <span class="highlight-keyword">If</span> _encoder &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+    BassEnc.BASS_Encode_SetNotify(_encoder, <span class="highlight-keyword">Nothing</span>, IntPtr.Zero)
+    BassEnc.BASS_Encode_Stop(_encoder)
+    _encoder = <span class="highlight-number">0</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> EncoderNotify(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, status <span class="highlight-keyword">As</span> BASSEncodeNotify, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' encoder/connection lost</span>
+  <span class="highlight-keyword">Stop</span>()
+  <span class="highlight-keyword">If</span> _autoreconnect <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' do auto-reconnect...</span>
+    Thread.Sleep(<span class="highlight-number">1000</span>) <span class="highlight-comment">' wait a sec</span>
+    Start()
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

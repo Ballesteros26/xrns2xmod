@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage.MMCCommand Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage.MMCCommand Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets the MMC Device ID (or 255 on error or not present).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span> <span class="identifier">MMCCommand</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">MMCCommand</span> <span class="keyword">As</span> <span class="identifier">Byte</span>
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>If dealing with a MIDI Machine Control (MMC) protocol the third byte after the <a href="chap_0261.xhtml">IsUniversalRealtime</a> byte will contain the MMC command byte.
+            <p>It is typically one of the following values:
+            </p><div class="tableSection"><table><tbody><tr><td>0x01</td><td>Stop</td></tr><tr><td>0x02</td><td>Play</td></tr><tr><td>0x03</td><td>Deferred Play</td></tr><tr><td>0x04</td><td>Fast Forward</td></tr><tr><td>0x05</td><td>Rewind</td></tr><tr><td>0x06</td><td>Record Strobe (Punch In)</td></tr><tr><td>0x07</td><td>Record Exit (Punch Out)</td></tr><tr><td>0x09</td><td>Pause</td></tr></tbody></table></div><p></p><p>There are many other MMC commands existing...however you might use the <a href="chap_0284.xhtml">MessageRead8(Int32<span id="LSTD5FAA67F_1"></span>)</a>, <a href="chap_0279.xhtml">MessageRead16(Int32<span id="LSTD5FAA67F_2"></span>)</a>, <a href="chap_0281.xhtml">MessageRead24(Int32<span id="LSTD5FAA67F_3"></span>)</a> etc. methods to read any data from the <a href="chap_0263.xhtml">Message</a> data buffer.</p><p>Note: If not dealing with a universal real-time SysEx 255 will be returned. This member might anyhow return a valid value, since this property simply evaluates the forth data byte after the initial <a href="chap_0269.xhtml">StatusType</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_GetACMFormat Method (Int32, IntPtr, Int32, String, BASSACMFormat)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_GetACMFormat Method (Int32, IntPtr, Int32, String, BASSACMFormat)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Presents the user with a list of available ACM (Audio Compression Manager) codec output formats to choose from.
+            <p>The overload implements the Unicode version for the title, so the BASS_UNICODE flag will be added automatically.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Encode_GetACMFormat</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">form</span>,
+	<span class="identifier">int</span> <span class="parameter">fromlen</span>,
+	<span class="identifier">string</span> <span class="parameter">title</span>,
+	<span class="identifier">BASSACMFormat</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_GetACMFormat</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">form</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">fromlen</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">title</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSACMFormat</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST64F5254F_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">form</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST64F5254F_2">.</span>IntPtr</a><br />Pointer to the format buffer.</dd><dt><span class="parameter">fromlen</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST64F5254F_3">.</span>Int32</a><br />Size of the format buffer. If this is 0, then a suggested format buffer length is returned (which is the maximum length of all installed codecs), without displaying the codec selector.</dd><dt><span class="parameter">title</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST64F5254F_4">.</span>String</a><br />Window title for the selector... <span class="keyword"><span id="LST64F5254F_5"></span></span> = "Choose the output format".</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1558.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST64F5254F_6">.</span>BASSACMFormat</a><br />A combination of these flags <a href="chap_1558.xhtml">BASSACMFormat</a>:
+            <div class="tableSection"><table><tbody><tr><td>BASS_ACM_DEFAULT</td><td>Use the format buffer (form) contents as the default choice in the codec selector.</td></tr><tr><td>BASS_ACM_RATE</td><td>Only include formats with the same sample rate as the source.</td></tr><tr><td>BASS_ACM_CHANS</td><td>Only include formats with the same number of channels (mono/stereo) as the source.</td></tr><tr><td>BASS_ACM_SUGGEST</td><td>Suggest a format without letting the user choose. The wanted format tag (eg. WAVE_FORMAT_ADPCM) should be specified in the HIWORD.</td></tr></tbody></table></div>
+            The HighWord - use <a href="chap_1255.xhtml">MakeLong(Int16, Int16)</a>(flags,format) - can be used to restrict the choice to a particular format tag (eg. WAVE_FORMAT_ADPCM). This is required with BASS_ACM_SUGGEST, and is optional otherwise.
+            See <a href="chap_1317.xhtml">WAVEFormatTag</a> for a list of typical formats being used.
+            </dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the user-selected codec format details are put in the provided buffer and the length of the format details is returned, else 0 is returned. 
+            Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST64F5254F_7">()</span></a> to get the error code. If formlen is 0, then the suggested format buffer size is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function presents the user with a list of available ACM codecs to choose from, given the sample format of the channel. The details of the chosen codec's output are returned in the form buffer, 
+            which can then be used with <a href="chap_1594.xhtml">BASS_Encode_StartACM(Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</a> or <a href="chap_1596.xhtml">BASS_Encode_StartACMFile(Int32, IntPtr, BASSEncode, String)</a> to begin encoding.
+            <p>The <span class="parameter">form</span> buffer contents are actually a <a href="chap_1292.xhtml">WAVEFORMATEX</a> or <a href="chap_1544.xhtml">ACMFORMAT</a> structure.
+            If writing the encoder output to a WAVE file, the form buffer contents would be the format chunk ("fmt") of the file.</p><p>To not let the user choose a codec, but automatically suggest a codec you might also use the <a href="chap_1576.xhtml">BASS_Encode_GetACMFormatSuggest(Int32, BASSACMFormat, WAVEFormatTag)</a> method.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There are no codecs available that will accept the channel's format.</td></tr><tr><td>BASS_ERROR_ACM_CANCEL</td><td>The user pressed the "cancel" button.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Let the user choose a codec, and setup an encoder on a channel using the chosen codec:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBFABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// get suggested (maximum) format buffer size</span>
+<span class="highlight-keyword">int</span> formlen = BassEnc.BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">null</span>, BASSACMFormat.BASS_ACM_NONE);
+<span class="highlight-comment">// create a buffer for the codec</span>
+<span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[formlen];
+<span class="highlight-comment">// now create a pinned handle, so that the Garbage Collector will not move this object</span>
+GCHandle hGC = GCHandle.Alloc( buffer, GCHandleType.Pinned );
+<span class="highlight-comment">// get the pointer to that pinned object</span>
+IntPtr codec = hGC.AddrOfPinnedObject();
+<span class="highlight-comment">// let the user choose a codec...</span>
+<span class="highlight-keyword">if</span> ( BassEnc.BASS_Encode_GetACMFormat( channel, codec, formlen, <span class="highlight-literal">"Choose your format"</span>, BASSACMFormat.BASS_ACM_DEFAULT) &gt; <span class="highlight-number">0</span> )
+{
+  <span class="highlight-comment">// get the generic codec information back</span>
+  ACMFORMAT acm = (ACMFORMAT)Marshal.PtrToStructure(codec, <span class="highlight-keyword">typeof</span>(ACMFORMAT));
+  <span class="highlight-comment">// begin encoding using the codec</span>
+  BassEnc.BASS_Encode_StartACMFile( channel, codec, BASSEncode.BASS_ENCODE_DEFAULT, <span class="highlight-literal">"acm.wav"</span>);
+}
+<span class="highlight-comment">// free the codec format buffer (you might free it even if encoding is still running)</span>
+hGC.Free();</pre></div><div class="codeLang">VB</div><div id="ID0EBFABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' get suggested (maximum) format buffer size</span>
+<span class="highlight-keyword">Dim</span> formlen <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassEnc.BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">Nothing</span>, BASSACMFormat.BASS_ACM_NONE)
+<span class="highlight-comment">' create a buffer for the codec</span>
+<span class="highlight-keyword">Dim</span> buffer(formlen - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+<span class="highlight-comment">' now create a pinned handle, so that the Garbage Collector will not move this object</span>
+<span class="highlight-keyword">Dim</span> hGC <span class="highlight-keyword">As</span> GCHandle = GCHandle.Alloc(buffer, GCHandleType.Pinned)
+<span class="highlight-comment">' get the pointer to that pinned object</span>
+<span class="highlight-keyword">Dim</span> codec <span class="highlight-keyword">As</span> IntPtr = hGC.AddrOfPinnedObject()
+<span class="highlight-comment">' let the user choose a codec...</span>
+<span class="highlight-keyword">If</span> BassEnc.BASS_Encode_GetACMFormat(channel, codec, formlen, <span class="highlight-literal">"Choose your format"</span>, 
+           BASSACMFormat.BASS_ACM_DEFAULT) &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' get the generic codec information back</span>
+  <span class="highlight-keyword">Dim</span> acm <span class="highlight-keyword">As</span> ACMFORMAT = <span class="highlight-keyword">CType</span>(Marshal.PtrToStructure(codec, <span class="highlight-keyword">GetType</span>(ACMFORMAT)), ACMFORMAT)
+  <span class="highlight-comment">' begin encoding using the codec</span>
+  BassEnc.BASS_Encode_StartACMFile(channel, codec, BASSEncode.BASS_ENCODE_DEFAULT, <span class="highlight-literal">"acm.wav"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-comment">' free the codec format buffer (you might free it even if encoding is still running)</span>
+hGC.Free()</pre></div></div>
+            If you are into C# using native pointers in an unsafe codeblock would be even faster:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// get suggested (maximum) format buffer size</span>
+<span class="highlight-keyword">int</span> formlen = BassEnc.BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">null</span>, BASSACMFormat.BASS_ACM_NONE);
+<span class="highlight-comment">// create a buffer for the codec</span>
+<span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[formlen];
+<span class="highlight-keyword">unsafe</span>
+{
+  <span class="highlight-keyword">fixed</span> (<span class="highlight-keyword">byte</span>* p = buffer)
+  {
+    <span class="highlight-comment">// let the user choose a codec...</span>
+    <span class="highlight-keyword">if</span> ( BassEnc.BASS_Encode_GetACMFormat( channel, (IntPtr)p, formlen, <span class="highlight-literal">"Choose your format"</span>, BASSACMFormat.BASS_ACM_DEFAULT) &gt; <span class="highlight-number">0</span> )
+    {
+      <span class="highlight-comment">// get the generic codec information back</span>
+      ACMFORMAT acm = (ACMFORMAT)Marshal.PtrToStructure((IntPtr)p, <span class="highlight-keyword">typeof</span>(ACMFORMAT));
+      <span class="highlight-comment">// begin encoding using the codec</span>
+      BassEnc.BASS_Encode_StartACMFile( channel, acm, BASSEncode.BASS_ENCODE_DEFAULT, <span class="highlight-literal">"acm.wav"</span>);
+    }
+  }
+}</pre></div></div>
+            For more convenience use the other overload of <span class="selflink">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</span>.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1572.xhtml">BASS_Encode_GetACMFormat Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

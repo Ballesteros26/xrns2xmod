@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Vst Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Vst Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bass_vst.dll.
+BASS_VST is an extension enabling the use of VST effect plugins with BASS.
+<p>All BASS_VST API calls are contained in the main class <a href="chap_2646.xhtml">BassVst</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_2646.xhtml">BassVst</a> class!</p><p>All BASS_VST structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASS_VST would expect. Those classes needs to be instantiated before their use.</p><p>If you use BASS_VST in your projects, you should add the following disclaimer:</p><p></p><pre>"BASS_VST by Bjoern Petersen for Silverjuke.net
+VST PlugIn Technology by Steinberg Media Technologies GmbH"</pre><p></p><p>(at least the second line!) to your project and you must not charge anything for this feature.</p><p>Moreover, if you use this - or any other - VST technology in your projects, you may need a (free) licenence for this from Steinberg.</p><p>BASS_VST is VST host compatible up to the new VST 2.4 implementation and (hopefully) implements all needed features - 
+incl. the new double precision processing.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2569.xhtml">BASS_VST_AEFFECT</a></td><td><div class="summary">
+            Basic VST Effect class as returned in the aeffect member of the <a href="chap_2614.xhtml">BASS_VST_INFO</a> class as obtained by <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.
+            <p>See the VST SDK for more informaton.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2604.xhtml">BASS_VST_AUDIO_MASTER_PARAM</a></td><td><div class="summary">
+            This class is only needed if you subclass the audioMaster callback using BASS_VST_AUDIO_MASTER in the <a href="chap_2703.xhtml">VSTPROC</a> (see the VST DSK for more information).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2614.xhtml">BASS_VST_INFO</a></td><td><div class="summary"><a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a> writes some information about a vstHandle returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a> to this BASS_VST_INFO structure.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2637.xhtml">BASS_VST_PARAM_INFO</a></td><td><div class="summary">
+            Common information structure about an editable parameter to a VST plugin parameter to be used with <a href="chap_2665.xhtml">BASS_VST_GetParamInfo(Int32, Int32, BASS_VST_PARAM_INFO)</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2646.xhtml">BassVst</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASS_VST.DLL
+            <p>Requires: bass_vst.dll - VST plugin support Add-On.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2697.xhtml">VST_AEFFECT_Dispatcher</a></td><td><div class="summary">
+            The general VST plugin dispatcher callback delegate).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2698.xhtml">VST_AEFFECT_GetParameter</a></td><td><div class="summary">
+            Gets a value of automatable parameter.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2699.xhtml">VST_AEFFECT_Process</a></td><td><div class="summary">
+            The VST plugin process callback delegate. Accumulating process mode is deprecated in VST 2.4, use <a href="chap_2701.xhtml">VST_AEFFECT_ProcessReplacing</a> instead.
+            <p>See Steinberg VST SDK documentaion for more information.</p></div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2700.xhtml">VST_AEFFECT_ProcessDoubleProc</a></td><td><div class="summary">
+            The VST plugin process callback delegate (non accumulating, double-precision).
+            <p>See Steinberg VST SDK documentaion for more information.</p></div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2701.xhtml">VST_AEFFECT_ProcessReplacing</a></td><td><div class="summary">
+            The VST plugin process callback delegate (non accumulating).
+            <p>See Steinberg VST SDK documentaion for more information.</p></div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2702.xhtml">VST_AEFFECT_SetParameter</a></td><td><div class="summary">
+            Set new value of automatable parameter.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2703.xhtml">VSTPROC</a></td><td><div class="summary">
+            User defined VST callback method to be used with <a href="chap_2679.xhtml">BASS_VST_SetCallback(Int32, VSTPROC, IntPtr)</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2693.xhtml">BASSVSTAction</a></td><td><div class="summary">
+            VST action parameters as used within the <a href="chap_2703.xhtml">VSTPROC</a> callback.
+            <p>See also <a href="chap_2679.xhtml">BASS_VST_SetCallback(Int32, VSTPROC, IntPtr)</a>.</p></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2694.xhtml">BASSVSTAEffectFlags</a></td><td><div class="summary"><a href="chap_2569.xhtml">BASS_VST_AEFFECT</a> bit flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2695.xhtml">BASSVSTDispatcherOpCodes</a></td><td><div class="summary">
+            VST Dispatcher OpCodes to be used within the <a href="chap_2697.xhtml">VST_AEFFECT_Dispatcher</a> callback when using <a href="chap_2569.xhtml">BASS_VST_AEFFECT</a>.
+            <p>For more info see the Steinberg VST SDK documentation.</p></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2696.xhtml">BASSVSTDsp</a></td><td><div class="summary">
+            VST DSP flags to be used within the <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a> method.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.SearchVolumePoint Method (Double, WaveForm.VolumePoint, WaveForm.VolumePoint)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.SearchVolumePoint Method (Double, WaveForm.VolumePoint, WaveForm.VolumePoint)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Searches for a certain volume point.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span> <span class="identifier">SearchVolumePoint</span>(
+	<span class="identifier">double</span> <span class="parameter">position</span>,
+	<span class="keyword">ref</span> <span class="identifier">WaveForm<span id="LSTF0BE4AA_5">.</span>VolumePoint</span> <span class="parameter">prev</span>,
+	<span class="keyword">ref</span> <span class="identifier">WaveForm<span id="LSTF0BE4AA_6">.</span>VolumePoint</span> <span class="parameter">next</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SearchVolumePoint</span> ( 
+	<span class="parameter">position</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">prev</span> <span class="keyword">As</span> <span class="identifier">WaveForm<span id="LSTF0BE4AA_7">.</span>VolumePoint</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">next</span> <span class="keyword">As</span> <span class="identifier">WaveForm<span id="LSTF0BE4AA_8">.</span>VolumePoint</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">position</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTF0BE4AA_9">.</span>Double</a><br />The position (in seconds) of the volume point to search.</dd><dt><span class="parameter">prev</span></dt><dd>Type:&#160;<a href="chap_4192.xhtml">Un4seen.Bass.Misc<span id="LSTF0BE4AA_10">.</span>WaveForm<span id="LSTF0BE4AA_11">.</span>VolumePoint</a><span id="LSTF0BE4AA_12"></span><br />The previous or exact VolumePoint at the requested position.</dd><dt><span class="parameter">next</span></dt><dd>Type:&#160;<a href="chap_4192.xhtml">Un4seen.Bass.Misc<span id="LSTF0BE4AA_13">.</span>WaveForm<span id="LSTF0BE4AA_14">.</span>VolumePoint</a><span id="LSTF0BE4AA_15"></span><br />The next VolumePoint at the requested position or <span class="keyword"><span id="LSTF0BE4AA_16"></span></span>, if no next point exists.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If the position is present the zero-based index will be returned; otherwise, a negative number, which is the bitwise complement of the index of the next element that is larger than value or, if there is no larger element, the bitwise complement of Count.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4171.xhtml">SearchVolumePoint Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

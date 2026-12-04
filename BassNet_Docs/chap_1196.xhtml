@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.DetectCuePoints Method (Int32, Single, Double, Double, Double, Double, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.DetectCuePoints Method (Int32, Single, Double, Double, Double, Double, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Detects the cue-in and -out points of a given decoding stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">DetectCuePoints</span>(
+	<span class="identifier">int</span> <span class="parameter">decodingStream</span>,
+	<span class="identifier">float</span> <span class="parameter">blockSize</span>,
+	<span class="keyword">ref</span> <span class="identifier">double</span> <span class="parameter">cueInPos</span>,
+	<span class="keyword">ref</span> <span class="identifier">double</span> <span class="parameter">cueOutPos</span>,
+	<span class="identifier">double</span> <span class="parameter">dBIn</span>,
+	<span class="identifier">double</span> <span class="parameter">dBOut</span>,
+	<span class="identifier">int</span> <span class="parameter">findZeroCrossing</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">DetectCuePoints</span> ( 
+	<span class="parameter">decodingStream</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">blockSize</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">cueInPos</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">cueOutPos</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">dBIn</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">dBOut</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">findZeroCrossing</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">decodingStream</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST5D8A6C3A_3">.</span>Int32</a><br />The decoding stream to analyze (should be created with the BASS_STREAM_PRESCAN and BASS_SAMPLE_FLOAT flag).</dd><dt><span class="parameter">blockSize</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST5D8A6C3A_4">.</span>Single</a><br />The block-size in seconds which will be used to scan the file (between 0.1 and 30 seconds).</dd><dt><span class="parameter">cueInPos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST5D8A6C3A_5">.</span>Double</a><span id="LST5D8A6C3A_6"></span><br />Returns the cue-in position in seconds according to <span class="parameter">dBIn</span>.</dd><dt><span class="parameter">cueOutPos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST5D8A6C3A_7">.</span>Double</a><span id="LST5D8A6C3A_8"></span><br />Returns the cue-out position in seconds according to <span class="parameter">dBOut</span>.</dd><dt><span class="parameter">dBIn</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST5D8A6C3A_9">.</span>Double</a><br />The threshold in dB to be used to detect the <span class="parameter">cueInPos</span>.</dd><dt><span class="parameter">dBOut</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST5D8A6C3A_10">.</span>Double</a><br />The threshold in dB to be used to detect the <span class="parameter">cueOutPos</span>.</dd><dt><span class="parameter">findZeroCrossing</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST5D8A6C3A_11">.</span>Int32</a><br />Position adjustment flag. 0=no adjustment, 1=move to zero-crossing sample to avoid clicks, 2=move to quiter sample (threshold/2) to avoid clicks.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST5D8A6C3A_12"></span></span> on success - else <span class="keyword"><span id="LST5D8A6C3A_13"></span></span> (Note: <span class="parameter">decodingStream</span> must be a decoding stream and can not be 0).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>If <span class="parameter">findZeroCrossing</span> is set to 1 the zero-crossing determination will only be performed within the last analyzed <span class="parameter">blockSize</span>.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_1195.xhtml">DetectCuePoints Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

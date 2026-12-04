@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_BFX_MIX Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_BFX_MIX Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a>, <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> and <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of the DSP effect Swap/Remap/Downmix.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTE516AA60_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Fx<span id="LSTE516AA60_1">.</span>BASS_BFX_MIX</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_BFX_MIX</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_BFX_MIX</span></pre></div></div><p>The <span class="selflink">BASS_BFX_MIX</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1950.xhtml">BASS_BFX_MIX(Int32)</a></td><td><div class="summary">
+            Constructor assigning a linear 1:1 remap (0=CHAN1, 1=CHAN2 etc.).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1951.xhtml">BASS_BFX_MIX(<span id="LSTE516AA60_2"></span>BASSFXChan<span id="LSTE516AA60_3">[]</span>)</a></td><td><div class="summary">
+            Constructor already setting the channel order.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1953.xhtml">Dispose</a></td><td><div class="summary">
+            Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_1954.xhtml">Finalize</a></td><td><div class="summary">
+            Default Finilizer.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LSTE516AA60_4">.</span>Finalize<span id="LSTE516AA60_5">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1956.xhtml">lChannel</a></td><td><div class="summary">
+            Array of channels to mix together using <a href="chap_2069.xhtml">BASSFXChan</a> flag's (lChannel[0]=1st=left, lChannel[0]=2nd=right channel etc.).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This effect mixes those channels together which are specified in the 'lChannel' array.
+            Where each array element represent the target channel (0=CHAN1, 1=CHAN2 etc.) it's value represents the source channels which should be mixed together.
+            If you set a BASS_BFX_CHANNONE flag on a channel, then it will be muted.
+            This allows you to either downmix, remap or swap any channels with/to any channel.
+            <p>Example 1: Downmix Channel 1 with Channel 5 and put it in Channel 1
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAFABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">lChannel[0] = BASSFXChan.BASS_BFX_CHAN1 | BASSFXChan.BASS_BFX_CHAN5</pre></div></div><p></p><p>Example 2: Swap channel 1 and channel 2
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">lChannel[0] = BASSFXChan.BASS_BFX_CHAN2
+lChannel[1] = BASSFXChan.BASS_BFX_CHAN1</pre></div></div><p></p><p>Example 3: Duplicate channel 1 to channel 2
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAADABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">lChannel[0] = BASSFXChan.BASS_BFX_CHAN1
+lChannel[1] = BASSFXChan.BASS_BFX_CHAN1</pre></div></div><p></p><p>Example 4: Remap channel 1 so it will be in channel 2 and 3
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAACABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">lChannel[0] = BASSFXChan.BASS_BFX_CHANNONE
+lChannel[1] = BASSFXChan.BASS_BFX_CHAN1
+lChannel[2] = BASSFXChan.BASS_BFX_CHAN1</pre></div></div><p></p><p>Example 5: Downmix 5.1 to Stereo
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">lChannel[0] = BASSFXChan.BASS_BFX_CHAN1 | BASSFXChan.BASS_BFX_CHAN3 | BASSFXChan.BASS_BFX_CHAN5
+lChannel[1] = BASSFXChan.BASS_BFX_CHAN2 | BASSFXChan.BASS_BFX_CHAN4 | BASSFXChan.BASS_BFX_CHAN6
+lChannel[2] = BASSFXChan.BASS_BFX_CHANNONE
+lChannel[3] = BASSFXChan.BASS_BFX_CHANNONE
+lChannel[4] = BASSFXChan.BASS_BFX_CHANNONE
+lChannel[5] = BASSFXChan.BASS_BFX_CHANNONE</pre></div></div><p></p><p>Multi-channel index is as follows:
+            </p><div class="tableSection"><table><tbody><tr><td>Mono</td><td>0=left.</td></tr><tr><td>Stereo</td><td>0=left, 1=right.</td></tr><tr><td>3 channels</td><td>0=left-front, 1=right-front, 2=center.</td></tr><tr><td>4 channels</td><td>0=left-front, 1=right-front, 2=left-rear/side, 3=right-rear/side.</td></tr><tr><td>6 channels (5.1)</td><td>0=left-front, 1=right-front, 2=center, 3=LFE, 4=left-rear/side, 5=right-rear/side.</td></tr><tr><td>8 channels (7.1)</td><td>0=left-front, 1=right-front, 2=center, 3=LFE, 4=left-rear/side, 5=right-rear/side, 6=left-rear center, 7=right-rear center.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

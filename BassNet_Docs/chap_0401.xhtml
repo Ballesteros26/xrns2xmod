@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelSetSync Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelSetSync Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets up a synchronizer on a MOD music, stream or recording channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ChannelSetSync</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSSync</span> <span class="parameter">type</span>,
+	<span class="identifier">long</span> <span class="parameter">param</span>,
+	<span class="identifier">SYNCPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelSetSync</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSSync</span>,
+	<span class="parameter">param</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">SYNCPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST791CA096_1">.</span>Int32</a><br />The channel handle... a HMUSIC, HSTREAM or HRECORD.</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_1138.xhtml">Un4seen.Bass<span id="LST791CA096_2">.</span>BASSSync</a><br />The type of sync (see the table below or <a href="chap_1138.xhtml">BASSSync</a>), you may also use these flags:
+            <div class="tableSection"><table><tbody><tr><td>BASS_SYNC_ONETIME</td><td>Call the sync only once, and then remove it from the channel.</td></tr><tr><td>BASS_SYNC_MIXTIME</td><td>Call the sync function when the sync occurs during decoding/mixing, instead of delaying the call until the sync is actually heard. This is automatically applied with decoding channels, as they can not be played/heard.</td></tr><tr><td>BASS_SYNC_THREAD</td><td>Call the sync asynchronously in the dedicated sync thread. This only affects mixtime syncs (except BASS_SYNC_FREE syncs) and allows the callback function to safely call <a href="chap_0314.xhtml">BASS_ChannelFree(Int32)</a> or <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a> or <a href="chap_0491.xhtml">BASS_MusicFree(Int32)</a> on the same channel handle.</td></tr></tbody></table></div></dd><dt><span class="parameter">param</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST791CA096_3">.</span>Int64</a><br />The sync parameters, depends on the sync type... see the table below.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1166.xhtml">Un4seen.Bass<span id="LST791CA096_4">.</span>SYNCPROC</a><br />The callback function which should be invoked with the sync.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST791CA096_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If succesful, then the new synchronizer's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST791CA096_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Sync types, with param and <a href="chap_1166.xhtml">SYNCPROC</a> data definitions:
+            <div class="tableSection"><table><tbody><tr><td>BASS_SYNC_DEV_FAIL<p><i>(mixtime only)</i></p></td><td>Sync when the channel's device stops unexpectedly (eg. if it is disconnected/disabled). When this happens, it will not be possible to resume a recording but it may be possible to resume playback via <a href="chap_0566.xhtml">BASS_Start<span id="LST791CA096_7">()</span></a> once the device becomes available again.
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_DEV_FORMAT<p><i>(mixtime only)</i></p></td><td>Sync when the sample format (sample rate and/or channel count) of the channel's device changes. The new format is available from <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a>.
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_DOWNLOAD<p><i>(mixtime only)</i></p></td><td>Sync when downloading of an internet (or "buffered" user file) stream is done.
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_END</td><td>Sync when a channel reaches the end. Note that some MOD musics never reach the end, they may jump to another position first. If the BASS_MUSIC_STOPBACK flag is used with a MOD music (through <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a> or <a href="chap_0313.xhtml">BASS_ChannelFlags(Int32, BASSFlag, BASSFlag)</a>), then this sync will also be called when a backward jump effect is played.
+            <p>param : not used.</p><p>data : 1 = the sync is triggered by a backward jump in a MOD music, otherwise not used</p></td></tr><tr><td>BASS_SYNC_FREE<p><i>(mixtime only)</i></p></td><td>Sync when a channel is freed. This can be useful when you need to release some resources associated with the channel. Note that you will not be able to use any BASS functions with the channel in the callback (the channel will no longer exist).
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_META<p><i>(mixtime only)</i></p></td><td>Sync when metadata is received in a Shoutcast stream. This sync is also triggered when a new logical-bitstream begins in a chained OGG stream (multiple streams are strung one-after-another), in which case the metadata is the updated OGG tags. (see example below)
+            <p>param : not used.</p><p>data : not used - the updated metadata is available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (BASS_TAG_META)</p></td></tr><tr><td>BASS_SYNC_MUSICFX</td><td>Sync when the sync effect is used in a MOD music. The sync effect is E8x or Wxx for the XM/MTM/MOD formats, and S2x for the IT/S3M formats (where x = any value).
+            <p>param : 0 = the position is passed to the callback (data : LOWORD = order, HIWORD = row),</p><p>param : 1 = the value of x is passed to the callback (data : x value).</p></td></tr><tr><td>BASS_SYNC_MUSICINST</td><td>Sync when an instrument (sample for the MOD/S3M/MTM formats) is played in a MOD music (not including retrigs).
+            <p>param : LOWORD = instrument (1=first), HIWORD = note (0=c0...119=b9, -1=all).</p><p>data : LOWORD = note, HIWORD = volume (0-64).</p></td></tr><tr><td>BASS_SYNC_MUSICPOS</td><td>Sync when a MOD music reaches an order:row position.
+            <p>param : LOWORD = order (0=first, -1=all), HIWORD = row (0=first, -1=all).</p><p>data : LOWORD = order, HIWORD = row.</p></td></tr><tr><td>BASS_SYNC_OGG_CHANGE</td><td>Sync when a new logical bitstream begins in a chained OGG stream. Updated tags are available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_POS</td><td>Sync when a channel reaches a position.
+            <p>param : position in bytes (automatically rounded down to nearest sample).</p><p>data : not used.</p></td></tr><tr><td>BASS_SYNC_SETPOS</td><td>Sync when a channel's position is set, including when looping/restarting.
+            <p>param : not used.</p><p>data : 0 = playback buffer is not flushed, 1 = playback buffer is flushed.</p></td></tr><tr><td>BASS_SYNC_SLIDE<p><i>(mixtime only)</i></p></td><td>Sync when an attribute slide has completed.
+            <p>param : not used.</p><p>data : the type of slide completed (one of the BASS_SLIDE_xxx values).</p></td></tr><tr><td>BASS_SYNC_STALL<p><i>(mixtime only)</i></p></td><td>Sync when playback of the channel is stalled/resumed.
+            <p>param : not used.</p><p>data : 0 = stalled, 1 = resumed.</p></td></tr></tbody></table></div><i>Other sync types may be supported by add-ons, see the documentation.</i><p></p><p>Multiple synchronizers may be used per channel, and they can be set before and while playing. Equally, synchronizers can also be removed at any time, using <a href="chap_0383.xhtml">BASS_ChannelRemoveSync(Int32, Int32)</a>. If the BASS_SYNC_ONETIME flag is used, then the sync is automatically removed after its first occurrence.</p><p>The BASS_SYNC_MIXTIME flag can be used with BASS_SYNC_END or BASS_SYNC_POS/MUSICPOS syncs to implement custom looping, by using <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> in the callback.
+            A MIXTIME sync can also be used to add or remove DSP/FX at specific points, or change a HMUSIC channel's flags or attributes (see <a href="chap_0313.xhtml">BASS_ChannelFlags(Int32, BASSFlag, BASSFlag)</a>).
+            The BASS_SYNC_MIXTIME flag can also be useful with a BASS_SYNC_SETPOS sync, to reset DSP states after seeking.</p><p>Several of the sync types are triggered in the process of rendering the channel's sample data; for example, BASS_SYNC_POS and BASS_SYNC_END syncs, when the rendering reaches the sync position or the end, respectively. Those sync types should be set before starting playback or pre-buffering (ie. before any rendering), to avoid missing any early sync events.</p><p>With recording channels, BASS_SYNC_POS syncs are triggered just before the <a href="chap_1164.xhtml">RECORDPROC</a> receives the block of data containing the sync position.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td>An illegal <span class="parameter">type</span> was specified.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal <span class="parameter">param</span> was specified.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Set a sync to get notified when the channel reaches the end:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+...
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(EndSync);
+Bass.BASS_ChannelSetSync(_stream, BASSSync.BASS_SYNC_END | BASSSync.BASS_SYNC_MIXTIME, 
+                         <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> EndSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  <span class="highlight-comment">// the 'channel' has ended - jump to the beginning</span>
+  Bass.BASS_ChannelSetPosition(channel, <span class="highlight-number">0</span>L);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+...
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> EndSync)
+Bass.BASS_ChannelSetSync(_stream, BASSSync.BASS_SYNC_END <span class="highlight-keyword">Or</span> BASSSync.BASS_SYNC_MIXTIME, 
+                         <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> EndSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                    <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' the 'channel' has ended - jump to the beginning</span>
+  Bass.BASS_ChannelSetPosition(channel, <span class="highlight-number">0</span>L)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Process metadata received from an internet stream:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// set a sync to get notified on stream title updates</span>
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(MetaSync);
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  <span class="highlight-comment">// BASS_SYNC_META is triggered</span>
+  <span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsMETA(channel);
+  <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> tag <span class="highlight-keyword">in</span> tags)
+    Console.WriteLine(tag);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>) 
+<span class="highlight-comment">' set a sync to get notified on stream title updates</span>
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> MetaSync)
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MetaSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' BASS_SYNC_META is triggered</span>
+  <span class="highlight-keyword">Dim</span> tags() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = Bass.BASS_ChannelGetTagsMETA(channel) 
+  <span class="highlight-keyword">Dim</span> tag <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+  <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> tag <span class="highlight-keyword">In</span> tags
+    Console.WriteLine(tag)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

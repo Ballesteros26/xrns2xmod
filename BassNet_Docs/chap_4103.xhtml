@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.DetectNextLevel Method (Int64, Double, Boolean, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.DetectNextLevel Method (Int64, Double, Boolean, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Finds the next position with a certain volume level.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">long</span> <span class="identifier">DetectNextLevel</span>(
+	<span class="identifier">long</span> <span class="parameter">startpos</span>,
+	<span class="identifier">double</span> <span class="parameter">threshold</span>,
+	<span class="identifier">bool</span> <span class="parameter">reverse</span>,
+	<span class="identifier">bool</span> <span class="parameter">findZeroCrossing</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">DetectNextLevel</span> ( 
+	<span class="parameter">startpos</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">threshold</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">reverse</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">findZeroCrossing</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">startpos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST578D076_1">.</span>Int64</a><br />The position in bytes where to start the search.</dd><dt><span class="parameter">threshold</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST578D076_2">.</span>Double</a><br />The threshold in dB (e.g. -12.0dB) which should be searched.</dd><dt><span class="parameter">reverse</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST578D076_3">.</span>Boolean</a><br />Search forward (<span class="keyword"><span id="LST578D076_4"></span></span>) or backward (<span class="keyword"><span id="LST578D076_5"></span></span>).</dd><dt><span class="parameter">findZeroCrossing</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST578D076_6">.</span>Boolean</a><br />If set to <span class="keyword"><span id="LST578D076_7"></span></span> the returned position will be adjusted to the next resp. previous zero crossing in order to avoid clicks.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />The position with the respective volume level (if the level could not be detected, then startpos will be returned).<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4101.xhtml">DetectNextLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

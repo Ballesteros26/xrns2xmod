@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.WaveBuffer.data Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.WaveBuffer.data Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            Data buffer containing the rendered peak levels of the right and left channel (one element represents the data of one frame).
+            <p>The <a href="chap_4214.xhtml">left</a> and <a href="chap_4215.xhtml">right</a> values represent each the absolute signed maximum value of the left resp. right channel' sample data within the rendered frame (e.g. -10000 would be kept instead of +8000).
+            If the channel is mono, then the left and right value of the <span class="selflink">data</span> would contain the same value.</p><p>Structure of one <a href="chap_4211.xhtml">WaveForm<span id="LSTA955D4C1_2">.</span>WaveBuffer<span id="LSTA955D4C1_3">.</span>Level</a> element:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">|       <span class="highlight-number">32</span>-bit      |
+|   left  |  right  |</pre></div></div><p></p><p>Each level ranges linearly from -32768 to 0 (silent) to +32767.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">WaveForm<span id="LSTA955D4C1_4">.</span>WaveBuffer<span id="LSTA955D4C1_5">.</span>Level</span>[] <span class="identifier">data</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">data</span> <span class="keyword">As</span> <span class="identifier">WaveForm<span id="LSTA955D4C1_6">.</span>WaveBuffer<span id="LSTA955D4C1_7">.</span>Level</span>()</pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<span id="LSTA955D4C1_8"></span><a href="chap_4211.xhtml">WaveForm<span id="LSTA955D4C1_9">.</span>WaveBuffer<span id="LSTA955D4C1_10">.</span>Level</a><span id="LSTA955D4C1_11"></span><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4200.xhtml">WaveForm<span id="LSTA955D4C1_12">.</span>WaveBuffer Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

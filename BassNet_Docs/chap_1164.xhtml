@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>RECORDPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>RECORDPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to process recorded sample data.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">bool</span> <span class="identifier">RECORDPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">RECORDPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3ADBEFBE_0">.</span>Int32</a><br />The recording handle that the data is from.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3ADBEFBE_1">.</span>IntPtr</a><br />The pointer to the buffer containing the recorded sample data. The sample data is in standard Windows PCM format, that is 8-bit samples are unsigned, 16-bit samples are signed, 32-bit floating-point samples range from -1 to +1.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3ADBEFBE_2">.</span>Int32</a><br />The number of bytes in the buffer.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3ADBEFBE_3">.</span>IntPtr</a><br />The user instance data given when <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a> was called.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Return <span class="keyword"><span id="LST3ADBEFBE_4"></span></span> to stop recording, and anything else to continue recording.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="chap_0505.xhtml">BASS_RecordFree<span id="LST3ADBEFBE_5">()</span></a> should not be used to free the recording device within a recording callback function. Nor should <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> be used to stop the recording; return <span class="keyword"><span id="LST3ADBEFBE_6"></span></span> to do that instead.
+            <p>
+            It is clever to NOT alloc any buffer data (e.g. a byte[]) everytime within the callback method, since ALL callbacks should be really fast!
+            And if you would do a 'byte[] data = new byte[]' every time here...the GarbageCollector would never really clean up that memory.
+            Sideeffects might occure, due to the fact, that BASS will call this callback too fast and too often...
+            </p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> RECORDPROC _myRecProc; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _byteswritten = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _recbuffer; <span class="highlight-comment">// local recording buffer</span>
+...
+<span class="highlight-keyword">if</span> ( Bass.BASS_RecordInit(<span class="highlight-number">-1</span>) )
+{
+  _myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+  <span class="highlight-keyword">int</span> recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, _myRecProc, IntPtr.Zero);
+  ...
+  <span class="highlight-comment">// start recording</span>
+  Bass.BASS_ChannelPlay(recHandle, <span class="highlight-keyword">false</span>);
+}
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">bool</span> cont = <span class="highlight-keyword">true</span>;
+  <span class="highlight-keyword">if</span> (length &gt; <span class="highlight-number">0</span> &amp;&amp; buffer != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// increase the rec buffer as needed</span>
+    <span class="highlight-keyword">if</span> (_recbuffer == <span class="highlight-keyword">null</span> || _recbuffer.Length &lt; length)
+      _recbuffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+    <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+    Marshal.Copy(buffer, _recbuffer, <span class="highlight-number">0</span>, length);
+    _byteswritten += length;
+    <span class="highlight-comment">// write to file</span>
+    ...
+    <span class="highlight-comment">// stop recording after a certain amout (just to demo)</span>
+    <span class="highlight-keyword">if</span> (_byteswritten &gt; <span class="highlight-number">800000</span>)
+      cont = <span class="highlight-keyword">false</span>; <span class="highlight-comment">// stop recording</span>
+  }
+  <span class="highlight-keyword">return</span> cont;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _byteswritten <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _recbuffer() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' local recording buffer</span>
+...
+<span class="highlight-keyword">If</span> Bass.BASS_RecordInit(<span class="highlight-number">-1</span>) <span class="highlight-keyword">Then</span>
+  _myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecording)
+  <span class="highlight-keyword">Dim</span> recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, _myRecProc, IntPtr.Zero)
+  ...
+  <span class="highlight-comment">' start recording</span>
+  Bass.BASS_ChannelPlay(recHandle, <span class="highlight-keyword">False</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">Dim</span> cont <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">True</span>
+  <span class="highlight-keyword">If</span> length &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> buffer &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' increase the rec buffer as needed</span>
+    <span class="highlight-keyword">If</span> _recbuffer <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _recbuffer.Length &lt; length <span class="highlight-keyword">Then</span>
+      _recbuffer = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(length) {}
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-comment">' copy from managed to unmanaged memory</span>
+    Marshal.Copy(buffer, _recbuffer, <span class="highlight-number">0</span>, length)
+    _byteswritten += length
+    <span class="highlight-comment">' write to file</span>
+    ...
+    <span class="highlight-comment">' stop recording after a certain amout (just to demo)</span>
+    <span class="highlight-keyword">If</span> _byteswritten &gt; <span class="highlight-number">800000</span> <span class="highlight-keyword">Then</span>
+      cont = <span class="highlight-keyword">False</span> <span class="highlight-comment">' stop recording</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Return</span> cont
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+            If you are into C# you might also use an unsafe codeblock with native pointer access 
+            (which might be must faster than the above - depending on what you are doing with the data):
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">bool</span> cont = <span class="highlight-keyword">true</span>;
+  <span class="highlight-keyword">if</span> (length &gt; <span class="highlight-number">0</span> &amp;&amp; buffer != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// assuming 16-bit sample data here</span>
+    <span class="highlight-keyword">short</span> *data = (<span class="highlight-keyword">short</span>*)buffer;
+    ...
+
+    <span class="highlight-comment">// stop recording after a certain amout (just to demo)</span>
+    <span class="highlight-keyword">if</span> (_byteswritten &gt; <span class="highlight-number">800000</span>)
+      cont = <span class="highlight-keyword">false</span>; <span class="highlight-comment">// stop recording</span>
+  }
+  <span class="highlight-keyword">return</span> cont;
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_DEVICEINFO Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_DEVICEINFO Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0638.xhtml">BASS_DEVICEINFO</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0649.xhtml">driver</a></td><td><div class="summary">
+            The filename of the driver being used... <span class="keyword"><span id="LST7C38226A_0"></span></span> = no driver (ie. "no sound" device).
+            <p>On systems that can use both VxD and WDM drivers (Windows Me/98SE), this will reveal which type of driver is being used.</p><p>Further information can be obtained from the file using the GetFileVersionInfo Win32 API function.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0650.xhtml">flags</a></td><td><div class="summary">
+            The device's current status. A combination of these flags (<a href="chap_1106.xhtml">BASSDeviceInfo</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_DEVICE_ENABLED</td><td>The device is enabled. It will not be possible to initialize the device if this flag is not present.</td></tr><tr><td>BASS_DEVICE_DEFAULT</td><td>The device is the system default.</td></tr><tr><td>BASS_DEVICE_INIT</td><td>The device is initialized, ie. <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> or <a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has been called.</td></tr></tbody></table></div>
+            The type of device may also be indicated in the high 8 bits (use BASS_DEVICE_TYPE_MASK to test), and can be one of the following:
+            <div class="tableSection"><table><tbody><tr><td>BASS_DEVICE_TYPE_DIGITAL</td><td>An audio endpoint device that connects to an audio adapter through a connector for a digital interface of unknown type.</td></tr><tr><td>BASS_DEVICE_TYPE_DISPLAYPORT</td><td>An audio endpoint device that connects to an audio adapter through a DisplayPort connector.</td></tr><tr><td>BASS_DEVICE_TYPE_HANDSET</td><td>The part of a telephone that is held in the hand and that contains a speaker and a microphone for two-way communication.</td></tr><tr><td>BASS_DEVICE_TYPE_HDMI</td><td>An audio endpoint device that connects to an audio adapter through a High-Definition Multimedia Interface (HDMI) connector.</td></tr><tr><td>BASS_DEVICE_TYPE_HEADPHONES</td><td>A set of headphones.</td></tr><tr><td>BASS_DEVICE_TYPE_HEADSET</td><td>An earphone or a pair of earphones with an attached mouthpiece for two-way communication.</td></tr><tr><td>BASS_DEVICE_TYPE_LINE</td><td>An audio endpoint device that sends a line-level analog signal to a line-input jack on an audio adapter or that receives a line-level analog signal from a line-output jack on the adapter.</td></tr><tr><td>BASS_DEVICE_TYPE_MICROPHONE</td><td>A microphone.</td></tr><tr><td>BASS_DEVICE_TYPE_NETWORK</td><td>An audio endpoint device that the user accesses remotely through a network.</td></tr><tr><td>BASS_DEVICE_TYPE_SPDIF</td><td>An audio endpoint device that connects to an audio adapter through a Sony/Philips Digital Interface (S/PDIF) connector.</td></tr><tr><td>BASS_DEVICE_TYPE_SPEAKERS</td><td>A set of speakers.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0651.xhtml">id</a></td><td><div class="summary">
+            The driver id resp. interface name being used... <span class="keyword"><span id="LST7C38226A_1"></span></span> = no id (ie. interface name is not available).
+            <p>Only available on Vista/Win7 systems.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0652.xhtml">name</a></td><td><div class="summary">
+            The description of the device.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0638.xhtml">BASS_DEVICEINFO Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

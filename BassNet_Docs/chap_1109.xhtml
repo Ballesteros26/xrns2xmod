@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSDSPType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSDSPType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            DSP/FX flags, use with <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> or <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSDSPType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSDSPType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_READONLY"><span class="selflink">BASS_DSP_READONLY</span></td><td>1</td><td>
+            The DSP function does not modify the data. 
+            This lets BASS know that it does not need to copy back data from any temporary buffers, eg. used in floating-point conversion or mono/stereo channel separation. 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_FLOAT"><span class="selflink">BASS_DSP_FLOAT</span></td><td>2</td><td>
+            The DSP function always wants floating-point sample data. 
+            8/16-bit data will be converted before being passed to the DSP function, and then converted back again after (if BASS_DSP_READONLY is not set). 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_FREECALL"><span class="selflink">BASS_DSP_FREECALL</span></td><td>4</td><td>
+            Call the DSP function with a NULL buffer when it is removed from the channel or the channel is freed. 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_BYPASS"><span class="selflink">BASS_DSP_BYPASS</span></td><td>4194304</td><td>
+            Set the DSP in a bypassed/paused state. Use <a href="chap_0436.xhtml">BASS_FXSetBypass(Int32, Boolean)</a> to start processing.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_MONO_N"><span class="selflink">BASS_DSP_MONO_N</span></td><td>1000000</td><td>
+            Flag: Apply the effect to only the n'th channel (1 - 255).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDSPType.BASS_DSP_STEREO_N"><span class="selflink">BASS_DSP_STEREO_N</span></td><td>8388608</td><td>
+            Flag: Apply the effect to only the n'th channel (1 - 255) and the one after it.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

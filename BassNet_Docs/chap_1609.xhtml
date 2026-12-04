@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_Write Method (Int32, Single[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_Write Method (Int32, Single[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sends sample data to the encoder.
+            <p>This overload uses a managed float[] to handover sample data to the encoder (typically not used, since most encoders expect 16-bit, so use the int[] or short[] overload).</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassenc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Encode_Write</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassenc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_Write</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6FA2FB95_3">.</span>Int32</a><br />The encoder or channel handle... a HENCODE, HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST6FA2FB95_4"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST6FA2FB95_5">.</span>Single</a><span id="LST6FA2FB95_6"></span><br />A reference to the first array element (float[0]) containing the sample data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6FA2FB95_7">.</span>Int32</a><br />The number of BYTES in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST6FA2FB95_8"></span></span> is returned, else <span class="keyword"><span id="LST6FA2FB95_9"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6FA2FB95_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>There's usually no need to use this function, as the channel's sample data will automatically be fed to the encoder. But in some situations, it could be useful to be able to manually feed the encoder instead.
+            <p>The sample data is expected to be the same format as the channel's, or floating-point if the BASS_CONFIG_FLOATDSP (see <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>) option is enabled.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ENDED</td><td>The encoder has died.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1604.xhtml">BASS_Encode_Write Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

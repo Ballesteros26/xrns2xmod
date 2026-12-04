@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassTags.BASS_TAG_GetFromFile Method (String, Boolean, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassTags.BASS_TAG_GetFromFile Method (String, Boolean, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the requested tags/headers from a file, if they are available.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">TAG_INFO</span> <span class="identifier">BASS_TAG_GetFromFile</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>,
+	<span class="identifier">bool</span> <span class="parameter">setDefaultTitle</span>,
+	<span class="identifier">bool</span> <span class="parameter">prescan</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_TAG_GetFromFile</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">setDefaultTitle</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">prescan</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">TAG_INFO</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST3202B603_1">.</span>String</a><br />The fully qualified name of the file stream to get the TAG information from.</dd><dt><span class="parameter">setDefaultTitle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST3202B603_2">.</span>Boolean</a><br />If <span class="keyword"><span id="LST3202B603_3"></span></span> the <a href="chap_2526.xhtml">title</a> property will be set to a default value (filename without extension).</dd><dt><span class="parameter">prescan</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST3202B603_4">.</span>Boolean</a><br />If <span class="keyword"><span id="LST3202B603_5"></span></span> the <a href="chap_1112.xhtml">BASS_STREAM_PRESCAN</a> flag is used to return an exact <a href="chap_2526.xhtml">title</a> value - else the duration might just be good approximation, but the method will perform faster.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_2464.xhtml">TAG_INFO</a><br />Returns a new <a href="chap_2464.xhtml">TAG_INFO</a> instance if successful. If <span class="parameter">file</span> could not be found <span class="keyword"><span id="LST3202B603_6"></span></span> is returned.<div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/8a7a4e64">NotSupportedException</a></td><td>Invalid/Unsupported tag version detected.</td></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/b5s9cs7s">FormatException</a></td><td>Invalid syncsafe integer found in tag data.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Note: This method uses the BASS plug-in system and such supports all formats which are supported by BASS or any of its add-ons.
+            So make sure to load all needed add-ons via <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>.</p><p>This method first evaluates the file name extension. If using with a ".wma" or ".wmv" file and you are using the WMA DRM version, the WMA tags are received immediately.
+            For all other file types an internal stream handle is created by using the plug-in system and calling <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>. If successful, the TAG_INFO is returned via <a href="chap_2451.xhtml">BASS_TAG_GetFromFile(String)</a> (see overload list).
+            All members of the <a href="chap_2464.xhtml">TAG_INFO</a> structure will be updated. However, some files and tag structures might not support all members.
+            </p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Getting TAGs from a file directly:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">TAG_INFO tagInfo = BassTags.BASS_TAG_GetFromFile(fileName, <span class="highlight-keyword">true</span>, <span class="highlight-keyword">true</span>);
+<span class="highlight-keyword">if</span> ( tagInfo != <span class="highlight-keyword">null</span> )
+{
+  <span class="highlight-comment">// display the tags...</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> tagInfo <span class="highlight-keyword">As</span> TAG_INFO = BassTags.BASS_TAG_GetFromFile(fileName, <span class="highlight-keyword">True</span>, <span class="highlight-keyword">True</span>)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (tagInfo <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' display the tags...</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2448.xhtml">BassTags Class</a></div><div class="seeAlsoStyle"><a href="chap_2450.xhtml">BASS_TAG_GetFromFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

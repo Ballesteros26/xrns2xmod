@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_GetTags Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_GetTags Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Get the tags from a file, can be used on DRM protected files (not thread-safe!).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">IntPtr</span> <span class="identifier">BASS_WMA_GetTags</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_GetTags</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">IntPtr</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST592F9297_1">.</span>String</a><br />Filename from which to get the tags.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a><br />If succesful, a pointer to the data of the requested tags is returned, else <a href="http://msdn2.microsoft.com/en-us/library/c61h0w61">Zero</a> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST592F9297_2">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function gives the same tags as <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (BASS_TAG_WMA), which is a pointer to a series of null-terminated UTF-8 strings, the final string ending with a double null. 
+            Unlike <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>, this function can also be used with DRM-protected WMA files without a DRM licence, as it does not require a stream to be created.
+            <p>The memory used for the tags is reused by all calls of this function, so if the tags need to be retained across multiple calls, a copy should be made. It also means that this function is not thread-safe, that is it should not be called simultaneously from multiple threads.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WMA</td><td>The Windows Media modules (v9 or above) are not installed.</td></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>The file could not be opened, or it is not a WMA file.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassSfx.BASS_SFX_PluginFlags Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassSfx.BASS_SFX_PluginFlags Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Modifies and/or retrieves a plugin's flags.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_sfx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSSFXFlag</span> <span class="identifier">BASS_SFX_PluginFlags</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSSFXFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASSSFXFlag</span> <span class="parameter">mask</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_sfx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SFX_PluginFlags</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSSFXFlag</span>,
+	<span class="parameter">mask</span> <span class="keyword">As</span> <span class="identifier">BASSSFXFlag</span>
+) <span class="keyword">As</span> <span class="identifier">BASSSFXFlag</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE99CC3E7_1">.</span>Int32</a><br />The SFX plugin handle (as obtained by <a href="chap_2404.xhtml">BASS_SFX_PluginCreate(String, IntPtr, Int32, Int32, BASSSFXFlag)</a>).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2430.xhtml">Un4seen.Bass.AddOn.Sfx<span id="LSTE99CC3E7_2">.</span>BASSSFXFlag</a><br />Any combination of these flags (see <a href="chap_2430.xhtml">BASSSFXFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SFX_SONIQUE_OPENGL</td><td>Render sonique plugins using OpenGL.</td></tr><tr><td>BASS_SFX_SONIQUE_OPENGL_DOUBLEBUFFER</td><td>Use OpenGL double buffering with sonique plugins.</td></tr></tbody></table></div></dd><dt><span class="parameter">mask</span></dt><dd>Type:&#160;<a href="chap_2430.xhtml">Un4seen.Bass.AddOn.Sfx<span id="LSTE99CC3E7_3">.</span>BASSSFXFlag</a><br />The flags (as above) to modify. Flags that are not included in this are left as they are, so it can be set to 0 (<a href="chap_2430.xhtml">BASS_SFX_DEFAULT</a>) in order to just retrieve the current flags.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_2430.xhtml">BASSSFXFlag</a><br />If successful, the plugin's updated flags are returned, else -1 is returned. Use <a href="chap_2396.xhtml">BASS_SFX_ErrorGetCode<span id="LSTE99CC3E7_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_2429.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_SFX_ERROR_INIT</td><td><a href="chap_2401.xhtml">BASS_SFX_Init(IntPtr, IntPtr)</a> has not been successfully called.</td></tr><tr><td>BASS_SFX_ERROR_HANDLE</td><td>Invalid SFX handle.</td></tr><tr><td>BASS_SFX_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// set OpenGL flag:</span>
+BassSfx.BASS_SFX_PluginFlags(hsfx, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL);
+
+<span class="highlight-comment">// remove OpenGL flag:</span>
+BassSfx.BASS_SFX_PluginFlags(hsfx, BASSSFXFlag.BASS_SFX_DEFAULT, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' set openGL flag:</span>
+BassSfx.BASS_SFX_PluginFlags(hsfx, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL)
+
+<span class="highlight-comment">' remove OpenGL flag:</span>
+BassSfx.BASS_SFX_PluginFlags(hsfx, BASSSFXFlag.BASS_SFX_DEFAULT, BASSSFXFlag.BASS_SFX_SONIQUE_OPENGL)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2394.xhtml">BassSfx Class</a></div><div class="seeAlsoStyle"><a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx Namespace</a></div>
+  </div>
+</body>
+</html>

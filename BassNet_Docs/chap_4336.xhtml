@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelGetInfo Method (Boolean, Int32, BASS_ASIO_CHANNELINFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelGetInfo Method (Boolean, Int32, BASS_ASIO_CHANNELINFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on an Asio channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelGetInfo</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">BASS_ASIO_CHANNELINFO</span> <span class="parameter">info</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelGetInfo</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">info</span> <span class="keyword">As</span> <span class="identifier">BASS_ASIO_CHANNELINFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTF510E6DB_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTF510E6DB_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF510E6DB_3">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">info</span></dt><dd>Type:&#160;<a href="chap_4298.xhtml">Un4seen.BassAsio<span id="LSTF510E6DB_4">.</span>BASS_ASIO_CHANNELINFO</a><br />An instance of the <a href="chap_4298.xhtml">BASS_ASIO_CHANNELINFO</a> class to store the information at.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTF510E6DB_5"></span></span> is returned, else <span class="keyword"><span id="LSTF510E6DB_6"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTF510E6DB_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Display the information of all channels:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_ASIO_CHANNELINFO info = <span class="highlight-keyword">new</span> BASS_ASIO_CHANNELINFO();
+<span class="highlight-keyword">int</span> chan = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">while</span> (<span class="highlight-keyword">true</span>)
+{
+    <span class="highlight-keyword">if</span> (!BassAsio.BASS_ASIO_ChannelGetInfo(<span class="highlight-keyword">false</span>, chan, info))
+        <span class="highlight-keyword">break</span>;
+    Console.WriteLine( info.ToString() );
+    chan++;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_ASIO_CHANNELINFO()
+<span class="highlight-keyword">Dim</span> chan <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">While</span> <span class="highlight-keyword">True</span>
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> BassAsio.BASS_ASIO_ChannelGetInfo(<span class="highlight-keyword">False</span>, chan, info) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Exit</span> <span class="highlight-keyword">While</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  Console.WriteLine(info.ToString())
+  chan += <span class="highlight-number">1</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4334.xhtml">BASS_ASIO_ChannelGetInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

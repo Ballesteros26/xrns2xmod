@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_Lock Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_Lock Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Locks the device to the current thread.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ASIO_Lock</span>(
+	<span class="identifier">bool</span> <span class="parameter">dolock</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_Lock</span> ( 
+	<span class="parameter">dolock</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">dolock</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST6F7CBCFD_1">.</span>Boolean</a><br />If <span class="keyword"><span id="LST6F7CBCFD_2"></span></span>, unlock the device, else lock it.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, then <span class="keyword"><span id="LST6F7CBCFD_3"></span></span> is returned, else <span class="keyword"><span id="LST6F7CBCFD_4"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST6F7CBCFD_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Locking a device prevents other threads from performing most functions on it, including the channel processing. 
+            Other threads wanting to access a locked device will block until it is unlocked, so it should only be locked very briefly. 
+            A device must be unlocked in the same thread that it was locked.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

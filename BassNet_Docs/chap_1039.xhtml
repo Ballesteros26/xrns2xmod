@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_FLAC_PICTURE.GetTag Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_FLAC_PICTURE.GetTag Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets a BASS_TAG_FLAC_PICTURE tag from a given channel handle.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASS_TAG_FLAC_PICTURE</span> <span class="identifier">GetTag</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">pictureIndex</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">GetTag</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">pictureIndex</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASS_TAG_FLAC_PICTURE</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST687BBD67_1">.</span>Int32</a><br />The channel handle...a HMUSIC or HSTREAM.</dd><dt><span class="parameter">pictureIndex</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST687BBD67_2">.</span>Int32</a><br />The zero-based picture index to get.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1025.xhtml">BASS_TAG_FLAC_PICTURE</a><br />Returns a <a href="chap_1025.xhtml">BASS_TAG_FLAC_PICTURE</a> instance if the <a href="chap_1139.xhtml">BASS_TAG_FLAC_PICTURE</a> could be retrieved successfully - else <span class="keyword"><span id="LST687BBD67_3"></span></span> is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method internally calles <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> to retrieve the BASS_TAG_FLAC_PICTURE tag.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Read all FLAC picture tags:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_TAG_FLAC_PICTURE flacPic;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>; (flacPic = BASS_TAG_FLAC_PICTURE.GetTag(stream, n)) != <span class="highlight-keyword">null</span>; n++)
+{
+    Console.WriteLine(flacPic);
+    <span class="highlight-comment">// access the image picture</span>
+    Image img = flacPic.Picture;
+    <span class="highlight-comment">// access the raw image data</span>
+    <span class="highlight-keyword">byte</span>[] data = flacPic.Data;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> flacPic <span class="highlight-keyword">As</span> BASS_TAG_FLAC_PICTURE
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">For</span> n = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> (flacPic BASS_TAG_FLAC_PICTURE.GetTag(stream, n)) &lt;&gt; <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Step</span> n + <span class="highlight-number">1</span>
+    Console.WriteLine(flacPic)
+    <span class="highlight-comment">' access the image picture</span>
+    <span class="highlight-keyword">Dim</span> img <span class="highlight-keyword">As</span> Image = flacPic.Picture 
+    <span class="highlight-comment">' access the raw image data</span>
+    <span class="highlight-keyword">Dim</span> data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> = flacPic.Data 
+<span class="highlight-keyword">Next</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1025.xhtml">BASS_TAG_FLAC_PICTURE Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

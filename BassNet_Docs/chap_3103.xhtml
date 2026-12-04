@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_PeakLevelMeter.UpdateTime Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_PeakLevelMeter.UpdateTime Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets or Sets the update time in seconds (default is 0.1 = 100ms, max. is 60 seconds) which is the timespan being used to measure RMS and PeakLevels and is also used for Notification trigges.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">float</span> <span class="identifier">UpdateTime</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">UpdateTime</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This timespan controls the following:
+            <p>1. How often the <a href="chap_2910.xhtml">Notification</a> event should be raised.</p><p>2. How many samples should be used to calculate the <a href="chap_3101.xhtml">RMS</a> and <a href="chap_3090.xhtml">AVG</a> values.</p><p>3. How many samples should be used to calculate the <a href="chap_3097.xhtml">PeakHoldLevelL</a> and <a href="chap_3099.xhtml">PeakHoldLevelR</a> values.</p><p>If you set the value to 0.0 (zero) immediate update is triggered, meaning with each DSP processing step the above is being triggered/calculated.</p><p>Depending on what you want to do, good values are between 0.02 (20ms, realtime), 0.08 (80ms, user-interface) and 0.5 (500ms, RMS).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3085.xhtml">DSP_PeakLevelMeter Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

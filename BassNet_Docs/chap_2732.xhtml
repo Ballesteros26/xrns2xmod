@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp.BASS_WADSP_ModifySamplesSTREAM Method (Int32, Int32[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp.BASS_WADSP_ModifySamplesSTREAM Method (Int32, Int32[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_wadsp")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_WADSP_ModifySamplesSTREAM</span>(
+	<span class="identifier">int</span> <span class="parameter">plugin</span>,
+	<span class="identifier">int</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_wadsp"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WADSP_ModifySamplesSTREAM</span> ( 
+	<span class="parameter">plugin</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Integer</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugin</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8EDCFBFE_3">.</span>Int32</a><br />The plugin handle (returned by <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST8EDCFBFE_4"></span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8EDCFBFE_5">.</span>Int32</a><span id="LST8EDCFBFE_6"></span><br />The array of Int32 values containing the sample data to modify.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8EDCFBFE_7">.</span>Int32</a><br />The number of bytes contained in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes modified, which might be different from the number of bytes given. 
+            A Winamp DSP might return at max. twice the number of bytes but not less than half the number of bytes.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method can be used to support Winamp DSPs which modify the samplerate, pitch etc. - meaning modifying the number of bytes given.
+            However, this is not a simple task to do so, since Bass does not expect this. In order to handle a modified number of bytes you might need to implement a complex intermediate 'ring-buffer' in between Bass and the Winamp DSP.
+            Note: Some Winamp DSPs work with a fixed number of 1152 samples only (meaning 1152 * chans * 2 bytes!) - this might also bring in some additional complexity.
+            Implementing and correctly handling this intermediate 'buffer' is up to you and not handled by BASS_WADSP - however, this method is the right method to use for such a case, since it returns exactly what the Winamp DSP returned.
+            <p>So make sure, that the buffer is at least twice as big as the samples it contains when you call this method, so that the Winamp DSP might have enough space to store it's returned samples into it.</p><p>This method can be used with 8-bit, 16-bit or float channels. Since all Winamp DSPs will internally only work with 16-bit channels an automatic internal conversion from 8-bit resp. float to 16-bit and back will take place.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2729.xhtml">BASS_WADSP_ModifySamplesSTREAM Overload</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSMIXEnvelope Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSMIXEnvelope Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Mixer envelope attribute types, used with <a href="chap_2311.xhtml">BASS_Mixer_ChannelSetEnvelope(Int32, BASSMIXEnvelope, <span id="LST84F8A392_0"></span>BASS_MIXER_NODE<span id="LST84F8A392_1">[]</span>, Int32)</a>, <a href="chap_2293.xhtml">BASS_Mixer_ChannelGetEnvelopePos(Int32, BASSMIXEnvelope, Single<span id="LST84F8A392_2"></span>)</a> and <a href="chap_2312.xhtml">BASS_Mixer_ChannelSetEnvelopePos(Int32, BASSMIXEnvelope, Int64)</a> to set/retrieve an envelope on a mixer source channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSMIXEnvelope</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSMIXEnvelope</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Mix.BASSMIXEnvelope.BASS_MIXER_ENV_FREQ"><span class="selflink">BASS_MIXER_ENV_FREQ</span></td><td>1</td><td>
+            Sample rate.
+            <p>Envelopes are applied on top of the channel's attributes, as set via <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            The final sample rate is the product of the channel attribute and the envelope.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Mix.BASSMIXEnvelope.BASS_MIXER_ENV_VOL"><span class="selflink">BASS_MIXER_ENV_VOL</span></td><td>2</td><td>
+            Volume.
+            <p>Envelopes are applied on top of the channel's attributes, as set via <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            The final volume is the product of the channel attribute and the envelope.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Mix.BASSMIXEnvelope.BASS_MIXER_ENV_PAN"><span class="selflink">BASS_MIXER_ENV_PAN</span></td><td>3</td><td>
+            Panning/Balance.
+            <p>Envelopes are applied on top of the channel's attributes, as set via <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            The final panning is a sum of the channel attribute and envelope.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Mix.BASSMIXEnvelope.BASS_MIXER_ENV_LOOP"><span class="selflink">BASS_MIXER_ENV_LOOP</span></td><td>65536</td><td>
+            Flag: Loop the envelope.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Mix.BASSMIXEnvelope.BASS_MIXER_ENV_REMOVE"><span class="selflink">BASS_MIXER_ENV_REMOVE</span></td><td>131072</td><td>
+            Flag: Remove at end
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

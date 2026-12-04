@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_BPM_BeatDecodeGet Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_BPM_BeatDecodeGet Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enable getting Beat position in seconds of the decoded channel using a callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_FX_BPM_BeatDecodeGet</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">double</span> <span class="parameter">startSec</span>,
+	<span class="identifier">double</span> <span class="parameter">endSec</span>,
+	<span class="identifier">BASSFXBpm</span> <span class="parameter">flags</span>,
+	<span class="identifier">BPMBEATPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_BPM_BeatDecodeGet</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">startSec</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">endSec</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFXBpm</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">BPMBEATPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTFBBE7C35_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format using a decoding channel.</dd><dt><span class="parameter">startSec</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTFBBE7C35_2">.</span>Double</a><br />Start detecting position in seconds.</dd><dt><span class="parameter">endSec</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTFBBE7C35_3">.</span>Double</a><br />End detecting position in seconds (&gt; 0).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2067.xhtml">Un4seen.Bass.AddOn.Fx<span id="LSTFBBE7C35_4">.</span>BASSFXBpm</a><br />Use one of the following (see <a href="chap_2067.xhtml">BASSFXBpm</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_FX_BPM_BKGRND</td><td>If in use, then you can do other stuff while detection's in process.</td></tr><tr><td>BASS_FX_FREESOURCE</td><td>Free the source handle as well?</td></tr></tbody></table></div></dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2071.xhtml">Un4seen.Bass.AddOn.Fx<span id="LSTFBBE7C35_5">.</span>BPMBEATPROC</a><br />User defined function to receive the beat position values (see <a href="chap_2071.xhtml">BPMBEATPROC</a>).</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTFBBE7C35_6">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTFBBE7C35_7"></span></span> is returned, else <span class="keyword"><span id="LSTFBBE7C35_8"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTFBBE7C35_9">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method works pretty much the same as <a href="chap_2041.xhtml">BASS_FX_BPM_BeatCallbackSet(Int32, BPMBEATPROC, IntPtr)</a> respectivly <a href="chap_2050.xhtml">BASS_FX_BPM_DecodeGet(Int32, Double, Double, Int32, BASSFXBpm, BPMPROGRESSPROC, IntPtr)</a> - it is almost a mix of the two of them.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">channel</span> is not valid.</td></tr><tr><td>BASS_ERROR_DECODE</td><td>The <span class="parameter">channel</span> is not a decoding channel. Make sure the channel was created using the BASS_STREAM_DECODE or BASS_MUSIC_DECODE flag.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal parameter was specified.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>Beat detection, for this <span class="parameter">channel</span> is already in use.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get all the beat positions of the first minute of a track:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BPMBEATPROC _beatProc;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE);
+_beatProc = <span class="highlight-keyword">new</span> BPMBEATPROC(MyBeatProc);
+BassFx.BASS_FX_BPM_BeatDecodeGet(stream, <span class="highlight-number">0.0</span>, <span class="highlight-number">60.0</span>, BASSFXBpm.BASS_FX_BPM_BKGRND, _beatProc, IntPtr.Zero);
+BassFx.BASS_FX_BPM_BeatFree(stream);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyBeatProc(<span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">double</span> beatpos, IntPtr user)
+{
+  Console.WriteLine(<span class="highlight-literal">"Beat at: {0}"</span>, beatpos);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _beatProc <span class="highlight-keyword">As</span> BPMBEATPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE)
+_beatProc = <span class="highlight-keyword">New</span> BPMBEATPROC(<span class="highlight-keyword">AddressOf</span> MyBeatProc)
+BassFx.BASS_FX_BPM_BeatDecodeGet(stream, <span class="highlight-number">0.0</span>, <span class="highlight-number">60.0</span>, BASSFXBpm.BASS_FX_BPM_BKGRND, _beatProc, IntPtr.Zero)
+BassFx.BASS_FX_BPM_BeatFree(stream)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyBeatProc(channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, beatpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  Console.WriteLine(<span class="highlight-literal">"Beat at: {0}"</span>, beatpos)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

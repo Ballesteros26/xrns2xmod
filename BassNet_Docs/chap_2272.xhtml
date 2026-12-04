@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIFILTERPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIFILTERPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to filter events.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">bool</span> <span class="identifier">MIDIFILTERPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">track</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">eventPtr</span>,
+	<span class="identifier">bool</span> <span class="parameter">seeking</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">MIDIFILTERPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">track</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">eventPtr</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">seeking</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST820EEC25_0">.</span>Int32</a><br />The MIDI stream handle.</dd><dt><span class="parameter">track</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST820EEC25_1">.</span>Int32</a><br />The track that the event is from... 0 = 1st track.</dd><dt><span class="parameter">eventPtr</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST820EEC25_2">.</span>IntPtr</a><br />Pointer to the <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structure.</dd><dt><span class="parameter">seeking</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST820EEC25_3">.</span>Boolean</a><br /><span class="keyword"><span id="LST820EEC25_4"></span></span> = the event is being processed while seeking, <span class="keyword"><span id="LST820EEC25_5"></span></span> = the event is being played.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST820EEC25_6">.</span>IntPtr</a><br />The user instance data given when <a href="chap_2256.xhtml">BASS_MIDI_StreamSetFilter(Int32, Boolean, MIDIFILTERPROC, IntPtr)</a> was called.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Return <span class="keyword"><span id="LST820EEC25_7"></span></span> to process the event, and <span class="keyword"><span id="LST820EEC25_8"></span></span> to drop the event.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The event's type (eventtype), parameter (param), and channel (chan) can be modified, but not its position (tick or pos). 
+            It is also possible to apply additional events at the same time via <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a>, but not <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST820EEC25_9"></span>BASS_MIDI_EVENT<span id="LST820EEC25_10">[]</span>, Int32)</span>.
+            <p>MIDI_EVENT_NOTE, MIDI_EVENT_NOTESOFF, and MIDI_EVENT_SOUNDOFF events are ignored while seeking so they will not be received by a filtering function then. 
+            MIDI_EVENT_TEMPO events can be changed while seeking but doing so when seeking in bytes (BASS_POS_BYTE) will result in reaching a different position. 
+            Seeking in ticks (BASS_POS_MIDI_TICK) is unaffected by tempo changes. The MIDI_EVENT_SPEED event can be used to modify the tempo without affecting seeking.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A filtering function that drops all notes with a velocity lower than 10:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiFilterProc(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> track, IntPtr eventPtr, <span class="highlight-keyword">bool</span> seeking, IntPtr user)
+{
+    <span class="highlight-keyword">var</span> midievent = BASS_MIDI_EVENT.FromIntPtr(eventPtr);
+
+    <span class="highlight-keyword">if</span> (midievent.eventtype == BASSMIDIEvent.MIDI_EVENT_NOTE)
+    {
+        <span class="highlight-comment">// got a note</span>
+        <span class="highlight-keyword">int</span> vel = Utils.HighWord32(midievent.param); <span class="highlight-comment">// extract the velocity</span>
+        <span class="highlight-keyword">if</span> (vel &lt; <span class="highlight-number">10</span> &amp;&amp; vel &gt; <span class="highlight-number">0</span>)
+            <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>; <span class="highlight-comment">// drop the note if velocity is below 10 and not 0 (note off)</span>
+    }
+    <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>; <span class="highlight-comment">// process the event</span>
+}</pre></div></div>
+            
+            A filtering function that changes bank 2 to bank 1;
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiFilterProc(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> track, IntPtr eventPtr, <span class="highlight-keyword">bool</span> seeking, IntPtr user)
+{
+    <span class="highlight-keyword">var</span> midievent = BASS_MIDI_EVENT.FromIntPtr(eventPtr);
+
+    <span class="highlight-keyword">if</span> (midievent.eventtype == BASSMIDIEvent.MIDI_EVENT_BANK &amp;&amp; midievent.param == <span class="highlight-number">2</span>)
+    {
+        <span class="highlight-comment">// got a bank 2 request</span>
+        midievent.param = <span class="highlight-number">1</span>; <span class="highlight-comment">// change it to bank 1</span>
+    }
+    <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>; <span class="highlight-comment">// process the event</span>
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

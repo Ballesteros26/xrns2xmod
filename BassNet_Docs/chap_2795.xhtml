@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWinamp.BASS_WINAMP_FindPlugins Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWinamp.BASS_WINAMP_FindPlugins Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets a list of all winamp input plug-ins in a given directory.
+            <p>If the BASS_WINAMP_FIND_COMMALIST flag was set it will automatically be removed.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2790.xhtml">Un4seen.Bass.AddOn.Winamp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span>[] <span class="identifier">BASS_WINAMP_FindPlugins</span>(
+	<span class="identifier">string</span> <span class="parameter">pluginpath</span>,
+	<span class="identifier">BASSWINAMPFindPlugin</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WINAMP_FindPlugins</span> ( 
+	<span class="parameter">pluginpath</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSWINAMPFindPlugin</span>
+) <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">pluginpath</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST2786AB36_1">.</span>String</a><br />The path of the directory to search in.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2811.xhtml">Un4seen.Bass.AddOn.Winamp<span id="LST2786AB36_2">.</span>BASSWINAMPFindPlugin</a><br />Any combination of the following (see <a href="chap_2811.xhtml">BASSWINAMPFindPlugin</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_WINAMP_FIND_INPUT</td><td>Find input plug-ins. Should and must always be specified.</td></tr><tr><td>BASS_WINAMP_FIND_RECURSIVE</td><td>Recursively loop through all sub-directories as well.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LST2786AB36_3"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LST2786AB36_4"></span><br />A string array of the plug-in list or <span class="keyword"><span id="LST2786AB36_5"></span></span> if no plug-in could be found.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">string</span>[] waPlugIns = BassWinamp.BASS_WINAMP_FindPlugins( <span class="highlight-literal">@"C:\Programme\Winamp\Plugins"</span>, BASSWINAMPFindPlugin.BASS_WINAMP_FIND_INPUT | BASSWINAMPFindPlugin.BASS_WINAMP_FIND_RECURSIVE );
+<span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> waPlugIn <span class="highlight-keyword">in</span> waPlugIns)
+{
+    Console.WriteLine( waPlugIn );
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2791.xhtml">BassWinamp Class</a></div><div class="seeAlsoStyle"><a href="chap_2790.xhtml">Un4seen.Bass.AddOn.Winamp Namespace</a></div>
+  </div>
+</body>
+</html>

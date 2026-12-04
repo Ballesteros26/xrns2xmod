@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiOutputDevice.Connect Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiOutputDevice.Connect Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Connects this output device (must actually be a MIDI thru device) to a MIDI output device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Connect</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">handleTo</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Connect</span> ( 
+	<span class="parameter">handleTo</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handleTo</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST793215BB_1">.</span>IntPtr</a><br />Handle to the MIDI output device.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST793215BB_2"></span></span> on success, else <span class="keyword"><span id="LST793215BB_3"></span></span> will be returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>After calling this function, this <a href="chap_0162.xhtml">Device</a> receives event data messages whenever a message with the same event data is sent to the output device driver.
+            <p>A thru driver is a special form of MIDI output driver. The system will allow only one MIDI output device to be connected to a MIDI input device, but multiple MIDI output devices can be connected to a MIDI thru device. 
+            Whenever this <a href="chap_0162.xhtml">Device</a> receives event data messages, a message with the same event data is sent to the given output device driver (or through the thru driver to the output drivers).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0159.xhtml">MidiOutputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

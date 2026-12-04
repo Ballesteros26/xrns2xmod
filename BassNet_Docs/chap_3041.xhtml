@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_IIRDelay Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_IIRDelay Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            IIR Delay Filter DSP.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST5893EC60_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2880.xhtml">Un4seen.Bass.Misc<span id="LST5893EC60_1">.</span>BaseDSP</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST5893EC60_2">.</span>DSP_IIRDelay</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">DSP_IIRDelay</span> : <span class="identifier">BaseDSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">DSP_IIRDelay</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseDSP</span></pre></div></div><p>The <span class="selflink">DSP_IIRDelay</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3043.xhtml">DSP_IIRDelay(Single)</a></td><td><div class="summary">
+            Creates a new instance of the IIR Delay Filter DSP, not assigning the DSP yet.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3044.xhtml">DSP_IIRDelay(Int32, Int32, Single)</a></td><td><div class="summary">
+            Creates a new instance of the IIR Delay Filter DSP, which already assigns the DSP (<a href="chap_2906.xhtml">Start<span id="LST5893EC60_3">()</span></a> will be called automatically).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3046.xhtml">Delay</a></td><td><div class="summary">
+            Gets or Sets the Delay in number of samples (default is 4096).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3047.xhtml">DelaySeconds</a></td><td><div class="summary">
+            Gets or Sets the Delay in seconds (e.g. 0.01 for 10ms - between 0.0 and 60.0).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3048.xhtml">DitherFactor</a></td><td><div class="summary">
+            Gets or Sets the dithering bitdepth of the triangular probability density function (TPDF) - default is 0.7.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3049.xhtml">Feedback</a></td><td><div class="summary">
+            Gets or Sets the feedback factor of the processed signal between 0.0 (none) and 1.0 (full) which should be stored in the delay buffer - default is 0.5.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LST5893EC60_4"></span></span>=assigned, <span class="keyword"><span id="LST5893EC60_5"></span></span>=not assigned).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LST5893EC60_6"></span></span>=bypass).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3050.xhtml">UseDithering</a></td><td><div class="summary">
+            Gets or Sets, if Dithering should be used (default is <span class="keyword"><span id="LST5893EC60_7"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3051.xhtml">WetDry</a></td><td><div class="summary">
+            Gets or Sets the Wet/Dry ratio between 0.0 (dry, unprocessed signal only) and 1.0 (wet, processed signal only) - default is 0.5.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3053.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which adds the delay effect. Not for direct use in your application!
+            </div> (Overrides <a href="chap_2898.xhtml">BaseDSP<span id="LST5893EC60_8">.</span>DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2900.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3054.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2886.xhtml">ChannelHandle</a> changed.
+            </div> (Overrides <a href="chap_2901.xhtml">BaseDSP<span id="LST5893EC60_9">.</span>OnChannelChanged<span id="LST5893EC60_10">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2902.xhtml">OnStarted</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2906.xhtml">Start<span id="LST5893EC60_11">()</span></a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2903.xhtml">OnStopped</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2907.xhtml">Stop<span id="LST5893EC60_12">()</span></a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3055.xhtml">Preset_Default</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3056.xhtml">Preset_Echo</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3057.xhtml">Preset_Metallic</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3058.xhtml">Reset</a></td><td><div class="summary">
+            Clears the internal buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3059.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP.
+            </div> (Overrides <a href="chap_2908.xhtml">BaseDSP<span id="LST5893EC60_13">.</span>ToString<span id="LST5893EC60_14">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2910.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the DSP has processed some data.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>An IIR Delay filer (flexible-time, non-sample quantized delay). Use the <a href="chap_3046.xhtml">Delay</a> resp. the <a href="chap_3047.xhtml">DelaySeconds</a> property to control the delay time. The <a href="chap_3051.xhtml">WetDry</a> and <a href="chap_3049.xhtml">Feedback</a> properties conrol the ratio between the original signal and the processed effect signal as well as the ratio of the processed delay which will be mixed into the delay buffer.
+            <p>The DSP automatically handles 8-, 16- or 32-bit sample data accordingly. 8- and 16-bit sample data will be clipped if needed, 32-bit floating-point values will not be clipped.</p><p>Use <a href="chap_2906.xhtml">Start<span id="LST5893EC60_15">()</span></a> to assign the DSP to the channel. Use <a href="chap_2907.xhtml">Stop<span id="LST5893EC60_16">()</span></a> to remove the DSP (you can (re)assign the DSP at any time again by calling <a href="chap_2906.xhtml">Start<span id="LST5893EC60_17">()</span></a>).
+            Changing the <a href="chap_2891.xhtml">DSPPriority</a> when the DSP is already assigned will automatically reassign the DSP.</p><p>Use the <a href="chap_2886.xhtml">ChannelHandle</a> property to change the channel assignment at any time. If the DSP has already been assigned, the DSP will immediately be reassigned to the new channel.</p><p>NOTE: This DSP does NOT support the <a href="chap_2910.xhtml">Notification</a> event!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

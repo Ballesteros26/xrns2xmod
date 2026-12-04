@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc_Ogg Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc_Ogg Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASSenc_OGG.DLL
+            <p>Requires: bassenc_ogg.dll - Enc_OGG Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST8DF4B25F_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.EncOgg<span id="LST8DF4B25F_1">.</span>BassEnc_Ogg</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1675.xhtml">Un4seen.Bass.AddOn.EncOgg</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassEnc_Ogg</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassEnc_Ogg</span></pre></div></div><p>The <span class="selflink">BassEnc_Ogg</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1679.xhtml">BASS_Encode_OGG_GetVersion<span id="LST8DF4B25F_2">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASSenc_OGG.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1680.xhtml">BASS_Encode_OGG_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASSenc_OGG.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1681.xhtml">BASS_Encode_OGG_NewStream</a></td><td><div class="summary">
+            Starts a new bitstream in an Ogg Vorbis encoder's output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1682.xhtml">BASS_Encode_OGG_Start</a></td><td><div class="summary">
+            Sets up an Ogg Vorbis encoder on a channel.
+            <p>This overload implements UNICODE options. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1683.xhtml">BASS_Encode_OGG_StartFile</a></td><td><div class="summary">
+            Sets up an Ogg Vorbis encoder on a channel, writing the output to a file.
+            <p>This overload implements UNICODE options. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1684.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_1686.xhtml">LoadMe<span id="LST8DF4B25F_3">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1686.xhtml">LoadMe<span id="LST8DF4B25F_4">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1687.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1689.xhtml">BASSENCOGGVERSION</a></td><td><div class="summary">
+            Current BASSenc_OGG version (without minor revision).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSenc_OGG is an extension to the BASSenc add-on that allows BASS channels 
+            to be Ogg Vorbis encoded, with support for OGGENC options. BASS 2.4 and BASSenc 2.4.12 or above are required.</p><p>Ogg Vorbis encoding is based on libogg/vorbis, Copyright(c) 2002-2015 Xiph.org Foundation.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1675.xhtml">Un4seen.Bass.AddOn.EncOgg Namespace</a></div>
+  </div>
+</body>
+</html>

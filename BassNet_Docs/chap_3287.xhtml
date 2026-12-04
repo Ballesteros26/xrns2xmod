@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderBassEnc_Ogg.Start Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderBassEnc_Ogg.Start Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            This method starts the actual BassEnc_Ogg encoder. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">override</span> <span class="identifier">bool</span> <span class="identifier">Start</span>(
+	<span class="identifier">ENCODEPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">bool</span> <span class="parameter">paused</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Overrides</span> <span class="keyword">Function</span> <span class="identifier">Start</span> ( 
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">ENCODEPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">paused</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1629.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST253945FC_1">.</span>ENCODEPROC</a><br />NOT used/supported here.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST253945FC_2">.</span>IntPtr</a><br />NOT used/supported here.</dd><dt><span class="parameter">paused</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST253945FC_3">.</span>Boolean</a><br />Start the encoder paused? If <span class="keyword"><span id="LST253945FC_4"></span></span>, you might use <a href="chap_2948.xhtml">Pause(Boolean)</a> to unpause (and really start the encoder).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Returns <span class="keyword"><span id="LST253945FC_5"></span></span>, if the encoder was successfully started - else <span class="keyword"><span id="LST253945FC_6"></span></span> is returned.<h4 class="subHeading">Implements</h4><a href="chap_3870.xhtml">IBaseEncoder<span id="LST253945FC_7">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a><br /><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method calls <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> internally using the <a href="chap_3279.xhtml">EncoderCommandLine</a>.
+            After the encoder was started successfully the <a href="chap_2924.xhtml">EncoderHandle</a> returns a valid HENCODE handle. 
+            If the encoder was not started successfully or was stopped <a href="chap_2924.xhtml">EncoderHandle</a> returns 0 (zero).
+            <p>If an encoder stops running prematurely, <a href="chap_2952.xhtml">Stop<span id="LST253945FC_8">()</span></a> should still be called to release resources that were allocated for the encoding.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3274.xhtml">EncoderBassEnc_Ogg Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

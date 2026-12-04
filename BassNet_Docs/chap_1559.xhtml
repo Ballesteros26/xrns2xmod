@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASSENC.DLL
+            <p>Requires: bassenc.dll - Encoding support library - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST4C6CCDC2_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Enc<span id="LST4C6CCDC2_1">.</span>BassEnc</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassEnc</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassEnc</span></pre></div></div><p>The <span class="selflink">BassEnc</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1562.xhtml">BASS_Encode_AddChunk(Int32, String, <span id="LST4C6CCDC2_2"></span>Byte<span id="LST4C6CCDC2_3">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends a RIFF chunk to an encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1563.xhtml">BASS_Encode_AddChunk(Int32, String, IntPtr, Int32)</a></td><td><div class="summary">
+            Sends a RIFF chunk to an encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1564.xhtml">BASS_Encode_CastGetStats</a></td><td><div class="summary">
+            Retrieves stats from the Shoutcast or Icecast server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1565.xhtml">BASS_Encode_CastInit</a></td><td><div class="summary">
+            Initializes sending an encoder's output to a Shoutcast or Icecast server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1567.xhtml">BASS_Encode_CastSendMeta(Int32, BASSEncodeMetaDataType, <span id="LST4C6CCDC2_4"></span>Byte<span id="LST4C6CCDC2_5">[]</span>)</a></td><td><div class="summary">
+            Sends metadata to a Shoutcast 2 server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1568.xhtml">BASS_Encode_CastSendMeta(Int32, BASSEncodeMetaDataType, String)</a></td><td><div class="summary">
+            Sends metadata to a Shoutcast 2 server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1570.xhtml">BASS_Encode_CastSetTitle(Int32, <span id="LST4C6CCDC2_6"></span>Byte<span id="LST4C6CCDC2_7">[]</span>, <span id="LST4C6CCDC2_8"></span>Byte<span id="LST4C6CCDC2_9">[]</span>)</a></td><td><div class="summary">
+            Sets the title of a cast stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1571.xhtml">BASS_Encode_CastSetTitle(Int32, String, String)</a></td><td><div class="summary">
+            Sets the title of a cast stream (ANSI only).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1573.xhtml">BASS_Encode_GetACMFormat(Int32, String, BASSACMFormat, WAVEFormatTag)</a></td><td><div class="summary">
+            Presents the user with a list of available ACM (Audio Compression Manager) codec output formats to choose from.
+            <p>This overload returns the generic codec format <a href="chap_1544.xhtml">ACMFORMAT</a> and handles all the rest already for you.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1574.xhtml">BASS_Encode_GetACMFormat(Int32, ACMFORMAT<span id="LST4C6CCDC2_10"></span>, String, BASSACMFormat)</a></td><td><div class="summary">
+            Presents the user with a list of available ACM (Audio Compression Manager) codec output formats to choose from.
+            <p>This overload returns the generic codec format <a href="chap_1544.xhtml">ACMFORMAT</a> in the <span class="parameter">codec</span> and handles all the rest already for you.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a></td><td><div class="summary">
+            Presents the user with a list of available ACM (Audio Compression Manager) codec output formats to choose from.
+            <p>The overload implements the Unicode version for the title, so the BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1576.xhtml">BASS_Encode_GetACMFormatSuggest</a></td><td><div class="summary">
+            Returns a suggested ACM (Audio Compression Manager) codec output format without displaying a user dialog.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1577.xhtml">BASS_Encode_GetCARef</a></td><td><div class="summary">
+            Retrieves a CoreAudio codec encoder's ExtAudioFileRef object. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1578.xhtml">BASS_Encode_GetChannel</a></td><td><div class="summary">
+            Retrieves the channel that an encoder is set on.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1579.xhtml">BASS_Encode_GetCount</a></td><td><div class="summary">
+            Retrieves the amount of data queued, sent to or received from an encoder, or sent to a cast server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1581.xhtml">BASS_Encode_GetVersion<span id="LST4C6CCDC2_11">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASSenc.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1582.xhtml">BASS_Encode_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASSenc.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1583.xhtml">BASS_Encode_IsActive</a></td><td><div class="summary">
+            Checks if an encoder is running on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1584.xhtml">BASS_Encode_ServerInit</a></td><td><div class="summary">
+            Initializes a server to send an encoder's output to connecting clients.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1585.xhtml">BASS_Encode_ServerKick</a></td><td><div class="summary">
+            Kicks clients from a server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1586.xhtml">BASS_Encode_SetChannel</a></td><td><div class="summary">
+            Moves an encoder (or all encoders on a channel) to another channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1587.xhtml">BASS_Encode_SetNotify</a></td><td><div class="summary">
+            Sets a callback function on an encoder (or all encoders on a channel) to receive notifications about its status.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1588.xhtml">BASS_Encode_SetPaused</a></td><td><div class="summary">
+            Pauses or resumes encoding on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a></td><td><div class="summary">
+            Starts encoding on a channel.
+            <p>This overload implements UNICODE cmdlines. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1591.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr, Int32)</a></td><td><div class="summary">
+            Sets up an encoder on a channel.
+            <p>This overload implements UNICODE cmdlines. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1593.xhtml">BASS_Encode_StartACM(Int32, IntPtr, BASSEncode, ENCODEPROC, IntPtr)</a></td><td><div class="summary">
+            Sets up an encoder on a channel, using an ACM codec and sending the output to a user defined function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1594.xhtml">BASS_Encode_StartACM(Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</a></td><td><div class="summary">
+            Sets up an encoder on a channel, using an ACM codec and sending the output to a user defined function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1596.xhtml">BASS_Encode_StartACMFile(Int32, IntPtr, BASSEncode, String)</a></td><td><div class="summary">
+            Sets up an encoder on a channel, using an ACM codec and writing the output to a file.
+            <p>This overload represents the Unicode version for the file name. The BASS_UNICODE flag will automatically be added if missing.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1597.xhtml">BASS_Encode_StartACMFile(Int32, ACMFORMAT, BASSEncode, String)</a></td><td><div class="summary">
+            Sets up an encoder on a channel, using an ACM codec and writing the output to a file.
+            <p>This overload represents the Unicode version for the file name. The BASS_UNICODE flag will automatically be added if missing.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1598.xhtml">BASS_Encode_StartCA</a></td><td><div class="summary">
+            Starts encoding on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1599.xhtml">BASS_Encode_StartCAFile</a></td><td><div class="summary">
+            Starts encoding on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1600.xhtml">BASS_Encode_StartUser</a></td><td><div class="summary">
+            Sets up a user-provided encoder on a channel.
+            <p>This overload implements UNICODE cmdlines. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1601.xhtml">BASS_Encode_Stop</a></td><td><div class="summary">
+            Stops encoding on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1602.xhtml">BASS_Encode_StopEx</a></td><td><div class="summary">
+            Stops async encoding on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1603.xhtml">BASS_Encode_UserOutput</a></td><td><div class="summary">
+            Receives the output from a user encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1605.xhtml">BASS_Encode_Write(Int32, <span id="LST4C6CCDC2_12"></span>Byte<span id="LST4C6CCDC2_13">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends sample data to the encoder.
+            <p>This overload uses a managed byte[] to handover sample data to the encoder (perfect for 8-bit samples).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1606.xhtml">BASS_Encode_Write(Int32, <span id="LST4C6CCDC2_14"></span>Int16<span id="LST4C6CCDC2_15">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends sample data to the encoder.
+            <p>This overload uses a managed short[] to handover sample data to the encoder (perfect for 16-bit samples).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1607.xhtml">BASS_Encode_Write(Int32, <span id="LST4C6CCDC2_16"></span>Int32<span id="LST4C6CCDC2_17">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends sample data to the encoder.
+            <p>This overload uses a managed int[] to handover sample data to the encoder (Note: An int[] is 32-bit. When using 16-bit samples we can keep a stereo pair in here).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Sends sample data to the encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1609.xhtml">BASS_Encode_Write(Int32, <span id="LST4C6CCDC2_18"></span>Single<span id="LST4C6CCDC2_19">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends sample data to the encoder.
+            <p>This overload uses a managed float[] to handover sample data to the encoder (typically not used, since most encoders expect 16-bit, so use the int[] or short[] overload).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1610.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_1612.xhtml">LoadMe<span id="LST4C6CCDC2_20">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1612.xhtml">LoadMe<span id="LST4C6CCDC2_21">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1613.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1615.xhtml">BASS_ENCODE_TYPE_AAC</a></td><td><div class="summary"><a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> content MIME type for AAC
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1616.xhtml">BASS_ENCODE_TYPE_MP3</a></td><td><div class="summary"><a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> content MIME type for MP3
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1617.xhtml">BASS_ENCODE_TYPE_OGG</a></td><td><div class="summary"><a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> content MIME type for OGG (FLAC_OGG or OPUS)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1618.xhtml">BASS_ENCODE_TYPE_WAV</a></td><td><div class="summary"><a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> content MIME type for WAV
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1619.xhtml">BASSENCVERSION</a></td><td><div class="summary">
+            Current BASSenc version (without minor revision).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSenc is an extension that allows BASS channels to be encoded using any command-line encoder that has STDIN support (LAME/OGGENC/etc).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

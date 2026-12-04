@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.GetCuePoints Method (Double, Double, Double, Double, Int32, Int32, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.GetCuePoints Method (Double, Double, Double, Double, Int32, Int32, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">GetCuePoints</span>(
+	<span class="keyword">ref</span> <span class="identifier">double</span> <span class="parameter">startpos</span>,
+	<span class="keyword">ref</span> <span class="identifier">double</span> <span class="parameter">endpos</span>,
+	<span class="identifier">double</span> <span class="parameter">thresholdIn</span>,
+	<span class="identifier">double</span> <span class="parameter">thresholdOut</span>,
+	<span class="identifier">int</span> <span class="parameter">frameStart</span>,
+	<span class="identifier">int</span> <span class="parameter">frameEnd</span>,
+	<span class="identifier">bool</span> <span class="parameter">findZeroCrossing</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetCuePoints</span> ( 
+	<span class="keyword">ByRef</span> <span class="parameter">startpos</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">endpos</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">thresholdIn</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">thresholdOut</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">frameStart</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameEnd</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">findZeroCrossing</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">startpos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST58278FC5_3">.</span>Double</a><span id="LST58278FC5_4"></span><br />Returns the position in seconds where the sound begins (cue-in position).</dd><dt><span class="parameter">endpos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST58278FC5_5">.</span>Double</a><span id="LST58278FC5_6"></span><br />Returns the position in seconds where the sound ends (cue-out position).</dd><dt><span class="parameter">thresholdIn</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST58278FC5_7">.</span>Double</a><br />The threshold in dB (e.g. -24.0dB) which should be used to detect silence resp. sound at the beginning of the track.</dd><dt><span class="parameter">thresholdOut</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST58278FC5_8">.</span>Double</a><br />The threshold in dB (e.g. -24.0dB) which should be used to detect silence resp. sound at the end of the track.</dd><dt><span class="parameter">frameStart</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST58278FC5_9">.</span>Int32</a><br />The frame position where to start the silence detection (between 0 and <a href="chap_4072.xhtml">FramesRendered</a>, or -1 to scan from the beginning).</dd><dt><span class="parameter">frameEnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST58278FC5_10">.</span>Int32</a><br />The frame position til where to perform the silence detection (between 0 and <a href="chap_4072.xhtml">FramesRendered</a>, or -1 to scan til the end; must be bigger than frameStart).</dd><dt><span class="parameter">findZeroCrossing</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST58278FC5_11">.</span>Boolean</a><br />If set to <span class="keyword"><span id="LST58278FC5_12"></span></span> the cue points will be adjusted to the next resp. previous zero crossing in order to avoid clicks (if set to <span class="keyword"><span id="LST58278FC5_13"></span></span> the cue points will be adjusted to a quiter sample only).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST58278FC5_14"></span></span> on success, else <span class="keyword"><span id="LST58278FC5_15"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">double</span> startpos = <span class="highlight-number">0.0</span>;
+<span class="highlight-keyword">double</span> endpos   = <span class="highlight-number">0.0</span>;
+WF.GetCuePoints(<span class="highlight-keyword">ref</span> startpos, <span class="highlight-keyword">ref</span> endpos, <span class="highlight-number">-30.0</span>, <span class="highlight-number">-50.0</span>, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">true</span>);
+WF.AddMarker( <span class="highlight-literal">"CUE"</span>, startpos );
+WF.AddMarker( <span class="highlight-literal">"END"</span>, endpos );
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> startpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = <span class="highlight-number">0.0</span>
+<span class="highlight-keyword">Dim</span> endpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = <span class="highlight-number">0.0</span>
+WF.GetCuePoints(startpos, endpos, <span class="highlight-number">-30.0</span>, <span class="highlight-number">-50.0</span>, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">True</span>)
+WF.AddMarker(<span class="highlight-literal">"CUE"</span>, startpos)
+WF.AddMarker(<span class="highlight-literal">"END"</span>, endpos)
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4109.xhtml">GetCuePoints Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

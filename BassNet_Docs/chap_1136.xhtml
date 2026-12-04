@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSStreamProc Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSStreamProc Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            STREAMPROC flag used with <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a> resp. used with a user sample stream to be used with <a href="chap_1165.xhtml">STREAMPROC</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSStreamProc</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSStreamProc</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamProc.STREAMPROC_DUMMY"><span class="selflink">STREAMPROC_DUMMY</span></td><td>0</td><td>
+            Create a "dummy" stream.
+            <p>A dummy stream doesn't have any sample data of its own, but a decoding dummy stream (with BASS_STREAM_DECODE flag) can be used to apply DSP/FX processing to any sample data, 
+            by setting DSP/FX on the stream and feeding the data through <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>. 
+            The dummy stream should have the same sample format as the data being fed through it.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamProc.STREAMPROC_PUSH"><span class="selflink">STREAMPROC_PUSH</span></td><td>-1</td><td>
+            Create a "push" stream.
+            <p>Instead of BASS pulling data from a STREAMPROC function, data is pushed to BASS via <a href="chap_0588.xhtml">BASS_StreamPutData(Int32, IntPtr, Int32)</a>.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamProc.BASS_STREAMPROC_END"><span class="selflink">BASS_STREAMPROC_END</span></td><td>-2147483648</td><td>
+            Flag to signify that the end of the stream is reached.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

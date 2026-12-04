@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAlac.LoadMe Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAlac.LoadMe Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1374.xhtml">Un4seen.Bass.AddOn.Alac</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">LoadMe</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">LoadMe</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTDBBCEC75_1"></span></span>, if the module could be loaded successfully, else <span class="keyword"><span id="LSTDBBCEC75_2"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method can be used to make sure, that this specific library has been loaded.
+            <p>Normally an external library will be loaded into memory when either of the declared methods will be called for the very first time.
+            This results in the very first call to a library method being slower than all subsequent calls.</p><p>Moreover some of the BASS libraries and add-ons will introduce new options to the main BASS lib, e.g. new parameters which can be used with <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a> or <a href="chap_0468.xhtml">BASS_GetConfig(BASSConfig)</a>.
+            But in order to enable BASS using these new options the respective library must have been already loaded. This method can be used to ensure this.</p><p>This method can also be used as an alternative way to load a library instead of using the BASS way via <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>.
+            The advantage of this is method here is, that you might locate all your bass dll's in a different directory.</p><p>The disadvantage of this method is, that the standard plugin support for <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> is not working - so you would need to use the native add-on methods!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1375.xhtml">BassAlac Class</a></div><div class="seeAlsoStyle"><a href="chap_1383.xhtml">LoadMe Overload</a></div><div class="seeAlsoStyle"><a href="chap_1374.xhtml">Un4seen.Bass.AddOn.Alac Namespace</a></div>
+  </div>
+</body>
+</html>

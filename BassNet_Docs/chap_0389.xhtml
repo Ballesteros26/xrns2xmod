@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelSetAttribute Method (Int32, BASSAttribute, IntPtr, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelSetAttribute Method (Int32, BASSAttribute, IntPtr, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the value of a channel's attribute.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass", EntryPoint = "BASS_ChannelSetAttributeEx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelSetAttribute</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSAttribute</span> <span class="parameter">attrib</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">value</span>,
+	<span class="identifier">int</span> <span class="parameter">size</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass", EntryPoint := "BASS_ChannelSetAttributeEx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelSetAttribute</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">attrib</span> <span class="keyword">As</span> <span class="identifier">BASSAttribute</span>,
+	<span class="parameter">value</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">size</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST35B18F57_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM  or HRECORD.</dd><dt><span class="parameter">attrib</span></dt><dd>Type:&#160;<a href="chap_1078.xhtml">Un4seen.Bass<span id="LST35B18F57_2">.</span>BASSAttribute</a><br />The attribute to set the value of (one of the following, see <a href="chap_1078.xhtml">BASSAttribute</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ATTRIB_DOWNLOADPROC</td><td>Internet stream download callback.</td></tr><tr><td>BASS_ATTRIB_SCANINFO</td><td>Scanned info. (HSTREAM only).</td></tr><tr><td>BASS_ATTRIB_USER</td><td>User-defined info. (HMUSIC/HSTREAM/HRECORD).</td></tr></tbody></table></div><i>Other attributes may be supported by add-ons, see the documentation</i></dd><dt><span class="parameter">value</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST35B18F57_3">.</span>IntPtr</a><br />The pointer to the new attribute data.</dd><dt><span class="parameter">size</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST35B18F57_4">.</span>Int32</a><br />The size of the attribute data or one of the following, see <a href="chap_1079.xhtml">BASSAttributeType</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST35B18F57_5"></span></span> is returned, else <span class="keyword"><span id="LST35B18F57_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST35B18F57_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Natively floating-point attributes can be set as integers and vice versa. A floating-point value (typesize=BASS_ATTRIBTYPE_FLOAT) used to set an integer attribute will be truncated (fractional part removed) and capped to integer range.
+            <p>If the attribute is currently sliding from a <a href="chap_0402.xhtml">BASS_ChannelSlideAttribute(Int32, BASSAttribute, Single, Int32)</a> call then that will be stopped before applying the new value. BASS_SYNC_SLIDE syncs will be triggered by this.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td><span class="parameter">attrib</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">value</span> content or <span class="parameter">size</span> is not valid.</td></tr><tr><td>BASS_ERROR_DENIED</td><td>The attribute is read-only.</td></tr></tbody></table></div><i>Some attributes may have additional error codes, see the documentation</i><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Transfer scanned info from one stream to another stream of the same file:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// get the size</span>
+<span class="highlight-keyword">int</span> size = Bass.BASS_ChannelGetAttribute(stream1, BASSAttribute.BASS_ATTRIB_SCANINFO, IntPtr.Zero, <span class="highlight-number">0</span>);
+IntPtr hglobal = Marshal.AllocHGlobal(size);
+<span class="highlight-comment">// get the data</span>
+Bass.BASS_ChannelGetAttribute(stream1, BASSAttribute.BASS_ATTRIB_SCANINFO, scaninfo, size);
+<span class="highlight-comment">// apply it to the other stream</span>
+Bass.BASS_ChannelSetAttribute(stream2, BASSAttribute.BASS_ATTRIB_SCANINFO, scaninfo, size);
+Marshal.FreeHGlobal(hglobal);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' get the size</span>
+<span class="highlight-keyword">Dim</span> size <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetAttribute(stream1, BASSAttribute.BASS_ATTRIB_SCANINFO, IntPtr.Zero, <span class="highlight-number">0</span>)
+<span class="highlight-keyword">Dim</span> hglobal <span class="highlight-keyword">As</span> IntPtr = Marshal.AllocHGlobal(size)
+<span class="highlight-comment">' get the data</span>
+Bass.BASS_ChannelGetAttribute(stream1, BASSAttribute.BASS_ATTRIB_SCANINFO, scaninfo, size)
+<span class="highlight-comment">' apply it to the other stream</span>
+Bass.BASS_ChannelSetAttribute(stream2, BASSAttribute.BASS_ATTRIB_SCANINFO, scaninfo, size)
+Marshal.FreeHGlobal(hglobal)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0387.xhtml">BASS_ChannelSetAttribute Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

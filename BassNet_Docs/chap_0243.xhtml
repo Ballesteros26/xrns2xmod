@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.SetContinuousController Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.SetContinuousController Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Defines that this message is related to a continuous controller.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">SetContinuousController</span>(
+	<span class="identifier">bool</span> <span class="parameter">thisIsMSB</span>,
+	<span class="identifier">bool</span> <span class="parameter">previousIsMSB</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">SetContinuousController</span> ( 
+	<span class="parameter">thisIsMSB</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">previousIsMSB</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">thisIsMSB</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTBFC15882_1">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LSTBFC15882_2"></span></span>, if this message contains the MSB (coarse) controller value - else this message contains the LSB (fine) controller value.</dd><dt><span class="parameter">previousIsMSB</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTBFC15882_3">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LSTBFC15882_4"></span></span>, if the <a href="chap_0219.xhtml">PreviousShortMessage</a> contains the MSB (coarse) controller value - else the <a href="chap_0219.xhtml">PreviousShortMessage</a> contains the LSB (fine) controller value.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>If you set both parameters to <span class="keyword"><span id="LSTBFC15882_5"></span></span> the message is not related to a continuous controller (default).
+            <p>In addition this message is only set to be a continuous controller message, if the <a href="chap_0219.xhtml">PreviousShortMessage</a> exists and it's <a href="chap_0224.xhtml">StatusType</a> also has a value of <a href="chap_0248.xhtml">ControlChange</a> and the <a href="chap_0200.xhtml">Channel</a> is the same.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

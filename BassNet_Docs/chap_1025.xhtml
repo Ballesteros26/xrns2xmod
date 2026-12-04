@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_FLAC_PICTURE Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_FLAC_PICTURE Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            FLAC picture tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_FLAC_PICTURE</a> flag.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST6BFB28D5_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST6BFB28D5_1">.</span>BASS_TAG_FLAC_PICTURE</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BASS_TAG_FLAC_PICTURE</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BASS_TAG_FLAC_PICTURE</span></pre></div></div><p>The <span class="selflink">BASS_TAG_FLAC_PICTURE</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1027.xhtml">Colors</a></td><td><div class="summary">
+            The number of colours used for indexed-colour pictures (eg. GIF).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1028.xhtml">Data</a></td><td><div class="summary">
+            The picture data.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1029.xhtml">Depth</a></td><td><div class="summary">
+            The colour depth in bits-per-pixel.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1030.xhtml">Desc</a></td><td><div class="summary">
+            A description string of the picture.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1031.xhtml">Height</a></td><td><div class="summary">
+            The height in pixels.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1032.xhtml">ImageURL</a></td><td><div class="summary">
+            Returns the image URL, if the <a href="chap_1034.xhtml">Mime</a> type is "--&gt;" - else <span class="keyword"><span id="LST6BFB28D5_2"></span></span> is returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1033.xhtml">Length</a></td><td><div class="summary">
+            The size of <a href="chap_1028.xhtml">Data</a> in bytes.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1034.xhtml">Mime</a></td><td><div class="summary">
+            The MIME type string. This may be "--&gt;" to signify that data contains a URL of the picture rather than the picture data itself.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1035.xhtml">Picture</a></td><td><div class="summary">
+            The picture image.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1036.xhtml">Width</a></td><td><div class="summary">
+            The width in pixels.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1038.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Creates an instance of the <span class="selflink">BASS_TAG_FLAC_PICTURE</span> class from a pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1039.xhtml">GetTag</a></td><td><div class="summary">
+            Gets a BASS_TAG_FLAC_PICTURE tag from a given channel handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1040.xhtml">ToString</a></td><td><div class="summary">
+            Returns the description and mime type of the picture.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST6BFB28D5_3">.</span>ToString<span id="LST6BFB28D5_4">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The width, height, depth, and colors members may be empty (0) so should not be depended on. That information can be obtained from the picture data itself.
+            <p>Use the static <a href="chap_1039.xhtml">GetTag(Int32, Int32)</a> method to get the FLAC picture tag from a given channel handle.</p><p>
+            When calling <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> with the <a href="chap_1139.xhtml">BASS_TAG_FLAC_PICTURE</a> flag make sure to add the index number of the picture to get.
+            E.g. call: </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABABBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_ChannelGetTags( stream, (BASSTag)(BASSTag.BASS_TAG_FLAC_PICTURE + <span class="highlight-number">1</span>) )</pre></div></div> to get the 2nd picture.
+            <p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Read all FLAC picture tags:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_TAG_FLAC_PICTURE flacPic;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>; (flacPic = BASS_TAG_FLAC_PICTURE.GetTag(stream, n)) != <span class="highlight-keyword">null</span>; n++)
+{
+    Console.WriteLine(flacPic);
+    <span class="highlight-comment">// access the image picture</span>
+    Image img = flacPic.Picture;
+    <span class="highlight-comment">// access the raw image data</span>
+    <span class="highlight-keyword">byte</span>[] data = flacPic.Data;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> flacPic <span class="highlight-keyword">As</span> BASS_TAG_FLAC_PICTURE
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">For</span> n = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> (flacPic  BASS_TAG_FLAC_PICTURE.GetTag(stream, n)) &lt;&gt; <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Step</span> n + <span class="highlight-number">1</span>
+    Console.WriteLine(flacPic)
+    <span class="highlight-comment">' access the image picture</span>
+    <span class="highlight-keyword">Dim</span> img <span class="highlight-keyword">As</span> Image = flacPic.Picture 
+    <span class="highlight-comment">' access the raw image data</span>
+    <span class="highlight-keyword">Dim</span> data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> = flacPic.Data 
+<span class="highlight-keyword">Next</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiOutputDevice Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiOutputDevice Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0159.xhtml">MidiOutputDevice</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0169.xhtml">Close</a></td><td><div class="summary">
+            Closes the Midi output device using the <a href="chap_0163.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0170.xhtml">Connect</a></td><td><div class="summary">
+            Connects this output device (must actually be a MIDI thru device) to a MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0171.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects this output device (must actually be a MIDI thru device) from a MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0172.xhtml">Dispose</a></td><td><div class="summary">
+            Releases all managed and unmanaged resources used by this class.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_0173.xhtml">Finalize</a></td><td><div class="summary">
+            Destructor of the MidiOutputDevice for finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LSTE2A69C2F_0">.</span>Finalize<span id="LSTE2A69C2F_1">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0174.xhtml">GetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available Midi output devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0175.xhtml">GetDeviceDescription</a></td><td><div class="summary">
+            Returns the name of the given output device ID.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0176.xhtml">GetDeviceDescriptions</a></td><td><div class="summary">
+            Returns all available Midi output device names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0177.xhtml">GetInfo</a></td><td><div class="summary">
+            Determines the capabilities of a specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0178.xhtml">GetMidiPorts</a></td><td><div class="summary">
+            Returns all available Midi output port IDs.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0179.xhtml">Open</a></td><td><div class="summary">
+            Opens the Midi output device using the <a href="chap_0163.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0181.xhtml">Send(<span id="LSTE2A69C2F_2"></span>Byte<span id="LSTE2A69C2F_3">[]</span>)</a></td><td><div class="summary">
+            Sends a system-exclusive message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0182.xhtml">Send(Int32)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0183.xhtml">Send(MidiShortMessage)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0184.xhtml">Send(MidiSysExMessage)</a></td><td><div class="summary">
+            Sends a system-exclusive message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0185.xhtml">Send(Byte, Byte, Byte)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0186.xhtml">Send(MIDIStatus, Byte, Byte, Byte)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0159.xhtml">MidiOutputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

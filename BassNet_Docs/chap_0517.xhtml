@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordGetInput Method (Int32, Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordGetInput Method (Int32, Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the settings of a recording input source.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_RecordGetInput</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>,
+	<span class="keyword">ref</span> <span class="identifier">float</span> <span class="parameter">volume</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordGetInput</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">volume</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7525A22B_2">.</span>Int32</a><br />The input to get the settings of... 0 = first, -1 = master.</dd><dt><span class="parameter">volume</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7525A22B_3">.</span>Single</a><span id="LST7525A22B_4"></span><br />Reference to a variable to receive the current volume.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If an error occurs, -1 is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST7525A22B_5">()</span></a> to get the error code. 
+            If successful, then the settings are returned. The BASS_INPUT_OFF flag will be set if the input is disabled, 
+            otherwise the input is enabled. The type of input (see <a href="chap_1118.xhtml">BASSInputType</a>) is also indicated in the high 8-bits (use BASS_INPUT_TYPE_MASK to test) of the return value, 
+            and can be one of the following. If the volume is requested but not available, volume will receive -1.
+            <div class="tableSection"><table><tbody><tr><td>BASS_INPUT_TYPE_DIGITAL</td><td>Digital input source, for example, a DAT or audio CD.</td></tr><tr><td>BASS_INPUT_TYPE_LINE</td><td>Line-in. On some devices, "Line-in" may be combined with other analog sources into a single BASS_INPUT_TYPE_ANALOG input.</td></tr><tr><td>BASS_INPUT_TYPE_MIC</td><td>Microphone.</td></tr><tr><td>BASS_INPUT_TYPE_SYNTH</td><td>Internal MIDI synthesizer.</td></tr><tr><td>BASS_INPUT_TYPE_CD</td><td>Analog audio CD.</td></tr><tr><td>BASS_INPUT_TYPE_PHONE</td><td>Telephone.</td></tr><tr><td>BASS_INPUT_TYPE_SPEAKER</td><td>PC speaker.</td></tr><tr><td>BASS_INPUT_TYPE_WAVE</td><td>The device's WAVE/PCM output.</td></tr><tr><td>BASS_INPUT_TYPE_AUX</td><td>Auxiliary. Like "Line-in", "Aux" may be combined with other analog sources into a single BASS_INPUT_TYPE_ANALOG input on some devices.</td></tr><tr><td>BASS_INPUT_TYPE_ANALOG</td><td>Analog, typically a mix of all analog sources.</td></tr><tr><td>BASS_INPUT_TYPE_UNDEF</td><td>Anything that is not covered by the other types.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">input</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>A master input is not available.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>The input type information is only available on Windows. There is no "what you hear" type of input defined; if the device has one, it will typically come under BASS_INPUT_TYPE_ANALOG or BASS_INPUT_TYPE_UNDEF.</p><p>On OSX, there is no master input (-1), and only the currently enabled input has its volume setting available (if it has a volume control).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List all available input sources, with their current status:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(<span class="highlight-number">-1</span>); <span class="highlight-comment">// init the default device</span>
+<span class="highlight-keyword">string</span> name;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>; (name = Bass.BASS_RecordGetInputName(n)) != <span class="highlight-keyword">null</span>; n++)
+{
+  <span class="highlight-keyword">float</span> vol = <span class="highlight-number">0</span>f;
+  <span class="highlight-keyword">int</span> setting = Bass.BASS_RecordGetInput(n, <span class="highlight-keyword">ref</span> vol);
+  Console.WriteLine(<span class="highlight-literal">"{0} [{1} : {2}] - {3}"</span>, 
+                    name, 
+                    (BASSInputType)((<span class="highlight-keyword">int</span>)BASSInputType.BASS_INPUT_TYPE_MASK &amp; setting), 
+                    vol,
+                    ((<span class="highlight-keyword">int</span>)BASSInput.BASS_INPUT_OFF &amp; setting) != <span class="highlight-number">0</span> ? <span class="highlight-literal">"Off"</span> : <span class="highlight-literal">"On"</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(<span class="highlight-number">-1</span>) <span class="highlight-comment">' init the default device</span>
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> name <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">""</span>
+<span class="highlight-keyword">While</span> <span class="highlight-keyword">Not</span> (name <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>)
+  name = Bass.BASS_RecordGetInputName(n)
+  n += <span class="highlight-number">1</span>
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (name <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Dim</span> vol <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-number">0</span>F
+    <span class="highlight-keyword">Dim</span> setting <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_RecordGetInput(n, vol)
+    Console.WriteLine(<span class="highlight-literal">"{0} [{1} : {2}] - {3}"</span>, 
+                      name, 
+                      <span class="highlight-keyword">CType</span>(<span class="highlight-keyword">CInt</span>(BASSInputType.BASS_INPUT_TYPE_MASK) <span class="highlight-keyword">And</span> setting, BASSInputType), 
+                      vol,
+                      <span class="highlight-keyword">CStr</span>(IIf(<span class="highlight-keyword">CInt</span>(BASSInput.BASS_INPUT_OFF) <span class="highlight-keyword">And</span> setting &lt;&gt; <span class="highlight-number">0</span>, <span class="highlight-literal">"Off"</span>, <span class="highlight-literal">"On"</span>)))
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span></pre></div></div>
+            Find a microphone input:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(<span class="highlight-number">-1</span>);
+<span class="highlight-keyword">int</span> mic = <span class="highlight-number">-1</span>;
+<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">int</span> settings = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">float</span> vol = <span class="highlight-number">0</span>f;
+<span class="highlight-keyword">while</span> (settings != <span class="highlight-number">-1</span>)
+{
+  <span class="highlight-comment">// get the settings of that input</span>
+  settings = Bass.BASS_RecordGetInput(n, <span class="highlight-keyword">ref</span> vol);
+  <span class="highlight-keyword">if</span> ( (settings &amp; (<span class="highlight-keyword">int</span>)BASSInputType.BASS_INPUT_TYPE_MASK) == (<span class="highlight-keyword">int</span>)BASSInputType.BASS_INPUT_TYPE_MIC )
+  { 
+    <span class="highlight-comment">// found the mic!</span>
+    mic = n;
+    <span class="highlight-keyword">break</span>;
+  }
+  n++;
+}
+<span class="highlight-keyword">if</span> (mic != <span class="highlight-number">-1</span>)
+  Console.WriteLine( <span class="highlight-literal">"Found a MIC at input {0}"</span>, mic );
+<span class="highlight-keyword">else</span>
+  Console.WriteLine( <span class="highlight-literal">"No MIC found!"</span> );</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(<span class="highlight-number">-1</span>)
+<span class="highlight-keyword">Dim</span> mic <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">-1</span>
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> settings <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> vol <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-number">0</span>F
+<span class="highlight-keyword">While</span> settings &lt;&gt; <span class="highlight-number">-1</span>
+  <span class="highlight-comment">' get the settings of that input</span>
+  settings = Bass.BASS_RecordGetInput(n, vol)
+  <span class="highlight-keyword">If</span> (settings <span class="highlight-keyword">And</span> <span class="highlight-keyword">CInt</span>(BASSInputType.BASS_INPUT_TYPE_MASK)) = <span class="highlight-keyword">CInt</span>(BASSInputType.BASS_INPUT_TYPE_MIC) <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' found the mic!</span>
+    mic = n
+    <span class="highlight-keyword">Exit</span> <span class="highlight-keyword">While</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  n += <span class="highlight-number">1</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+<span class="highlight-keyword">If</span> mic &lt;&gt; <span class="highlight-number">-1</span> <span class="highlight-keyword">Then</span>
+  Console.WriteLine(<span class="highlight-literal">"Found a MIC at input {0}"</span>, mic)
+<span class="highlight-keyword">Else</span>
+  Console.WriteLine(<span class="highlight-literal">"No MIC found!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0515.xhtml">BASS_RecordGetInput Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

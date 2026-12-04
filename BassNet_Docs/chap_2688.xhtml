@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_SetScope Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_SetScope Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the scope of an Editor to a given ID.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_SetScope</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">int</span> <span class="parameter">scope</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_SetScope</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">scope</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST53FAE3E8_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">scope</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST53FAE3E8_2">.</span>Int32</a><br />The ID to set the scope to.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST53FAE3E8_3"></span></span> is returned, else <span class="keyword"><span id="LST53FAE3E8_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST53FAE3E8_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>If you create an editor window with <a href="chap_2655.xhtml">BASS_VST_EmbedEditor(Int32, IntPtr)</a> independently of a real channel (by skipping the channel parameter when calling <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>) 
+            and the editor displays any spectrums, VU-meters or such, the data for this come from the most recent channel using the same effect 
+            and the same scope. The scope can be set by this method to any ID, the default is 0.</p><p>The 'scope' is used to forward 'real' audio data to 'unchanneled' editors (you may want to use these editors as you may want the user to open the editor window at any time, independent of a playing channel).
+            Imaging the following code, where two streams are prepared for crossfading:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABGABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">ch1 = BASS_StreamCreateFile(<span class="highlight-keyword">false</span>, <span class="highlight-literal">"sth1.mp3"</span>, ...);
+dsp1 = BASS_VST_ChannelSetDSP(ch1, <span class="highlight-literal">"sth.dll"</span>, ...);
+ch2 = BASS_StreamCreateFile(<span class="highlight-keyword">false</span>, <span class="highlight-literal">"sth2.mp3"</span>, ...);
+dsp2 = BASS_VST_ChannelSetDSP(ch2, <span class="highlight-literal">"sth.dll"</span>, ...);</pre></div></div>
+            For the user, this is one logical channel. If the user opens the editor for the 'sth' effect, it should display first the spectrum/vu/etc. from the first, 
+            after crossfading from the second channel. To let the editor know this, you should use the 'scope'.
+            The 'scope' simply brings independent channels together to one logical unit - mainly for displaying the correct spectrum/vu/etc. in the editors.
+            <p></p><p>So before the crossfade, you should set the scope:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAFABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_VST_SetScope(dsp1, <span class="highlight-number">123</span>); <span class="highlight-comment">// any number, scope is created implicitly</span>
+BASS_VST_SetScope(dsp2, <span class="highlight-number">123</span>); <span class="highlight-comment">// any number, scope is created implicitly</span></pre></div></div><p></p><p>To open the unchanneled editor, you can then simply use the following code:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">editor = BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, <span class="highlight-literal">"sth.dll"</span>, ...);
+BASS_VST_SetScope(editor, <span class="highlight-number">123</span>);
+BASS_VST_EmbedEditor(editor, ...);</pre></div></div>
+            The editor can then be opened, closed, created and destroyed independingly of the playing stuff.
+            <p></p><p>If you use BASSmix, maybe you won't need the VST-scopes as you can add the effects to the finaly mix. However, even in this case, there may be situations where <span class="selflink">BASS_VST_SetScope(Int32, Int32)</span> is just fine and simplifies your code.</p><p></p><p></p><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

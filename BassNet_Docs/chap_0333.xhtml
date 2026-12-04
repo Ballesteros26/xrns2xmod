@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetLength Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetLength Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the playback length in bytes of a channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">BASS_ChannelGetLength</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetLength</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4EB66E8E_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM. HSAMPLE handles may also be used.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If succesful, then the channel's length is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST4EB66E8E_2">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The exact length of a stream will be returned once the whole file has been streamed, but until then it is not always possible to 100% accurately estimate the length.
+            The length is always exact for MP3/MP2/MP1 files when the BASS_STREAM_PRESCAN flag is used in the <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> call, otherwise it is an (usually accurate) estimation based on the file size.
+            The length returned for OGG files will usually be exact (assuming the file is not corrupt), but when streaming from the internet (or "buffered" user file), it can be a very rough estimation until the whole file has been downloaded.
+            It will also be an estimate for chained OGG files that are not pre-scanned.</p><p>Unless an OGG file contains a single bitstream, the number of bitstreams it contains will only be available if it was pre-scanned at the stream's creation.</p><p>Retrieving the length of a MOD music requires that the BASS_MUSIC_PRESCAN flag was used in the <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a> call.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The length is not available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the duration (in seconds) of a channel:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// length in bytes</span>
+<span class="highlight-keyword">long</span> len = Bass.BASS_ChannelGetLength(channel);
+<span class="highlight-comment">// the time length</span>
+<span class="highlight-keyword">double</span> time = Bass.BASS_ChannelBytes2Seconds(channel, len);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' length in bytes</span>
+<span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = Bass.BASS_ChannelGetLength(channel)
+<span class="highlight-comment">' the time length</span>
+<span class="highlight-keyword">Dim</span> time <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = Bass.BASS_ChannelBytes2Seconds(channel, len)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0332.xhtml">BASS_ChannelGetLength Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

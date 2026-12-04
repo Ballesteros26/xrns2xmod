@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_ProcessEventRaw Method (Int32, MidiSysExMessage)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_ProcessEventRaw Method (Int32, MidiSysExMessage)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sends a MIDI system exclusive message to the VSTi plugin.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_ProcessEventRaw</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">MidiSysExMessage</span> <span class="parameter">msg</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_ProcessEventRaw</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">msg</span> <span class="keyword">As</span> <span class="identifier">MidiSysExMessage</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEDC4D9D5_1">.</span>Int32</a><br />The VSTi channel to send a MIDI message to (as created by <a href="chap_2648.xhtml">BASS_VST_ChannelCreate(Int32, Int32, String, BASSFlag)</a>).</dd><dt><span class="parameter">msg</span></dt><dd>Type:&#160;<a href="chap_0249.xhtml">radio42.Multimedia.Midi<span id="LSTEDC4D9D5_2">.</span>MidiSysExMessage</a><br />The already constructed MIDI system exclusive message to send.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTEDC4D9D5_3"></span></span> is returned, else <span class="keyword"><span id="LSTEDC4D9D5_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTEDC4D9D5_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Do NOT prepare the message with <a href="chap_0298.xhtml">Prepare<span id="LSTEDC4D9D5_6">()</span></a>!<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Vst;
+<span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Midi;
+
+<span class="highlight-keyword">int</span> vstHandle = BassVst.BASS_VST_ChannelCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-literal">"yourVSTi.dll"</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(vstHandle);
+
+<span class="highlight-comment">// create a new system-exclusive message</span>
+MidiSysExMessage sysex = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">false</span>, IntPtr.Zero);
+<span class="highlight-comment">// message will be 8 byte (incl. SoX and EoX)</span>
+sysex.CreateBuffer(<span class="highlight-number">8</span>);
+<span class="highlight-comment">// write start-of-system-exclusive</span>
+sysex.MessageWriteSoX();
+<span class="highlight-keyword">int</span> offset = <span class="highlight-number">1</span>;
+<span class="highlight-comment">// write 6 more bytes...</span>
+sysex.MessageWrite8(<span class="highlight-keyword">ref</span> offset, <span class="highlight-number">65</span>);
+sysex.MessageWrite16(<span class="highlight-keyword">ref</span> offset, <span class="highlight-number">1023</span>);
+sysex.MessageWrite16(<span class="highlight-keyword">ref</span> offset, <span class="highlight-number">13</span>);
+sysex.MessageWrite8(<span class="highlight-keyword">ref</span> offset, <span class="highlight-number">1</span>);
+<span class="highlight-comment">// write end-of-system-exusive</span>
+sysex.MessageWriteEoX();
+
+BassVst.BASS_VST_ProcessEvent(vstHandle, sysex);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Vst
+<span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Midi
+
+<span class="highlight-keyword">Dim</span> vstHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassVst.BASS_VST_ChannelCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-literal">"yourVSTi.dll"</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(vstHandle)
+
+<span class="highlight-comment">' create a new system-exclusive message</span>
+<span class="highlight-keyword">Dim</span> sysex <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">False</span>, IntPtr.Zero)
+<span class="highlight-comment">' message will be 8 byte (incl. SoX and EoX)</span>
+sysex.CreateBuffer(<span class="highlight-number">8</span>)
+<span class="highlight-comment">' write start-of-system-exclusive</span>
+sysex.MessageWriteSoX()
+<span class="highlight-keyword">Dim</span> offset <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">1</span>
+<span class="highlight-comment">' write 6 more bytes...</span>
+sysex.MessageWrite8(offset, <span class="highlight-number">65</span>)
+sysex.MessageWrite16(offset, <span class="highlight-number">1023</span>)
+sysex.MessageWrite16(offset, <span class="highlight-number">13</span>)
+sysex.MessageWrite8(offset, <span class="highlight-number">1</span>)
+<span class="highlight-comment">' write end-of-system-exusive</span>
+sysex.MessageWriteEoX()
+
+BassVst.BASS_VST_ProcessEvent(vstHandle, sysex)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2672.xhtml">BASS_VST_ProcessEventRaw Overload</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

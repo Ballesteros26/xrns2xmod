@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Visuals.CreateSpectrum3DVoicePrint Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Visuals.CreateSpectrum3DVoicePrint Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Draws one line of a 3D voice print spectrum at the given position.
+            <p>horizontal=time, vertical=frequency, color=amplitude</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">CreateSpectrum3DVoicePrint</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">Graphics</span> <span class="parameter">g</span>,
+	<span class="identifier">Rectangle</span> <span class="parameter">clipRectangle</span>,
+	<span class="identifier">Color</span> <span class="parameter">color1</span>,
+	<span class="identifier">Color</span> <span class="parameter">color2</span>,
+	<span class="identifier">int</span> <span class="parameter">pos</span>,
+	<span class="identifier">bool</span> <span class="parameter">linear</span>,
+	<span class="identifier">bool</span> <span class="parameter">fullSpectrum</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">CreateSpectrum3DVoicePrint</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">g</span> <span class="keyword">As</span> <span class="identifier">Graphics</span>,
+	<span class="parameter">clipRectangle</span> <span class="keyword">As</span> <span class="identifier">Rectangle</span>,
+	<span class="parameter">color1</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">color2</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">pos</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">linear</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">fullSpectrum</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST158DA3F_1">.</span>Int32</a><br />The channel for which to create the spectrum graph.</dd><dt><span class="parameter">g</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/ac148eb3">System.Drawing<span id="LST158DA3F_2">.</span>Graphics</a><br />The GDI+ graphics object where to draw the wave form (ie. can be taken directly from a <a href="http://msdn2.microsoft.com/en-us/library/1yfbfys7">PaintEventArgs</a> or can be created using <a href="http://msdn2.microsoft.com/en-us/library/50006ake">FromHwnd(IntPtr)</a>).</dd><dt><span class="parameter">clipRectangle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/1zk39146">System.Drawing<span id="LST158DA3F_3">.</span>Rectangle</a><br />The rectangle describing the size of the wave form to draw (ie. can be taken directly from a <a href="http://msdn2.microsoft.com/en-us/library/1yfbfys7">PaintEventArgs</a>).</dd><dt><span class="parameter">color1</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST158DA3F_4">.</span>Color</a><br />The base color of the 3D voice print (only the RED component is taken).</dd><dt><span class="parameter">color2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST158DA3F_5">.</span>Color</a><br />The color of the position marker.</dd><dt><span class="parameter">pos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST158DA3F_6">.</span>Int32</a><br />The position where to plot the 3D line</dd><dt><span class="parameter">linear</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST158DA3F_7">.</span>Boolean</a><br /><span class="keyword"><span id="LST158DA3F_8"></span></span>, if linear scaling (see <a href="chap_4003.xhtml">ScaleFactorLinear</a>) should be applied to the FFT data. <span class="keyword"><span id="LST158DA3F_9"></span></span>, to scale by Sqr (see <a href="chap_4005.xhtml">ScaleFactorSqr</a>) to make low values more visible (recommended).</dd><dt><span class="parameter">fullSpectrum</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST158DA3F_10">.</span>Boolean</a><br /><span class="keyword"><span id="LST158DA3F_11"></span></span>, if the full frequency spectrum should be shown (across the whole width of the image).
+            <span class="keyword"><span id="LST158DA3F_12"></span></span>, if the width of the image should be use (in this case as much frequencies are shown - starting with the lower values - as fit into the width).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST158DA3F_13"></span></span>, if successfully painted, else <span class="keyword"><span id="LST158DA3F_14"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>You need to call this method frequently and increase the position by 1 every time in order to plot the voice print over time.
+            <p>The amplitude color (GREEN and BLUE component) is calculated from the FFT sample data (RED component is taken from the color1 parameter).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3995.xhtml">Visuals Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

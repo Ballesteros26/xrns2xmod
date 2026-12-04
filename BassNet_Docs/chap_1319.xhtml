@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAac Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAac Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASS_AAC.DLL
+            <p>Requires: bass_aac.dll - AAC and MP4 Audio Codec (AAC) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTF8EFC602_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Aac<span id="LSTF8EFC602_1">.</span>BassAac</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1318.xhtml">Un4seen.Bass.AddOn.Aac</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassAac</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassAac</span></pre></div></div><p>The <span class="selflink">BassAac</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1322.xhtml">BASS_AAC_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a AAC memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1323.xhtml">BASS_AAC_StreamCreateFile(String, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a AAC file.
+            <p>This overload implements UNICODE filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1324.xhtml">BASS_AAC_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from a AAC file via a user callback function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1325.xhtml">BASS_AAC_StreamCreateURL</a></td><td><div class="summary">
+            Creates a sample stream from a AAC file on the internet, optionally receiving the downloaded data in a callback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1327.xhtml">BASS_MP4_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a MP4 memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1328.xhtml">BASS_MP4_StreamCreateFile(String, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a MP4 file.
+            <p>This overload implements UNICODE filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1329.xhtml">BASS_MP4_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from a MP4 file via user callback functions.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1330.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_1332.xhtml">LoadMe<span id="LSTF8EFC602_2">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1332.xhtml">LoadMe<span id="LSTF8EFC602_3">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1333.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1335.xhtml">SupportedStreamExtensions</a></td><td><div class="summary">
+            Supported file extensions of the bass_aac.dll
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1336.xhtml">SupportedStreamName</a></td><td><div class="summary">
+            Supported file format name of the bass_aac.dll
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASS_AAC is an extension to the BASS audio library, enabling the playback of AAC and MP4 files and streams.</p><p>Advanced Audio Coding (AAC) is a wideband audio coding algorithm that exploits two primary coding strategies to dramatically reduce the amount of data needed to convey high-quality digital audio. 
+            First, signal components that are "perceptually irrelevant" and can be discarded without a perceived loss of audio quality are removed. Next, redundancies in the coded audio signal are eliminated.
+            Efficient audio compression is achieved by a variety of perceptual audio coding and data compression tools, which are combined in the MPEG-4 AAC specification.</p><p>The AAC and MP4 formats are used in the same way as any of the built-in BASS stream formats. Simply call <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a> to load the add-on into BASS and benefit the usage of the standard sample/stream/URL/user functions, or call the <a href="chap_1323.xhtml">BASS_AAC_StreamCreateFile(String, Int64, Int64, BASSFlag)</a> /URL/User functions.</p><p>More information can be found on <a href="http://www.vialicensing.com/">www.vialicensing.com</a>.</p><p>BASS_AAC is distributed under the GPL (see LICENSE.TXT).</p><p>- For commercial use of BASS_AAC, please contact Nero AG at <a href="http://www.nero.com/eng/technologies-nerodigital-licensing.html">Partner with Nero to implement Nero Digital™ technology</a>.</p><p>- AAC is a patented technology. To use it in your software, please obtain a license from Via Licensing at <a href="http://www.vialicensing.com/">www.vialicensing.com</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1318.xhtml">Un4seen.Bass.AddOn.Aac Namespace</a></div>
+  </div>
+</body>
+</html>

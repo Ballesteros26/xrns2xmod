@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordGetInput Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordGetInput Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the setting of a recording input source.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSInput</span> <span class="identifier">BASS_RecordGetInput</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordGetInput</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASSInput</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2C74263A_1">.</span>Int32</a><br />The input to get the settings of... 0 = first, -1 = master.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1117.xhtml">BASSInput</a><br />One of the <a href="chap_1117.xhtml">BASSInput</a> values (BASS_INPUT_NONE on error).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="chap_0517.xhtml">BASS_RecordGetInput(Int32, Single<span id="LST2C74263A_2"></span>)</a> returns both, the <a href="chap_1118.xhtml">BASSInputType</a> (in the high-word) 
+            as well as the <a href="chap_1117.xhtml">BASSInput</a> (in the low-word).
+            Use this overload to only retrieve the <a href="chap_1117.xhtml">BASSInput</a> without the <a href="chap_1118.xhtml">BASSInputType</a>.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">input</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>A master input is not available.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>The input type information is only available on Windows. There is no "what you hear" type of input defined; if the device has one, it will typically come under BASS_INPUT_TYPE_ANALOG or BASS_INPUT_TYPE_UNDEF.</p><p>On OSX, there is no master input (-1), and only the currently enabled input has its volume setting available (if it has a volume control).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0515.xhtml">BASS_RecordGetInput Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

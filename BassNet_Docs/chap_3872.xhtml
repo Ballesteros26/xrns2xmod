@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ICEcast Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ICEcast Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            ICEcast streaming parameter class.
+            To be used when creating an instance of the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTFD26752F_0">.</span>Object</a><br />&#160;&#160;<a href="chap_3967.xhtml">Un4seen.Bass.Misc<span id="LSTFD26752F_1">.</span>StreamingServer</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTFD26752F_2">.</span>ICEcast</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">ICEcast</span> : <span class="identifier">StreamingServer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">ICEcast</span>
+	<span class="keyword">Inherits</span> <span class="identifier">StreamingServer</span></pre></div></div><p>The <span class="selflink">ICEcast</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3874.xhtml">ICEcast(IBaseEncoder)</a></td><td><div class="summary">
+            Creates an instance for an ICEcast configuration parameter setting.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3875.xhtml">ICEcast(IBaseEncoder, Boolean)</a></td><td><div class="summary">
+            Creates an instance for an ICEcast configuration parameter setting.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3877.xhtml">AdminPassword</a></td><td><div class="summary">
+            ICEcast server admin password (the "admin-password" which should be used for certain actions).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3878.xhtml">AdminUsername</a></td><td><div class="summary">
+            ICEcast server admin user name (the "admin-user" which should be used for certain actions).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3972.xhtml">Encoder</a></td><td><div class="summary">
+            Returns the encoder interface which is used with this instance.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3973.xhtml">ForceUTF8TitleUpdates</a></td><td><div class="summary">
+            Gets or Sets if title updates (via <a href="chap_3992.xhtml">UpdateTitle(String, String)</a>) should in any case use UTF-8 (default is <span class="keyword"><span id="LSTFD26752F_3"></span></span>).
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3879.xhtml">IsConnected</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTFD26752F_4"></span></span>, if connected and logged into the ICEcast server - else <span class="keyword"><span id="LSTFD26752F_5"></span></span>.
+            </div> (Overrides <a href="chap_3974.xhtml">StreamingServer<span id="LSTFD26752F_6">.</span>IsConnected</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3975.xhtml">LastError</a></td><td><div class="summary">
+            Gets or Sets the last streaming error.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3976.xhtml">LastErrorMessage</a></td><td><div class="summary">
+            Gets or Sets the last streaming error message.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3977.xhtml">LocalNetworkCardIPAddress</a></td><td><div class="summary">
+            Gets or Sets a local IP address to use for cast server connections (<span class="keyword"><span id="LSTFD26752F_7"></span></span>=any, default):
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3978.xhtml">SongTitle</a></td><td><div class="summary">
+            The current/last song title.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3979.xhtml">SongUrl</a></td><td><div class="summary">
+            The current/last song url.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3980.xhtml">UseBASS</a></td><td><div class="summary">
+            Gets if native BASSenc should be used to connect and stream to the server (as specified in the constructor).
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3881.xhtml">Connect</a></td><td><div class="summary">
+            Establishes a TCP socket connection to the ICEcast server.
+            </div> (Overrides <a href="chap_3982.xhtml">StreamingServer<span id="LSTFD26752F_8">.</span>Connect<span id="LSTFD26752F_9">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3882.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects from an ICEcast server.
+            </div> (Overrides <a href="chap_3983.xhtml">StreamingServer<span id="LSTFD26752F_10">.</span>Disconnect<span id="LSTFD26752F_11">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3984.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_3985.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_3967.xhtml">StreamingServer</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3883.xhtml">GetListeners</a></td><td><div class="summary">
+            Returns the number of listeners currently connected.
+            </div> (Overrides <a href="chap_3987.xhtml">StreamingServer<span id="LSTFD26752F_12">.</span>GetListeners(String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3884.xhtml">GetStats</a></td><td><div class="summary">
+            Returns the XML stats of the server.
+            </div> (Overrides <a href="chap_3988.xhtml">StreamingServer<span id="LSTFD26752F_13">.</span>GetStats(String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3885.xhtml">Login</a></td><td><div class="summary">
+            Performs a login and initializes the ICEcast server.
+            </div> (Overrides <a href="chap_3989.xhtml">StreamingServer<span id="LSTFD26752F_14">.</span>Login<span id="LSTFD26752F_15">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3886.xhtml">SendData</a></td><td><div class="summary">
+            Sends encoded sample data to the ICEcast server (e.g. the data as received in an own <a href="chap_1629.xhtml">ENCODEPROC</a>).
+            </div> (Overrides <a href="chap_3990.xhtml">StreamingServer<span id="LSTFD26752F_16">.</span>SendData(IntPtr, Int32)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3887.xhtml">UpdateArtistTitle</a></td><td><div class="summary">
+            Updates the artist and title of the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3889.xhtml">UpdateTitle(String, String)</a></td><td><div class="summary">
+            Updates the song title of the streaming server.
+            </div> (Overrides <a href="chap_3992.xhtml">StreamingServer<span id="LSTFD26752F_17">.</span>UpdateTitle(String, String)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3890.xhtml">UpdateTitle(TAG_INFO, String)</a></td><td><div class="summary">
+            Special handling for ICEcast and special encoders (Flac, Ogg, ...) who need new bitstream's.
+            </div> (Overrides <a href="chap_3993.xhtml">StreamingServer<span id="LSTFD26752F_18">.</span>UpdateTitle(TAG_INFO, String)</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3892.xhtml">MountPoint</a></td><td><div class="summary">
+            The ICEcast mountpoint you want to use.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3893.xhtml">Password</a></td><td><div class="summary">
+            ICEcast server broadcast password (the "source-password" config item on the server's config file).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3894.xhtml">PublicFlag</a></td><td><div class="summary"><span class="keyword"><span id="LSTFD26752F_19"></span></span>, if you want your broadcast to be listed in the public directory of ICEcast broadcasts (default).
+            Else <span class="keyword"><span id="LSTFD26752F_20"></span></span>, which means private.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3895.xhtml">Quality</a></td><td><div class="summary">
+            The bitrate quality name (e.g. "Quality").
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3896.xhtml">ServerAddress</a></td><td><div class="summary">
+            ICEcast server address (hostname, in the form 192.168.1.100 or icecast-server.domain.com).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3897.xhtml">ServerPort</a></td><td><div class="summary">
+            ICEcast server TCP port (usually 8000).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3898.xhtml">StreamDescription</a></td><td><div class="summary">
+            A description of your stream or station or of what content you'll be broadcasting (usually 10-20 words).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3899.xhtml">StreamGenre</a></td><td><div class="summary">
+            A genre list of the variety of content you're providing (usually 1-3 words like Rock, 80s, etc.)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3900.xhtml">StreamName</a></td><td><div class="summary">
+            The name of your stream or station (usually 1-5 words).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3901.xhtml">StreamUrl</a></td><td><div class="summary">
+            A URL of a website that contains information about your broadcast.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3902.xhtml">UpdateMetaDataUsingAdminInterface</a></td><td><div class="summary">
+            Update the metadata (song title changes) by using the admin interface (e.g. supported for MP3 or AAC streams).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3903.xhtml">UpdateMetaDataUsingNewBitstreams</a></td><td><div class="summary">
+            Update the metadata (song title changes) by using a new bitstream for each change (e.g. ICEcast requires this for FLAC or OGG).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3904.xhtml">UsePUT</a></td><td><div class="summary">
+            Use the PUT method when connecting to an Icecast server (should be used with ICEcast v2.4 or above), else the SOURCE method is used. This flag is applied automatically when the UseSSL property is specified.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3905.xhtml">Username</a></td><td><div class="summary">
+            ICEcast server user name (the "source" username which should be used).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3906.xhtml">UseSSL</a></td><td><div class="summary">
+            Use SSL/TLS encryption.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>An instance of the class will providing all necessary setup and configuration data in order to connect to an ICEcast server.
+            <p>For more information about the ICEcast streaming parameters take a look to the <a href="http://www.icecast.org/">www.icecast.org</a> documentation.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

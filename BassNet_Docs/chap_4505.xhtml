@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_GetDeviceLevel Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_GetDeviceLevel Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets the audio meter information of the current Wasapi device/driver (endpoint).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswasapi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_WASAPI_GetDeviceLevel</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">int</span> <span class="parameter">chan</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswasapi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_GetDeviceLevel</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chan</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8EA71AA_1">.</span>Int32</a><br />The device to use... 0 = first device. <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a> can be used to get the total number of devices.</dd><dt><span class="parameter">chan</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8EA71AA_2">.</span>Int32</a><br />The channel number to get the audio level meter information from (0=first, -1=all).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />The audio level between 0.0 (silence) and 1.0 (maximum).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method returns the global session level for the device which might include the level of other applications using the same device in shared-mode.
+            <p>This function gets the level from the device/driver, or WASAPI if the device does not have its own level meter. If the latter case, the level will be unavailable when exclusive mode is active.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WASAPI</td><td>WASAPI is not available.</td></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">device</span> is not valid.</td></tr><tr><td>BASS_ERROR_DRIVER</td><td>The device driver does not support level retrieval.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">chan</span> is not valid.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_2705.xhtml">BassWaDsp</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2707.xhtml">BASS_WADSP_ChannelRemoveDSP</a></td><td><div class="summary">
+            Removes a Winamp DSP from the Bass DSP chain which had been set up with <a href="chap_2708.xhtml">BASS_WADSP_ChannelSetDSP(Int32, Int32, Int32)</a> before.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2708.xhtml">BASS_WADSP_ChannelSetDSP</a></td><td><div class="summary">
+            Assigns a loaded Winamp DSP to a standard BASS channel as a new DSP.
+            <p>This method is pretty close to the <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> method (which is in fact internally used) but instead of setting up a user DSP method the Winamp DSP will be set up.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2709.xhtml">BASS_WADSP_Config</a></td><td><div class="summary">
+            Invokes the config dialog of a loaded and started Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2710.xhtml">BASS_WADSP_Free</a></td><td><div class="summary">
+            Frees all resources of BASS_WADSP - call this method at the end of your application.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2711.xhtml">BASS_WADSP_FreeDSP</a></td><td><div class="summary">
+            Frees and unloads a Winamp DSP library from memory which has been loaded with <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a> before.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2712.xhtml">BASS_WADSP_GetFakeWinampWnd</a></td><td><div class="summary">
+            Gets the window handle of the fake Winamp window which has been created internally when a Winamp DSP was loaded with <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2713.xhtml">BASS_WADSP_GetModule</a></td><td><div class="summary">
+            Returns the currently selected plugin module of a Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2714.xhtml">BASS_WADSP_GetModuleCount</a></td><td><div class="summary">
+            Returns the number of modules contained in the loaded Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2715.xhtml">BASS_WADSP_GetModuleName</a></td><td><div class="summary">
+            Returns the name of a certain module of a loaded Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2716.xhtml">BASS_WADSP_GetModuleNames</a></td><td><div class="summary">
+            Returns an array of strings containing all module names of a Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2717.xhtml">BASS_WADSP_GetName</a></td><td><div class="summary">
+            Returns the name of the loaded Winamp DSP plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2719.xhtml">BASS_WADSP_GetVersion<span id="LST7D0E9D36_0">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASS_WADSP.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2720.xhtml">BASS_WADSP_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASS_WADSP.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2721.xhtml">BASS_WADSP_Init</a></td><td><div class="summary">
+            Initializes BASS_WADSP, call this right after you have called <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2722.xhtml">BASS_WADSP_Load</a></td><td><div class="summary">
+            Loads a Winamp DSP library.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2724.xhtml">BASS_WADSP_ModifySamplesDSP(Int32, <span id="LST7D0E9D36_1"></span>Byte<span id="LST7D0E9D36_2">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2725.xhtml">BASS_WADSP_ModifySamplesDSP(Int32, <span id="LST7D0E9D36_3"></span>Int16<span id="LST7D0E9D36_4">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2726.xhtml">BASS_WADSP_ModifySamplesDSP(Int32, <span id="LST7D0E9D36_5"></span>Int32<span id="LST7D0E9D36_6">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2727.xhtml">BASS_WADSP_ModifySamplesDSP(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2728.xhtml">BASS_WADSP_ModifySamplesDSP(Int32, <span id="LST7D0E9D36_7"></span>Single<span id="LST7D0E9D36_8">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2730.xhtml">BASS_WADSP_ModifySamplesSTREAM(Int32, <span id="LST7D0E9D36_9"></span>Byte<span id="LST7D0E9D36_10">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2731.xhtml">BASS_WADSP_ModifySamplesSTREAM(Int32, <span id="LST7D0E9D36_11"></span>Int16<span id="LST7D0E9D36_12">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2732.xhtml">BASS_WADSP_ModifySamplesSTREAM(Int32, <span id="LST7D0E9D36_13"></span>Int32<span id="LST7D0E9D36_14">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2733.xhtml">BASS_WADSP_ModifySamplesSTREAM(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2734.xhtml">BASS_WADSP_ModifySamplesSTREAM(Int32, <span id="LST7D0E9D36_15"></span>Single<span id="LST7D0E9D36_16">[]</span>, Int32)</a></td><td><div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks or in a user defined <a href="chap_1165.xhtml">STREAMPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2735.xhtml">BASS_WADSP_PluginInfoFree</a></td><td><div class="summary">
+            Free the temporary plugin info resources.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2736.xhtml">BASS_WADSP_PluginInfoGetModuleCount</a></td><td><div class="summary">
+            Returns the number of modules contained in the Winamp DSP which has been loaded into the temporary plugin info workspace.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2737.xhtml">BASS_WADSP_PluginInfoGetModuleName</a></td><td><div class="summary">
+            Returns the name of a certain module of a Winamp DSP which has been loaded into the temporary plugin info workspace.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2738.xhtml">BASS_WADSP_PluginInfoGetModuleNames</a></td><td><div class="summary">
+            Returns an array of strings containing all module names of a Winamp DSP which has been loaded into the temporary plugin info workspace.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2739.xhtml">BASS_WADSP_PluginInfoGetName</a></td><td><div class="summary">
+            Returns the name of the Winamp DSP plugin which has been loaded into the temporary plugin info workspace.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2740.xhtml">BASS_WADSP_PluginInfoLoad</a></td><td><div class="summary">
+            Loads a Winamp DSP library into the temporary plugin info workspace.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2741.xhtml">BASS_WADSP_SetChannel</a></td><td><div class="summary">
+            Assigns a channel to a Winamp DSP.
+            <p>You only need this method, if you do NOT use the default <a href="chap_2708.xhtml">BASS_WADSP_ChannelSetDSP(Int32, Int32, Int32)</a> method, but use your own DSP callback (see <a href="chap_1157.xhtml">DSPPROC</a>).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2742.xhtml">BASS_WADSP_SetFileName</a></td><td><div class="summary">
+            Set the file name for a loaded Winamp DSP plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2743.xhtml">BASS_WADSP_SetSongTitle</a></td><td><div class="summary">
+            Set the song title for a loaded Winamp DSP plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2744.xhtml">BASS_WADSP_Start</a></td><td><div class="summary">
+            Starts a Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2745.xhtml">BASS_WADSP_Stop</a></td><td><div class="summary">
+            Stops a Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2746.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2748.xhtml">LoadMe<span id="LST7D0E9D36_17">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2748.xhtml">LoadMe<span id="LST7D0E9D36_18">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2749.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

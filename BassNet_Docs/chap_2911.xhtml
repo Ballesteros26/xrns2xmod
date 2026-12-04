@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BaseEncoder Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BaseEncoder Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Base class for all encoder implementation classes (e.g. <a href="chap_3432.xhtml">EncoderLAME</a>, <a href="chap_3803.xhtml">EncoderWMA</a> or <a href="chap_3568.xhtml">EncoderOGG</a>).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTE714F4A6_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTE714F4A6_1">.</span>BaseEncoder</span><br />&#160;&#160;&#160;&#160;<a href="#fullInheritance">More...</a><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">class</span> <span class="identifier">BaseEncoder</span> : <span class="identifier">IBaseEncoder</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">MustInherit</span> <span class="keyword">Class</span> <span class="identifier">BaseEncoder</span>
+	<span class="keyword">Implements</span> <span class="identifier">IBaseEncoder</span></pre></div></div><p>The <span class="selflink">BaseEncoder</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2912.xhtml">BaseEncoder</a></td><td><div class="summary">
+            Default constructor, which already evaluates the channel handle and evaluates the <a href="chap_2914.xhtml">ChannelBitwidth</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2919.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This property should return the default extension of an output file for this encoder (e.g. ".mp3" or ".ogg" etc.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2920.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            This property should return the target effective bitrate of the encoder output (in kbps, e.g. 128 kbps).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2921.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            This property should return an encoder command-line string, 
+            which might be used with the <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> method in order to create and start the encoder.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2923.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTE714F4A6_2"></span></span>, if the encoder exists and is available - else <span class="keyword"><span id="LSTE714F4A6_3"></span></span> should be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2925.xhtml">EncoderType</a></td><td><div class="summary">
+            This property should return a value indicating which type of content the broadcast encoder implements.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2926.xhtml">Force16Bit</a></td><td><div class="summary">
+            Gets or Sets if a encoding in 16-bit sample data should be forced (default is <span class="keyword"><span id="LSTE714F4A6_4"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2928.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LSTE714F4A6_5"></span></span> will be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2929.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_2948.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LSTE714F4A6_6"></span></span> must be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2933.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTE714F4A6_7"></span></span>, if the base encoder implementation (resp. the underlying command-line tool being used) support STDOUT for output of the encoded data - else <span class="keyword"><span id="LSTE714F4A6_8"></span></span> must be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2937.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2939.xhtml">EncodeFile(BaseEncoder, BaseEncoder<span id="LSTE714F4A6_9">.</span>ENCODEFILEPROC, Boolean, Boolean)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2940.xhtml">EncodeFile(BaseEncoder, BaseEncoder<span id="LSTE714F4A6_10">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTE714F4A6_11">.</span>ENCODEFILEPROC, Boolean, Boolean)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2942.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTE714F4A6_12">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2943.xhtml">EncodeFile(BaseEncoder, BaseEncoder<span id="LSTE714F4A6_13">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean, Double, Double)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2944.xhtml">EncodeFile(BaseEncoder, BaseEncoder<span id="LSTE714F4A6_14">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean, Int64, Int64)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2945.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTE714F4A6_15">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean, Double, Double)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2946.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTE714F4A6_16">.</span>ENCODEFILEPROC, Boolean, Boolean, Boolean, Int64, Int64)</a></td><td><div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2947.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LSTE714F4A6_17">.</span>Finalize<span id="LSTE714F4A6_18">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2948.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or resumes an encoder. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2949.xhtml">SettingsString</a></td><td><div class="summary">
+            Returns the string representation of the current encoder settings.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2950.xhtml">Start</a></td><td><div class="summary">
+            This method must implement the actual start of the encoder. 
+            After the encoder was started successfully the <a href="chap_2924.xhtml">EncoderHandle</a> must return a valid HENCODE handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2952.xhtml">Stop<span id="LSTE714F4A6_19">()</span></a></td><td><div class="summary">
+            Stops the encoder immediately (if started).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2953.xhtml">Stop(Boolean)</a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This base class is not intended for direct use, but defines all abstract properties and methods which needs to be implemented by an actual broadcast encoder class.
+            <p>Internally, the sending of sample data to the encoder is implemented via a DSP callback on the <a href="chap_2915.xhtml">ChannelHandle</a>. That means when you play the <a href="chap_2915.xhtml">ChannelHandle</a> (or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> if it's a decoding channel), the sample data will be sent to the encoder at the same time. 
+            It also means that if the <a href="chap_0561.xhtml">BASS_CONFIG_FLOATDSP</a> option is enabled, the sample data will be 32-bit floating-point.</p><p>A derived class must implement: <a href="chap_2925.xhtml">EncoderType</a>, <a href="chap_2933.xhtml">SupportsSTDOUT</a>, <a href="chap_2921.xhtml">EncoderCommandLine</a>, <a href="chap_2920.xhtml">EffectiveBitrate</a> and <a href="chap_2952.xhtml">Stop<span id="LSTE714F4A6_20">()</span></a>.</p><p>The properties <a href="chap_2915.xhtml">ChannelHandle</a>, <a href="chap_2914.xhtml">ChannelBitwidth</a>, <a href="chap_2918.xhtml">ChannelSampleRate</a>, <a href="chap_2917.xhtml">ChannelNumChans</a>, <a href="chap_2924.xhtml">EncoderHandle</a>, <a href="chap_2922.xhtml">EncoderDirectory</a>, <a href="chap_2928.xhtml">IsActive</a>, <a href="chap_2929.xhtml">IsPaused</a>, <a href="chap_2927.xhtml">InputFile</a> and <a href="chap_2932.xhtml">OutputFile</a>
+            as well as the methods <a href="chap_2952.xhtml">Stop<span id="LSTE714F4A6_21">()</span></a> and <a href="chap_2948.xhtml">Pause(Boolean)</a> have been already implemented.</p><p>You might use this base class to derive your own Encoder implementations.
+            In this case a derived class must only implement the following members: <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>, <a href="chap_2921.xhtml">EncoderCommandLine</a>, <a href="chap_2925.xhtml">EncoderType</a> and <a href="chap_2933.xhtml">SupportsSTDOUT</a>.</p><p>If an instance of a derived class is being disposed, an already assigned Encoder will automatically be stopped.</p><p>How to use an encoder implementation:
+            </p><div class="tableSection"><table><tbody><tr><th>Scenario:</th><th>How-To:</th></tr><tr><td>"Recording" To "Streaming":</td><td>Create a recording handle with <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>.
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> and <a href="chap_2932.xhtml">OutputFile</a> to <span class="keyword"><span id="LSTE714F4A6_22"></span></span> (STDIN, STDOUT).</p><p>Use the encoder instance to create a <a href="chap_3967.xhtml">StreamingServer</a>, which is then used by the <a href="chap_2970.xhtml">BroadCast</a> class.</p></td></tr><tr><td>"Recording" To "File":</td><td>Create a recording handle with <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>.
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> to <span class="keyword"><span id="LSTE714F4A6_23"></span></span> and the <a href="chap_2932.xhtml">OutputFile</a> to a file name (STDIN, file).</p><p>Call <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a> to start encoding and <a href="chap_2952.xhtml">Stop<span id="LSTE714F4A6_24">()</span></a> to stop the live recording encoding.</p><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAEAABBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderNeroAAC n = <span class="highlight-keyword">new</span> EncoderNeroAAC(_recHandle);
+n.InputFile = <span class="highlight-keyword">null</span>;
+n.OutputFile = <span class="highlight-literal">"test.m4a"</span>;
+n.NERO_Bitrate = <span class="highlight-number">48</span>;
+n.Start(<span class="highlight-keyword">null</span>, IntPtr.Zero, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// your recording will be encoded until you call...</span>
+n.Stop();</pre></div><div class="codeLang">VB</div><div id="ID0EBAAEAABBA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderNeroAAC(_recHandle)
+n.InputFile = <span class="highlight-keyword">Nothing</span>
+n.OutputFile = <span class="highlight-literal">"test.m4a"</span>
+n.NERO_Bitrate = <span class="highlight-number">48</span>
+n.Start(<span class="highlight-keyword">Nothing</span>, IntPtr.Zero, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' your recording will be encoded until you call...</span>
+n.<span class="highlight-keyword">Stop</span>()</pre></div></div></td></tr><tr><td>"Stream" To "Streaming":</td><td>Create a stream handle e.g. with <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> (either normal or decoding).
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> to <span class="keyword"><span id="LSTE714F4A6_25"></span></span> and the <a href="chap_2932.xhtml">OutputFile</a> to a file name (STDIN, file).</p><p>Use the encoder instance to create a <a href="chap_3967.xhtml">StreamingServer</a>, which is then used by the <a href="chap_2970.xhtml">BroadCast</a> class.</p><p>Call <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a> resp. <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (if using a decoding stream) to play resp. decode the stream and actually feed the encoder and therewith the broadcasting server.</p><p>Hint: You might use <a href="chap_2325.xhtml">BASS_Mixer_StreamCreate(Int32, Int32, BASSFlag)</a> to create a continues mixer output stream channel for streaming.</p></td></tr><tr><td>"Stream" To "File":</td><td>Create a stream handle e.g. with <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> (either normal or decoding).
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> to <span class="keyword"><span id="LSTE714F4A6_26"></span></span> and the <a href="chap_2932.xhtml">OutputFile</a> to a file name (STDIN, file).</p><p>Call <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a> resp. <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (if using a decoding stream) to play resp. decode the stream and actually feed the encoder.</p><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAACAABBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE);
+EncoderLAME l = <span class="highlight-keyword">new</span> EncoderLAME(stream);
+l.InputFile = <span class="highlight-keyword">null</span>;    <span class="highlight-comment">//STDIN</span>
+l.OutputFile = <span class="highlight-literal">"test.mp3"</span>;
+l.LAME_Bitrate = (<span class="highlight-keyword">int</span>)EncoderLAME.BITRATE.kbps_64;
+l.LAME_Mode = EncoderLAME.LAMEMode.Default;
+l.LAME_Quality = EncoderLAME.LAMEQuality.Quality;
+l.Start(<span class="highlight-keyword">null</span>, IntPtr.Zero, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// decode the stream (if not using a decoding channel, simply call "Bass.BASS_ChannelPlay" here)</span>
+<span class="highlight-keyword">byte</span>[] encBuffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[<span class="highlight-number">65536</span>]; <span class="highlight-comment">// our dummy encoder buffer</span>
+<span class="highlight-keyword">while</span> (Bass.BASS_ChannelIsActive(stream) == BASSActive.BASS_ACTIVE_PLAYING)
+{
+    <span class="highlight-comment">// getting sample data will automatically feed the encoder</span>
+    <span class="highlight-keyword">int</span> len = Bass.BASS_ChannelGetData(_stream, encBuffer, encBuffer.Length);
+}
+l.Stop();  <span class="highlight-comment">// finish</span>
+Bass.BASS_StreamFree(stream);</pre></div><div class="codeLang">VB</div><div id="ID0EBAACAABBA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE)
+<span class="highlight-keyword">Dim</span> l <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderLAME(stream)
+l.InputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">'STDIN</span>
+l.OutputFile = <span class="highlight-literal">"test.mp3"</span>
+l.LAME_Bitrate = <span class="highlight-keyword">CInt</span>(EncoderLAME.BITRATE.kbps_64)
+l.LAME_Mode = EncoderLAME.LAMEMode.<span class="highlight-keyword">Default</span>
+l.LAME_Quality = EncoderLAME.LAMEQuality.Quality
+l.Start(<span class="highlight-keyword">Nothing</span>, IntPtr.Zero, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' decode the stream (if not using a decoding channel, simply call "Bass.BASS_ChannelPlay" here)</span>
+<span class="highlight-keyword">Dim</span> encBuffer(<span class="highlight-number">65536</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' our dummy encoder buffer</span>
+<span class="highlight-keyword">While</span> Bass.BASS_ChannelIsActive(stream) = BASSActive.BASS_ACTIVE_PLAYING
+  <span class="highlight-comment">' getting sample data will automatically feed the encoder</span>
+  <span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetData(_stream, encBuffer, encBuffer.Length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+l.<span class="highlight-keyword">Stop</span>() <span class="highlight-comment">' finish</span>
+Bass.BASS_StreamFree(stream)</pre></div></div></td></tr><tr><td>"File" To "Streaming":</td><td>Create a stream handle e.g. with <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> (either normal or decoding).
+            Just like the above example. And use the stream handle to create the encoder instance.
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> to <span class="keyword"><span id="LSTE714F4A6_27"></span></span> and <a href="chap_2932.xhtml">OutputFile</a> to <span class="keyword"><span id="LSTE714F4A6_28"></span></span> (STDIN, STDOUT).</p><p>Use the encoder instance to create a <a href="chap_3967.xhtml">StreamingServer</a>, which is then used by the <a href="chap_2970.xhtml">BroadCast</a> class.</p></td></tr><tr><td>"File" To "File":</td><td>No stream handle is actually needed.
+            <p>Set <a href="chap_2927.xhtml">InputFile</a> and <a href="chap_2932.xhtml">OutputFile</a> to a file name (file, file).</p><p>Call <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a> to start encoding and <a href="chap_2952.xhtml">Stop<span id="LSTE714F4A6_29">()</span></a> to stop encoding.</p><p>Or simply use the <a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTE714F4A6_30">.</span>ENCODEFILEPROC, Boolean, Boolean)</a> method instead.</p><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAAAABBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderOGG o = <span class="highlight-keyword">new</span> EncoderOGG(<span class="highlight-number">0</span>);
+o.InputFile = <span class="highlight-literal">"test.wav"</span>;
+o.OutputFile = <span class="highlight-literal">"test.ogg"</span>;
+o.OGG_UseQualityMode = <span class="highlight-keyword">true</span>;
+o.OGG_Quality = <span class="highlight-number">4</span>;
+BaseEncoder.EncodeFile(o, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">true</span>, <span class="highlight-keyword">false</span>, <span class="highlight-keyword">true</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAAAAABBA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> o <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderOGG(<span class="highlight-number">0</span>)
+o.InputFile = <span class="highlight-literal">"test.wav"</span>
+o.OutputFile = <span class="highlight-literal">"test.ogg"</span>
+o.OGG_UseQualityMode = <span class="highlight-keyword">True</span>
+o.OGG_Quality = <span class="highlight-number">4</span>
+BaseEncoder.EncodeFile(o, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">True</span>, <span class="highlight-keyword">False</span>, <span class="highlight-keyword">True</span>)</pre></div></div></td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This example shows a basic implementation of an own Encoder class:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">class</span> MyOwnEncoder : BaseEncoder
+{
+    <span class="highlight-comment">// Constructor</span>
+    <span class="highlight-keyword">public</span> MyOwnEncoder(<span class="highlight-keyword">int</span> channel) : <span class="highlight-keyword">base</span>(channel)
+    {
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">string</span> ToString()
+    {
+      <span class="highlight-keyword">return</span> <span class="highlight-literal">"My Encoder (BASS_CTYPE_STREAM_MP3)"</span>;
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">string</span> DefaultOutputExtension
+    {
+      <span class="highlight-keyword">get</span> { <span class="highlight-keyword">return</span> <span class="highlight-literal">".mp3"</span>; }
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> BASSChannelType EncoderType
+    {
+      <span class="highlight-keyword">get</span> { <span class="highlight-keyword">return</span> BASSChannelType.BASS_CTYPE_STREAM_MP3; }
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> SupportsSTDOUT
+    {
+      <span class="highlight-keyword">get</span> { <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>; }
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">string</span> EncoderCommandLine
+    {
+      <span class="highlight-keyword">get</span> { <span class="highlight-keyword">return</span> BuildEncoderCommandLine(); }
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">int</span> EffectiveBitrate
+    {
+      <span class="highlight-keyword">get</span> { <span class="highlight-keyword">return</span> My_Bitrate; }    
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> Start(ENCODEPROC proc, IntPtr user, <span class="highlight-keyword">bool</span> paused)
+    {
+      <span class="highlight-keyword">if</span> (EncoderHandle != <span class="highlight-number">0</span> || (proc != <span class="highlight-keyword">null</span> &amp;&amp; !SupportsSTDOUT))
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      <span class="highlight-comment">// start the encoder</span>
+      BASSEncode flag = BASSEncode.BASS_ENCODE_NOHEAD;
+      <span class="highlight-keyword">if</span> (Force16Bit)
+        flag |= BASSEncode.BASS_ENCODE_FP_16BIT;
+      <span class="highlight-keyword">if</span> (paused)
+        flag |= BASSEncode.BASS_ENCODE_PAUSE;
+      EncoderHandle = BassEnc.BASS_Encode_Start(ChannelHandle, EncoderCommandLine, 
+                                                flag, proc, user);
+      <span class="highlight-keyword">if</span> (EncoderHandle == <span class="highlight-number">0</span>)
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      <span class="highlight-keyword">else</span>
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+    }
+
+    <span class="highlight-comment">// local members for setting individual parameters</span>
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">int</span> My_Bitrate = <span class="highlight-number">128</span>; 
+
+    <span class="highlight-comment">// just an example here!</span>
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">string</span> BuildEncoderCommandLine()
+    {
+      CultureInfo enCI = <span class="highlight-keyword">new</span> CultureInfo(<span class="highlight-literal">"en-US"</span>, <span class="highlight-keyword">false</span>);
+      StringBuilder sb = <span class="highlight-keyword">new</span> StringBuilder();
+      <span class="highlight-comment">// the file name and path</span>
+      sb.Append( Path.Combine( EncoderDirectory, <span class="highlight-literal">"myencoder.exe"</span> ) );
+      <span class="highlight-comment">// raw input?</span>
+      <span class="highlight-keyword">if</span> (InputFile == <span class="highlight-keyword">null</span>) <span class="highlight-comment">// STDIN: add the raw pcm header data</span>
+        sb.Append( String.Format( enCI, <span class="highlight-literal">" -r -x -s {0:##0.0##} --bitwidth {1}"</span>, 
+                   ChannelSampleRate/<span class="highlight-number">1000</span>f, ChannelBitwidth &gt; <span class="highlight-number">16</span> ? <span class="highlight-number">16</span> : ChannelBitwidth ) );
+      <span class="highlight-comment">// ...more options here...</span>
+      sb.Append( String.Format( enCI, <span class="highlight-literal">" -b {0} -h"</span>, My_Bitrate ) );
+      <span class="highlight-comment">// STDIN or filename</span>
+      <span class="highlight-keyword">if</span> (InputFile != <span class="highlight-keyword">null</span>)
+        sb.Append( <span class="highlight-literal">" \""</span>+InputFile+<span class="highlight-literal">"\""</span> );
+      <span class="highlight-keyword">else</span>
+        sb.Append( <span class="highlight-literal">" -"</span> );
+      <span class="highlight-comment">// STDOUT or filename</span>
+      <span class="highlight-keyword">if</span> (OutputFile != <span class="highlight-keyword">null</span>)
+        sb.Append( <span class="highlight-literal">" \""</span>+OutputFile+<span class="highlight-literal">"\""</span> );
+      <span class="highlight-keyword">else</span>
+        sb.Append( <span class="highlight-literal">" -"</span> );
+      <span class="highlight-keyword">return</span> sb.ToString();    
+    }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Public</span> <span class="highlight-keyword">Class</span> MyOwnEncoder <span class="highlight-keyword">Inherits</span> BaseEncoder
+
+    <span class="highlight-comment">' Constructor</span>
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> <span class="highlight-keyword">New</span>(channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>) <span class="highlight-keyword">MyBase</span>.<span class="highlight-keyword">New</span>(channel)
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> ToString() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+      <span class="highlight-keyword">Return</span> <span class="highlight-literal">"My Encoder (BASS_CTYPE_STREAM_MP3)"</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> DefaultOutputExtension() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-literal">".mp3"</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span> 
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> EncoderType() <span class="highlight-keyword">As</span> BASSChannelType
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">Return</span> BASSChannelType.BASS_CTYPE_STREAM_MP3
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> SupportsSTDOUT() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span> 
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> EncoderCommandLine() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">Return</span> BuildEncoderCommandLine()
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span> 
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> EffectiveBitrate() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">Return</span> My_Bitrate
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> Start(proc <span class="highlight-keyword">As</span> ENCODEPROC, user <span class="highlight-keyword">As</span> IntPtr, paused <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">If</span> EncoderHandle &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">OrElse</span> (<span class="highlight-keyword">Not</span> (proc <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> <span class="highlight-keyword">Not</span> SupportsSTDOUT) <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+      <span class="highlight-comment">' start the encoder</span>
+      <span class="highlight-keyword">Dim</span> flag <span class="highlight-keyword">As</span> BASSEncode = BASSEncode.BASS_ENCODE_NOHEAD
+      <span class="highlight-keyword">If</span> Force16Bit <span class="highlight-keyword">Then</span>
+        flag = flag <span class="highlight-keyword">Or</span> BASSEncode.BASS_ENCODE_FP_16BIT
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">If</span> paused <span class="highlight-keyword">Then</span>
+        flag = flag <span class="highlight-keyword">Or</span> BASSEncode.BASS_ENCODE_PAUSE
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      EncoderHandle = BassEnc.BASS_Encode_Start(ChannelHandle, EncoderCommandLine, 
+                                                flag, proc, user)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">If</span> EncoderHandle = <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">Else</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-comment">' local members for setting individual parameters</span>
+    <span class="highlight-keyword">Public</span> My_Bitrate <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">128</span>
+
+    <span class="highlight-comment">' just an example here!</span>
+    <span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> BuildEncoderCommandLine() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+      <span class="highlight-keyword">Dim</span> enCI <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> CultureInfo(<span class="highlight-literal">"en-US"</span>, <span class="highlight-keyword">False</span>)
+      <span class="highlight-keyword">Dim</span> sb <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> StringBuilder()
+      <span class="highlight-comment">' the file name and path</span>
+      sb.Append(Path.Combine(EncoderDirectory, <span class="highlight-literal">"myencoder.exe"</span>))
+      <span class="highlight-comment">' raw input?</span>
+      <span class="highlight-keyword">If</span> InputFile <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span> <span class="highlight-comment">' STDIN: add the raw pcm header data</span>
+        sb.Append([<span class="highlight-keyword">String</span>].Format(enCI, <span class="highlight-literal">" -r -x -s {0:##0.0##} --bitwidth {1}"</span>, 
+                  ChannelSampleRate / <span class="highlight-number">1000</span>F,(<span class="highlight-keyword">If</span> ChannelBitwidth &gt; <span class="highlight-number">16</span> <span class="highlight-keyword">Then</span> <span class="highlight-number">16</span> <span class="highlight-keyword">Else</span> ChannelBitwidth))) <span class="highlight-comment">'ToDo: Unsupported feature: conditional (?) operator.</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> <span class="highlight-comment">' ...more options here...</span>
+      sb.Append([<span class="highlight-keyword">String</span>].Format(enCI, <span class="highlight-literal">" -b {0} -h"</span>, My_Bitrate))
+      <span class="highlight-comment">' STDIN or filename</span>
+      <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (InputFile <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+        sb.Append((<span class="highlight-literal">" "</span><span class="highlight-literal">""</span> + InputFile + <span class="highlight-literal">""</span><span class="highlight-literal">""</span>))
+      <span class="highlight-keyword">Else</span>
+        sb.Append(<span class="highlight-literal">" -"</span>)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> <span class="highlight-comment">' STDOUT or filename</span>
+      <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (OutputFile <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+        sb.Append((<span class="highlight-literal">" "</span><span class="highlight-literal">""</span> + OutputFile + <span class="highlight-literal">""</span><span class="highlight-literal">""</span>))
+      <span class="highlight-keyword">Else</span>
+        sb.Append(<span class="highlight-literal">" -"</span>)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Return</span> sb.ToString()
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Class</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div><div class="OH_CollapsibleAreaRegion" id="fullInheritance"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTE714F4A6_31">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTE714F4A6_32">.</span>BaseEncoder</span><br />&#160;&#160;&#160;&#160;<a href="chap_3158.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_33">.</span>EncoderACM</a><br />&#160;&#160;&#160;&#160;<a href="chap_3178.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_34">.</span>EncoderAIFF</a><br />&#160;&#160;&#160;&#160;<a href="chap_3196.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_35">.</span>EncoderBassEnc_Aac</a><br />&#160;&#160;&#160;&#160;<a href="chap_3216.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_36">.</span>EncoderBassEnc_Flac</a><br />&#160;&#160;&#160;&#160;<a href="chap_3241.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_37">.</span>EncoderBassEnc_Mp3</a><br />&#160;&#160;&#160;&#160;<a href="chap_3274.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_38">.</span>EncoderBassEnc_Ogg</a><br />&#160;&#160;&#160;&#160;<a href="chap_3300.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_39">.</span>EncoderBassEnc_Opus</a><br />&#160;&#160;&#160;&#160;<a href="chap_3327.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_40">.</span>EncoderCMDLN</a><br />&#160;&#160;&#160;&#160;<a href="chap_3360.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_41">.</span>EncoderFAAC</a><br />&#160;&#160;&#160;&#160;<a href="chap_3388.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_42">.</span>EncoderFHGAACplus</a><br />&#160;&#160;&#160;&#160;<a href="chap_3408.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_43">.</span>EncoderFLAC</a><br />&#160;&#160;&#160;&#160;<a href="chap_3432.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_44">.</span>EncoderLAME</a><br />&#160;&#160;&#160;&#160;<a href="chap_3494.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_45">.</span>EncoderMP3S</a><br />&#160;&#160;&#160;&#160;<a href="chap_3517.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_46">.</span>EncoderMPC</a><br />&#160;&#160;&#160;&#160;<a href="chap_3541.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_47">.</span>EncoderNeroAAC</a><br />&#160;&#160;&#160;&#160;<a href="chap_3568.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_48">.</span>EncoderOGG</a><br />&#160;&#160;&#160;&#160;<a href="chap_3597.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_49">.</span>EncoderOPUS</a><br />&#160;&#160;&#160;&#160;<a href="chap_3624.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_50">.</span>EncoderQTAAC</a><br />&#160;&#160;&#160;&#160;<a href="chap_3649.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_51">.</span>EncoderTooLAME</a><br />&#160;&#160;&#160;&#160;<a href="chap_3683.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_52">.</span>EncoderTwoLAME</a><br />&#160;&#160;&#160;&#160;<a href="chap_3719.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_53">.</span>EncoderWAV</a><br />&#160;&#160;&#160;&#160;<a href="chap_3742.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_54">.</span>EncoderWavPack</a><br />&#160;&#160;&#160;&#160;<a href="chap_3774.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_55">.</span>EncoderWinampAACplus</a><br />&#160;&#160;&#160;&#160;<a href="chap_3803.xhtml">Un4seen.Bass.Misc<span id="LSTE714F4A6_56">.</span>EncoderWMA</a><br />
+  </div>
+</body>
+</html>

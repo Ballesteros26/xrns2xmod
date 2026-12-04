@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.WaveBuffer Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.WaveBuffer Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            The internal class containing the rended wave buffer data (in frames).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST9A488BD1_1">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST9A488BD1_2">.</span>WaveForm<span id="LST9A488BD1_3">.</span>WaveBuffer</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">WaveBuffer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">WaveBuffer</span></pre></div></div><p>The <span class="selflink">WaveForm<span id="LST9A488BD1_4">.</span>WaveBuffer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4202.xhtml">bps</a></td><td><div class="summary">
+            Returns the bytes per sample (16-bit samples will return 2, 32-bit samples will return 4 and 8-bit samples will return 1).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4204.xhtml">beats</a></td><td><div class="summary">
+            List of optional beat positions within the WaveForm (or <span class="keyword"><span id="LST9A488BD1_5"></span></span>, if no beat positions have been detected).
+            <p>Each Element reflects one beat position (long value, in bytes of the original rendering resolution).</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4205.xhtml">bpf</a></td><td><div class="summary">
+            Bytes per frame (one frame is a window with the length defined in <a href="chap_4210.xhtml">resolution</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4206.xhtml">chans</a></td><td><div class="summary">
+            Number of channels (1=mono, 2=stereo, ...).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4207.xhtml">data</a></td><td><div class="summary">
+            Data buffer containing the rendered peak levels of the right and left channel (one element represents the data of one frame).
+            <p>The <a href="chap_4214.xhtml">left</a> and <a href="chap_4215.xhtml">right</a> values represent each the absolute signed maximum value of the left resp. right channel' sample data within the rendered frame (e.g. -10000 would be kept instead of +8000).
+            If the channel is mono, then the left and right value of the <a href="chap_4207.xhtml">data</a> would contain the same value.</p><p>Structure of one <a href="chap_4211.xhtml">WaveForm<span id="LST9A488BD1_6">.</span>WaveBuffer<span id="LST9A488BD1_7">.</span>Level</a> element:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABADCDA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">|       <span class="highlight-number">32</span>-bit      |
+|   left  |  right  |</pre></div></div><p></p><p>Each level ranges linearly from -32768 to 0 (silent) to +32767.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4208.xhtml">flags</a></td><td><div class="summary">
+            Will keep the stream create flags (as an int), see <a href="chap_1112.xhtml">BASSFlag</a>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4209.xhtml">marker</a></td><td><div class="summary">
+            List of optional markers within the WaveForm (or <span class="keyword"><span id="LST9A488BD1_8"></span></span>, if no markers are defined).
+            <p>Key (string) = Name of the marker, Value (long) = Position of the marker (in bytes of the rendering resolution).</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_4210.xhtml">resolution</a></td><td><div class="summary">
+            Frame resolution in milliseconds
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

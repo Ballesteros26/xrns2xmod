@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>SYNCPROCEX Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>SYNCPROCEX Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined extended mixer synchronizer callback function (see <a href="chap_2319.xhtml">BASS_Mixer_ChannelSetSyncEx(Int32, BASSSync, Int64, SYNCPROCEX, IntPtr)</a> for details).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">SYNCPROCEX</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">int</span> <span class="parameter">data</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">long</span> <span class="parameter">offset</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">SYNCPROCEX</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">data</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">offset</span> <span class="keyword">As</span> <span class="identifier">Long</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTECFA7EFF_0">.</span>Int32</a><br />The sync handle that has occured (as returned by <a href="chap_2319.xhtml">BASS_Mixer_ChannelSetSyncEx(Int32, BASSSync, Int64, SYNCPROCEX, IntPtr)</a>).</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTECFA7EFF_1">.</span>Int32</a><br />The channel that the sync occured on (the mixer source channel).</dd><dt><span class="parameter">data</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTECFA7EFF_2">.</span>Int32</a><br />Additional data associated with the sync's occurance.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTECFA7EFF_3">.</span>IntPtr</a><br />The user instance data given when <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> was called.</dd><dt><span class="parameter">offset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LSTECFA7EFF_4">.</span>Int64</a><br />The offset in bytes containing the position of the sync occurrence within the update cycle converted to the mixer stream.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>A sync callback function should be very quick as other syncs can't be processed until it has finished. Attribute slides (<a href="chap_0402.xhtml">BASS_ChannelSlideAttribute(Int32, BASSAttribute, Single, Int32)</a>) are also performed by the sync thread, so are also affected if a sync callback takes a long time.</p><p>If the sync is a "mixtime" sync (BASS_SYNC_MIXTIME), then depending on the sync type, the callback will be executed in the update thread.
+            The <span class="parameter">offset</span> specifies the position of the sync within the update buffer converted to the mixer stream position.
+            Note that the <span class="parameter">offset</span> is based on the mixer's sample format, so you'll need to convert that to the source's format if using the sync to trigger things on the source.</p><p>The usual restrictions on which BASS functions can be called that apply to stream callbacks (<a href="chap_1165.xhtml">STREAMPROC</a>) also apply here. 
+            It is also unsafe to call <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> on the same channel from a mixtime sync callback. <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> can be used in a mixtime sync to implement custom looping, eg. set a BASS_SYNC_POS sync at the loop end position and seek to the loop start position in the callback.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

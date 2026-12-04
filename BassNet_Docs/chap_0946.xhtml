@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_CART.Timer1Usage Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_CART.Timer1Usage Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            1st timer usage ID (4 characters).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">string</span> <span class="identifier">Timer1Usage</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">Timer1Usage</span> <span class="keyword">As</span> <span class="identifier">String</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Timer types, along with their FOURCC identification should be according to the following table.
+            The interpretation and behavior of systems on encountering timer information may be site dependent, implementation dependent, or both:
+            <p>SEG: Segue timer (start-end, enumerated, multiples)</p><p>AUD: Audio boundary (start-end)</p><p>INT: Introduction (start-end, enumerated, multiples)</p><p>OUT: Epilog (start-end, enumerated, multiples)</p><p>SEC: Secondary (start-end, enumerated, multiples)</p><p>TER: Tertiary (start-end, enumerated, multiples)</p><p>MRK: Generic marker (multiplesenumerated, )</p><p>EOD: End-of-data (multiples)</p><p>Timers may be qualified in one of three ways:</p><p>a) as start or end timers, by appending a lower case ASCII letter s for a start timer or a lower case ASCII
+            letter e for an end timer; for example, the timer identification AUDs designates the start of audio following
+            silence, while AUDe designates the end of the audio segment;</p><p>b) as enumerated timers, by appending an ASCII numeric character; for example, SEC1 may be designated
+            secondary timer number 1, SEC2 may be secondary number 2, and so on;</p><p>c) as multiple timers, by having multiple instances of the same timer ID; one may have, for example,
+            multiple instances of MRK.</p><p>Each application may prioritize the order of the timers.</p><p>
+            If a timer is not used, or is not set, its usage identifier should be set to all zero characters (0x00000000).
+            </p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0931.xhtml">BASS_TAG_CART Structure</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

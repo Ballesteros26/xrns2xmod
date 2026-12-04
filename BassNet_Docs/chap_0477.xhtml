@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_GetDeviceInfo Method (Int32, BASS_DEVICEINFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_GetDeviceInfo Method (Int32, BASS_DEVICEINFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on an output device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_GetDeviceInfo</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">BASS_DEVICEINFO</span> <span class="parameter">info</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_GetDeviceInfo</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">info</span> <span class="keyword">As</span> <span class="identifier">BASS_DEVICEINFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST67358136_1">.</span>Int32</a><br />The device to get the information of... 0 = first.</dd><dt><span class="parameter">info</span></dt><dd>Type:&#160;<a href="chap_0638.xhtml">Un4seen.Bass<span id="LST67358136_2">.</span>BASS_DEVICEINFO</a><br />An instance of the <a href="chap_0638.xhtml">BASS_DEVICEINFO</a> class to store the information at.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, then <span class="keyword"><span id="LST67358136_3"></span></span> is returned, else <span class="keyword"><span id="LST67358136_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST67358136_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function can be used to enumerate the available devices for a setup dialog. 
+            Device 0 is always the "no sound" device, so if you should start at device 1 if you only want to list real devices.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_DEVICE</td><td>The device number specified is invalid.</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>On Linux, a "Default" device is hardcoded to device number 1, which uses the default output set in the ALSA config, and the real devices start at number 2.
+            That is also the case on Windows when the BASS_CONFIG_DEV_DEFAULT option is enabled (default).</p><p>On OSX, the BASS_DEVICES_AIRPLAY flag can be used in the <span class="parameter">device</span> paramater to enumerate Airplay receivers instead of soundcards. 
+            A shared buffer is used for the Airplay receiver name information, which gets overwritten each time Airplay receiver information is requested, so it should be copied if needed. 
+            The BASS_CONFIG_AIRPLAY config option can be used to change which of the receiver(s) are used.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List all available devices:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_DEVICEINFO info = <span class="highlight-keyword">new</span> BASS_DEVICEINFO();
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n=<span class="highlight-number">0</span>; Bass.BASS_GetDeviceInfo(n, info); n++)
+{
+  Console.WriteLine(info.ToString());
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_DEVICEINFO()
+<span class="highlight-keyword">While</span> (Bass.BASS_GetDeviceInfo(n, info))
+  Console.WriteLine(info.ToString())
+  n += <span class="highlight-number">1</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span></pre></div></div>
+            Or use the <a href="chap_0478.xhtml">BASS_GetDeviceInfos<span id="LST67358136_6">()</span></a> method for more convenience.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0475.xhtml">BASS_GetDeviceInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

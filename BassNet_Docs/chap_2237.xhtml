@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamGetEvents Method (Int32, Int32, BASSMIDIEvent, BASS_MIDI_EVENT[])</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamGetEvents Method (Int32, Int32, BASSMIDIEvent, BASS_MIDI_EVENT[])</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the events in a MIDI file stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmidi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_MIDI_StreamGetEvents</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">track</span>,
+	<span class="identifier">BASSMIDIEvent</span> <span class="parameter">filter</span>,
+	<span class="identifier">BASS_MIDI_EVENT</span>[] <span class="parameter">events</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmidi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamGetEvents</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">track</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">filter</span> <span class="keyword">As</span> <span class="identifier">BASSMIDIEvent</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">events</span> <span class="keyword">As</span> <span class="identifier">BASS_MIDI_EVENT</span>()
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST59533CF3_3">.</span>Int32</a><br />The MIDI stream to get the events from.</dd><dt><span class="parameter">track</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST59533CF3_4">.</span>Int32</a><br />The track to get the events from... 0 = 1st track.</dd><dt><span class="parameter">filter</span></dt><dd>Type:&#160;<a href="chap_2267.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST59533CF3_5">.</span>BASSMIDIEvent</a><br />The type of event to retrieve (use MIDI_EVENT_NONE to retrieve all events). See <a href="chap_2267.xhtml">BASSMIDIEvent</a> for a list of possible event types.</dd><dt><span class="parameter">events</span></dt><dd>Type:&#160;<span id="LST59533CF3_6"></span><a href="chap_2118.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST59533CF3_7">.</span>BASS_MIDI_EVENT</a><span id="LST59533CF3_8"></span><br />The pointer to an array of <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> to retrieve the events (<span class="keyword"><span id="LST59533CF3_9"></span></span> = get the number of events without getting the events themselves).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the number of events is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST59533CF3_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function should first be called with <span class="parameter">events</span> = <span class="keyword"><span id="LST59533CF3_11"></span></span> to get the number of events, before allocating an array of the required size and retrieving the events.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The stream is for real-time events only, so does not have an event sequence.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">track</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Retrieve all events in the 1st track:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> eventCount = BassMidi.BASS_MIDI_StreamGetEvents(_stream, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NONE);
+BASS_MIDI_EVENT[] events = <span class="highlight-keyword">new</span> BASS_MIDI_EVENT[eventCount];
+<span class="highlight-keyword">int</span> count = BassMidi.BASS_MIDI_StreamGetEvents(_stream, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NONE, events);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> eventCount = BassMidi.BASS_MIDI_StreamGetEvents(_stream, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NONE)
+<span class="highlight-keyword">Dim</span> events(eventCount) <span class="highlight-keyword">As</span> BASS_MIDI_EVENT
+<span class="highlight-keyword">Dim</span> count <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMidi.BASS_MIDI_StreamGetEvents(_stream, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NONE, events)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2235.xhtml">BASS_MIDI_StreamGetEvents Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

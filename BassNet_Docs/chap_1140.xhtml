@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSTimer Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSTimer Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Implements a secure Timer, which raises an event in defined intervals.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTDD6A29DF_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LSTDD6A29DF_1">.</span>BASSTimer</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASSTimer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASSTimer</span></pre></div></div><p>The <span class="selflink">BASSTimer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1142.xhtml">BASSTimer<span id="LSTDD6A29DF_2">()</span></a></td><td><div class="summary">
+            Creates a new Timer instance using a default interval of 50ms.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1143.xhtml">BASSTimer(Int32)</a></td><td><div class="summary">
+            Creates a new Timer instance using the given interval.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1145.xhtml">Enabled</a></td><td><div class="summary">
+            Gets or Sets if the Timer is currently active.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1146.xhtml">Interval</a></td><td><div class="summary">
+            Gets or Sets the number of milliseconds between two <a href="chap_1153.xhtml">Tick</a> events.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1148.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_1149.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LSTDD6A29DF_3">.</span>Finalize<span id="LSTDD6A29DF_4">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1150.xhtml">Start</a></td><td><div class="summary">
+            Activates (starts) the Timer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1151.xhtml">Stop</a></td><td><div class="summary">
+            Deativates (stops) the Timer.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_1153.xhtml">Tick</a></td><td><div class="summary">
+            Event handler used to notify that the timer has elapsed.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This timer implementation is based on the <a href="http://msdn2.microsoft.com/en-us/library/saba8ksx">Timer</a>, but is optimized to be used in multi-threading environments as well as UI threads.
+            <p>This Timer uses a <a href="chap_1153.xhtml">Tick</a> event handler which will be raised every <a href="chap_1146.xhtml">Interval</a> milliseconds once the <a href="chap_1150.xhtml">Start<span id="LSTDD6A29DF_5">()</span></a> method was called and the timer is activated.</p><p>This implementation ensures, that the <a href="chap_1153.xhtml">Tick</a> event will be executed in the main thread the subscriber executes in!
+            So when subscribing to this event from a UI thread, the specified event delegate will also be called in that UI thread.</p><p>Use the <a href="chap_1151.xhtml">Stop<span id="LSTDD6A29DF_6">()</span></a> method to deactivate the Timer.</p><p>You might change the <a href="chap_1146.xhtml">Interval</a> at any time. If the Timer has already been activated, this will also take immediate effect (the next <a href="chap_1153.xhtml">Tick</a> event will be raised after the new interval value).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_APE_BINARY Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_APE_BINARY Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            APE binary tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_APE_BINARY</a> flag.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTEF5A648_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LSTEF5A648_1">.</span>BASS_TAG_APE_BINARY</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BASS_TAG_APE_BINARY</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BASS_TAG_APE_BINARY</span></pre></div></div><p>The <span class="selflink">BASS_TAG_APE_BINARY</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0894.xhtml">Data</a></td><td><div class="summary">
+            The binary tag data.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0895.xhtml">Key</a></td><td><div class="summary">
+            The name of the tag.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0896.xhtml">Length</a></td><td><div class="summary">
+            The size of <a href="chap_0894.xhtml">Data</a> in bytes.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0898.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Creates an instance of the <span class="selflink">BASS_TAG_APE_BINARY</span> class from a pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0899.xhtml">GetTag</a></td><td><div class="summary">
+            Gets a BASS_TAG_APE_BINARY tag from a given channel handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0900.xhtml">ToString</a></td><td><div class="summary">
+            Returns the Key of the binary tag.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTEF5A648_2">.</span>ToString<span id="LSTEF5A648_3">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            When calling <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> with the <a href="chap_1139.xhtml">BASS_TAG_APE_BINARY</a> flag make sure to add the index number of the binray tag to get.
+            E.g. call: </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABABBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_ChannelGetTags( stream, (BASSTag)(BASSTag.BASS_TAG_APE_BINARY + <span class="highlight-number">1</span>) )</pre></div></div> to get the 2nd binary tag.
+            <p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Read all APE binary tags:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_TAG_APE_BINARY apeBin;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>; (apeBin = BASS_TAG_APE_BINARY.GetTag(stream, n)) != <span class="highlight-keyword">null</span>; n++)
+{
+    Console.WriteLine(apeBin);
+    <span class="highlight-comment">// access the binary data</span>
+    <span class="highlight-keyword">byte</span>[] data = apeBin.Data;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> apeBin <span class="highlight-keyword">As</span> BASS_TAG_APE_BINARY
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">For</span> n = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> (apeBin BASS_TAG_APE_BINARY.GetTag(stream, n)) &lt;&gt; <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Step</span> n + <span class="highlight-number">1</span>
+    Console.WriteLine(apeBin)
+    <span class="highlight-comment">' access the binary data</span>
+    <span class="highlight-keyword">Dim</span> data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> = apeBin.Data 
+<span class="highlight-keyword">Next</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

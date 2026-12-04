@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelEnableBASS Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelEnableBASS Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enables a channel, and sets it to use a BASS channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelEnableBASS</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">bool</span> <span class="parameter">join</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelEnableBASS</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">join</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTAC799348_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTAC799348_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAC799348_3">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAC799348_4">.</span>Int32</a><br />The BASS channel handle.</dd><dt><span class="parameter">join</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTAC799348_5">.</span>Boolean</a><br />Join the next ASIO channels according to the number of audio channels in the BASS channel?</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LSTAC799348_6"></span></span> is returned, else <span class="keyword"><span id="LSTAC799348_7"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTAC799348_8">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function allows BASS channels to be used directly, without needing an <a href="chap_4289.xhtml">ASIOPROC</a> callback function. 
+            The ASIO channel's format and rate are set accordingly. If the BASS channel is not mono then multiple ASIO channels should also be joined accordingly. 
+            That can be done automatically via the <span class="parameter">join</span> parameter, or manually with <a href="chap_4341.xhtml">BASS_ASIO_ChannelJoin(Boolean, Int32, Int32)</a>. 
+            If the device does not have enough channels, the BASSmix add-on can be used to downmix the BASS channel.</p><p>In the case of output channels, the BASS channel must have the BASS_STREAM_DECODE flag set. 
+            In the case of input channels, the BASS channel must be a 'push' stream, created with <a href="chap_0580.xhtml">BASS_StreamCreatePush(Int32, Int32, BASSFlag, IntPtr)</a>, which will receive the data from the input channel(s).</p><p>Raw DSD streams are supported (with the BASSDSD add-on) but the device needs to have been successfully set to DSD mode first with <a href="chap_4374.xhtml">BASS_ASIO_SetDSD(Boolean)</a>. 
+            The device's sample rate should also be set to the DSD stream's rate (its BASS_ATTRIB_DSD_RATE attribute) via <a href="chap_4376.xhtml">BASS_ASIO_SetRate(Double)</a>.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The BASS library is not loaded.</td></tr><tr><td>BASS_ERROR_START</td><td>The device has been started - it needs to be stopped before (dis)enabling channels.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid.</td></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is invalid.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>8-bit BASS channels are not supported; the BASS_SAMPLE_FLOAT flag can be used to avoid them.</td></tr><tr><td>BASS_ERROR_NOCHAN</td><td>The device does not have enough channels to accommodate the BASS channel.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

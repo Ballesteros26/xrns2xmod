@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BPMCounter.ProcessAudio Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BPMCounter.ProcessAudio Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Processes the audio data (gets instant FFT samples) and calculates the live BPM. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">ProcessAudio</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">bool</span> <span class="parameter">bpmBeatsOnly</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">ProcessAudio</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">bpmBeatsOnly</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST25F98763_1">.</span>Int32</a><br />The channel who's audio signal should be processed to detect a beat.</dd><dt><span class="parameter">bpmBeatsOnly</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST25F98763_2">.</span>Boolean</a><br />Set this to <span class="keyword"><span id="LST25F98763_3"></span></span>, if you want the method to return only the counted BPM beats. If set to <span class="keyword"><span id="LST25F98763_4"></span></span> each detected beat will be returned.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST25F98763_5"></span></span>, if a beat was detected or <span class="keyword"><span id="LST25F98763_6"></span></span>, if no beat was detected.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This is the main method doing the beat detection and live BPM calculation. Call this method in your timer callback as frequently as possibly (e.g. every 20ms is a good value, but every 50ms should also be okay).
+            <p>Note: it is important, that you call this method in fixed time intervalls! The more often you call this method (the smaller your timer intervall is) the more exact will be the resulting BPM value.
+            You must also call this method in the same interval as specified when you created the class instance.</p><p>Since beat detection is very complex this method might return incorrect values when using it with audio signals containing a lot of noise.</p><p>The method internally uses some history buffers, which needs first to be filled. So it will take around 1 second (or around 50 calls at 20ms) before you receive first results!
+            Also note, that the internal buffer is flushed at certain intervals, so give the method some time to result newer and even 'better' values, especially, if the audio signal starts with different beats at the track beginning or has intermediate parts with no or different beats.</p><p>You might also use this method to detect a given beat (e.g. to perform automatic mixing) and so to determine a good mixer start point (cue point).</p><p>Note: This method might return 'intermediate' detected beats - so the detected beats might not always reflect your listening experiance like when using manual tapped beats. So with very slow jams (e.g. at 70 or 80bpm) the resulting BPM might sometimes be twice at high.</p><p>The method itself takes less than 1ms to perform it's task. Internally the algo is based on human ear simulation - meaning an average energy history of 1 second is used, since this is what the human ear can keep - so the BPM results might change and vary more often as with systems scanning the whole file or bigger parts of it. 
+            The advantage is therefore that this system might be used with live data and has a fast reaction time of about 1 second only - like our human ear.</p><p>Note: 1 BPM is worth about 5ms (at 120BMP) - or in other words: if your time intervall differs in 5ms the resulting BPM might have a difference of about 1 BPM.
+            Therefor we use a BPM history buffer which we interleave and calculate the average to equalize this effect.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _stream;
+<span class="highlight-comment">// create a BPMCounter instance, the timer will be fired every 20ms</span>
+<span class="highlight-keyword">private</span> BPMCounter _bpm = <span class="highlight-keyword">new</span> BPMCounter(<span class="highlight-number">20</span>, <span class="highlight-number">44100</span>);
+...
+<span class="highlight-comment">// create a stream</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+<span class="highlight-comment">// get the samplerate of that stream</span>
+BASS_CHANNELINFO info = <span class="highlight-keyword">new</span> BASS_CHANNELINFO();
+Bass.BASS_ChannelGetInfo(_stream, info);
+<span class="highlight-comment">// and start playing the and also start the BPM counter</span>
+<span class="highlight-keyword">if</span> (_stream != <span class="highlight-number">0</span> &amp;&amp; Bass.BASS_ChannelPlay(_stream, <span class="highlight-keyword">false</span>) )
+{
+  <span class="highlight-comment">//playing...</span>
+  _bpm.Reset(info.freq);
+  <span class="highlight-comment">// start our bpm timer callback</span>
+  <span class="highlight-keyword">this</span>.timerBPM.Start();
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> timerBPM_Tick(<span class="highlight-keyword">object</span> sender, System.EventArgs e)
+{
+  <span class="highlight-keyword">if</span> ( _stream == <span class="highlight-number">0</span> || Bass.BASS_ChannelIsActive(_stream) != BASSActive.BASS_ACTIVE_PLAYING)
+  {
+    <span class="highlight-keyword">this</span>.timerBPM.Stop();
+    <span class="highlight-keyword">return</span>;
+  }
+  <span class="highlight-keyword">bool</span> beat = _bpm.ProcessAudio(_stream, <span class="highlight-keyword">true</span>);
+  <span class="highlight-keyword">if</span> (beat)
+  {
+    <span class="highlight-comment">// display the live calculated BPM value</span>
+    <span class="highlight-keyword">this</span>.labelBPM.Text = _bpm.BPM.ToString( <span class="highlight-literal">"#00.0"</span> );
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-comment">' create a BPMCounter instance, the timer will be fired every 20ms</span>
+<span class="highlight-keyword">Private</span> _bpm <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BPMCounter(<span class="highlight-number">20</span>, <span class="highlight-number">44100</span>)
+...
+<span class="highlight-comment">' create a stream</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-comment">' get the samplerate of that stream</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_CHANNELINFO()
+Bass.BASS_ChannelGetInfo(_stream, info)
+<span class="highlight-comment">' and start playing the and also start the BPM counter</span>
+<span class="highlight-keyword">If</span> _stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> Bass.BASS_ChannelPlay(_stream, <span class="highlight-keyword">False</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">'playing...</span>
+  _bpm.Reset(info.freq)
+  <span class="highlight-comment">' start our bpm timer callback</span>
+  <span class="highlight-keyword">Me</span>.timerBPM.Start()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> timerBPM_Tick(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> System.EventArgs)
+  <span class="highlight-keyword">If</span> _stream = <span class="highlight-number">0</span> <span class="highlight-keyword">OrElse</span> Bass.BASS_ChannelIsActive(_stream) &lt;&gt; BASSActive.BASS_ACTIVE_PLAYING <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Me</span>.timerBPM.<span class="highlight-keyword">Stop</span>()
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Dim</span> beat <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = _bpm.ProcessAudio(_stream, <span class="highlight-keyword">True</span>)
+  <span class="highlight-keyword">If</span> beat <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' display the live calculated BPM value</span>
+    <span class="highlight-keyword">Me</span>.labelBPM.Text = _bpm.BPM.ToString(<span class="highlight-literal">"#00.0"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2957.xhtml">BPMCounter Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

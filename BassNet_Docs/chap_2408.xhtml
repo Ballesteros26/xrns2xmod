@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassSfx.BASS_SFX_PluginGetType Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassSfx.BASS_SFX_PluginGetType Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Get the type of visual plugin loaded.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_sfx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSSFXPlugin</span> <span class="identifier">BASS_SFX_PluginGetType</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_sfx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SFX_PluginGetType</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASSSFXPlugin</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST9B675898_1">.</span>Int32</a><br />The SFX plugin handle (as obtained by <a href="chap_2404.xhtml">BASS_SFX_PluginCreate(String, IntPtr, Int32, Int32, BASSSFXFlag)</a>).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_2431.xhtml">BASSSFXPlugin</a><br />If successful, either <a href="chap_2431.xhtml">BASS_SFX_SONIQUE</a>, <a href="chap_2431.xhtml">BASS_SFX_WINAMP</a>, <a href="chap_2431.xhtml">BASS_SFX_WMP</a> or <a href="chap_2431.xhtml">BASS_SFX_BBP</a> is returned, else <a href="chap_2431.xhtml">BASS_SFX_UNKNOWN</a> is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            You must have created a plugin object using <a href="chap_2404.xhtml">BASS_SFX_PluginCreate(String, IntPtr, Int32, Int32, BASSSFXFlag)</a> before you can use this function.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_2429.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_SFX_ERROR_INIT</td><td><a href="chap_2401.xhtml">BASS_SFX_Init(IntPtr, IntPtr)</a> has not been successfully called.</td></tr><tr><td>BASS_SFX_ERROR_HANDLE</td><td>Invalid SFX handle.</td></tr><tr><td>BASS_SFX_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">if</span> (BassSfx.BASS_SFX_PluginGetType(sfx) == BASSSFXPlugin.BASS_SFX_WINAMP)
+{
+    <span class="highlight-comment">// a winamp visual plugin was loaded</span>
+}
+<span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (BassSfx.BASS_SFX_PluginGetType(sfx) == BASSSFXPlugin.BASS_SFX_SONIQUE)
+{
+    <span class="highlight-comment">// a sonique visual plugin was loaded</span>
+}
+<span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (BassSfx.BASS_SFX_PluginGetType(sfx) == BASSSFXPlugin.BASS_SFX_WMP)
+{
+    <span class="highlight-comment">// a WMP visual plugin was loaded</span>
+}
+<span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (BassSfx.BASS_SFX_PluginGetType(sfx) == BASSSFXPlugin.BASS_SFX_BBP)
+{
+    <span class="highlight-comment">// a BassBox visual plugin was loaded</span>
+}
+<span class="highlight-keyword">else</span>
+{
+    <span class="highlight-comment">// we have either loaded nothing or an unsupported plugin</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">If</span> BassSfx.BASS_SFX_PluginGetType(sfx) = BASSSFXPlugin.BASS_SFX_WINAMP <span class="highlight-keyword">Then</span> 
+    <span class="highlight-comment">' a winamp visual plugin was loaded </span>
+<span class="highlight-keyword">ElseIf</span> BassSfx.BASS_SFX_PluginGetType(sfx) = BASSSFXPlugin.BASS_SFX_SONIQUE <span class="highlight-keyword">Then</span> 
+    <span class="highlight-comment">' a sonique visual plugin was loaded </span>
+<span class="highlight-keyword">ElseIf</span> BassSfx.BASS_SFX_PluginGetType(sfx) = BASSSFXPlugin.BASS_SFX_WMP <span class="highlight-keyword">Then</span> 
+    <span class="highlight-comment">' a WMP visual plugin was loaded </span>
+<span class="highlight-keyword">ElseIf</span> BassSfx.BASS_SFX_PluginGetType(sfx) = BASSSFXPlugin.BASS_SFX_BBP <span class="highlight-keyword">Then</span> 
+    <span class="highlight-comment">' a BassBox visual plugin was loaded </span>
+<span class="highlight-keyword">Else</span> 
+    <span class="highlight-comment">' we have either loaded nothing or an unsupported plugin </span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2394.xhtml">BassSfx Class</a></div><div class="seeAlsoStyle"><a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx Namespace</a></div>
+  </div>
+</body>
+</html>

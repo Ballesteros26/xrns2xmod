@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage.Message Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage.Message Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets the raw data buffer bytes representing the system-exclusive message.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span>[] <span class="identifier">Message</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">Message</span> <span class="keyword">As</span> <span class="identifier">Byte</span>()
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<span id="LSTA2D068E6_1"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LSTA2D068E6_2"></span><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Once you called the <a href="chap_0298.xhtml">Prepare<span id="LSTA2D068E6_3">()</span></a> method the <span class="selflink">Message</span> data buffer will be prepared and sealed. It can therefore not be changed afterwards.
+            Use the <a href="chap_0264.xhtml">MessageAsIntPtr</a> property to retrieve a prepared pointer to the <a href="chap_0035.xhtml">MIDI_HEADER</a> structure ready to be used with a Midi device.
+            <p>You might use the <a href="chap_0259.xhtml">IsPrepared</a> property to check, if the <span class="selflink">Message</span> data buffer is already prepared.</p><p>Use the <a href="chap_0302.xhtml">Validate<span id="LSTA2D068E6_4">()</span></a> method to check, if the data buffer contains a valid system-exclusive message.</p><p>To create a new system-exclusive message use the <a href="chap_0277.xhtml">CreateBuffer(Int32)</a> method to initialize the data buffer and then call the <a href="chap_0286.xhtml">MessageWrite(Int32<span id="LSTA2D068E6_5"></span>, Byte)</a> methods to write the actual data to the message data buffer.</p><p>To unpack and read a system-exclusive message use the <a href="chap_0284.xhtml">MessageRead8(Int32<span id="LSTA2D068E6_6"></span>)</a>, <a href="chap_0279.xhtml">MessageRead16(Int32<span id="LSTA2D068E6_7"></span>)</a>, <a href="chap_0281.xhtml">MessageRead24(Int32<span id="LSTA2D068E6_8"></span>)</a> etc. methods to retrieve data from the message data buffer (e.g. as received from an input device).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

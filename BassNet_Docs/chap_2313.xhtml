@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelSetMatrix Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelSetMatrix Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets a channel's mixing matrix, if it has one.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Mixer_ChannelSetMatrix</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span>[,] <span class="parameter">matrix</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelSetMatrix</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">matrix</span> <span class="keyword">As</span> <span class="identifier">Single</span>(,)
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8D01F446_1">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">matrix</span></dt><dd>Type:&#160;<span id="LST8D01F446_2"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST8D01F446_3">.</span>Single</a><span id="LST8D01F446_4"></span><br />The 2-dimensional array (float[,]) of the mixing matrix.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, a <span class="keyword"><span id="LST8D01F446_5"></span></span> is returned, else <span class="keyword"><span id="LST8D01F446_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST8D01F446_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Normally when mixing channels, the source channels are sent to the output in the same order - the left input is sent to the left output, and so on. Sometimes something a bit more complex than that is required. For example, if the source has more channels than the output, you may want to "downmix" the source so that all channels are present in the output. Equally, if the source has fewer channels than the output, you may want to "upmix" it so that all output channels have sound. Or you may just want to rearrange the channels. Matrix mixing allows all of these.</p><p>A matrix mixer is created on a per-source basis (you can mix'n'match normal and matrix mixing), by using the <a href="chap_1112.xhtml">BASS_MIXER_CHAN_MATRIX</a> and/or <a href="chap_1112.xhtml">BASS_MIXER_CHAN_DOWNMIX</a> flag when calling <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>. 
+            The matrix itself is a 2-dimensional array of floating-point mixing levels, with the source channels on one axis, and the output channels on the other. Some simple examples are shown below.</p><p>The Matrix layout:
+            </p><div class="tableSection"><table><tbody><tr><td>Horizontal</td><td>The Input channels (e.g. 1,0 = left-on,right-off).</td></tr><tr><td>Vertical</td><td>The Output channels (e.g. 1,0 = left-on,right-off).</td></tr></tbody></table></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAEBBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">       ---------&gt; (Input)           ---------&gt; (Input)
+      |    L  R                    |    L  R
+      | L  <span class="highlight-number">1</span>  <span class="highlight-number">0</span>                    |LF  <span class="highlight-number">1</span>  <span class="highlight-number">0</span>
+      | R  <span class="highlight-number">0</span>  <span class="highlight-number">1</span>                    |RF  <span class="highlight-number">0</span>  <span class="highlight-number">1</span>
+      v                            |LR  <span class="highlight-number">1</span>  <span class="highlight-number">0</span>
+(Output)                           |RR  <span class="highlight-number">0</span>  <span class="highlight-number">1</span>
+                                   v
+                              (Output)</pre></div></div><p></p><p>When streaming multi-channel sample data, the channel order of each sample is as follows:
+            </p><div class="tableSection"><table><tbody><tr><td>3 channels</td><td>left-front, right-front, center.</td></tr><tr><td>4 channels</td><td>left-front, right-front, left-rear/side, right-rear/side.</td></tr><tr><td>6 channels(5.1)</td><td>left-front, right-front, center, LFE, left-rear/side, right-rear/side.</td></tr><tr><td>8 channels(7.1)</td><td>left-front, right-front, center, LFE, left-rear/side, right-rear/side, left-rear center, right-rear center.</td></tr></tbody></table></div><p></p><p>When using matrix mixing, the source channel's volume attribute still has effect, but the pan attribute doesn't. Whenever necessary, panning changes can be achieved by modifying the matrix.</p><p>Do NOT use .Net jagged arrays, but only two-dimensional C-style arrays - as shown in the examples below!</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The channel is not using matrix mixing.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following example shows how to use Matrix mixing (stereo to quad matrix):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// the source stream</span>
+<span class="highlight-keyword">int</span> streamA = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE);
+<span class="highlight-comment">// create a 4-channel mixer stream</span>
+BASS_CHANNELINFO i = Bass.BASS_ChannelGetInfo(streamA);
+<span class="highlight-keyword">int</span> mixer = BassMix.BASS_Mixer_StreamCreate(i.freq, <span class="highlight-number">4</span>, BASSFlag.BASS_DEFAULT );
+<span class="highlight-comment">// add the source stream to the mixer with the matrix option</span>
+BassMix.BASS_Mixer_StreamAddChannel(mixer, streamA, BASSFlag.BASS_MIXER_CHAN_MATRIX);
+<span class="highlight-comment">// define a mixing matrix for the source stream</span>
+<span class="highlight-keyword">float</span>[,] matrix = { <span class="highlight-comment">// stereo to quad matrix</span>
+            {<span class="highlight-number">1</span>, <span class="highlight-number">0</span>}, <span class="highlight-comment">// left in = left front out</span>
+            {<span class="highlight-number">0</span>, <span class="highlight-number">1</span>}, <span class="highlight-comment">// right in = right front out</span>
+            {<span class="highlight-number">1</span>, <span class="highlight-number">0</span>}, <span class="highlight-comment">// left in = left rear out</span>
+            {<span class="highlight-number">0</span>, <span class="highlight-number">1</span>}  <span class="highlight-comment">// right in = right rear out</span>
+           };
+<span class="highlight-comment">// apply the matrix</span>
+BassMix.BASS_Mixer_ChannelSetMatrix(streamA, matrix);
+<span class="highlight-comment">// and play it</span>
+Bass.BASS_ChannelPlay(mixer, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' the source stream</span>
+<span class="highlight-keyword">Dim</span> streamA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE)
+<span class="highlight-comment">' create a 4-channel mixer stream</span>
+<span class="highlight-keyword">Dim</span> i <span class="highlight-keyword">As</span> BASS_CHANNELINFO = Bass.BASS_ChannelGetInfo(streamA)
+<span class="highlight-keyword">Dim</span> mixer <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMix.BASS_Mixer_StreamCreate(i.freq, <span class="highlight-number">4</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-comment">' add the source stream to the mixer with the matrix option</span>
+BassMix.BASS_Mixer_StreamAddChannel(mixer, streamA, BASSFlag.BASS_MIXER_CHAN_MATRIX)
+<span class="highlight-comment">' define a mixing matrix for the source stream</span>
+<span class="highlight-keyword">Dim</span> matrix(,) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = { <span class="highlight-comment">' stereo to quad matrix</span>
+                    {<span class="highlight-number">1</span>, <span class="highlight-number">0</span>}, <span class="highlight-comment">' left in = left front out</span>
+                    {<span class="highlight-number">0</span>, <span class="highlight-number">1</span>}, <span class="highlight-comment">' right in = right front out</span>
+                    {<span class="highlight-number">1</span>, <span class="highlight-number">0</span>}, <span class="highlight-comment">' left in = left rear out</span>
+                    {<span class="highlight-number">0</span>, <span class="highlight-number">1</span>}  <span class="highlight-comment">' right in = right rear out</span>
+                   }
+BassMix.BASS_Mixer_ChannelSetMatrix(streamA, matrix)
+<span class="highlight-comment">' and play it</span>
+Bass.BASS_ChannelPlay(mixer, <span class="highlight-keyword">False</span>)</pre></div></div>
+            Here are some more matrix examples...
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">// In = stereo, Out = stereo
+float[,] matrix = { 
+                {1, 0}, // left out = left in
+                {0, 1}, // right out = right in
+        };
+
+// In = stereo, Out = swapped stereo
+float[,] matrix = { 
+                {0, 1}, // left out = right in
+                {1, 0}, // right out = left in
+        };
+
+// In = stereo, Out = mono
+float[,] matrix = { 
+                {0.5f, 0.5f} // mono out = half left + right in
+        };
+
+// In = stereo, Out = quadraphonic (4 channels)
+float[,] matrix = { // stereo to quad matrix
+                        {1, 0}, // left-front out = left in
+                        {0, 1}, // right-front out = right in
+                        {1, 0}, // left rear out = left in
+                        {0, 1}  // right rear out = right in
+        };
+
+// In = mono, Out = quadraphonic (4 channels)
+float[,] matrix = { // mono to quad matrix
+                         {1}, // left-front out = mono in
+                           {1}, // right-front out = mono in
+                           {1}, // left rear out = mono in
+                           {1}  // right rear out = mono in
+        };</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

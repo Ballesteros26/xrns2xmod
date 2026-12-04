@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveWriter Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveWriter Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4218.xhtml">WaveWriter</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4224.xhtml">BitsPerSample</a></td><td><div class="summary">
+            Gets or Sets the target resolution (number of bits per sample) of the Wave file being created.
+            <p>This will be either 8, 16, 24 or 32.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4225.xhtml">FileName</a></td><td><div class="summary">
+            Gets or Sets the fully referenced path and file name of the wave file to write to data to.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4226.xhtml">NumChannels</a></td><td><div class="summary">
+            Gets the number of channels of the Wave file being created (values between 1 and 9 should be fine).
+            <p>E.g. 1=mono, 2=stereo...</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4227.xhtml">OrigResolution</a></td><td><div class="summary">
+            Gets or Sets the original resolution (number of bits per sample) of the stream channel resp. sample data to process.
+            <p>This should be either 8, 16 or 32.</p><p>This value is used in the <a href="chap_4236.xhtml">Write(IntPtr, Int32)</a> methods to automatically convert the bit resolution according to the target <a href="chap_4224.xhtml">BitsPerSample</a> value.
+            E.g. set this value to 32, if you receive 32-bit float sample data in a DSP callback and if you want to call the <a href="chap_4236.xhtml">Write(IntPtr, Int32)</a> method there directly, but have specified a target resolution of 8, 16 or 24 bit.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4228.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets the sample rate of the Wave file being created.
+            <p>e.g. 44100 for 44.1kHz. Typically one of the following: 11025, 22050, 44100, 48000, 96000.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4218.xhtml">WaveWriter Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

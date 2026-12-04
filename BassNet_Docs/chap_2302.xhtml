@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelGetPosition Method (Int32, BASSMode)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelGetPosition Method (Int32, BASSMode)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the playback position of a mixer source channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">BASS_Mixer_ChannelGetPosition</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSMode</span> <span class="parameter">mode</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelGetPosition</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">mode</span> <span class="keyword">As</span> <span class="identifier">BASSMode</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTADBD4C32_1">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">mode</span></dt><dd>Type:&#160;<a href="chap_1122.xhtml">Un4seen.Bass<span id="LSTADBD4C32_2">.</span>BASSMode</a><br /><div class="tableSection"><table><tbody><tr><td>BASS_POS_BYTE</td><td>Get the position in bytes.</td></tr><tr><td>BASS_POS_MUSIC_ORDER</td><td>Get the position in orders and rows... LoWord = order, HiWord = row * scaler (<a href="chap_1078.xhtml">BASS_ATTRIB_MUSIC_PSCALER</a>). (HMUSIC only).</td></tr></tbody></table></div><i>Other modes and flags may be supported by add-ons, see the documentation.</i></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If an error occurs, -1 is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTADBD4C32_3">()</span></a> to get the error code. 
+            If successful, the position is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function is like the standard <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>, but it compensates for the mixer's buffering to return the source channel position that is currently being heard.
+            So when used with a decoding channel (eg. a mixer source channel), this method will return the current decoding position.
+            But if the mixer output is being played, then there is a playback buffer involved. This function compensates for that, to return the position that is currently being heard. 
+            If the mixer is not being played by BASS, it is possible to account for any other output system latency with the <a href="chap_1078.xhtml">BASS_ATTRIB_MIXER_LATENCY</a> option or the <a href="chap_2303.xhtml">BASS_Mixer_ChannelGetPositionEx(Int32, BASSMode, Int32)</a> function.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The requested position is not available.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2300.xhtml">BASS_Mixer_ChannelGetPosition Overload</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

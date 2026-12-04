@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>FILEOPENPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>FILEOPENPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User file opening callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">IntPtr</span> <span class="identifier">FILEOPENPROC</span>(
+	<span class="identifier">string</span> <span class="parameter">filename</span>,
+	<span class="identifier">BASSConfig</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">FILEOPENPROC</span> ( 
+	<span class="parameter">filename</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSConfig</span>
+) <span class="keyword">As</span> <span class="identifier">IntPtr</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">filename</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST753CA11B_0">.</span>String</a><br />The file to open.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1104.xhtml">Un4seen.Bass<span id="LST753CA11B_1">.</span>BASSConfig</a><br />A combination of these flags:
+            <div class="tableSection"><table><tbody><tr><td>BASS_UNICODE</td><td><span class="parameter">filename</span> is in UTF-16 form. Otherwise it is ANSI on Windows and UTF-8 on other platforms.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a><br />If failed, 0 = let BASS try its own file functions, -1 = do not try the BASS functions. Otherwise the file was successful opened and the return value becomes the 'user' parameter for the other <a href="chap_0782.xhtml">BASS_FILEOPENPROCS</a> functions.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Except on Windows, the BASS_UNICODE flag will never be set because UTF-16 filenames are pre-converted to UTF-8.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

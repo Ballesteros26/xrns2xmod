@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_SAMPLE Constructor (Int32, Single, Single, BASSFlag, Int32, Int32, Int32, Int32, Int32, BASS3DMode, Single, Single, Int32, Int32, Single, BASSVam, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_SAMPLE Constructor (Int32, Single, Single, BASSFlag, Int32, Int32, Int32, Int32, Int32, BASS3DMode, Single, Single, Int32, Int32, Single, BASSVam, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Constructor to initialize the members.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BASS_SAMPLE</span>(
+	<span class="identifier">int</span> <span class="parameter">Freq</span>,
+	<span class="identifier">float</span> <span class="parameter">Volume</span>,
+	<span class="identifier">float</span> <span class="parameter">Pan</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">Flags</span>,
+	<span class="identifier">int</span> <span class="parameter">Length</span>,
+	<span class="identifier">int</span> <span class="parameter">Max</span>,
+	<span class="identifier">int</span> <span class="parameter">OrigRes</span>,
+	<span class="identifier">int</span> <span class="parameter">Chans</span>,
+	<span class="identifier">int</span> <span class="parameter">MinGap</span>,
+	<span class="identifier">BASS3DMode</span> <span class="parameter">Flag3D</span>,
+	<span class="identifier">float</span> <span class="parameter">MinDist</span>,
+	<span class="identifier">float</span> <span class="parameter">MaxDist</span>,
+	<span class="identifier">int</span> <span class="parameter">IAngle</span>,
+	<span class="identifier">int</span> <span class="parameter">OAngle</span>,
+	<span class="identifier">float</span> <span class="parameter">OutVol</span>,
+	<span class="identifier">BASSVam</span> <span class="parameter">FlagsVam</span>,
+	<span class="identifier">int</span> <span class="parameter">Priority</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">Freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">Volume</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Pan</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">Length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">Max</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">OrigRes</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">Chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">MinGap</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">Flag3D</span> <span class="keyword">As</span> <span class="identifier">BASS3DMode</span>,
+	<span class="parameter">MinDist</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">MaxDist</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">IAngle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">OAngle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">OutVol</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">FlagsVam</span> <span class="keyword">As</span> <span class="identifier">BASSVam</span>,
+	<span class="parameter">Priority</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">Freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_0">.</span>Int32</a><br />Default playback rate.</dd><dt><span class="parameter">Volume</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST91B59D02_1">.</span>Single</a><br />Default volume (0-1).</dd><dt><span class="parameter">Pan</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST91B59D02_2">.</span>Single</a><br />Default pan (-1=left, 0=middle, +1=right).</dd><dt><span class="parameter">Flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST91B59D02_3">.</span>BASSFlag</a><br />BASS_SAMPLE_xxx flags (<a href="chap_1112.xhtml">BASSFlag</a>).</dd><dt><span class="parameter">Length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_4">.</span>Int32</a><br />Length (in bytes).</dd><dt><span class="parameter">Max</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_5">.</span>Int32</a><br />Maximum simultaneous playbacks.</dd><dt><span class="parameter">OrigRes</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_6">.</span>Int32</a><br />Original resolution bits.</dd><dt><span class="parameter">Chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_7">.</span>Int32</a><br />Number of channels.</dd><dt><span class="parameter">MinGap</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_8">.</span>Int32</a><br />Minimum time gap in milliseconds between creating channels.</dd><dt><span class="parameter">Flag3D</span></dt><dd>Type:&#160;<a href="chap_1076.xhtml">Un4seen.Bass<span id="LST91B59D02_9">.</span>BASS3DMode</a><br />BASS_3DMODE_xxx mode (<a href="chap_1076.xhtml">BASS3DMode</a>).</dd><dt><span class="parameter">MinDist</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST91B59D02_10">.</span>Single</a><br />Minimum distance.</dd><dt><span class="parameter">MaxDist</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST91B59D02_11">.</span>Single</a><br />Maximum distance.</dd><dt><span class="parameter">IAngle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_12">.</span>Int32</a><br />Angle of inside projection cone.</dd><dt><span class="parameter">OAngle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_13">.</span>Int32</a><br />Angle of outside projection cone.</dd><dt><span class="parameter">OutVol</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST91B59D02_14">.</span>Single</a><br />Delta-volume outside the projection cone.</dd><dt><span class="parameter">FlagsVam</span></dt><dd>Type:&#160;<a href="chap_1154.xhtml">Un4seen.Bass<span id="LST91B59D02_15">.</span>BASSVam</a><br />Voice allocation/management flags (BASS_VAM_xxx flags <a href="chap_1154.xhtml">BASSVam</a>).</dd><dt><span class="parameter">Priority</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST91B59D02_16">.</span>Int32</a><br />Priority (0=lowest, 0xffffffff=highest).</dd></dl><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0865.xhtml">BASS_SAMPLE Class</a></div><div class="seeAlsoStyle"><a href="chap_0866.xhtml">BASS_SAMPLE Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

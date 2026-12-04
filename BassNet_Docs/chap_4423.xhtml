@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.AssignOutputChannel Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.AssignOutputChannel Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Assigns a (new) BASS channel handle for ASIO output.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">AssignOutputChannel</span>(
+	<span class="identifier">int</span> <span class="parameter">outputChannel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">AssignOutputChannel</span> ( 
+	<span class="parameter">outputChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">outputChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB624C0DE_1">.</span>Int32</a><br />The BASS channel handle which should be used with ASIO output (should be a decoding or recording channel and must be either 16-bit or 32-bit) - or 0 (zero) to remove an existing <a href="chap_4411.xhtml">OutputChannel</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LSTB624C0DE_2"></span></span> is returned, else <span class="keyword"><span id="LSTB624C0DE_3"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTB624C0DE_4">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/3w1b3114">ArgumentException</a></td><td>Invalid channel: must be a valid BASS channel (either decoding or recording).</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The following will be done internally:</p><p>1. The current ASIO channel will be paused (if already enabled).</p><p>2. The samplerate, format and number of channels will be determined from the given <span class="parameter">outputChannel</span>.</p><p>3. The ASIO device will be set to the determined samplerate. If this fails, the current ASIO samplerate will not be changed. In this case it might happen (if ASIO device samplerate and stream samplerate are different) that the ASIO output needs to be resampled.</p><p>4a. ASIO <a href="chap_4397.xhtml">Channel</a> enabled: use the <a href="chap_4420.xhtml">AsioOutputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> as the internal <a href="chap_4289.xhtml">ASIOPROC</a>, if the ASIO <a href="chap_4397.xhtml">Channel</a> was already enabled and joined, it will not be changed.</p><p>4b. ASIO <a href="chap_4397.xhtml">Channel</a> disabled: Enable and join the given Asio <a href="chap_4397.xhtml">Channel</a> with the following channels according to the total number of chans of the <span class="parameter">outputChannel</span>.</p><p>5. Set the ASIO <a href="chap_4397.xhtml">Channel</a> format and samplerate according to the given samplerate and format of the <span class="parameter">outputChannel</span>.</p><p>6. The current ASIO channel will be unpaused (if it was paused before).</p><p>This method can not be used with ASIO input (see <a href="chap_4406.xhtml">IsInput</a>). It will immediately return with no effect.</p><p>Tyically a decoding channel must be used, but a recording channel will also work, since the internal ASIO procedure being used simply calls <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> to pull the sample data from the <a href="chap_4411.xhtml">OutputChannel</a> as needed and requested by ASIO.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+  <span class="highlight-comment">// assign ASIO output to the first device and channel</span>
+  <span class="highlight-comment">// and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+  _asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream);
+  <span class="highlight-comment">// start ASIO</span>
+  BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>);
+}
+...
+<span class="highlight-comment">// assign a new channel to ASIO output</span>
+Bass.BASS_StreamFree(stream);
+<span class="highlight-keyword">int</span> newStream = Bass.BASS_StreamCreateFile(newFileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                     BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT );
+_asio.AssignOutputChannel(newStream);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' assign ASIO output to the first device and channel</span>
+  <span class="highlight-comment">' and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+  _asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream)
+  <span class="highlight-comment">' start ASIO</span>
+  BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' assign a new channel to ASIO output</span>
+Bass.BASS_StreamFree(stream)
+<span class="highlight-keyword">Dim</span> newStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(newFileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                                BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+_asio.AssignOutputChannel(newStream)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

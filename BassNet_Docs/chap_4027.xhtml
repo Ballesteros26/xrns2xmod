@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Visuals.CreateSpectrumLinePeak Method (Int32, Int32, Int32, Color, Color, Color, Color, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Visuals.CreateSpectrumLinePeak Method (Int32, Int32, Int32, Color, Color, Color, Color, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a bitmap representing a FFT spectrum line graph with peak hold.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">Bitmap</span> <span class="identifier">CreateSpectrumLinePeak</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">int</span> <span class="parameter">width</span>,
+	<span class="identifier">int</span> <span class="parameter">height</span>,
+	<span class="identifier">Color</span> <span class="parameter">color1</span>,
+	<span class="identifier">Color</span> <span class="parameter">color2</span>,
+	<span class="identifier">Color</span> <span class="parameter">color3</span>,
+	<span class="identifier">Color</span> <span class="parameter">background</span>,
+	<span class="identifier">int</span> <span class="parameter">linewidth</span>,
+	<span class="identifier">int</span> <span class="parameter">peakwidth</span>,
+	<span class="identifier">int</span> <span class="parameter">distance</span>,
+	<span class="identifier">int</span> <span class="parameter">peakdelay</span>,
+	<span class="identifier">bool</span> <span class="parameter">linear</span>,
+	<span class="identifier">bool</span> <span class="parameter">fullSpectrum</span>,
+	<span class="identifier">bool</span> <span class="parameter">highQuality</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">CreateSpectrumLinePeak</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">width</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">height</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">color1</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">color2</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">color3</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">background</span> <span class="keyword">As</span> <span class="identifier">Color</span>,
+	<span class="parameter">linewidth</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">peakwidth</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">distance</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">peakdelay</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">linear</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">fullSpectrum</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">highQuality</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Bitmap</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_1">.</span>Int32</a><br />The channel for which to create the spectrum graph.</dd><dt><span class="parameter">width</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_2">.</span>Int32</a><br />The width (in pixel) of the image to create.</dd><dt><span class="parameter">height</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_3">.</span>Int32</a><br />The height (in pixel) of the image to create.</dd><dt><span class="parameter">color1</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST516A462A_4">.</span>Color</a><br />The base color (normal) for the FFT data.</dd><dt><span class="parameter">color2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST516A462A_5">.</span>Color</a><br />The peak color for the FFT data.</dd><dt><span class="parameter">color3</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST516A462A_6">.</span>Color</a><br />The peak hold color for the FFT data.</dd><dt><span class="parameter">background</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/14w97wkc">System.Drawing<span id="LST516A462A_7">.</span>Color</a><br />The background color to be used when drawing the image.</dd><dt><span class="parameter">linewidth</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_8">.</span>Int32</a><br />The thickness of the line (in pixel).</dd><dt><span class="parameter">peakwidth</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_9">.</span>Int32</a><br />The thickness of the peak line (in pixel).</dd><dt><span class="parameter">distance</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_10">.</span>Int32</a><br />The distance between the lines (in pixel).</dd><dt><span class="parameter">peakdelay</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST516A462A_11">.</span>Int32</a><br />The delay how fast the peaks should fall (0=no delay, the higher the value, the slower the peaks will fall).</dd><dt><span class="parameter">linear</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST516A462A_12">.</span>Boolean</a><br /><span class="keyword"><span id="LST516A462A_13"></span></span>, if linear scaling (see <a href="chap_4003.xhtml">ScaleFactorLinear</a>) should be applied to the FFT data. <span class="keyword"><span id="LST516A462A_14"></span></span>, to scale by Sqr (see <a href="chap_4005.xhtml">ScaleFactorSqr</a>) to make low values more visible (recommended).</dd><dt><span class="parameter">fullSpectrum</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST516A462A_15">.</span>Boolean</a><br /><span class="keyword"><span id="LST516A462A_16"></span></span>, if the full frequency spectrum should be shown (across the whole width of the image).
+            <span class="keyword"><span id="LST516A462A_17"></span></span>, if the width of the image should be use (in this case as much frequencies are shown - starting with the lower values - as fit into the width).</dd><dt><span class="parameter">highQuality</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST516A462A_18">.</span>Boolean</a><br /><span class="keyword"><span id="LST516A462A_19"></span></span>, if anti alias should be used when drawing. <span class="keyword"><span id="LST516A462A_20"></span></span> will draw in high speed mode.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/4e7y164x">Bitmap</a><br />The created bitmap image representing the spectrum.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3995.xhtml">Visuals Class</a></div><div class="seeAlsoStyle"><a href="chap_4025.xhtml">CreateSpectrumLinePeak Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

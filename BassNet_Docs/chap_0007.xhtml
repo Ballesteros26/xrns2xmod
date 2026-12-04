@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>radio42.Multimedia.Midi Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>radio42.Multimedia.Midi Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support native MIDI communication.
+This implementation wraps the WINMM.DLL Microsoft Multimedia API library, which is actually not part of BASS, but rather the Microsoft operating system. 
+So it is not to be confused with the <a href="chap_2183.xhtml">BassMidi</a> add-on (which about real-time playback of MIDI notes and files)!
+<p>The main class <a href="chap_0008.xhtml">Midi</a> wraps most common MIDI API calls (like enumerating the MIDI devices and sending or receiving MIDI messages) and has been implemented as static methods. 
+These methods might be used to implement your own native MIDI communication. So there is NO need to create an instance of the <a href="chap_0008.xhtml">Midi</a> class!</p><p>The other two main objects, which might be even more useful, are the <a href="chap_0103.xhtml">MidiInputDevice</a> and <a href="chap_0159.xhtml">MidiOutputDevice</a> which are real classes and make use of the <a href="chap_0008.xhtml">Midi</a> methods internally. 
+With the <a href="chap_0189.xhtml">MidiShortMessage</a> and <a href="chap_0249.xhtml">MidiSysExMessage</a> classes you might create (encode, pack) or read (decode, unpack) any Midi data or system-exclusive message.
+Alltogether they handle effective communication with MIDI ports (like sending and reveiving any kind of message). Those classes need to be instantiated before their use.</p><p>For more information about MIDI see here: <a href="http://msdn2.microsoft.com/en-gb/library/ms712733.aspx">Musical Instrument Digital Interface (MIDI)</a>.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0008.xhtml">Midi</a></td><td><div class="summary">
+            This class represents the general Win32 MIDI Functions and Constants.
+            <p>Requires: winmm.dll - Microsoft Multimedia Win32 library.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0035.xhtml">MIDI_HEADER</a></td><td><div class="summary">
+            Represents a wrapper for the Windows Multimedia MIDIHDR structure.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0053.xhtml">MIDI_INCAPS</a></td><td><div class="summary">
+            Represents MIDI input device capabilities as returned by the <a href="chap_0015.xhtml">MIDI_InGetDevCaps(Int32, MIDI_INCAPS)</a> method.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0063.xhtml">MIDI_OUTCAPS</a></td><td><div class="summary">
+            Represents MIDI output device capabilities as returned by the <a href="chap_0026.xhtml">MIDI_OutGetDevCaps(Int32, MIDI_OUTCAPS)</a> method.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0103.xhtml">MidiInputDevice</a></td><td><div class="summary">
+            This class handles all communication with a Midi input device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0142.xhtml">MidiMessageEventArgs</a></td><td><div class="summary">
+            EventArgs class to be passed as the second parameter of a <a href="chap_0139.xhtml">MessageReceived</a> or <a href="chap_0188.xhtml">MessageReceived</a> event handler.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0159.xhtml">MidiOutputDevice</a></td><td><div class="summary">
+            This class handles all communication with a Midi output device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0189.xhtml">MidiShortMessage</a></td><td><div class="summary">
+            This class represents a Midi short (data) message as for example received in a <a href="chap_0141.xhtml">MIM_DATA</a> message of a <a href="chap_0102.xhtml">MIDIINPROC</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0249.xhtml">MidiSysExMessage</a></td><td><div class="summary">
+            This class represents a Midi system-exclusive message as for example received in a <a href="chap_0141.xhtml">MIM_LONGDATA</a> message of a <a href="chap_0102.xhtml">MIDIINPROC</a>
+            or as being used with the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> and returned back in the <a href="chap_0158.xhtml">MIDIOUTPROC</a> with the <a href="chap_0141.xhtml">MOM_DONE</a> message.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Structures</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="structureList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Structure</th><th>Description</th></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_0084.xhtml">MIDI_TIME</a></td><td><div class="summary">
+            Represents the Windows Multimedia MMTIME structure.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_0102.xhtml">MIDIINPROC</a></td><td><div class="summary">
+            Represents the general callback delegate for handling Midi Input messages.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_0153.xhtml">MidiMessageEventHandler</a></td><td><div class="summary">
+            Definition of the <a href="chap_0139.xhtml">MessageReceived</a> and <a href="chap_0188.xhtml">MessageReceived</a> event handler.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_0158.xhtml">MIDIOUTPROC</a></td><td><div class="summary">
+            Represents the general callback delegate for handling Midi Output messages.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0097.xhtml">MIDIControllerType</a></td><td><div class="summary">
+            Defines constants for controller types.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0098.xhtml">MIDIDevice</a></td><td><div class="summary">
+            Type of the MIDI output device, to be used with the <a href="chap_0082.xhtml">technology</a> flag field.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0099.xhtml">MIDIError</a></td><td><div class="summary">
+            General list of Midi Error Codes.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0100.xhtml">MIDIFlags</a></td><td><div class="summary">
+            General Midi Flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0101.xhtml">MIDIHeader</a></td><td><div class="summary">
+            Flag of the <a href="chap_0035.xhtml">MIDI_HEADER</a> flags property.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0140.xhtml">MIDIManufacturer</a></td><td><div class="summary">
+            Defines constants representing the special Midi ManufacturerID within a system-exclusive message (see <a href="chap_0262.xhtml">Manufacturer</a> for details).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0141.xhtml">MIDIMessage</a></td><td><div class="summary">
+            Midi Message Types.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0154.xhtml">MidiMessageEventType</a></td><td><div class="summary">
+            Types of Midi message event that has occurred with the <a href="chap_0103.xhtml">MidiInputDevice</a> resp. <a href="chap_0159.xhtml">MidiOutputDevice</a> class.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0155.xhtml">MIDIMessageType</a></td><td><div class="summary">
+            Defines constants representing MIDI message types.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0156.xhtml">MIDIMTCType</a></td><td><div class="summary">
+            Defines constants representing the Midi Time Code (MTC) type used by the <a href="chap_0248.xhtml">MidiTimeCode</a> status given in a <a href="chap_0224.xhtml">StatusType</a> member (also see <a href="chap_0226.xhtml">TimeCodeType</a> and <a href="chap_0227.xhtml">TimeCodeValue</a>).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0157.xhtml">MIDINote</a></td><td><div class="summary">
+            Defines constants representing the 12 Note of the chromatic scale.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0248.xhtml">MIDIStatus</a></td><td><div class="summary">
+            Defines constants for Midi message status. 
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_0303.xhtml">MIDITimeType</a></td><td><div class="summary">
+            Defines constants representing the Midi timing format used by the <a href="chap_0084.xhtml">MIDI_TIME</a> structure.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

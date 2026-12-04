@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BaseDSP Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BaseDSP Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Base class for all user defined DSP classes (e.g. <a href="chap_3085.xhtml">DSP_PeakLevelMeter</a>, <a href="chap_3028.xhtml">DSP_Gain</a> or your own DSP implementations).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST14C34417_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST14C34417_1">.</span>BaseDSP</span><br />&#160;&#160;&#160;&#160;<a href="#fullInheritance">More...</a><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">class</span> <span class="identifier">BaseDSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">MustInherit</span> <span class="keyword">Class</span> <span class="identifier">BaseDSP</span></pre></div></div><p>The <span class="selflink">BaseDSP</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2882.xhtml">BaseDSP<span id="LST14C34417_2">()</span></a></td><td><div class="summary">
+            Default constructor. Not assigning a DSP yet.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2883.xhtml">BaseDSP(Int32, Int32, IntPtr)</a></td><td><div class="summary">
+            Default constructor, which already evaluates the channel handle and assigns the DSP (<a href="chap_2906.xhtml">Start<span id="LST14C34417_3">()</span></a> will be called automatically).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LST14C34417_4"></span></span>=assigned, <span class="keyword"><span id="LST14C34417_5"></span></span>=not assigned).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LST14C34417_6"></span></span>=bypass).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2898.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which needs to be implemented in the derived class.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST14C34417_7">.</span>Finalize<span id="LST14C34417_8">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2900.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method had been called.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2901.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2886.xhtml">ChannelHandle</a> changed.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2902.xhtml">OnStarted</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2906.xhtml">Start<span id="LST14C34417_9">()</span></a> method had been called.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2903.xhtml">OnStopped</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2907.xhtml">Stop<span id="LST14C34417_10">()</span></a> method had been called.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2908.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP implementation.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST14C34417_11">.</span>ToString<span id="LST14C34417_12">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2910.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the DSP has processed some data.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This base class is not intended for direct use, but defines all abstract properties and methods which needs to be implemented by an actual DSP class.
+            A derived class must implement: <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.
+            <p>The properties <a href="chap_2886.xhtml">ChannelHandle</a>, <a href="chap_2885.xhtml">ChannelBitwidth</a>, <a href="chap_2889.xhtml">ChannelSampleRate</a>, <a href="chap_2888.xhtml">ChannelNumChans</a>, <a href="chap_2891.xhtml">DSPPriority</a>, <a href="chap_2890.xhtml">DSPHandle</a>, <a href="chap_2892.xhtml">DSPProc</a>, <a href="chap_2895.xhtml">User</a>, <a href="chap_2894.xhtml">IsBypassed</a> and <a href="chap_2893.xhtml">IsAssigned</a>
+            as well as the methods <a href="chap_2906.xhtml">Start<span id="LST14C34417_13">()</span></a>, <a href="chap_2907.xhtml">Stop<span id="LST14C34417_14">()</span></a> and <a href="chap_2905.xhtml">SetBypass(Boolean)</a> have been already implemented.</p><p>You might use this base class to derive your own DSP implementations.
+            In this case a derived class must implement the <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a> method and might override the <a href="chap_2901.xhtml">OnChannelChanged<span id="LST14C34417_15">()</span></a> method (e.g. in order to reset an internal buffer etc.).</p><p>The whole DSP framework is based on the standard BASS DSP functionality.
+            So as with all DSP's - the DSP is automatically freed whenever the source stream is freed, e.g. when calling <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a> or when using the <a href="chap_1112.xhtml">BASS_STREAM_AUTOFREE</a> flag.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This example shows a basic implementation of an own DSP class:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">class</span> DSP_MyDsp : BaseDSP
+{
+    <span class="highlight-comment">// First Constructor overload</span>
+    <span class="highlight-keyword">public</span> DSP_MyDsp() : <span class="highlight-keyword">base</span>()
+    {
+    }
+    <span class="highlight-comment">// Second Constructor overload</span>
+    <span class="highlight-keyword">public</span> DSP_MyDsp(<span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> priority) : <span class="highlight-keyword">base</span>(channel, priority, <span class="highlight-number">0</span>)
+    {
+    }
+
+    <span class="highlight-comment">// example implementation of the DSPCallback method</span>
+    <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">void</span> DSPCallback(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+    {
+        <span class="highlight-keyword">if</span> (IsBypassed)
+            <span class="highlight-keyword">return</span>;
+
+        <span class="highlight-keyword">if</span> (ChannelBitwidth == <span class="highlight-number">16</span>)
+        {
+            <span class="highlight-comment">// process the data</span>
+            <span class="highlight-keyword">short</span> *data = (<span class="highlight-keyword">short</span>*)buffer;
+            <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a = <span class="highlight-number">0</span>; a &lt; length/<span class="highlight-number">2</span>; a++)
+            {
+                <span class="highlight-comment">// your work goes here (16-bit sample data)</span>
+            }
+        }
+        <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (ChannelBitwidth == <span class="highlight-number">32</span>)
+        {
+            <span class="highlight-comment">// process the data</span>
+            <span class="highlight-keyword">float</span> *data = (<span class="highlight-keyword">float</span>*)buffer;
+            <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a = <span class="highlight-number">0</span>; a &lt; length/<span class="highlight-number">4</span>; a++)
+            {
+                <span class="highlight-comment">// your work goes here (32-bit sample data)</span>
+            }
+        }
+        <span class="highlight-keyword">else</span>
+        {
+            <span class="highlight-comment">// process the data</span>
+            <span class="highlight-keyword">byte</span> *data = (<span class="highlight-keyword">byte</span>*)buffer;
+            <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a = <span class="highlight-number">0</span>; a &lt; length; a++)
+            {
+                <span class="highlight-comment">// your work goes here (8-bit sample data)</span>
+            }
+        }
+        <span class="highlight-comment">// if you have calculated UI relevant data you might raise the event</span>
+        <span class="highlight-comment">// else comment out the following line</span>
+        RaiseNotification();
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">void</span> OnChannelChanged()
+    {
+        <span class="highlight-comment">// override this method if you need to react on channel changes</span>
+        <span class="highlight-comment">// e.g. usefull, if an internal buffer needs to be reset etc.</span>
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">string</span> ToString()
+    {
+        <span class="highlight-keyword">return</span> <span class="highlight-literal">"My DSP"</span>;
+    }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div><div class="OH_CollapsibleAreaRegion" id="fullInheritance"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST14C34417_16">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST14C34417_17">.</span>BaseDSP</span><br />&#160;&#160;&#160;&#160;<a href="chap_3007.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_18">.</span>DSP_BufferStream</a><br />&#160;&#160;&#160;&#160;<a href="chap_3028.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_19">.</span>DSP_Gain</a><br />&#160;&#160;&#160;&#160;<a href="chap_3041.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_20">.</span>DSP_IIRDelay</a><br />&#160;&#160;&#160;&#160;<a href="chap_3061.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_21">.</span>DSP_Mono</a><br />&#160;&#160;&#160;&#160;<a href="chap_3073.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_22">.</span>DSP_Pan</a><br />&#160;&#160;&#160;&#160;<a href="chap_3085.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_23">.</span>DSP_PeakLevelMeter</a><br />&#160;&#160;&#160;&#160;<a href="chap_3110.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_24">.</span>DSP_SoftSaturation</a><br />&#160;&#160;&#160;&#160;<a href="chap_3124.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_25">.</span>DSP_StereoEnhancer</a><br />&#160;&#160;&#160;&#160;<a href="chap_3137.xhtml">Un4seen.Bass.Misc<span id="LST14C34417_26">.</span>DSP_StreamCopy</a><br />
+  </div>
+</body>
+</html>

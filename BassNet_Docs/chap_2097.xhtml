@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassLoud.BASS_Loudness_Start Method (Int32, BassLoudness, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassLoud.BASS_Loudness_Start Method (Int32, BassLoudness, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts loudness measurement on a channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Loudness_Start</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BassLoudness</span> <span class="parameter">flags</span>,
+	<span class="identifier">int</span> <span class="parameter">period</span>,
+	<span class="identifier">int</span> <span class="parameter">priority</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Loudness_Start</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BassLoudness</span>,
+	<span class="parameter">period</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">priority</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21C302AE_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2105.xhtml">Un4seen.Bass.AddOn.Loud<span id="LST21C302AE_2">.</span>BassLoudness</a><br />A combination of these flags <a href="chap_2105.xhtml">BassLoudness</a>:
+            <div class="tableSection"><table><tbody><tr><td>BASS_LOUDNESS_CURRENT</td><td>Enable loudness measurement of the last 400ms or up to the duration (in milliseconds) specified by <span class="parameter">period</span>.</td></tr><tr><td>BASS_LOUDNESS_INTEGRATED</td><td>Enable integrated loudness measurement.</td></tr><tr><td>BASS_LOUDNESS_RANGE</td><td>Enable loudness range measurement.</td></tr><tr><td>BASS_LOUDNESS_PEAK</td><td>Enable peak level measurement.</td></tr><tr><td>BASS_LOUDNESS_TRUEPEAK</td><td>Enable true peak level measurement.</td></tr><tr><td>BASS_LOUDNESS_AUTOFREE</td><td>Automatically free the measurement when the channel is freed.</td></tr></tbody></table></div></dd><dt><span class="parameter">period</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21C302AE_3">.</span>Int32</a><br />The duration (in milliseconds) of the measurements.</dd><dt><span class="parameter">priority</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21C302AE_4">.</span>Int32</a><br />The DSP priority of the measurements. Any DSP/FX with a higher priority than this will be present in the measurements, while any with lower priority will not. Any with the same priority may or may not be present, depending on which was set first.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The loudness measurement handle is returned if it is successfully started, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST21C302AE_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The channel's sample data will be measured during DSP/FX processing, with its position in the DSP chain determined by the priority value. 
+            The measurement levels can be retrieved with <a href="chap_2089.xhtml">BASS_Loudness_GetLevel(Int32, BassLoudness, Single<span id="LST21C302AE_6"></span>)</a> or <span class="nolink">BASS_Loudness_GetLevelMulti(<span id="LST21C302AE_7"></span>Int32<span id="LST21C302AE_8">[]</span>, Int32, BassLoudness, Single<span id="LST21C302AE_9"></span>)</span>.
+            <p>Each measurement type may use a bit more CPU and/or memory, so only the ones that are needed should be included in the flags parameter. 
+            When no longer needed, a measurement can be stopped and its resources freed with <a href="chap_2098.xhtml">BASS_Loudness_Stop(Int32)</a>. The BASS_LOUDNESS_AUTOFREE flag may also be used to have it freed automatically when the channel is. 
+            A measurement may also be moved to another channel via <a href="chap_2094.xhtml">BASS_Loudness_SetChannel(Int32, Int32, Int32)</a>.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2086.xhtml">BassLoud Class</a></div><div class="seeAlsoStyle"><a href="chap_2095.xhtml">BASS_Loudness_Start Overload</a></div><div class="seeAlsoStyle"><a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud Namespace</a></div>
+  </div>
+</body>
+</html>

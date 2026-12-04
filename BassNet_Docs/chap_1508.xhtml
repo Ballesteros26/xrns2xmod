@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSCDId Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSCDId Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The identification to retrieve, used with <a href="chap_1466.xhtml">BASS_CD_GetID(Int32, BASSCDId)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSCDId</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSCDId</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_UPC"><span class="selflink">BASS_CDID_UPC</span></td><td>1</td><td>
+            Returns the catalog number of the CD. The number uses UPC/EAN-code (BAR coding). This might not be available for all CDs.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDDB"><span class="selflink">BASS_CDID_CDDB</span></td><td>2</td><td>
+            Produces a CDDB identifier. This can be used to get details on the CD's contents from a CDDB server.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDDB2"><span class="selflink">BASS_CDID_CDDB2</span></td><td>3</td><td>
+            Produces a CDDB2 identifier. This can be used to get details on the CD's contents from a CDDB2 server.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_TEXT"><span class="selflink">BASS_CDID_TEXT</span></td><td>4</td><td>
+            Retrieves the CD-TEXT information from the CD (see <a href="chap_1466.xhtml">BASS_CD_GetID(Int32, BASSCDId)</a> for details). CD-TEXT is not available on the majority of CDs.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDPLAYER"><span class="selflink">BASS_CDID_CDPLAYER</span></td><td>5</td><td>
+            Produces an identifier that can be used to lookup CD details in the CDPLAYER.INI file, located in the Windows directory.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_MUSICBRAINZ"><span class="selflink">BASS_CDID_MUSICBRAINZ</span></td><td>6</td><td>
+            Produces an identifier that can be used to get details on the CD's contents from <a href="http://www.musicbrainz.org/">www.musicbrainz.org</a>.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_ISRC"><span class="selflink">BASS_CDID_ISRC</span></td><td>256</td><td>
+            Use: + track#. Returns the International Standard Recording Code of the track... 0 = first track. This might not be available for all CDs.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDDB_QUERY"><span class="selflink">BASS_CDID_CDDB_QUERY</span></td><td>512</td><td>
+            Sends a "query" command to the configured CDDB server (see <a href="chap_1104.xhtml">BASS_CONFIG_CD_CDDB_SERVER</a>) to get a list of matching entries for the CD's CDDB identifier. The contents of each entry can be retrieved via the BASS_CDID_CDDB_READ option.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDDB_READ"><span class="selflink">BASS_CDID_CDDB_READ</span></td><td>513</td><td>
+            Use: + entry#. Sends a "read" command to the configured CDDB server (see <a href="chap_1104.xhtml">BASS_CONFIG_CD_CDDB_SERVER</a>) to get a database entry for the CD's CDDB identifier... 0 = first entry.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDId.BASS_CDID_CDDB_READ_CACHE"><span class="selflink">BASS_CDID_CDDB_READ_CACHE</span></td><td>767</td><td>
+            Returns the cached CDDB "read" command response, if there is one.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

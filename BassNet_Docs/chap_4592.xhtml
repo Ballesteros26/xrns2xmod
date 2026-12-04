@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WASAPIPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WASAPIPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined WASAPI output/input processing callback function (to be used with <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">int</span> <span class="identifier">WASAPIPROC</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">WASAPIPROC</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST75DE83A5_0">.</span>IntPtr</a><br />Pointer to the buffer to put the sample data for an output device, or to get the data from an input device. The sample data is always 32-bit floating-point.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST75DE83A5_1">.</span>Int32</a><br />The number of bytes to process.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST75DE83A5_2">.</span>IntPtr</a><br />The user instance data given when <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a> was called.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />In the case of an output device, the number of bytes written to the buffer. If the value is negative (high bit set), it will be treated as 0. In the case of an input device, 0 = stop the device, else continue.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>An output/input processing function should obviously be as quick as possible, to avoid buffer underruns (output) or overruns (input). Using a larger buffer makes that less crucial. <a href="chap_4497.xhtml">BASS_WASAPI_GetData(IntPtr, Int32)</a> (BASS_DATA_AVAILABLE) can be used to check how much data is buffered.</p><p>An output device's WASAPIPROC may return less data than requested, but be careful not to do so by too much, too often. If the buffer gets exhausted, output will stall until more data is provided. If you do return less than the requested amount of data, the number of bytes should still equate to a whole number of samples.</p><p>When multiple channels are used, the sample data of the channels is interleaved. For example, with 2 channels (ie. stereo), the sample data would be arranged as channel 1, channel 2, channel 1, channel 2, channel 1, etc.</p><p>When an output channel needs to be empty/silent but still enabled, the channel's function could fill the buffer with 0s to achieve that.</p><p>Do not call <a href="chap_4494.xhtml">BASS_WASAPI_Free<span id="LST75DE83A5_3">()</span></a> from within a callback function.</p><p>Prior to calling this function, BASSWASAPI will set the thread's device context to the device that the channel belongs to. So when using multiple devices, <a href="chap_4499.xhtml">BASS_WASAPI_GetDevice<span id="LST75DE83A5_4">()</span></a> can be used to determine which device the channel is on.</p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><p>It is not supported to change the <span class="selflink">WASAPIPROC</span> once a device was initialized via <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a>.
+            If you need to change some internal processing logic during processing, you might use some kind of "if" statements within this callback procedure.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

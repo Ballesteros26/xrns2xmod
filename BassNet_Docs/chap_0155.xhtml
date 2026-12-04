@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIMessageType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIMessageType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Defines constants representing MIDI message types.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">MIDIMessageType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">MIDIMessageType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIMessageType.Unknown"><span class="selflink">Unknown</span></td><td>0</td><td>
+            Unknown Message type (see <a href="chap_0189.xhtml">MidiShortMessage</a>).
+            <p>All messages, which do not conform a <span class="selflink">Channel</span>, <span class="selflink">SystemCommon</span>, <span class="selflink">SystemRealtime</span> or <span class="selflink">SystemExclusive</span> message are considered as unknown.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIMessageType.Channel"><span class="selflink">Channel</span></td><td>1</td><td>
+            A Channel Message (see <a href="chap_0189.xhtml">MidiShortMessage</a>).
+            <p>The status byte is split into two halfs (the 4 high-bits contains the type and the 4 lower-bits contain the controler channel number).</p><p>The data byte 1 and data byte 2 might be used. Some messages occure in pairs meaning a second message will provide additional data bytes.</p><p>The following status is recognized as Channel messages: <a href="chap_0248.xhtml">NoteOn</a>, <a href="chap_0248.xhtml">NoteOff</a>, <a href="chap_0248.xhtml">Aftertouch</a>, <a href="chap_0248.xhtml">ChannelPressure</a>, <a href="chap_0248.xhtml">ProgramChange</a>, <a href="chap_0248.xhtml">PitchBend</a> and <a href="chap_0248.xhtml">ControlChange</a>.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIMessageType.SystemCommon"><span class="selflink">SystemCommon</span></td><td>2</td><td>
+            A SystemCommon Message (see <a href="chap_0189.xhtml">MidiShortMessage</a>).
+            <p>The status byte contains the message type itself.</p><p>The data byte 1 and data byte 2 might be used. Some messages are spaned over multiple messages to provide additional data bytes.</p><p>The following status is recognized as SystemCommon messages: <a href="chap_0248.xhtml">MidiTimeCode</a>, <a href="chap_0248.xhtml">SongPosition</a>, <a href="chap_0248.xhtml">SongSelect</a> and <a href="chap_0248.xhtml">TuneRequest</a>.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIMessageType.SystemRealtime"><span class="selflink">SystemRealtime</span></td><td>4</td><td>
+            A SystemRealtime Message (see <a href="chap_0189.xhtml">MidiShortMessage</a>).
+            <p>The status byte contains the message type itself.</p><p>No data bytes are used with SystemRealtime messages.</p><p>The following status is recognized as SystemRealtime messages: <a href="chap_0248.xhtml">Clock</a>, <a href="chap_0248.xhtml">Tick</a>, <a href="chap_0248.xhtml">Start</a>, <a href="chap_0248.xhtml">Continue</a>, <a href="chap_0248.xhtml">Stop</a>, <a href="chap_0248.xhtml">ActiveSense</a> and <a href="chap_0248.xhtml">Reset</a>.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIMessageType.SystemExclusive"><span class="selflink">SystemExclusive</span></td><td>8</td><td>
+            A SystemExclusive Message (see <a href="chap_0249.xhtml">MidiSysExMessage</a>).
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

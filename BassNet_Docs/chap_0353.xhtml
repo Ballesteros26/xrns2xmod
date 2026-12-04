@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetTagsArrayNullTermUtf8 Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetTagsArrayNullTermUtf8 Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the header tags from a channel, if they are available.
+            <p>NOTE: This method evaluates the header as a series/array of null-terminated UTF-8 strings.</p><p>Might be used e.g. with: APE, MP4, OGG and WMA - if UTF-8!</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span>[] <span class="identifier">BASS_ChannelGetTagsArrayNullTermUtf8</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSTag</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetTagsArrayNullTermUtf8</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">BASSTag</span>
+) <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB9F8B486_1">.</span>Int32</a><br />The channel handle...a HMUSIC or HSTREAM.</dd><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="chap_1139.xhtml">Un4seen.Bass<span id="LSTB9F8B486_2">.</span>BASSTag</a><br />The type of tags/headers wanted... one of the following (see <a href="chap_1139.xhtml">BASSTag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_TAG_OGG</td><td>OGG tags, only available when streaming an OGG file. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.</td></tr><tr><td>BASS_TAG_VENDOR</td><td>Vendor encoder tag. A single UTF-8 string is returned.</td></tr><tr><td>BASS_TAG_WMA</td><td>WMA tags : array of null-terminated UTF-8 strings.</td></tr><tr><td>BASS_TAG_WMA_META</td><td>WMA mid-stream tag : A single UTF-8 string is returned.</td></tr><tr><td>BASS_TAG_WMA_CODEC</td><td>WMA codec tag : Two UTF-8 strings are returned.</td></tr><tr><td>BASS_TAG_APE</td><td>APE tags. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null. Each string is in the form of "key=value", or "key=value1/value2/..." if there are multiple values.</td></tr><tr><td>BASS_TAG_MP4</td><td>MP4 tags. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.</td></tr><tr><td>BASS_TAG_MF</td><td>Media Foundation metadata. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.</td></tr></tbody></table></div>
+            Other tags may be supported by Add-Ons, see the documentation - only UTF-8!
+            </dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTB9F8B486_3"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTB9F8B486_4"></span><br /><span class="keyword"><span id="LSTB9F8B486_5"></span></span> or an array of strings. Each array element will represent one tag, e.g. "TITLE=this is a title"<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Only available when streaming a file containing tags/headers which are defined as a series of null-terminated UNICODE strings! So make sure to use this method only with appropriate formats!
+            <p>In addition you might also use the <a href="chap_2448.xhtml">BassTags</a> class, which provides extended TAG reading support.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The requested tags are not available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

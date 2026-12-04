@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFlac Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFlac Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASSFLAC.DLL
+            <p>Requires: bassflac.dll - Free Lossless Audio Codec (FLAC) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST52A7CFAC_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Flac<span id="LST52A7CFAC_1">.</span>BassFlac</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1705.xhtml">Un4seen.Bass.AddOn.Flac</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassFlac</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassFlac</span></pre></div></div><p>The <span class="selflink">BassFlac</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1709.xhtml">BASS_FLAC_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a FLAC memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1710.xhtml">BASS_FLAC_StreamCreateFile(String, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a FLAC file.
+            <p>This overload implements UNICODE filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1711.xhtml">BASS_FLAC_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from a FLAC file via a user callback function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1712.xhtml">BASS_FLAC_StreamCreateURL</a></td><td><div class="summary">
+            Creates a sample stream from a FLAC file on the internet, optionally receiving the downloaded data in a callback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1713.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_1715.xhtml">LoadMe<span id="LST52A7CFAC_2">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1715.xhtml">LoadMe<span id="LST52A7CFAC_3">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1716.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1718.xhtml">SupportedStreamExtensions</a></td><td><div class="summary">
+            Supported file extensions of the bassflac.dll
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1719.xhtml">SupportedStreamName</a></td><td><div class="summary">
+            Supported file format name of the bassflac.dll
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSFLAC is an extension to the BASS audio library, enabling the playing of FLAC (Free Lossless Audio Codec) encoded files.</p><p>The FLAC format is used in very much the same way as any of the built-in BASS stream formats - simply call the FLAC stream creation function instead of the BASS built-in functions. The BASS plugin system (see <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>) is also supported.</p><p>More information can be found on <a href="http://flac.sourceforge.net/">flac.sourceforge.net</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1705.xhtml">Un4seen.Bass.AddOn.Flac Namespace</a></div>
+  </div>
+</body>
+</html>

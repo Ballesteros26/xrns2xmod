@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCast.Notification Event</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCast.Notification Event</h1>
+<span class="introStyle"></span> <div class="summary">
+            Event handler used to notify that the BroadCast status has changed or that a BroadCast event has occurred.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> event <span class="identifier">BroadCastEventHandler</span> <span class="identifier">Notification</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> Event <span class="identifier">Notification</span> <span class="keyword">As</span> <span class="identifier">BroadCastEventHandler</span></pre></div></div><h4 class="subHeading">Value</h4>Type:&#160;<a href="chap_3005.xhtml">Un4seen.Bass.Misc<span id="LST48C9D8F2_1">.</span>BroadCastEventHandler</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>It is a good idea to subscribe to this event handler before calling <a href="chap_2986.xhtml">Connect<span id="LST48C9D8F2_2">()</span></a> or <a href="chap_2985.xhtml">AutoConnect<span id="LST48C9D8F2_3">()</span></a>.
+            <p>The properties <a href="chap_2977.xhtml">NotificationSuppressDataSend</a> and <a href="chap_2978.xhtml">NotificationSuppressIsAlive</a> might be used to suppress sending certain events.</p><p>The <a href="chap_2999.xhtml">BroadCastEventArgs</a> contains a <a href="chap_3006.xhtml">BroadCastEventType</a> which allows you to react to all possible scenarios and to log all these events.</p><p>Note: This implementation ensures, that the event will be executed in the main thread the subscriber executes in!
+            So when subscribing to this event from UI thread, the specified event delegate will also be called in that UI thread.</p><p>When using a server whose UseBASS property is set to <span class="keyword"><span id="LST48C9D8F2_4"></span></span> (which is the default) the 'DataSend' notification will not be raised.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2970.xhtml">BroadCast Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

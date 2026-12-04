@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp.BASS_WADSP_ChannelSetDSP Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp.BASS_WADSP_ChannelSetDSP Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Assigns a loaded Winamp DSP to a standard BASS channel as a new DSP.
+            <p>This method is pretty close to the <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> method (which is in fact internally used) but instead of setting up a user DSP method the Winamp DSP will be set up.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_wadsp")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_WADSP_ChannelSetDSP</span>(
+	<span class="identifier">int</span> <span class="parameter">plugin</span>,
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">priority</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_wadsp"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WADSP_ChannelSetDSP</span> ( 
+	<span class="parameter">plugin</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">priority</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugin</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST9CF46A83_1">.</span>Int32</a><br />The plugin handle (returned by <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).</dd><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST9CF46A83_2">.</span>Int32</a><br />The BASS channel handle (HSTREAM, HMUSIC, or HRECORD) which to assign to the Winamp DSP.</dd><dt><span class="parameter">priority</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST9CF46A83_3">.</span>Int32</a><br />The priority of the new DSP, which determines it's position in the Bass DSP chain - DSPs with higher priority are called before those with lower.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If succesful, then the new DSP's handle (HDSP) is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST9CF46A83_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method can and should only be used with those Winamp DSPs which return exactly as much samples as provided - meaning not modifying the samplerate, tempo, pitch etc.!
+            <p>The Winamp DSP and this method can be used with 8-bit, 16-bit or float channels. Since all Winamp DSPs will internally only work with 16-bit channels an automatic internal conversion from 8-bit resp. float to 16-bit and back will take place.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The <span class="parameter">plugin</span> or <span class="parameter">handle</span> is not a valid handle.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _streamA = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _dspPluginA = <span class="highlight-number">0</span>;
+...
+_dspPluginA = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">null</span>);
+BassWaDsp.BASS_WADSP_Start(_dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// create the stream</span>
+_streamA = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                BASSFlag.BASS_DEFAULT | BASSFlag.BASS_STREAM_AUTOFREE);
+<span class="highlight-comment">// play the stream</span>
+<span class="highlight-keyword">if</span> (_streamA != <span class="highlight-number">0</span> )
+{
+    <span class="highlight-comment">// the next will setup a DSP on the playing channel to the selected Winamp DSP</span>
+    <span class="highlight-keyword">int</span> hDsp = BassWaDsp.BASS_WADSP_ChannelSetDSP(<span class="highlight-keyword">this</span>._dspPluginA, _streamA, <span class="highlight-number">1</span>);
+    <span class="highlight-comment">// and finally play it</span>
+    Bass.BASS_ChannelPlay(_streamA, <span class="highlight-keyword">false</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _streamA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _dspPluginA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+...
+_dspPluginA = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">Nothing</span>)
+BassWaDsp.BASS_WADSP_Start(_dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' create the stream</span>
+_streamA = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                BASSFlag.BASS_DEFAULT <span class="highlight-keyword">Or</span> BASSFlag.BASS_STREAM_AUTOFREE)
+<span class="highlight-comment">' play the stream</span>
+<span class="highlight-keyword">If</span> _streamA &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' the next will setup a DSP on the playing channel to the selected Winamp DSP</span>
+  <span class="highlight-keyword">Dim</span> hDsp <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassWaDsp.BASS_WADSP_ChannelSetDSP(<span class="highlight-keyword">Me</span>._dspPluginA, _streamA, <span class="highlight-number">1</span>)
+  <span class="highlight-comment">' and finally play it</span>
+  Bass.BASS_ChannelPlay(_streamA, <span class="highlight-keyword">False</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_GetACMFormatSuggest Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_GetACMFormatSuggest Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns a suggested ACM (Audio Compression Manager) codec output format without displaying a user dialog.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">ACMFORMAT</span> <span class="identifier">BASS_Encode_GetACMFormatSuggest</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSACMFormat</span> <span class="parameter">flags</span>,
+	<span class="identifier">WAVEFormatTag</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_GetACMFormatSuggest</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSACMFormat</span>,
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">WAVEFormatTag</span>
+) <span class="keyword">As</span> <span class="identifier">ACMFORMAT</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST14CF2C93_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1558.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST14CF2C93_2">.</span>BASSACMFormat</a><br />A combination of these flags <a href="chap_1558.xhtml">BASSACMFormat</a>:
+            <div class="tableSection"><table><tbody><tr><td>BASS_ACM_DEFAULT</td><td>Use the format buffer (form) contents as the default choice in the codec selector.</td></tr><tr><td>BASS_ACM_RATE</td><td>Only include formats with the same sample rate as the source.</td></tr><tr><td>BASS_ACM_CHANS</td><td>Only include formats with the same number of channels (mono/stereo) as the source.</td></tr><tr><td>BASS_ACM_SUGGEST</td><td>This flag will be added automatically.</td></tr></tbody></table></div></dd><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="chap_1317.xhtml">Un4seen.Bass<span id="LST14CF2C93_3">.</span>WAVEFormatTag</a><br />The wanted codec format (use one of the <a href="chap_1317.xhtml">WAVEFormatTag</a> flags, or see the MMREG.H file for more).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1544.xhtml">ACMFORMAT</a><br />If successful, an instance of the generic codec format <a href="chap_1544.xhtml">ACMFORMAT</a> is returned, else <span class="keyword"><span id="LST14CF2C93_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST14CF2C93_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function does NOT presents the user with a list of available ACM codecs to choose from, instead an automatic suggested codec will be returned, which matches the given format. 
+            The details of the chosen codec's output are returned as a generic codec format <a href="chap_1544.xhtml">ACMFORMAT</a>,
+            which can then be used with <a href="chap_1594.xhtml">BASS_Encode_StartACM(Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</a> or <a href="chap_1596.xhtml">BASS_Encode_StartACMFile(Int32, IntPtr, BASSEncode, String)</a> to begin encoding.
+            <p>If writing the encoder output to a WAVE file, the codec format's <a href="chap_1292.xhtml">WAVEFORMATEX</a> contents would be the format chunk ("fmt") of the file.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There are no codecs available that will accept the channel's format.</td></tr><tr><td>BASS_ERROR_ACM_CANCEL</td><td>The user pressed the "cancel" button.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Without letting the user choose, setup an MP3 encoder on a channel:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">ACMFORMAT codec = BassEnc.BASS_Encode_GetACMFormatSuggest(channel, 
+                          BASSACMFormat.BASS_ACM_CHANS | BASSACMFormat.BASS_ACM_RATE,
+                          WAVEFormatTag.MPEGLAYER3);
+<span class="highlight-keyword">if</span> ( codec != <span class="highlight-keyword">null</span> )
+{
+  <span class="highlight-comment">// begin encoding using the codec</span>
+  BassEnc.BASS_Encode_StartACMFile( channel, codec, BASSEncode.BASS_ENCODE_DEFAULT, <span class="highlight-literal">"acm.mp3"</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> codec <span class="highlight-keyword">As</span> ACMFORMAT = BassEnc.BASS_Encode_GetACMFormatSuggest(channel, 
+                                 BASSACMFormat.BASS_ACM_CHANS <span class="highlight-keyword">Or</span> BASSACMFormat.BASS_ACM_RATE,
+                                 WAVEFormatTag.MPEGLAYER3)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (codec <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' begin encoding using the codec</span>
+  BassEnc.BASS_Encode_StartACMFile(channel, codec, BASSEncode.BASS_ENCODE_DEFAULT, <span class="highlight-literal">"acm.mp3"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

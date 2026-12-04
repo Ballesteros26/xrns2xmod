@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>IBaseEncoder Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>IBaseEncoder Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3846.xhtml">IBaseEncoder</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3848.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property should return the actual bitwidth of the sample data BASS is using with the channel (e.g. 8, 16, 32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3849.xhtml">ChannelHandle</a></td><td><div class="summary">
+            This property should get or sets the channel handle which will be used to create the broadcast encoder class.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3850.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property should return the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3851.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property should return the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3852.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This property should return the default extension of an output file for this encoder (e.g. ".mp3" or ".ogg" etc.).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3853.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Specifies the target effective bitrate of the encoder output (in kbps, e.g. 128 kbps).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3854.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            This property should return an encoder command-line string, 
+            which might be used with the <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> method in order to create and start the encoder.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3855.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            This property should get and set the encoder's base directory.
+            It might be used in the <a href="chap_3854.xhtml">EncoderCommandLine</a> implementation to return a fully qualified encoder command-line.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3856.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTC3E6A630_0"></span></span>, if the encoder exists and is available - else <span class="keyword"><span id="LSTC3E6A630_1"></span></span> should be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3857.xhtml">EncoderHandle</a></td><td><div class="summary">
+            This property should get and set a HENCODE encoder handle as returned by the <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> method if the the encoder has been started (see <a href="chap_3870.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) or 0 (zero), if the encoder has not been started or was stopped (see <a href="chap_3871.xhtml">Stop<span id="LSTC3E6A630_2">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3858.xhtml">EncoderType</a></td><td><div class="summary">
+            This property should return a value indicating which type of content the broadcast encoder implements.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3859.xhtml">Force16Bit</a></td><td><div class="summary">
+            Gets or Sets if a encoding in 16-bit sample data should be forced (default is <span class="keyword"><span id="LSTC3E6A630_3"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3860.xhtml">InputFile</a></td><td><div class="summary">
+            Specifies the input file name to be processed by the encoder (null = STDIN).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3861.xhtml">IsActive</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTC3E6A630_4"></span></span>, if the encoder has been started (see <a href="chap_3870.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LSTC3E6A630_5"></span></span> must be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3862.xhtml">IsPaused</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTC3E6A630_6"></span></span>, only if the encoder has been paused (see <a href="chap_3869.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LSTC3E6A630_7"></span></span> must be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3863.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3864.xhtml">OutputFile</a></td><td><div class="summary">
+            Specifies the output file name to be processed by the encoder (null = STDOUT).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3865.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            This property should return <span class="keyword"><span id="LSTC3E6A630_8"></span></span>, if the base encoder implementation (resp. the underlying command-line tool being used) support STDOUT for output of the encoded data - else <span class="keyword"><span id="LSTC3E6A630_9"></span></span> must be returned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3866.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3867.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3846.xhtml">IBaseEncoder Interface</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

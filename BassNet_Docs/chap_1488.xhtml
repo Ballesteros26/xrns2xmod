@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_SetInterface Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_SetInterface Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the interface to use to access CD drives
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basscd")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_CD_SetInterface</span>(
+	<span class="identifier">BASSCDInterface</span> <span class="parameter">iface</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basscd"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_SetInterface</span> ( 
+	<span class="parameter">iface</span> <span class="keyword">As</span> <span class="identifier">BASSCDInterface</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">iface</span></dt><dd>Type:&#160;<a href="chap_1509.xhtml">Un4seen.Bass.AddOn.Cd<span id="LST72A0426C_1">.</span>BASSCDInterface</a><br />The interface to use, which can be one of the following (see <a href="chap_1509.xhtml">BASSCDInterface</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_CD_IF_AUTO</td><td>Automatically detect an available interface. The interfaces are checked in the order that they are listed here. For example, if both SPTI and ASPI are available, SPTI will be used.</td></tr><tr><td>BASS_CD_IF_SPTI</td><td>SCSI Pass-Through Interface. This is only available on NT-based Windows, not Windows 9x, and generally only to administrator user accounts, not limited/restricted user accounts.</td></tr><tr><td>BASS_CD_IF_ASPI</td><td>Advanced SCSI Programming Interface. This is the only interface available on Windows 9x, and can also be installed on NT-based Windows.</td></tr><tr><td>BASS_CD_IF_WIO</td><td>Windows I/O. Like SPTI, this is only available on NT-based Windows, but it is also available to limited/restricted user accounts. Some features are not available via this interface, notably sub-channel data reading and read speed control (except on Vista or newer). Door status detection is also affected.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the interface being used is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST72A0426C_2">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The interface can be changed at any time, but any existing CD streams will be freed in doing so. 
+            The current interface can also be reinitialized, to detect any newly connected drives.
+            <p>Use of this function is optional. If it is not used, BASSCD will automatically detect an available interface.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">iface</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The interface is not available, or has no drives available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

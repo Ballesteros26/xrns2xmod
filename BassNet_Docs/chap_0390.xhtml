@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelSetDevice Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelSetDevice Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Changes the device that a stream, MOD music or sample is using.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelSetDevice</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">device</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelSetDevice</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTFEFFA45B_1">.</span>Int32</a><br />The channel or sample handle... only HMUSIC, HSTREAM or HSAMPLE are supported.</dd><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTFEFFA45B_2">.</span>Int32</a><br />The device to use...0 = no sound, 1 = first real output device, BASS_NODEVICE (0x20000) = no device.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LSTFEFFA45B_3"></span></span> is returned, else <span class="keyword"><span id="LSTFEFFA45B_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTFEFFA45B_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>All of the channel's current settings are carried over to the new device, but if the channel is using the "with FX flag" <a>DX8 effect implementation</a>, 
+            the internal state (eg. buffers) of the DX8 effects will be reset. Using the "without FX flag" <a>DX8 effect implementation</a>, the state of the DX8 effects is preserved.
+            <p>When changing a sample's device, all the sample's existing channels (HCHANNELs) are freed. It's not possible to change the device of an individual sample channel.</p><p>The BASS_NODEVICE (0x20000) option can be used to disassociate a decoding channel from a device, so that it does not get freed when <a href="chap_0407.xhtml">BASS_Free<span id="LSTFEFFA45B_6">()</span></a> is called.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">device</span> is invalid.</td></tr><tr><td>BASS_ERROR_INIT</td><td>The requested device has not been initialized.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>The channel is already using the requested device.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Only decoding channels are allowed to use the "no sound" device.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The sample format is not supported by the device/drivers. If the channel is more than stereo or the BASS_SAMPLE_FLOAT flag is used, it could be that they are not supported.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// init device 1 and 2</span>
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// now device 1 is the current one</span>
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// now device 2 is the current one</span>
+...
+<span class="highlight-comment">// create the stream on device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>);
+<span class="highlight-comment">// now device 1 is the current one</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// move the channel to device 2</span>
+Bass.BASS_ChannelSetDevice(stream, <span class="highlight-number">2</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' init device 1 and 2</span>
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' now device 1 is the current one</span>
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' now device 2 is the current one</span>
+<span class="highlight-comment">' create the stream on device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>)
+<span class="highlight-comment">' now device 1 is the current one</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' move the channel to device 2</span>
+Bass.BASS_ChannelSetDevice(stream, <span class="highlight-number">2</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

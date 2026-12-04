@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSInit Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSInit Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Initialization flags to be used with <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSInit</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSInit</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_DEFAULT"><span class="selflink">BASS_DEVICE_DEFAULT</span></td><td>0</td><td>
+            0 = 16 bit, stereo, no 3D, no Latency calc, no Speaker Assignments
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_MONO"><span class="selflink">BASS_DEVICE_MONO</span></td><td>2</td><td>
+            Use mono, else stereo.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_16BITS"><span class="selflink">BASS_DEVICE_16BITS</span></td><td>8</td><td>
+            Limit output to 16-bit.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_REINIT"><span class="selflink">BASS_DEVICE_REINIT</span></td><td>128</td><td>
+            Reinitialize
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_LATENCY"><span class="selflink">BASS_DEVICE_LATENCY</span></td><td>256</td><td>
+            Calculate device latency (BASS_INFO struct).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_CPSPEAKERS"><span class="selflink">BASS_DEVICE_CPSPEAKERS</span></td><td>1024</td><td>
+            Use the Windows control panel setting to detect the number of speakers.
+            <p>Only use this option if BASS doesn't detect the correct number of supported speakers automatically and you want to force BASS to use the number of speakers as configured in the windows control panel.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_SPEAKERS"><span class="selflink">BASS_DEVICE_SPEAKERS</span></td><td>2048</td><td>
+            Force enabling of <a>speaker assignment</a> (always 8 speakers will be used regardless if the soundcard supports them).
+            <p>Only use this option if BASS doesn't detect the correct number of supported speakers automatically and you want to force BASS to use 8 speakers.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_NOSPEAKER"><span class="selflink">BASS_DEVICE_NOSPEAKER</span></td><td>4096</td><td>
+            Ignore speaker arrangement
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVIDE_DMIX"><span class="selflink">BASS_DEVIDE_DMIX</span></td><td>8192</td><td>
+            Linux-only: Initialize the device using the ALSA "dmix" plugin, else initialize the device for exclusive access.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_FREQ"><span class="selflink">BASS_DEVICE_FREQ</span></td><td>16384</td><td>
+            Set the device's output rate to freq, otherwise leave it as it is.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_STEREO"><span class="selflink">BASS_DEVICE_STEREO</span></td><td>32768</td><td>
+            Limits the output to stereo (only really affects Linux; it's ignored on Windows and OSX).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_HOG"><span class="selflink">BASS_DEVICE_HOG</span></td><td>65536</td><td>
+            Use hog/exclusive mode.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_AUDIOTRACK"><span class="selflink">BASS_DEVICE_AUDIOTRACK</span></td><td>131072</td><td>
+            Initialize the device to use AudioTrack output instead of OpenSL ES. 
+            If OpenSL ES is not available (pre-2.3 Android), then this will be applied automatically.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_DSOUND"><span class="selflink">BASS_DEVICE_DSOUND</span></td><td>262144</td><td>
+            use DirectSound output
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_SOFTWARE"><span class="selflink">BASS_DEVICE_SOFTWARE</span></td><td>524288</td><td>
+            Disable hardware/fastpath output
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_OPENSLES"><span class="selflink">BASS_DEVICE_OPENSLES</span></td><td>1048576</td><td>
+            use OpenSLES output
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInit.BASS_DEVICE_APPLEVOICE"><span class="selflink">BASS_DEVICE_APPLEVOICE</span></td><td>2097152</td><td>
+            use Apple voice processing
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

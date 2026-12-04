@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIManufacturer Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIManufacturer Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Defines constants representing the special Midi ManufacturerID within a system-exclusive message (see <a href="chap_0262.xhtml">Manufacturer</a> for details).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">MIDIManufacturer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">MIDIManufacturer</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIManufacturer.Extended"><span class="selflink">Extended</span></td><td>0</td><td>
+            To accomodate a greater range of manufacturer IDs, the MMA decided to reserve a manufacturer ID of 0 for a special purpose. 
+            When you see a manufacturer ID of 0, then there will be two more data bytes after this. These two data bytes combine to make the real manufacturer ID. 
+            So, some manufacturers have IDs that are 3 bytes, where the first byte is always 0. 
+            Using this "trick", the range of unique manufacturer IDs is extended to accomodate over 16,000 MIDI manufacturers.
+            </td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIManufacturer.Educational"><span class="selflink">Educational</span></td><td>125</td><td>
+            A manufacturer must get a registered ID from the MMA if he wants to define his own SysEx messages, or use this one.
+            <p>This ID is for educational or development use only, and should never appear in a commercial design.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIManufacturer.RealTime"><span class="selflink">RealTime</span></td><td>127</td><td>
+            Universal SysEx messages: realtime messages (ie, ones that need to be responded to immediately).
+            <p>After the ID byte is a SysEx Channel byte. This could be from 0 to 127 for a total of 128 SysEx channels. 
+            So, although "normal" SysEx messages have no MIDI channel like Voice Category messages do, a Universal SysEx message can be sent on one of 128 SysEx channels. 
+            This allows the musician to set various devices to ignore certain Universal SysEx messages (ie, if the device allows the musician to set its Base SysEx Channel. 
+            Most devices just set their Base SysEx channel to the same number as the Base Channel for Voice Category messages). 
+            On the other hand, a SysEx channel of 127 is actually meant to tell the device to "disregard the channel and pay attention to this message regardless".</p><p>After the SysEx channel, the next two bytes are Sub IDs which tell what the SysEx is for. 
+            There are several Sub IDs defined for particular messages. There is a Sub ID for a Universal SysEx message to set a device's master volume. (This is different than Volume controller which sets the volume for only one particular MIDI channel). 
+            There is a Sub ID for a Universal SysEx message to set a device's Pitch Wheel bend range. There are a couple of Sub IDs for some Universal SysEx messages to implement a waveform (sample) dump over MIDI etc.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MIDIManufacturer.NonRealTime"><span class="selflink">NonRealTime</span></td><td>126</td><td>
+            Universal SysEx messages: non-realtime (ie, ones which can be processed when the device gets around to it).
+            <p>After the ID byte is a SysEx Channel byte. This could be from 0 to 127 for a total of 128 SysEx channels. 
+            So, although "normal" SysEx messages have no MIDI channel like Voice Category messages do, a Universal SysEx message can be sent on one of 128 SysEx channels. 
+            This allows the musician to set various devices to ignore certain Universal SysEx messages (ie, if the device allows the musician to set its Base SysEx Channel. 
+            Most devices just set their Base SysEx channel to the same number as the Base Channel for Voice Category messages). 
+            On the other hand, a SysEx channel of 127 is actually meant to tell the device to "disregard the channel and pay attention to this message regardless".</p><p>After the SysEx channel, the next two bytes are Sub IDs which tell what the SysEx is for. 
+            There are several Sub IDs defined for particular messages. There is a Sub ID for a Universal SysEx message to set a device's master volume. (This is different than Volume controller which sets the volume for only one particular MIDI channel). 
+            There is a Sub ID for a Universal SysEx message to set a device's Pitch Wheel bend range. There are a couple of Sub IDs for some Universal SysEx messages to implement a waveform (sample) dump over MIDI etc.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This list does NOT define the real manufacturer id's but only special purpose manufacturer IDs!<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

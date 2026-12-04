@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_Monitor Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_Monitor Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Set the direct input monitoring state.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_Monitor</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">output</span>,
+	<span class="identifier">int</span> <span class="parameter">gain</span>,
+	<span class="identifier">int</span> <span class="parameter">state</span>,
+	<span class="identifier">int</span> <span class="parameter">pan</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_Monitor</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">output</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">gain</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">state</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">pan</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8708C3BA_1">.</span>Int32</a><br />The input channel to set the monitoring state of... -1 = all.</dd><dt><span class="parameter">output</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8708C3BA_2">.</span>Int32</a><br />The suggested output channel for the monitoring.</dd><dt><span class="parameter">gain</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8708C3BA_3">.</span>Int32</a><br />Suggested Gain, ranging from 0 to 0x7fffffff (-inf to +12 dB), 0x20000000 equals 0 dB.</dd><dt><span class="parameter">state</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8708C3BA_4">.</span>Int32</a><br />Monitoring state... 0 = off, 1 = on. Other settings may be possible depending on the drivers, e.g.:
+            <p>0 = input monitoring off.</p><p>1 = input monitoring on.</p><p>2 = playback monitoring off.</p><p>3 = playback monitoring on.</p></dd><dt><span class="parameter">pan</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8708C3BA_5">.</span>Int32</a><br />Suggested Pan, ranging from 0 = left to 0x7fffffff = right (centre should be 0x40000000).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST8708C3BA_6"></span></span> is returned, else <span class="keyword"><span id="LST8708C3BA_7"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST8708C3BA_8">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>If the hardware does not support patching and mixing a straight 1 to 1 routing is suggested. 
+            The driver should ignore all the information of ASIOMonitor it cannot deal with, usually these might be either or all of output, gain, pan.
+            <p>Output is the base channel of a stereo channel pair, i.e. output is always an even channel (0,2,4...). 
+            If an odd input channel should be monitored and no panning or output routing can be applied, the driver has to use the next higher output (imply a hard right pan).
+            Note that the output, gain and pan settings are just suggestions, and may be ignored by the device/driver.</p><p>Some cards/drivers might also support direct output monitoring, in such case use the <span class="parameter">input</span> parameter to denote the output channel to monitor and specify an appropriate <span class="parameter">state</span> value.</p><p>ADM has originally been based on a mono in - stereo out scheme. Meaning if you need to monitor a stereo input channel pair you need to call this twice, both using the same output value, but using an odd and an even input value.
+            In such case set the odd input to pan hard left and the even input to pan hard right.</p><p>Also note, that if you have channels in-between not activated in ASIO these will not counted. 
+            So if for example channels 3 and 4 are inactive, ADM input 3 is related to the physical input channel 5!</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

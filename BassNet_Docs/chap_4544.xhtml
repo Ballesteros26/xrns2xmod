@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapiHandler Constructor (Int32, Boolean, Boolean, Int32, Int32, Single, Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapiHandler Constructor (Int32, Boolean, Boolean, Int32, Int32, Single, Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance of the WASAPI handler.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BassWasapiHandler</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">bool</span> <span class="parameter">exclusive</span>,
+	<span class="identifier">bool</span> <span class="parameter">eventSystem</span>,
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">float</span> <span class="parameter">buffer</span>,
+	<span class="identifier">float</span> <span class="parameter">period</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">exclusive</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">eventSystem</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">period</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC4011E70_0">.</span>Int32</a><br />The device to use... 0 = first device.</dd><dt><span class="parameter">exclusive</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTC4011E70_1">.</span>Boolean</a><br />Use the WASAPI device in exclusive mode?</dd><dt><span class="parameter">eventSystem</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTC4011E70_2">.</span>Boolean</a><br />Use the event-driven system?</dd><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC4011E70_3">.</span>Int32</a><br />The sample rate to use (only used in exclusive mode, in shared mode the default mixer sample rate is used).</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC4011E70_4">.</span>Int32</a><br />The number of channels to use (only used in exclusive mode, in shared mode the default mixer number of channels are used).</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTC4011E70_5">.</span>Single</a><br />The buffer size (in seconds) to use (set to 0 to use the default buffer length).</dd><dt><span class="parameter">period</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTC4011E70_6">.</span>Single</a><br />The update period (in seconds) to use (set to 0 to use the default update period).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/3w1b3114">ArgumentException</a></td><td>Invalid device: the Wasapi device is invalid.</td></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/8a7a4e64">NotSupportedException</a></td><td>Internal Mixer: the internal mixer cannot be created (e.g. <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was never called).</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The instance automatically detects according to the <span class="parameter">device</span> being used, if this handler will be dealing with as input (capture or loopback) or with output (rendering) endpoint device.
+            You might use the <a href="chap_4556.xhtml">IsInput</a> property to validate this.</p><p>Exclusive Mode: The requested number of channels are used. The requested sample rate is used.</p><p>Shared Mode: The default mixer number of channels are used. The default mixer sample rate is used (the <span class="parameter">freq</span> parameter is ignored).</p><p>Session volume limits the effect of <a href="chap_4550.xhtml">DeviceVolume</a> and <a href="chap_4549.xhtml">DeviceMute</a> to the current process; other users of the device are unaffected.
+            Session volume has no effect on exclusive mode output, and maps to the device volume with input devices (so does affect other users).</p><p>If the event-driven system is used, the (the <span class="parameter">buffer</span> and <span class="parameter">period</span> parameters are ignored in shared-mode).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4541.xhtml">BassWasapiHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4542.xhtml">BassWasapiHandler Overload</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

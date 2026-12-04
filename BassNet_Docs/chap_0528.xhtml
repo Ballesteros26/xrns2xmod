@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_SampleCreate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_SampleCreate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Initiates the creation of a user generated sample.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_SampleCreate</span>(
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">int</span> <span class="parameter">max</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SampleCreate</span> ( 
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">max</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEE693128_1">.</span>Int32</a><br />The sample's length, in bytes.</dd><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEE693128_2">.</span>Int32</a><br />The default sample rate.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEE693128_3">.</span>Int32</a><br />The number of channels... 1 = mono, 2 = stereo, etc... More than stereo requires WDM drivers in Windows.</dd><dt><span class="parameter">max</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEE693128_4">.</span>Int32</a><br />Maximum number of simultaneous playbacks... 1 (min) - 65535 (max)... use one of the BASS_SAMPLE_OVER flags to choose the override decider, in the case of there being no free channel available for playback (ie. the sample is already playing max times).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTEE693128_5">.</span>BASSFlag</a><br />A combination of these flags (<a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>Use 8-bit resolution. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then the sample is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data (not really recommended for samples). WDM drivers are required to use this flag in Windows. See Floating-point channels for more info.</td></tr><tr><td>BASS_SAMPLE_LOOP</td><td>Looped? Note that only complete sample loops are allowed, you can't loop just a part of the sample. More fancy looping can be achieved via streaming.</td></tr><tr><td>BASS_SAMPLE_SOFTWARE</td><td>Force the sample to not use hardware mixing.</td></tr><tr><td>BASS_SAMPLE_VAM</td><td>requires DirectX 7 or above: Enables the DX7 voice allocation and management features on the sample, which allows the sample to be played in software or hardware. This flag is ignored if the BASS_SAMPLE_SOFTWARE flag is also specified.</td></tr><tr><td>BASS_SAMPLE_3D</td><td>Use 3D functionality. This is ignored if BASS_DEVICE_3D wasn't specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 3D samples must be mono (use BASS_SAMPLE_MONO).</td></tr><tr><td>BASS_SAMPLE_MUTEMAX</td><td>Mute the sample when it is at (or beyond) it's max distance (software 3D samples only).</td></tr><tr><td>BASS_SAMPLE_OVER_VOL</td><td>Override: the channel with the lowest volume is overriden.</td></tr><tr><td>BASS_SAMPLE_OVER_POS</td><td>Override: the longest playing channel is overriden.</td></tr><tr><td>BASS_SAMPLE_OVER_DIST</td><td>Override: the channel furthest away (from the listener) is overriden (3D samples only).</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new sample's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTEE693128_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The sample's initial content is undefined. <a href="chap_0553.xhtml">BASS_SampleSetData(Int32, IntPtr)</a> should be used to set the sample's data.</p><p>Unless the BASS_SAMPLE_SOFTWARE flag is used, the sample will use hardware mixing if hardware resources are available. 
+            Use <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a> to see if there are hardware mixing resources available, and which sample formats are supported by the hardware. 
+            The BASS_SAMPLE_VAM flag allows a sample to be played by both hardware and software, with the decision made when the sample is played rather than when it's loaded. 
+            A sample's VAM options are set via <a href="chap_0555.xhtml">BASS_SampleSetInfo(Int32, BASS_SAMPLE)</a>.</p><p>To play a sample, first a channel must be obtained using <a href="chap_0530.xhtml">BASS_SampleGetChannel(Int32, BASSFlag)</a>, which can then be played using <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>.</p><p>If you want to play a large or one-off sample, then it would probably be better to stream it instead with <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a>.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Sample functions are not available when using the "no sound" device.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">max</span> is invalid..</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The sample format is not supported by the device/drivers. If the sample is more than stereo or the BASS_SAMPLE_FLOAT flag is used, it could be that they are not supported.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>Could not initialize 3D support.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>The BASS_SAMPLE_VAM flag requires DirectX 7 (or above). Away from Windows, all mixing is done in software (by BASS), so the BASS_SAMPLE_SOFTWARE flag is unnecessary.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create a 440Hz sine-wave, 16-bit, mono:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create the sample</span>
+<span class="highlight-keyword">int</span> sample = Bass.BASS_SampleCreate(<span class="highlight-number">256</span>, <span class="highlight-number">28160</span>, <span class="highlight-number">1</span>, <span class="highlight-number">1</span>, 
+                  BASSFlag.BASS_SAMPLE_LOOP | BASSFlag.BASS_SAMPLE_OVER_POS );
+<span class="highlight-comment">// the data buffer (256 byte = 128 Int16)</span>
+<span class="highlight-keyword">short</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">short</span>[<span class="highlight-number">128</span>];
+<span class="highlight-comment">// create the sine wave</span>
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;<span class="highlight-number">128</span>; a++)
+  data[a] = (<span class="highlight-keyword">short</span>)(<span class="highlight-number">32767.0</span> * Math.Sin((<span class="highlight-keyword">double</span>)a * <span class="highlight-number">6.283185</span> / <span class="highlight-number">64</span>d));
+<span class="highlight-comment">// set the sample's data </span>
+Bass.BASS_SampleSetData(sample, data);
+<span class="highlight-comment">// get a sample channel</span>
+<span class="highlight-keyword">int</span> channel = Bass.BASS_SampleGetChannel(sample, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// play it</span>
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create the sample</span>
+<span class="highlight-keyword">Dim</span> sample <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_SampleCreate(<span class="highlight-number">256</span>, <span class="highlight-number">28160</span>, <span class="highlight-number">1</span>, <span class="highlight-number">1</span>, BASSFlag.BASS_SAMPLE_LOOP <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_OVER_POS)
+<span class="highlight-comment">' the data buffer (256 byte = 128 Int16)</span>
+<span class="highlight-keyword">Dim</span> data(<span class="highlight-number">128</span> - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Short</span>
+<span class="highlight-comment">' create the sine wave</span>
+<span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">For</span> a = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> <span class="highlight-number">127</span>
+  data(a) = <span class="highlight-keyword">CShort</span>(<span class="highlight-number">32767.0</span> * Math.Sin((<span class="highlight-keyword">CDbl</span>(a) * <span class="highlight-number">6.283185</span> / <span class="highlight-number">64.0</span>)))
+<span class="highlight-keyword">Next</span> a 
+<span class="highlight-comment">' set the sample's data </span>
+Bass.BASS_SampleSetData(sample, data)
+<span class="highlight-comment">' get a sample channel</span>
+<span class="highlight-keyword">Dim</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_SampleGetChannel(sample, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' play it</span>
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">False</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

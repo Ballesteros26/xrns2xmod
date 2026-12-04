@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSMIDIEventMode Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSMIDIEventMode Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The type of event data to apply, to be used with <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST8CC58F4B_0"></span>BASS_MIDI_EVENT<span id="LST8CC58F4B_1">[]</span>, Int32)</span>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSMIDIEventMode</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSMIDIEventMode</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_STRUCT"><span class="selflink">BASS_MIDI_EVENTS_STRUCT</span></td><td>0</td><td>
+            An array of <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structures.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_RAW"><span class="selflink">BASS_MIDI_EVENTS_RAW</span></td><td>65536</td><td>
+            Raw MIDI event data, as would be sent to a MIDI device. 
+            Running status is supported. To overcome the 16 channel limit, the event data's channel information can optionally be overridden by adding the new channel number to this parameter, where +1 = the 1st channel.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_SYNC"><span class="selflink">BASS_MIDI_EVENTS_SYNC</span></td><td>16777216</td><td>
+            Flag: Trigger <a href="chap_1138.xhtml">BASS_SYNC_MIDI_xxx</a> syncs for the processed events (see <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_NORSTATUS"><span class="selflink">BASS_MIDI_EVENTS_NORSTATUS</span></td><td>33554432</td><td>
+            Flag: Disable running status, meaning each event must include a status byte. Only applicable with BASS_MIDI_EVENTS_RAW.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_CANCEL"><span class="selflink">BASS_MIDI_EVENTS_CANCEL</span></td><td>67108864</td><td>
+            Flag: cancel pending events
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_TIME"><span class="selflink">BASS_MIDI_EVENTS_TIME</span></td><td>134217728</td><td>
+            Flag: delta-time info is present
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_ABSTIME"><span class="selflink">BASS_MIDI_EVENTS_ABSTIME</span></td><td>268435456</td><td>
+            Flag: absolute time info is present
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_ASYNC"><span class="selflink">BASS_MIDI_EVENTS_ASYNC</span></td><td>536870912</td><td>
+            Flag: process asynchronously
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_FILTER"><span class="selflink">BASS_MIDI_EVENTS_FILTER</span></td><td>1073741824</td><td>
+            Flag: apply filtering
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEventMode.BASS_MIDI_EVENTS_FLUSH"><span class="selflink">BASS_MIDI_EVENTS_FLUSH</span></td><td>-2147483648</td><td>
+            Flag: flush async events
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

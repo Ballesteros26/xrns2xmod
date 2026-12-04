@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO.ReadPicturesFromDirectory Method (String, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO.ReadPicturesFromDirectory Method (String, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Scans the directory of the <a href="chap_2513.xhtml">filename</a> location for additional pictures and adds them to the internal picture tags (see <a href="chap_2473.xhtml">PictureCount</a> for details).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">ReadPicturesFromDirectory</span>(
+	<span class="identifier">string</span> <span class="parameter">searchPattern</span>,
+	<span class="identifier">bool</span> <span class="parameter">all</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">ReadPicturesFromDirectory</span> ( 
+	<span class="parameter">searchPattern</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">all</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">searchPattern</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST4F1FD79A_1">.</span>String</a><br />An optional search string, such as "*.jpg" or "Album*.jpg" or <span class="keyword"><span id="LST4F1FD79A_2"></span></span> to scan for default images.</dd><dt><span class="parameter">all</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST4F1FD79A_3">.</span>Boolean</a><br /><span class="keyword"><span id="LST4F1FD79A_4"></span></span> to add all found images to the picture list or <span class="keyword"><span id="LST4F1FD79A_5"></span></span> to only add the first found image.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>When scanning for default images (<span class="parameter">searchPattern</span> is <span class="keyword"><span id="LST4F1FD79A_6"></span></span>) the following order will be used:
+            <ol><li><strong>&lt;filename&gt;.jpg</strong> - </li><li><strong>&lt;filename&gt;.gif</strong> - </li><li><strong>&lt;filename&gt;.png</strong> - </li><li><strong>&lt;filename&gt;.bmp</strong> - </li><li><strong>Folder*.jpg</strong> - </li><li><strong>Album*.jpg</strong> - </li><li><strong>&lt;album&gt;.jpg</strong> - </li><li><strong>&lt;album&gt;.gif</strong> - </li><li><strong>&lt;album&gt;.png</strong> - </li><li><strong>&lt;album&gt;.bmp</strong> - </li></ol>
+            In the above list &lt;filename&gt; resp. &lt;album&gt; will be replaced by the actual tag content field values.
+            <p>This methods adds any found pictures to the internal picture tags.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2464.xhtml">TAG_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2488.xhtml">ReadPicturesFromDirectory Overload</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

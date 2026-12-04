@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_SetVolume Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_SetVolume Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the output master volume.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_SetVolume</span>(
+	<span class="identifier">float</span> <span class="parameter">volume</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SetVolume</span> ( 
+	<span class="parameter">volume</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">volume</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST7DCCBE89_1">.</span>Single</a><br />The volume level... 0 (silent) to 1 (max).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST7DCCBE89_2"></span></span> is returned, else <span class="keyword"><span id="LST7DCCBE89_3"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST7DCCBE89_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The actual volume level may not be exactly the same as requested, due to underlying precision differences. 
+            <a href="chap_0488.xhtml">BASS_GetVolume<span id="LST7DCCBE89_5">()</span></a> can be used to confirm what the volume is.
+            <p>This function affects the volume level of all applications using the same output device. 
+            If you wish to only affect the level of your app's sounds, <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a> and/or the <a href="chap_0561.xhtml">BASS_CONFIG_GVOL_MUSIC / BASS_CONFIG_GVOL_SAMPLE / BASS_CONFIG_GVOL_STREAM</a> config options should be used instead.</p><p>When using multiple devices, the current thread's device setting (as set with <a href="chap_0564.xhtml">BASS_SetDevice(Int32)</a>) determines which device this function call applies to.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There is no volume control when using the "no sound" device.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">volume</span> is invalid.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

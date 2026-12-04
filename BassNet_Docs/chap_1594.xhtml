@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_StartACM Method (Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_StartACM Method (Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets up an encoder on a channel, using an ACM codec and sending the output to a user defined function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassenc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Encode_StartACM</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">ACMFORMAT</span> <span class="parameter">form</span>,
+	<span class="identifier">BASSEncode</span> <span class="parameter">flags</span>,
+	<span class="identifier">ENCODEPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassenc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_StartACM</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">form</span> <span class="keyword">As</span> <span class="identifier">ACMFORMAT</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSEncode</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">ENCODEPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST64714923_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">form</span></dt><dd>Type:&#160;<a href="chap_1544.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST64714923_2">.</span>ACMFORMAT</a><br />ACM codec output format (an <a href="chap_1544.xhtml">ACMFORMAT</a> instance as returned by <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a>).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1620.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST64714923_3">.</span>BASSEncode</a><br />A combination of these flags <a href="chap_1620.xhtml">BASSEncode</a>:
+            <div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_PAUSE</td><td>Start the encoder paused.</td></tr><tr><td>BASS_ENCODE_AUTOFREE</td><td>Automatically free the encoder when the source channel is freed.</td></tr><tr><td>BASS_ENCODE_QUEUE</td><td>Queue data to feed the encoder asynchronously. This prevents the data source (DSP system or <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> call) getting blocked by the encoder, but if data is queud more quickly than the encoder can process it, that could result in lost data.</td></tr><tr><td>BASS_ENCODE_CAST_NOLIMIT</td><td>Don't limit the data rate (to real-time speed) when sending to a Shoutcast or Icecast server.</td></tr><tr><td>BASS_ENCODE_LIMIT</td><td>Limit the data rate to real-time speed, by introducing a delay when the rate is too high. With BASS 2.4.6 or above, this flag is ignored when the encoder is fed in a playback buffer update cycle (including <a href="chap_0597.xhtml">BASS_Update(Int32)</a> and <a href="chap_0405.xhtml">BASS_ChannelUpdate(Int32, Int32)</a> calls), to avoid possibly causing playback buffer underruns. Except for in those instances, this flag is applied automatically when the encoder is feeding a Shoutcast or Icecast server.</td></tr></tbody></table></div></dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1629.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST64714923_4">.</span>ENCODEPROC</a><br />Callback function to receive the encoded data.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST64714923_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The encoder handle is returned if the encoder is successfully started, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST64714923_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The ACM encoder allows installed ACM (Audio Compression Manager) codecs to be used for encoding. The codec used is determined by the contents of the form parameter. 
+            The <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a> function can be used to initialize that.
+            <p>Internally, the sending of sample data to the encoder is implemented via a DSP callback on the channel. That means when you play the channel (or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> if it's a decoding channel), the sample data will be sent to the encoder at the same time. 
+            The encoding is performed in the DSP callback. There isn't a separate process doing the encoding, as when using an external encoder via <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>.</p><p>By default, the encoder DSP has a priority setting of -1000, which determines where in the DSP chain the encoding is performed. That can be changed using the BASS_CONFIG_ENCODE_PRIORITY config option (see <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>).</p><p>Besides the automatic DSP system, data can also be manually fed to the encoder via the <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> function. Both methods can be used together, but in general, the "automatic" system ought be paused when using the "manual" system, by use of the BASS_ENCODE_PAUSE flag or the <a href="chap_1588.xhtml">BASS_Encode_SetPaused(Int32, Boolean)</a> function.</p><p>When queued encoding is enabled via the BASS_ENCODE_QUEUE flag, the DSP system or <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> call will just buffer the data, and the data will then be fed to the encoder by another thread. The buffer will grow as needed to hold the queued data, up to a limit specified by the BASS_CONFIG_ENCODE_QUEUE config option.
+            If the limit is exceeded (or there is no free memory), data will be lost; <a href="chap_1587.xhtml">BASS_Encode_SetNotify(Int32, ENCODENOTIFYPROC, IntPtr)</a> can be used to be notified of that occurrence. The amount of data that is currently queued, as well as the queue limit and how much data has been lost, is available from <a href="chap_1579.xhtml">BASS_Encode_GetCount(Int32, BASSEncodeCount)</a>.</p><p>When done encoding, use <a href="chap_1601.xhtml">BASS_Encode_Stop(Int32)</a> to close the encoder.</p><p>Multiple encoders can be set on a channel. For simplicity, the encoder functions will accept either an encoder handle or a channel handle. When using a channel handle, the function is applied to all encoders that are set on that channel.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The codec specified in <span class="parameter">form</span> couldn't be initialized.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Setup an ACM encoder with a callback to process the encoded data:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// the encoding callback</span>
+<span class="highlight-keyword">private</span> ENCODEPROC _myEncProc;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _encbuffer = <span class="highlight-keyword">null</span>;
+...
+ACMFORMAT codec = BassEnc.BASS_Encode_GetACMFormat(channel, <span class="highlight-literal">"Select your encoder"</span>, 
+                          BASSACMFormat.BASS_ACM_DEFAULT, WAVEFormatTag.UNKNOWN);
+<span class="highlight-keyword">if</span> ( codec != <span class="highlight-keyword">null</span> )
+{
+  <span class="highlight-comment">// create the delegate</span>
+  _myEncProc = <span class="highlight-keyword">new</span> ENCODEPROC(MyEncoderProc);
+  <span class="highlight-comment">// begin encoding using the codec with the delegate callback</span>
+  <span class="highlight-keyword">int</span> encHandle = BassEnc.BASS_Encode_StartACM( channel, codec, 
+                          BASSEncode.BASS_ENCODE_DEFAULT, _myEncProc, IntPtr.Zero);
+}
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyEncodingWriter(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// dynamic buffer allocation</span>
+  <span class="highlight-keyword">if</span> ( _encbuffer == <span class="highlight-keyword">null</span> || _encbuffer.Length &lt; length )
+    _encbuffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+
+  <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length);
+  <span class="highlight-comment">// process the data in _encbuffer, e.g. write to disk or whatever</span>
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myEncProc <span class="highlight-keyword">As</span> ENCODEPROC
+<span class="highlight-keyword">Private</span> _encbuffer <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = <span class="highlight-keyword">Nothing</span>
+...
+<span class="highlight-keyword">Dim</span> codec <span class="highlight-keyword">As</span> ACMFORMAT = BassEnc.BASS_Encode_GetACMFormat(channel, <span class="highlight-literal">"Select your encoder"</span>, 
+                                 BASSACMFormat.BASS_ACM_DEFAULT, WAVEFormatTag.UNKNOWN)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (codec <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' create the delegate</span>
+  _myEncProc = <span class="highlight-keyword">New</span> ENCODEPROC(<span class="highlight-keyword">AddressOf</span> MyEncoderProc)
+  <span class="highlight-comment">' begin encoding using the codec with the delegate callback</span>
+  <span class="highlight-keyword">Dim</span> encHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassEnc.BASS_Encode_StartACM(channel, codec, 
+                                     BASSEncode.BASS_ENCODE_DEFAULT, _myEncProc, IntPtr.Zero)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyEncodingWriter(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                                  buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-comment">' dynamic buffer allocation</span>
+  <span class="highlight-keyword">If</span> _encbuffer <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _encbuffer.Length &lt; length <span class="highlight-keyword">Then</span>
+    _encbuffer = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(length) {}
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+
+  <span class="highlight-comment">' copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length)
+  <span class="highlight-comment">' process the data in _encbuffer, e.g. write to disk or whatever</span>
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+            If you are into C# you might also use native pointer access in an unsafe codeblock:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">void</span> MyEncoding(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// here we receive the encoded data back.</span>
+  <span class="highlight-comment">// the encoded data is a kind of raw byte buffer...</span>
+  <span class="highlight-keyword">byte</span> *data = (<span class="highlight-keyword">byte</span>*)buffer;
+
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;length; a++)
+  {
+    <span class="highlight-comment">// do whatever you want with the encoded data</span>
+    _stream.WriteByte( data[a] );
+  }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1592.xhtml">BASS_Encode_StartACM Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

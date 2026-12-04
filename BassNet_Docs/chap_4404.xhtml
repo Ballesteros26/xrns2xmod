@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.InputChannel Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.InputChannel Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns an input channel which allows you to retrieve the recorded sample data and/or apply any DSP/FX on Asio input.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span> <span class="identifier">InputChannel</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">InputChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>When you are using ASIO with input (<a href="chap_4406.xhtml">IsInput</a> must return <span class="keyword"><span id="LST701552DB_1"></span></span>) and have set the <a href="chap_4415.xhtml">UseInput</a> property to <span class="keyword"><span id="LST701552DB_2"></span></span> 
+            you might use this channel to setup any DSP/FX to be applied to the Asio input or just retrieve the recorded sample data. 
+            Any DSP/FX set on this channel will also be passed through to the output, if you are using <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a>.
+            <p>As the InputChannel is a dummy custom decoding stream you can not call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> directly on it in order to directly get the sample data;
+            nor can you use it directly as a source stream for any (mixer)output!
+            Instead use a <a href="chap_1157.xhtml">DSPPROC</a> via <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> to retrieve the sample data.</p><p>Note: However, you might independently set any DSP/FX on the full-duplex output using the <a href="chap_4411.xhtml">OutputChannel</a> instead.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

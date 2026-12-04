@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ICEcast.UpdateTitle Method (TAG_INFO, String)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ICEcast.UpdateTitle Method (TAG_INFO, String)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Special handling for ICEcast and special encoders (Flac, Ogg, ...) who need new bitstream's.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">override</span> <span class="identifier">bool</span> <span class="identifier">UpdateTitle</span>(
+	<span class="identifier">TAG_INFO</span> <span class="parameter">tag</span>,
+	<span class="identifier">string</span> <span class="parameter">url</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Overrides</span> <span class="keyword">Function</span> <span class="identifier">UpdateTitle</span> ( 
+	<span class="parameter">tag</span> <span class="keyword">As</span> <span class="identifier">TAG_INFO</span>,
+	<span class="parameter">url</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">tag</span></dt><dd>Type:&#160;<a href="chap_2464.xhtml">Un4seen.Bass.AddOn.Tags<span id="LST1C0B5B99_1">.</span>TAG_INFO</a><br />The <a href="chap_2464.xhtml">TAG_INFO</a> instance to use to update the song title.</dd><dt><span class="parameter">url</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST1C0B5B99_2">.</span>String</a><br />The url which should be updated along with the title (or <span class="keyword"><span id="LST1C0B5B99_3"></span></span>).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST1C0B5B99_4"></span></span> on success, else <span class="keyword"><span id="LST1C0B5B99_5"></span></span> (see <a href="chap_3975.xhtml">LastError</a> or <a href="chap_3976.xhtml">LastErrorMessage</a> for details).<h4 class="subHeading">Implements</h4><a href="chap_3927.xhtml">IStreamingServer<span id="LST1C0B5B99_6">.</span>UpdateTitle(TAG_INFO, String)</a><br /><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>See the <a href="chap_3902.xhtml">UpdateMetaDataUsingAdminInterface</a> and <a href="chap_3903.xhtml">UpdateMetaDataUsingNewBitstreams</a> for details.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3872.xhtml">ICEcast Class</a></div><div class="seeAlsoStyle"><a href="chap_3888.xhtml">UpdateTitle Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

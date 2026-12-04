@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassSpx.BASS_SPX_StreamCreateFile Method (IntPtr, Int64, Int64, BASSFlag)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassSpx.BASS_SPX_StreamCreateFile Method (IntPtr, Int64, Int64, BASSFlag)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a sample stream from a Speex Audio memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2432.xhtml">Un4seen.Bass.AddOn.Spx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_SPX_StreamCreateFile</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">memory</span>,
+	<span class="identifier">long</span> <span class="parameter">offset</span>,
+	<span class="identifier">long</span> <span class="parameter">length</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SPX_StreamCreateFile</span> ( 
+	<span class="parameter">memory</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">offset</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">memory</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3105EC52_1">.</span>IntPtr</a><br />An unmanaged pointer to the memory location as an IntPtr.</dd><dt><span class="parameter">offset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST3105EC52_2">.</span>Int64</a><br />Offset to begin streaming from (unused for memory streams, set to 0).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST3105EC52_3">.</span>Int64</a><br />Data length (needs to be set to the length of the memory streams in bytes which should be played).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST3105EC52_4">.</span>BASSFlag</a><br />Any combination of these flags: see <a href="chap_1112.xhtml">BASSFlag</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST3105EC52_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Works in the same way <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> does - so for details look there.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2433.xhtml">BassSpx Class</a></div><div class="seeAlsoStyle"><a href="chap_2435.xhtml">BASS_SPX_StreamCreateFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_2432.xhtml">Un4seen.Bass.AddOn.Spx Namespace</a></div>
+  </div>
+</body>
+</html>

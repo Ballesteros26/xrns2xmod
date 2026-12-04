@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_FXSetParameters Method (Int32, Object)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_FXSetParameters Method (Int32, Object)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the parameters of an effect.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_FXSetParameters</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">Object</span> <span class="parameter">par</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FXSetParameters</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">par</span> <span class="keyword">As</span> <span class="identifier">Object</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4FFEDF9F_1">.</span>Int32</a><br />The effect handle.</dd><dt><span class="parameter">par</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST4FFEDF9F_2">.</span>Object</a><br />An instance of an effect parameter structures.
+            <p><i>Additional effect parameter structures might be implemented by add-ons.</i></p></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST4FFEDF9F_3"></span></span> is returned, else <span class="keyword"><span id="LST4FFEDF9F_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST4FFEDF9F_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+             The structure used depends on the effect type.
+            <p>For DX8 effects you might use: <a href="chap_0653.xhtml">BASS_DX8_CHORUS</a>, <a href="chap_0669.xhtml">BASS_DX8_COMPRESSOR</a>, <a href="chap_0688.xhtml">BASS_DX8_DISTORTION</a>, <a href="chap_0700.xhtml">BASS_DX8_ECHO</a>, <a href="chap_0714.xhtml">BASS_DX8_FLANGER</a>, <a href="chap_0730.xhtml">BASS_DX8_GARGLE</a>, <a href="chap_0739.xhtml">BASS_DX8_I3DL2REVERB</a>, <a href="chap_0758.xhtml">BASS_DX8_PARAMEQ</a>, <a href="chap_0771.xhtml">BASS_DX8_REVERB</a>.</p><p>For BASS_FX DSP effetcs you might use: <a href="chap_2016.xhtml">BASS_BFX_VOLUME</a>, <a href="chap_2009.xhtml">BASS_BFX_ROTATE</a>, <a href="chap_1969.xhtml">BASS_BFX_PHASER</a>, <a href="chap_1957.xhtml">BASS_BFX_PEAKEQ</a>, <a href="chap_1892.xhtml">BASS_BFX_ECHO4</a>, <a href="chap_1840.xhtml">BASS_BFX_DISTORTION</a>, <a href="chap_1824.xhtml">BASS_BFX_DAMP</a>, <a href="chap_1804.xhtml">BASS_BFX_COMPRESSOR2</a>, <a href="chap_1765.xhtml">BASS_BFX_CHORUS</a>, <a href="chap_1735.xhtml">BASS_BFX_AUTOWAH</a>, <a href="chap_1753.xhtml">BASS_BFX_BQF</a>, <a href="chap_1948.xhtml">BASS_BFX_MIX</a>, <a href="chap_2024.xhtml">BASS_BFX_VOLUME_ENV</a>.</p><p>Use <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a> to add an effect DSP to a channel at anay time and <a href="chap_0381.xhtml">BASS_ChannelRemoveFX(Int32, Int32)</a> to remove an effect from the channel.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>One or more of the parameters are invalid, make sure all the values are within the valid ranges.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+BASS_DX8_ECHO echo = <span class="highlight-keyword">new</span> BASS_DX8_ECHO();
+<span class="highlight-comment">// add the effect to the DSP chain</span>
+<span class="highlight-keyword">int</span> fxHandle = Bass.BASS_ChannelSetFX(stream, BASSFXType.BASS_FX_ECHO, <span class="highlight-number">0</span>);
+echo.Preset_Long();
+<span class="highlight-comment">// apply the effect parameters</span>
+Bass.BASS_FXSetParameters(fxHandle, echo);
+<span class="highlight-comment">// play the channel</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-keyword">Dim</span> echo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_DX8_ECHO()
+<span class="highlight-comment">' add the effect to the DSP chain</span>
+<span class="highlight-keyword">Dim</span> fxHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelSetFX(stream, BASSFXType.BASS_FX_ECHO, <span class="highlight-number">0</span>)
+echo.Preset_Long()
+<span class="highlight-comment">' apply the effect parameters</span>
+Bass.BASS_FXSetParameters(fxHandle, echo)
+<span class="highlight-comment">' play the channel</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0437.xhtml">BASS_FXSetParameters Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

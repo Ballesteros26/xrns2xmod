@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSBuffer.Read Method (Byte[], Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSBuffer.Read Method (Byte[], Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Reads (removes) the given number of sample data from the ring buffer.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span> <span class="identifier">Read</span>(
+	<span class="identifier">byte</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">int</span> <span class="parameter">reader</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Read</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Byte</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">reader</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST833C594B_3"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST833C594B_4">.</span>Byte</a><span id="LST833C594B_5"></span><br />The byte array where the read sample data should be written to (must be initialized and large enough to keep the data).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST833C594B_6">.</span>Int32</a><br />The number of BYTES to read from the ring buffer (which will be written to the <span class="parameter">buffer</span>).</dd><dt><span class="parameter">reader</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST833C594B_7">.</span>Int32</a><br />The zero-based index of the reader to use (0=first reader).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes actually read from the ring buffer (which might be less than requested).<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1080.xhtml">BASSBuffer Class</a></div><div class="seeAlsoStyle"><a href="chap_1095.xhtml">Read Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

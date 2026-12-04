@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DEVICENOTIFYPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DEVICENOTIFYPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            Device list notification callback function used with <a href="chap_1104.xhtml">BASS_CONFIG_DEV_NOTIFY</a>. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">DEVICENOTIFYPROC</span>(
+	<span class="identifier">BASSDEVICENotify</span> <span class="parameter">notify</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">DEVICENOTIFYPROC</span> ( 
+	<span class="parameter">notify</span> <span class="keyword">As</span> <span class="identifier">BASSDEVICENotify</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">notify</span></dt><dd>Type:&#160;<a href="chap_1107.xhtml">Un4seen.Bass<span id="LSTB10F7850_0">.</span>BASSDEVICENotify</a><br />The notification, one of the following (see <a href="chap_1107.xhtml">BASSDEVICENotify</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_DEVICENOTIFY_ENABLED</td><td>The BASS_DEVICE_ENABLED flag has been (un)set on one or more devices. This includes new devices, and both output and recording devices.</td></tr><tr><td>BASS_DEVICENOTIFY_DEFAULT</td><td>The output BASS_DEVICE_DEFAULT flag has changed device.</td></tr><tr><td>BASS_DEVICENOTIFY_DEFAULTCOM</td><td>The output BASS_DEVICE_DEFAULTCOM flag has changed device.</td></tr><tr><td>BASS_DEVICENOTIFY_REC_DEFAULT</td><td>The recording BASS_DEVICE_DEFAULT flag has changed device.</td></tr><tr><td>BASS_DEVICENOTIFY_REC_DEFAULTCOM</td><td>The recording BASS_DEVICE_DEFAULTCOM flag has changed device.</td></tr></tbody></table></div></dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The notification does not tell which device(s) has changed; the device lists need to be refreshed with <a href="chap_0477.xhtml">BASS_GetDeviceInfo(Int32, BASS_DEVICEINFO)</a> and <a href="chap_0510.xhtml">BASS_RecordGetDeviceInfo(Int32, BASS_DEVICEINFO)</a> to find that out. 
+            There may be multiple notifications in quick succession, eg. connecting new hardware may result in notifications for a new output device, new recording device, and new default devices. So you may want to wait a bit before refreshing the device list(s), but do not wait in the callback, eg. start a timer instead.
+            <p>Devices should not be initialized or freed within a callback. Do that in another thread.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

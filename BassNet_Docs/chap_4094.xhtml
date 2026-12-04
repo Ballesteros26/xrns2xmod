@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.AddVolumePoint Method (Int64, Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.AddVolumePoint Method (Int64, Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Add or replace a volume point to the WaveForm.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">AddVolumePoint</span>(
+	<span class="identifier">long</span> <span class="parameter">position</span>,
+	<span class="identifier">float</span> <span class="parameter">level</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">AddVolumePoint</span> ( 
+	<span class="parameter">position</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">level</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">position</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST37CFA0A8_1">.</span>Int64</a><br />The position (in bytes) of the volume point (e.g. as returned by <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>).</dd><dt><span class="parameter">level</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST37CFA0A8_2">.</span>Single</a><br />The volume level of the point to add or replace (0=silent, 1.0=maximum=0dB).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST37CFA0A8_3"></span></span>, if the volume point was added or replaced successfully, else <span class="keyword"><span id="LST37CFA0A8_4"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Volume points might be used to draw a volume curve within a WaveForm.
+            <p>Use the <a href="chap_4068.xhtml">DrawVolume</a> property to define if and how the volume curve should be drawn within the WaveForm. The <a href="chap_4061.xhtml">ColorVolume</a> property will be used as the the drawing color.</p><p>In order to remove a volume point use the <a href="chap_4151.xhtml">RemoveVolumePoint(Int64)</a> or <a href="chap_4096.xhtml">ClearAllVolumePoints<span id="LST37CFA0A8_5">()</span></a> methods.</p><p>Before adding a volume point the <a href="chap_4086.xhtml">Wave</a> buffer must have been created. So make sure this method is only called after <a href="chap_4178.xhtml">WaveFormLoadFromFile(String)</a>, <a href="chap_4166.xhtml">RenderStartRecording(Int32, Int32, Int32)</a> or <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.</p><p>Use the <a href="chap_4135.xhtml">GetVolumePoint(Int64)</a> method to retrive a certain volume point. Via <a href="chap_4131.xhtml">GetVolumeLevel(Int64, Boolean, Int64<span id="LST37CFA0A8_6"></span>, Single<span id="LST37CFA0A8_7"></span>)</a> you might retrieve the volume level of the curve at any point.</p><p>If your rendering method and your playback stream used different flags during creation (e.g. rendering was done using the BASS_DEFAULT flag whereas your playback stream uses BASS_SAMPLE_FLOAT)
+            adding volume points might result in a different position, meaning the position would reflect a different value during playback.
+            In such case call the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> method to ensure, that the position will be converted accordingly.</p><p>Note: The byte position will be converted to the original rendering resolution according the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a>.
+            So if your playback stream has a different resolution never add volume points without first calling <a href="chap_4176.xhtml">SyncPlayback(Int32)</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4092.xhtml">AddVolumePoint Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

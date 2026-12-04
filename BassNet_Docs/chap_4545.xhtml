@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapiHandler Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapiHandler Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4541.xhtml">BassWasapiHandler</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4546.xhtml">BufferLength</a></td><td><div class="summary">
+            Gets the actual buffer length (in seconds) being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4547.xhtml">BypassFullDuplex</a></td><td><div class="summary">
+            Gets or Sets the bypass flag for full-duplex WASAPI output processing (default is <span class="keyword"><span id="LST22C0326F_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4548.xhtml">Device</a></td><td><div class="summary">
+            Returns the WASAPI device (endpoint) being used by the Wasapi handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4549.xhtml">DeviceMute</a></td><td><div class="summary">
+            Gets or Sets the mute status of the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4550.xhtml">DeviceVolume</a></td><td><div class="summary">
+            Gets or Sets the linear volume of the <a href="chap_4548.xhtml">Device</a> between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4551.xhtml">EventSystem</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST22C0326F_1"></span></span>, if the WASAPI event-driven system is used - else the standard push system is used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4552.xhtml">Exclusive</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST22C0326F_2"></span></span>, if the WASAPI handler is used in exclusive mode - else shared mode is used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4553.xhtml">InputChannel</a></td><td><div class="summary">
+            Returns an input channel which allows you to retrieve the recorded sample data and/or apply any DSP/FX on Wasapi input.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4554.xhtml">InternalMixer</a></td><td><div class="summary">
+            Gets the internal mixer being used with this WASAPI handler (when used with an output device).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4555.xhtml">InternalWasapiProc</a></td><td><div class="summary">
+            Gets the <a href="chap_4592.xhtml">WASAPIPROC</a> currently being used by the Wasapi handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4556.xhtml">IsInput</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST22C0326F_3"></span></span>, if the WASAPI handler is used with a WASAPI input device (capture or loopback endpoint).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4557.xhtml">IsInputFullDuplex</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST22C0326F_4"></span></span>, if the WASAPI handler is used with an WASAPI input device and the full-duplex option was set via <a href="chap_4574.xhtml">SetFullDuplex(Int32, BASSFlag, Boolean)</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4558.xhtml">NumChans</a></td><td><div class="summary">
+            Gets the actual number of channels being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4559.xhtml">OutputChannel</a></td><td><div class="summary">
+            Gets the BASS output channel handle which is used with this WASAPI input handler in case of full-duplex monitoring.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4560.xhtml">Pan</a></td><td><div class="summary">
+            Gets or Sets the panning of the channels between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4561.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets the actual sample rate in Hz which is being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4562.xhtml">SessionMute</a></td><td><div class="summary">
+            Gets or Sets the mute status of the session.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4563.xhtml">SessionVolume</a></td><td><div class="summary">
+            Gets or Sets the session volume between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4564.xhtml">UpdatePeriod</a></td><td><div class="summary">
+            Gets the actual update period (in seconds) being used with the <a href="chap_4548.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4565.xhtml">UseInput</a></td><td><div class="summary">
+            Enables the use of the <a href="chap_4553.xhtml">InputChannel</a> channel with WASAPI input (which is the default for Wasapi input).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4566.xhtml">Volume</a></td><td><div class="summary">
+            Gets or Sets the volume of the channels between 0 (silent) and 1 (full).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4541.xhtml">BassWasapiHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelSetSync Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelSetSync Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets up a synchronizer on a mixer source channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Mixer_ChannelSetSync</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSSync</span> <span class="parameter">type</span>,
+	<span class="identifier">long</span> <span class="parameter">param</span>,
+	<span class="identifier">SYNCPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelSetSync</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSSync</span>,
+	<span class="parameter">param</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">SYNCPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST37AE1084_1">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_1138.xhtml">Un4seen.Bass<span id="LST37AE1084_2">.</span>BASSSync</a><br />The type of sync (see <a href="chap_1138.xhtml">BASSSync</a> for details). This can be one of the standard sync types, as available via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>, or one of the mixer specific sync types listed below plus one of the following flags:
+            <div class="tableSection"><table><tbody><tr><td>BASS_SYNC_ONETIME</td><td>Call the sync only once, and then remove it from the channel.</td></tr><tr><td>BASS_SYNC_MIXTIME</td><td>Call the sync function when the sync occurs during decoding/mixing, instead of delaying the call until the sync is actually heard. This is automatically applied with decoding channels, as they can not be played/heard.</td></tr></tbody></table></div></dd><dt><span class="parameter">param</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST37AE1084_3">.</span>Int64</a><br />The sync parameters, depends on the sync type (see <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> or <a href="chap_1138.xhtml">BASSSync</a> for details).</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1166.xhtml">Un4seen.Bass<span id="LST37AE1084_4">.</span>SYNCPROC</a><br />The callback function which should be invoked with the sync.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST37AE1084_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If succesful, then the new synchronizer's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST37AE1084_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Sync types, with param and <a href="chap_1166.xhtml">SYNCPROC</a> data definitions:
+            <div class="tableSection"><table><tbody><tr><td>BASS_SYNC_MIXER_ENVELOPE</td><td>Sync when an envelope ends. This is not triggered by looping envelopes.
+            <p>param : envelope type to sync on, 0 = all types.</p><p>data : envelope type.</p></td></tr><tr><td>BASS_SYNC_MIXER_ENVELOPE_NODE</td><td>Sync when an envelope reaches a new node.
+            <p>param : envelope type to sync on, 0 = all types. data : LOWORD = envelope type, HIWORD = node number.</p><p>data : LOWORD = envelope type, HIWORD = node number.</p></td></tr><tr><td>BASS_SYNC_STALL</td><td>This is like the standard BASS_SYNC_STALL sync, except it can be either mixtime or not.
+            <p>param : not used.</p><p>data : 0 = stalled, 1 = resumed.</p></td></tr></tbody></table></div><p>When used on a decoding channel (eg. a mixer source channel), syncs set with <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> are automatically "mixtime", 
+            which means that they will be triggered as soon as the sync event is encountered during decoding. 
+            But if the mixer output is being played, then there is a playback buffer involved, which will delay the hearing of the sync event. 
+            This function compensates for that, delaying the triggering of the sync until the event is actually heard. 
+            If the mixer itself is a decoding channel, or the BASS_SYNC_MIXTIME flag is used, then there is effectively no real difference between this function and <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>.
+            One sync type that is slightly different is the BASS_SYNC_STALL sync, which can be either mixtime or not.</p><p>Sync types that would automatically be mixtime when using <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> are not so when using this function. 
+            The BASS_SYNC_MIXTIME flag should be specified in those cases, or <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> used instead.</p><p>If the mixer itself is a decoding channel, or the BASS_SYNC_MIXTIME flag is used, then there is effectively no real difference between this function and BASS_ChannelSetSync, except for the mixer specific sync types listed above.</p><p>When a source is removed from a mixer, any syncs that have been set on it via this function are automatically removed. 
+            If the channel is subsequently plugged back into a mixer, the previous syncs will not still be set on it. Syncs set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> are unaffected.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The channel is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td>An illegal <span class="parameter">type</span> was specified.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal <span class="parameter">param</span> was specified.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>See <a href="chap_1166.xhtml">SYNCPROC</a> for an example on how to use synchronizers.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BaseDSP.DSPCallback Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BaseDSP.DSPCallback Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined DSP callback function which needs to be implemented in the derived class.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">void</span> <span class="identifier">DSPCallback</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">MustOverride</span> <span class="keyword">Sub</span> <span class="identifier">DSPCallback</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB5527404_1">.</span>Int32</a><br />The DSP handle.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB5527404_2">.</span>Int32</a><br />Channel that the DSP is being applied to.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTB5527404_3">.</span>IntPtr</a><br />The buffer to apply the DSP to. The sample data is as follows: 8-bit samples are unsigned, 16-bit samples are signed, 32-bit floating-point samples range from -1 to +1 (not clipped, so can actually be outside this range).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB5527404_4">.</span>Int32</a><br />The number of BYTES to process.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTB5527404_5">.</span>IntPtr</a><br />The user instance data given (see <a href="chap_2895.xhtml">User</a>).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A DSP function should obviously be as quick as possible... playing streams, MOD musics and other DSP functions can not be processed until it has finished.
+            <p>You might use the <a href="chap_2885.xhtml">ChannelBitwidth</a> to determine if the sample data received is 8-, 16- or 32-bit. <a href="chap_2888.xhtml">ChannelNumChans</a> and <a href="chap_2889.xhtml">ChannelSampleRate</a> might be used to retrieve additional information about the channel being used.</p><p>Make sure to handle the <a href="chap_2894.xhtml">IsBypassed</a> property in order to support a bypass feature.</p><p>Some functions can cause problems if called from within a DSP (or stream) function. Do not call these functions from within a DSP callback:</p><p><a href="chap_0567.xhtml">BASS_Stop<span id="LSTB5527404_6">()</span></a>, <a href="chap_0407.xhtml">BASS_Free<span id="LSTB5527404_7">()</span></a>, <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a>, <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a> (or any other stream creation functions).</p><p>Also, do not call <a href="chap_0380.xhtml">BASS_ChannelRemoveDSP(Int32, Int32)</a>, <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a>, <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a>, <a href="chap_0491.xhtml">BASS_MusicFree(Int32)</a>, <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a> with the same channel handle as received by the callback.</p><p>
+            It is clever to NOT alloc buffer data (e.g. a float[]) everytime within the callback method, since ALL callbacks should be really fast!
+            And if you would do a 'float[] data = new float[]' every time here...the GarbageCollector would never really clean up that memory.
+            Sideeffects might occure, due to the fact, that BASS will call this callback too fast and too often...you might also declare the callback function as 'unsafe' and use native pointer assignements for fast processing.
+            However, this is not always the case, so in most examples it'll work just fine - but if you got problems - try moving any memory allocation things outside any callbacks.
+            </p><p>In a derived class you might call <a href="chap_2904.xhtml">RaiseNotification<span id="LSTB5527404_8">()</span></a> at the end of your processing, in order to fire the <a href="chap_2910.xhtml">Notification</a>.
+            By doing so all subscribers will get notified, that the DSP processing has been done - e.g. in order to update a UI thread.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2880.xhtml">BaseDSP Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiMessageEventType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiMessageEventType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Types of Midi message event that has occurred with the <a href="chap_0103.xhtml">MidiInputDevice</a> resp. <a href="chap_0159.xhtml">MidiOutputDevice</a> class.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">MidiMessageEventType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">MidiMessageEventType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.Opened"><span class="selflink">Opened</span></td><td>0</td><td>
+            The Midi device was opened.
+            <p>Message: Not used (null).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.Closed"><span class="selflink">Closed</span></td><td>1</td><td>
+            The Midi device was closed (any device handle is no longer valid from this point on).
+            <p>Message: Not used (null).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.Started"><span class="selflink">Started</span></td><td>2</td><td>
+            The Midi device was started.
+            <p>Message: The Midi device ID started (int).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.Stopped"><span class="selflink">Stopped</span></td><td>3</td><td>
+            The Midi device was stopped (Midi messages will no longer being send).
+            <p>Message:  The Midi device ID stopped (int).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.ShortMessage"><span class="selflink">ShortMessage</span></td><td>4</td><td>
+            A Midi short message was received by the device (only valid for a <a href="chap_0103.xhtml">MidiInputDevice</a>).
+            <p>Message: <a href="chap_0189.xhtml">MidiShortMessage</a>.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.SystemExclusive"><span class="selflink">SystemExclusive</span></td><td>5</td><td>
+            A Midi system-exclusive message was received by the device (valid for a <a href="chap_0103.xhtml">MidiInputDevice</a> and a <a href="chap_0159.xhtml">MidiOutputDevice</a>).
+            <p>Message: <a href="chap_0249.xhtml">MidiSysExMessage</a>.</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.ShortMessageError"><span class="selflink">ShortMessageError</span></td><td>6</td><td>
+            An invalid Midi short message was received by the device (only valid for a <a href="chap_0103.xhtml">MidiInputDevice</a>).
+            <p>Message: <a href="chap_0189.xhtml">MidiShortMessage</a> (constructed even if invalid).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.SystemExclusiveError"><span class="selflink">SystemExclusiveError</span></td><td>7</td><td>
+            An invalid Midi system-exclusive message was received by the device (valid for a <a href="chap_0103.xhtml">MidiInputDevice</a> and a <a href="chap_0159.xhtml">MidiOutputDevice</a>).
+            <p>Message: <a href="chap_0249.xhtml">MidiSysExMessage</a> (constructed even if invalid).</p></td></tr><tr><td></td><td target="F:radio42.Multimedia.Midi.MidiMessageEventType.SystemExclusiveDone"><span class="selflink">SystemExclusiveDone</span></td><td>8</td><td>
+            A Midi system-exclusive message was processed by the output device (valid for a <a href="chap_0159.xhtml">MidiOutputDevice</a> only).
+            <p>Message: <a href="chap_0249.xhtml">MidiSysExMessage</a> (as send via <a href="chap_0183.xhtml">Send(MidiShortMessage)</a>).</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A variable of this type is passed inside the <a href="chap_0142.xhtml">MidiMessageEventArgs</a> object 
+            for the <a href="chap_0139.xhtml">MessageReceived</a> or <a href="chap_0188.xhtml">MessageReceived</a> event.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

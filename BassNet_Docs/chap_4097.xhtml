@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.Clone Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.Clone Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns a new WaveForm instance which is a clone of the current one.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">WaveForm</span> <span class="identifier">Clone</span>(
+	<span class="identifier">bool</span> <span class="parameter">flat</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Clone</span> ( 
+	<span class="parameter">flat</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">WaveForm</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">flat</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTFE7428F4_1">.</span>Boolean</a><br />Set this to <span class="keyword"><span id="LSTFE7428F4_2"></span></span> if you also want the <a href="chap_4207.xhtml">data</a> and <a href="chap_4204.xhtml">beats</a> array to be cloned - else they will be referenced.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_4041.xhtml">WaveForm</a><br />The new (cloned) WaveForm - or <span class="keyword"><span id="LSTFE7428F4_3"></span></span> on error.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Note: The WaveForm must have been rendered before it might be cloned (i.e. <a href="chap_4075.xhtml">IsRendered</a> must return <span class="keyword"><span id="LSTFE7428F4_4"></span></span> and <a href="chap_4076.xhtml">IsRenderingInProgress</a> must return <span class="keyword"><span id="LSTFE7428F4_5"></span></span>).
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

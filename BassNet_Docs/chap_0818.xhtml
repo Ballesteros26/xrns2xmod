@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_INFO Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_INFO Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0806.xhtml">BASS_INFO</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0819.xhtml">dsver</a></td><td><div class="summary">
+            DirectSound version.
+            <p>9 = DX9/8/7/5 features are available, 8 = DX8/7/5 features are available, 7 = DX7/5 features are available, 5 = DX5 features are available. 0 = none of the DX9/8/7/5 features are available.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0820.xhtml">eax</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0821.xhtml">flags</a></td><td><div class="summary">
+            The device's capabilities. A combination of these flags (<a href="chap_1115.xhtml">BASSInfo</a>):
+            <div class="tableSection"><table><tbody><tr><td>DSCAPS_CONTINUOUSRATE</td><td>The device supports all sample rates between minrate and maxrate.</td></tr><tr><td>DSCAPS_EMULDRIVER</td><td>The device's drivers do NOT have DirectSound support, so it is being emulated. Updated drivers should be installed.</td></tr><tr><td>DSCAPS_CERTIFIED</td><td>The device driver has been certified by Microsoft. This flag is always set on WDM drivers.</td></tr><tr><td>DSCAPS_SECONDARYMONO</td><td>Mono samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARYSTEREO</td><td>Stereo samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARY8BIT</td><td>8-bit samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARY16BIT</td><td>16-bit samples are supported by hardware mixing.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0822.xhtml">free3d</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0823.xhtml">freesam</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0824.xhtml">freq</a></td><td><div class="summary">
+            The device's current output sample rate. This is only available on Windows Vista and OSX.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0825.xhtml">hwfree</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0826.xhtml">hwsize</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0827.xhtml">initflags</a></td><td><div class="summary">
+            The flags parameter of the <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> call (<a href="chap_1116.xhtml">BASSInit</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0828.xhtml">latency</a></td><td><div class="summary">The delay (rounded up to the nearest millisecond) for playback of HSTREAM/HMUSIC channels to start and be heard.
+            <p>Requires that BASS_DEVICE_LATENCY was used when <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was called.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0829.xhtml">maxrate</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0830.xhtml">minbuf</a></td><td><div class="summary">The minimum buffer length (rounded up to the nearest millisecond) recommended for use with the BASS_CONFIG_BUFFER config option (see <a href="chap_0468.xhtml">BASS_GetConfig(BASSConfig)</a> and <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>).
+            <p>Requires that BASS_DEVICE_LATENCY was used when <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was called.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0831.xhtml">minrate</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0832.xhtml">speakers</a></td><td><div class="summary">The number of speakers the device/drivers supports... 2 means that there is no support for speaker assignment - this will always be the case with non-WDM drivers in Windows.
+            <p>It's also possible that it could mistakenly be 2 with some devices/drivers, when the device in fact supports more speakers.</p><p>In that case the BASS_DEVICE_SPEAKERS or BASS_DEVICE_CPSPEAKERS flag can be used in the <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> call to force the enabling of speaker assignment.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0806.xhtml">BASS_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiOutputDevice.Send Method (MIDIStatus, Byte, Byte, Byte)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiOutputDevice.Send Method (MIDIStatus, Byte, Byte, Byte)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Send</span>(
+	<span class="identifier">MIDIStatus</span> <span class="parameter">status</span>,
+	<span class="identifier">byte</span> <span class="parameter">channel</span>,
+	<span class="identifier">byte</span> <span class="parameter">data1</span>,
+	<span class="identifier">byte</span> <span class="parameter">data2</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Send</span> ( 
+	<span class="parameter">status</span> <span class="keyword">As</span> <span class="identifier">MIDIStatus</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Byte</span>,
+	<span class="parameter">data1</span> <span class="keyword">As</span> <span class="identifier">Byte</span>,
+	<span class="parameter">data2</span> <span class="keyword">As</span> <span class="identifier">Byte</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">status</span></dt><dd>Type:&#160;<a href="chap_0248.xhtml">radio42.Multimedia.Midi<span id="LSTCA1EB4DA_1">.</span>MIDIStatus</a><br />The <a href="chap_0248.xhtml">MIDIStatus</a> to use to construct the short message.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LSTCA1EB4DA_2">.</span>Byte</a><br />The channel number to use to construct the short message (will be combined with the <span class="parameter">status</span> in lower 4-bits).</dd><dt><span class="parameter">data1</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LSTCA1EB4DA_3">.</span>Byte</a><br />The Data1 value to use to construct the short message.</dd><dt><span class="parameter">data2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LSTCA1EB4DA_4">.</span>Byte</a><br />The Data2 value to use to construct the short message.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTCA1EB4DA_5"></span></span> on success, else <span class="keyword"><span id="LSTCA1EB4DA_6"></span></span> (see <a href="chap_0166.xhtml">LastErrorCode</a> for details).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The <a href="chap_0162.xhtml">Device</a> must have been opened with the <a href="chap_0179.xhtml">Open<span id="LSTCA1EB4DA_7">()</span></a> method (or check <a href="chap_0165.xhtml">IsOpened</a>) before sending any message.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiOutputDevice _outDevice = <span class="highlight-keyword">null</span>;
+...
+_outDevice = <span class="highlight-keyword">new</span> MidiOutputDevice(<span class="highlight-number">0</span>);
+<span class="highlight-keyword">if</span> ( !_outDevice.Open() )
+  Console.WriteLine(<span class="highlight-literal">"Could not open Midi device!"</span>);
+
+<span class="highlight-comment">// send a new short message to the output device</span>
+<span class="highlight-keyword">if</span> ( _outDevice.Send((<span class="highlight-keyword">byte</span>)MIDIStatus.NoteOn, <span class="highlight-number">1</span>, <span class="highlight-number">64</span>, <span class="highlight-number">65</span>) )
+  Console.WriteLine(<span class="highlight-literal">"Error sending short message!"</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiOutputDevice _outDevice = null;
+...
+_outDevice = <span class="highlight-keyword">New</span> MidiOutputDevice(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _outDevice.Open() <span class="highlight-keyword">Then</span>
+  Console.WriteLine(<span class="highlight-literal">"Could not open Midi device!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+
+<span class="highlight-comment">' send a new short message to the output device</span>
+<span class="highlight-keyword">If</span> _outDevice.Send(<span class="highlight-keyword">CByte</span>(MIDIStatus.NoteOn), <span class="highlight-number">1</span>, <span class="highlight-number">64</span>, <span class="highlight-number">65</span>) <span class="highlight-keyword">Then</span>
+  Console.WriteLine(<span class="highlight-literal">"Error sending short message!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0159.xhtml">MidiOutputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0180.xhtml">Send Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

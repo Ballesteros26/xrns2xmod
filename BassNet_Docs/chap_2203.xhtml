@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_FontLoad Method (Int32, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_FontLoad Method (Int32, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Preloads presets from a soundfont.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmidi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_MIDI_FontLoad</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">preset</span>,
+	<span class="identifier">int</span> <span class="parameter">bank</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmidi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_FontLoad</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">preset</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">bank</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST884632BC_1">.</span>Int32</a><br />The soundfont handle.</dd><dt><span class="parameter">preset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST884632BC_2">.</span>Int32</a><br />Preset number to load... -1 = all presets.</dd><dt><span class="parameter">bank</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST884632BC_3">.</span>Int32</a><br />Bank number to load... -1 = all banks.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST884632BC_4"></span></span> is returned, else <span class="keyword"><span id="LST884632BC_5"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST884632BC_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Samples are normally loaded as they are needed while rendering a MIDI stream, which can result in CPU spikes, particularly with packed soundfonts. That generally won't cause any problems, but when smooth/constant performance is critical this function can be used to preload the samples before rendering, so avoiding the need to load them while rendering.</p><p>When preloading samples to render a particular MIDI stream, it is more efficient to use <a href="chap_2255.xhtml">BASS_MIDI_StreamLoadSamples(Int32)</a> to preload the specific samples that the MIDI stream will use, rather than preloading the entire soundfont.</p><p>Samples that are preloaded by this function are not affected by automatic compacting via the <a href="chap_1104.xhtml">BASS_CONFIG_MIDI_COMPACT</a> option, but can be compacted/unloaded manually with <a href="chap_2188.xhtml">BASS_MIDI_FontCompact(Int32)</a>.</p><p>A soundfont should not be preloaded while it's being used to render any MIDI streams, as that could delay the rendering.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_CODEC</td><td>The appropriate add-on to decode the samples is not loaded.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>An SFZ sample has an unknown file format. A BASS add-on may be needed to handle it.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The soundfont does not contain the requested preset.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2202.xhtml">BASS_MIDI_FontLoad Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

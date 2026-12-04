@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0189.xhtml">MidiShortMessage</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0199.xhtml">Aftertouch</a></td><td><div class="summary">
+            Gets or Sets the polyphonic aftertouch (polyphonic key pressure) from/to the <a href="chap_0207.xhtml">Data2</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0200.xhtml">Channel</a></td><td><div class="summary">
+            Gets or Sets the channel number from/to the <a href="chap_0223.xhtml">Status</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0201.xhtml">ChannelPressure</a></td><td><div class="summary">
+            Gets or Sets the channel pressure (channel aftertouch) from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0202.xhtml">Controller</a></td><td><div class="summary">
+            Gets or Sets the controller number from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0203.xhtml">ControllerType</a></td><td><div class="summary">
+            Gets or Sets the controller type (one of the <a href="chap_0097.xhtml">MIDIControllerType</a> values) from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0204.xhtml">ControllerValue</a></td><td><div class="summary">
+            Gets or Sets the controller value from/to the <a href="chap_0207.xhtml">Data2</a> byte (and optionally from the <a href="chap_0219.xhtml">PreviousShortMessage</a>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0205.xhtml">Data</a></td><td><div class="summary">
+            Gets or Sets the combined <a href="chap_0206.xhtml">Data1</a>, <a href="chap_0207.xhtml">Data2</a> and possibly <a href="chap_0208.xhtml">Data3</a> values as an integer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0206.xhtml">Data1</a></td><td><div class="summary">
+            Gets or Sets the MIDI data byte 1.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0207.xhtml">Data2</a></td><td><div class="summary">
+            Gets or Sets the MIDI data byte 2.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0208.xhtml">Data3</a></td><td><div class="summary">
+            Gets or Sets the MIDI data byte 3.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0209.xhtml">ID</a></td><td><div class="summary">
+            Gets a unique overall short message ID.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0210.xhtml">IsSetAsContinuousController</a></td><td><div class="summary">
+            Gets, if this message was manually set to be a continuous controller message.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0211.xhtml">Message</a></td><td><div class="summary">
+            Gets or Sets the constructed Midi message value.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0212.xhtml">MessageAsIntPtr</a></td><td><div class="summary">
+            Gets or Sets the constructed Midi message value (typically the param1 of a Midi message).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0213.xhtml">MessageType</a></td><td><div class="summary">
+            Gets or Sets the Midi message type (one of the <a href="chap_0155.xhtml">MIDIMessageType</a> values) from/to the <a href="chap_0223.xhtml">Status</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0214.xhtml">Note</a></td><td><div class="summary">
+            Gets or Sets the Midi note number from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0215.xhtml">NoteString</a></td><td><div class="summary">
+            Gets the Midi note from the <a href="chap_0206.xhtml">Data1</a> byte as a string representation.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0216.xhtml">PairedData2</a></td><td><div class="summary">
+            Gets the paired <a href="chap_0207.xhtml">Data2</a> value (from an optional <a href="chap_0219.xhtml">PreviousShortMessage</a>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0217.xhtml">PitchBend</a></td><td><div class="summary">
+            Gets or Sets the pitch bend value from/to <a href="chap_0206.xhtml">Data1</a> and <a href="chap_0207.xhtml">Data2</a> as a combined value.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0218.xhtml">PreviousIsMSB</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST498E138_0"></span></span>, if the <a href="chap_0219.xhtml">PreviousShortMessage</a> contains the MSB (coarse) <a href="chap_0204.xhtml">ControllerValue</a> and this message the LSB (fine) value - only in case the <a href="chap_0210.xhtml">IsSetAsContinuousController</a> value is set to <span class="keyword"><span id="LST498E138_1"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0219.xhtml">PreviousShortMessage</a></td><td><div class="summary">
+            Gets or Sets the previous short message (preceding this short message) if set (or <span class="keyword"><span id="LST498E138_2"></span></span> if not set).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0220.xhtml">Program</a></td><td><div class="summary">
+            Gets or Sets the changed program number from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0221.xhtml">Song</a></td><td><div class="summary">
+            Gets or Sets the song number from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0222.xhtml">SongPosition</a></td><td><div class="summary">
+            Gets or Sets the song position value from/to <a href="chap_0206.xhtml">Data1</a> and <a href="chap_0207.xhtml">Data2</a> as a combined value.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0223.xhtml">Status</a></td><td><div class="summary">
+            Gets or Sets the MIDI status byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0224.xhtml">StatusType</a></td><td><div class="summary">
+            Gets or Sets the Midi status type (one of the <a href="chap_0248.xhtml">MIDIStatus</a> values) from/to the <a href="chap_0223.xhtml">Status</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0225.xhtml">ThisIsMSB</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST498E138_3"></span></span>, if this short-message contains the MSB (coarse) <a href="chap_0204.xhtml">ControllerValue</a> and the <a href="chap_0219.xhtml">PreviousShortMessage</a> the LSB (fine) value - only in case the <a href="chap_0210.xhtml">IsSetAsContinuousController</a> value is set to <span class="keyword"><span id="LST498E138_4"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0226.xhtml">TimeCodeType</a></td><td><div class="summary">
+            Gets or Sets the Midi Time Code type (one of the <a href="chap_0156.xhtml">MIDIMTCType</a> values) from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0227.xhtml">TimeCodeValue</a></td><td><div class="summary">
+            Gets or Sets the Midi Time Code value (partial) from/to the <a href="chap_0206.xhtml">Data1</a> byte.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0228.xhtml">Timespan</a></td><td><div class="summary">
+            Gets or Sets the time that the message was received by the input device driver. The time stamp is specified as milliseconds, beginning at zero when the <a href="chap_0021.xhtml">MIDI_InStart(IntPtr)</a> function was called.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0229.xhtml">Timestamp</a></td><td><div class="summary">
+            Gets or Sets the time that the message was received by the input device driver. The time stamp is specified in milliseconds, beginning at zero when the <a href="chap_0021.xhtml">MIDI_InStart(IntPtr)</a> function was called.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0230.xhtml">TimestampAsIntPtr</a></td><td><div class="summary">
+            Gets or Sets the time span value (typically the param2 of a Midi message).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0231.xhtml">Velocity</a></td><td><div class="summary">
+            Gets or Sets the velocity (key pressure speed) from/to the <a href="chap_0207.xhtml">Data2</a> byte.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

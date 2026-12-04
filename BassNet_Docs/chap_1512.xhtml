@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSCDTOCMode Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSCDTOCMode Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The mode to use with <span class="nolink">BASS_CD_GetTOC(Int32, BASSCDTOCMode, BASS_CD_TOC_INTERNAL<span id="LSTA3E47F2B_0"></span>)</span>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSCDTOCMode</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSCDTOCMode</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDTOCMode.BASS_CD_TOC_LBA"><span class="selflink">BASS_CD_TOC_LBA</span></td><td>0</td><td>
+            Get the track start address in LBA form.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDTOCMode.BASS_CD_TOC_TIME"><span class="selflink">BASS_CD_TOC_TIME</span></td><td>256</td><td>
+            Get the track start address in time form (hour, minute, second, frame).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Cd.BASSCDTOCMode.BASS_CD_TOC_INDEX"><span class="selflink">BASS_CD_TOC_INDEX</span></td><td>512</td><td>
+            + track#, Get the position of indexes (instead of tracks)
+            <p>When this option is used, the 'first' and 'last' members of the <a href="chap_1422.xhtml">BASS_CD_TOC</a> structure are index numbers, 
+            and the 'track' member of the BASS_CD_TOC_TRACK structure is also an index number and the "lba" or "hmsf" member (depending on whether BASS_CD_TOC_TIME is used) is an offset from the start of the track</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

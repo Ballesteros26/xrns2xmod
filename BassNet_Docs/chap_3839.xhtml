@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>HiPerfTimer Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>HiPerfTimer Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Provides a Win32 high performance counter.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST7F5A4390_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST7F5A4390_1">.</span>HiPerfTimer</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">HiPerfTimer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">HiPerfTimer</span></pre></div></div><p>The <span class="selflink">HiPerfTimer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3840.xhtml">HiPerfTimer</a></td><td><div class="summary">
+            Default constructor to create a high performance counter.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3842.xhtml">Duration</a></td><td><div class="summary">
+            Returns the duration of the timer (in seconds).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3844.xhtml">Start</a></td><td><div class="summary">
+            Start the timer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3845.xhtml">Stop</a></td><td><div class="summary">
+            Stop the timer.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This class is very simple to use. Just create an instance of <span class="selflink">HiPerfTimer</span>, call <a href="chap_3844.xhtml">Start<span id="LST7F5A4390_2">()</span></a> to start timing and call <a href="chap_3845.xhtml">Stop<span id="LST7F5A4390_3">()</span></a> to stop timing. 
+            To retrieve the elapsed time, just call the <a href="chap_3842.xhtml">Duration</a> method and you will get the elapsed time in seconds.
+            <div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a new HiPerfTimer object</span>
+HiPerfTimer pt = <span class="highlight-keyword">new</span> HiPerfTimer();
+pt.Start();                             <span class="highlight-comment">// start the timer</span>
+<span class="highlight-comment">// the code to be timed</span>
+Console.WriteLine(<span class="highlight-literal">"Test"</span>);
+pt.Stop();                              <span class="highlight-comment">// stop the timer</span>
+<span class="highlight-comment">// print the duration of the timed code</span>
+Console.WriteLine(<span class="highlight-literal">"Duration: {0} sec"</span>, pt.Duration);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a new HiPerfTimer object</span>
+<span class="highlight-keyword">Dim</span> pt <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> HiPerfTimer()
+pt.Start() <span class="highlight-comment">' start the timer</span>
+Console.WriteLine(<span class="highlight-literal">"Test"</span>) <span class="highlight-comment">' the code to be timed</span>
+pt.<span class="highlight-keyword">Stop</span>() <span class="highlight-comment">' stop the timer</span>
+<span class="highlight-comment">' print the duration of the timed code</span>
+Console.WriteLine(<span class="highlight-literal">"Duration: {0} sec"</span>, pt.Duration)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

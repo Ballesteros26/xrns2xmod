@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_FontPack Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_FontPack Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Produces a compressed version of a soundfont.
+            <p>Unicode version only here (BASS_UNICODE will be used automatically).</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_MIDI_FontPack</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">string</span> <span class="parameter">outfile</span>,
+	<span class="identifier">string</span> <span class="parameter">encoder</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_FontPack</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">outfile</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">encoder</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST182CE61_1">.</span>Int32</a><br />The soundfont to pack.</dd><dt><span class="parameter">outfile</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST182CE61_2">.</span>String</a><br />Filename for the packed soundfont.</dd><dt><span class="parameter">encoder</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST182CE61_3">.</span>String</a><br />Encoder command-line (e.g. as returned by <a href="chap_3854.xhtml">EncoderCommandLine</a>).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST182CE61_4">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIDI_PACK_NOHEAD</td><td>Don't send a WAVE header to the encoder. If this flag is used then the sample format (mono 16-bit) must be passed to the encoder some other way, eg. via the command-line.</td></tr><tr><td>BASS_MIDI_PACK_16BIT</td><td>Reduce 24-bit sample data to 16-bit before encoding.</td></tr><tr><td>BASS_MIDI_PACK_48KHZ</td><td>Encode the sample data at 48000 Hz, else 44100 Hz. This is applied automatically if 'opus' is present in the encoder command-line. The encoding rate only really makes a difference with lossy codecs.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, the <span class="keyword"><span id="LST182CE61_5"></span></span> is returned, else <span class="keyword"><span id="LST182CE61_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST182CE61_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Standard soundfonts use PCM samples, so they can be quite large, which can be a problem if they're to be distributed. 
+            To reduce the size, BASSMIDI can compress the samples using any command-line encoder with STDIN and STDOUT support. 
+            Packed soundfonts can be used for rendering by BASSMIDI just like normal soundfonts. 
+            They can also be unpacked using <span class="nolink">BASS_MIDI_FontUnpack(Int32, String, BASSFlag)</span>.
+            <p>Although any command-line encoder can be used, it is best to use a lossless format like FLAC or WavPack, rather than a lossy one like OGG or MP3. 
+            Using a lossless encoder, the packed soundfont will produce exactly the same results as the original soundfont, and will be identical to the original when unpacked. 
+            As a compromise between quality and size, the WavPack hybrid/lossy mode also produces good sounding results.</p><p>The encoder must be told (via the command-line) to expect input from STDIN and to send it's output to STDOUT.</p><p>Before using a packed soundfont, the appropriate BASS add-on needs to be loaded via <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>. 
+            For example, if the samples are FLAC encoded, BASSFLAC would need to be loaded. During rendering, the samples are unpacked as they're needed, which could result in CPU spikes. 
+            Where smooth performance is critical, it may be wise to preload the samples using <a href="chap_2203.xhtml">BASS_MIDI_FontLoad(Int32, Int32, Int32)</a> or <a href="chap_2255.xhtml">BASS_MIDI_StreamLoadSamples(Int32)</a>.</p><p>A soundfont should not be packed while it is being used to render any MIDI streams, as that could delay the rendering. 
+            This function only applies to SF2 soundfonts. SFZ samples can be compressed using standard encoding tools.</p><p><b>Platform-specific</b></p><p>This function is not available on iOS or Android.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>This function is not applicable to SFZ soundfonts.</td></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>Couldn't start the encoder. Check that the executable exists.</td></tr><tr><td>BASS_ERROR_CREATE</td><td>Couldn't create the output file, <span class="parameter">outfile</span>.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create a FLAC encoded version of a soundfont:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// open original soundfont</span>
+<span class="highlight-keyword">int</span> handle = BassMidi.BASS_MIDI_FontInit( <span class="highlight-literal">"afile.sf2"</span>);
+<span class="highlight-comment">// produce packed version</span>
+BassMidi.BASS_MIDI_FontPack(handle, <span class="highlight-literal">"afile.sf2pack"</span>, <span class="highlight-literal">"flac --best -"</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' open original soundfont</span>
+<span class="highlight-keyword">Dim</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"afile.sf2"</span>)
+<span class="highlight-comment">' produce packed version</span>
+BassMidi.BASS_MIDI_FontPack(handle, <span class="highlight-literal">"afile.sf2pack"</span>, <span class="highlight-literal">"flac --best -"</span>)</pre></div></div>
+            Using the build-in encoder framework:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderFLAC flac = <span class="highlight-keyword">new</span> EncoderFLAC(<span class="highlight-number">0</span>);
+flac.InputFile = <span class="highlight-keyword">null</span>;    <span class="highlight-comment">// use STDIN </span>
+flac.OutputFile = <span class="highlight-keyword">null</span>; <span class="highlight-comment">// use STDOUT</span>
+<span class="highlight-comment">// produce packed version</span>
+BassMidi.BASS_MIDI_FontPack(handle, <span class="highlight-literal">"afile.sf2pack"</span>, flac.EncoderCommandLine);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> flac <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderFLAC(<span class="highlight-number">0</span>)
+flac.InputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">' use STDIN </span>
+flac.OutputFile = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">' use STDOUT</span>
+<span class="highlight-comment">' produce packed version</span>
+BassMidi.BASS_MIDI_FontPack(handle, <span class="highlight-literal">"afile.sf2pack"</span>, flac.EncoderCommandLine)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

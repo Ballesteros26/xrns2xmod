@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_BPM_BeatSetParameters Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_BPM_BeatSetParameters Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Set new values for beat detection parameters.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_FX_BPM_BeatSetParameters</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span> <span class="parameter">bandwidth</span>,
+	<span class="identifier">float</span> <span class="parameter">centerfreq</span>,
+	<span class="identifier">float</span> <span class="parameter">beat_rtime</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_BPM_BeatSetParameters</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">bandwidth</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">centerfreq</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">beat_rtime</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD57BDE3D_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format.</dd><dt><span class="parameter">bandwidth</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTD57BDE3D_2">.</span>Single</a><br />Bandwidth in Hz between 0 and samplerate/2 (-1.0f = leave current, default is 10Hz).</dd><dt><span class="parameter">centerfreq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTD57BDE3D_3">.</span>Single</a><br />The center-frequency in Hz of the band pass filter between 0 and samplerate/2 (-1.0f = leave current, default is 90Hz).</dd><dt><span class="parameter">beat_rtime</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTD57BDE3D_4">.</span>Single</a><br />Beat release time in ms. (-1.0f = leave current, default is 20ms).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTD57BDE3D_5"></span></span> is returned, else <span class="keyword"><span id="LSTD57BDE3D_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTD57BDE3D_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Beat detection is using a Band Pass Filter. A band-pass filter is a device that passes frequencies within a certain range and rejects (attenuates) frequencies outside that range.
+            So the <span class="parameter">bandwidth</span> parameter defines the range around a center-frequency to include in the beat detection algo.
+            The <span class="parameter">centerfreq</span> parameter actually defines the center-frequency of the band pass filter.
+            Once a beat is detected, the <span class="parameter">beat_rtime</span> parameter defines the time in ms. in which no other beat will be detected after that just detected beat. 
+            The background is, that often you have kind-of 'double beats' in a drum set. So the <span class="parameter">beat_rtime</span> should avoid, that a second (quickly repeated beat) beat is detected.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get all the beat positions of the first minute of a track:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BPMBEATPROC _beatProc;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT);
+_beatProc = <span class="highlight-keyword">new</span> BPMBEATPROC(MyBeatProc);
+BassFx.BASS_FX_BPM_BeatCallbackSet(stream, _beatProc, IntPtr.Zero);
+BassFx.BASS_FX_BPM_BeatSetParameters(stream, <span class="highlight-number">20</span>f, <span class="highlight-number">110</span>f, <span class="highlight-number">24</span>f);
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyBeatProc(<span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">double</span> beatpos, IntPtr user)
+{
+  Console.WriteLine(<span class="highlight-literal">"Beat at: {0}"</span>, beatpos);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _beatProc <span class="highlight-keyword">As</span> BPMBEATPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT)
+_beatProc = <span class="highlight-keyword">New</span> BPMBEATPROC(<span class="highlight-keyword">AddressOf</span> MyBeatProc)
+BassFx.BASS_FX_BPM_BeatCallbackSet(stream, _beatProc, IntPtr.Zero)
+BassFx.BASS_FX_BPM_BeatSetParameters(stream, <span class="highlight-number">20</span>F, <span class="highlight-number">240</span>F, <span class="highlight-number">24</span>F)
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyBeatProc(channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, beatpos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  Console.WriteLine(<span class="highlight-literal">"Beat at: {0}"</span>, beatpos)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

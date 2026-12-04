@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassTags.BASS_TAG_GetFromURL Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassTags.BASS_TAG_GetFromURL Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the requested tags/headers from a URL stream, if they are available.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_TAG_GetFromURL</span>(
+	<span class="identifier">int</span> <span class="parameter">stream</span>,
+	<span class="identifier">TAG_INFO</span> <span class="parameter">tags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_TAG_GetFromURL</span> ( 
+	<span class="parameter">stream</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">tags</span> <span class="keyword">As</span> <span class="identifier">TAG_INFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">stream</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST97F97324_1">.</span>Int32</a><br />The stream to get the TAG information from.</dd><dt><span class="parameter">tags</span></dt><dd>Type:&#160;<a href="chap_2464.xhtml">Un4seen.Bass.AddOn.Tags<span id="LST97F97324_2">.</span>TAG_INFO</a><br />The <a href="chap_2464.xhtml">TAG_INFO</a> class where to put the data.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If TAGs could be retrieved successfully <span class="keyword"><span id="LST97F97324_3"></span></span> is returned, else <span class="keyword"><span id="LST97F97324_4"></span></span> is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This method first tries to get streaming header information via BASS_TAG_ICY and BASS_TAG_HTTP.
+            Then it tries the following tags in that order: BASS_TAG_META, BASS_TAG_OGG, BASS_TAG_APE and BASS_TAG_WMA.</p><p>This method is able to retrieve the following TAGs:
+            </p><div class="tableSection"><table><tbody><tr><td>Shoutcast streaming</td><td>BASS_TAG_ICY and BASS_TAG_META</td></tr><tr><td>Icecast streaming</td><td>BASS_TAG_HTTP and BASS_TAG_OGG</td></tr><tr><td>WMA streaming</td><td>Use <a href="chap_2451.xhtml">BASS_TAG_GetFromFile(String)</a> instead, since WMA URL stream are created with the file method.</td></tr><tr><td>APE streaming</td><td>BASS_TAG_HTTP and BASS_TAG_APE</td></tr></tbody></table></div><p></p>
+            The following members of the <a href="chap_2464.xhtml">TAG_INFO</a> structure will be updated:
+            <div class="tableSection"><table><tbody><tr><td>title</td><td>With the detected new stream title, if found.
+            <p>Note: The 'streamtitle' might be composed within the meta data, e.g. Shoutcast combines the artist name and the real track name together. Shoutcast titles will be split at the first occurence of a " - " seperator.</p></td></tr><tr><td>artist</td><td>With the detected new artist, if found.
+            <p>Note: For Shoutcast stream this will be set as the 'streamtile' will splitted.</p></td></tr><tr><td>album</td><td>With the detected name of the stream, if found (eg. icy-name).</td></tr><tr><td>genre</td><td>With the detected genre of the stream, if found (eg. icy-genre).</td></tr><tr><td>comment</td><td>With the detected new stream url, if found (eg. icy-url).</td></tr><tr><td>year</td><td>With the detected bitrate, if found (only used with shoutcast streams, eg. icy-br).</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a stream</span>
+<span class="highlight-keyword">int</span> stream = BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// update the tags</span>
+TAG_INFO tagInfo = <span class="highlight-keyword">new</span> TAG_INFO(url);
+<span class="highlight-keyword">if</span> ( BassTags.BASS_TAG_GetFromURL( stream, tagInfo) )
+{
+  <span class="highlight-comment">// display the tags...</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a stream</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' update the tags</span>
+<span class="highlight-keyword">Dim</span> tagInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> TAG_INFO(url)
+<span class="highlight-keyword">If</span> BassTags.BASS_TAG_GetFromURL(stream, tagInfo) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' display the tags...</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2448.xhtml">BassTags Class</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

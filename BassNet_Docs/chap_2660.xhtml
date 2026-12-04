@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_GetInfo Method (Int32, BASS_VST_INFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_GetInfo Method (Int32, BASS_VST_INFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets general information about a VST effect plugin.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_GetInfo</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">BASS_VST_INFO</span> <span class="parameter">ret</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_GetInfo</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">ret</span> <span class="keyword">As</span> <span class="identifier">BASS_VST_INFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST72381585_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">ret</span></dt><dd>Type:&#160;<a href="chap_2614.xhtml">Un4seen.Bass.AddOn.Vst<span id="LST72381585_2">.</span>BASS_VST_INFO</a><br />An instance of the <a href="chap_2614.xhtml">BASS_VST_INFO</a> where to store the parameter information at.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST72381585_3"></span></span> is returned, else <span class="keyword"><span id="LST72381585_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST72381585_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Some words to the number of input/output channels:
+            <p>VST effects that have no input channels (so called "Instruments") are not loaded by BASS_VST.  So you can assume chansIn and chansOut to be at least 1.</p><p>Multi-channel streams should work correctly, if supported by a effect.
+            If not, only the first chansIn channels are processed by the effect, the other ones stay unaffected.  
+            The opposite, eg. assigning multi-channel effects to stereo channels, should be no problem at all.</p><p>If mono effects are assigned to stereo channels, the result will be mono, expanded to both channels.
+            This behaviour can be switched of using the BASS_VST_KEEP_CHANS in <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_VST_INFO vstInfo = <span class="highlight-keyword">new</span> BASS_VST_INFO();
+<span class="highlight-keyword">if</span> ( BassVst.BASS_VST_GetInfo(vstHandle, vstInfo))
+    Console.WriteLine(vstInfo.ToString());</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> vstInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_VST_INFO()
+<span class="highlight-keyword">If</span> BassVst.BASS_VST_GetInfo(vstHandle, vstInfo) <span class="highlight-keyword">Then</span>
+  Console.WriteLine(vstInfo.ToString())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2658.xhtml">BASS_VST_GetInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_ProcessEvent Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_ProcessEvent Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sends a MIDI message/event to the VSTi plugin.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_ProcessEvent</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">int</span> <span class="parameter">midiCh</span>,
+	<span class="identifier">BASSMIDIEvent</span> <span class="parameter">eventtype</span>,
+	<span class="identifier">int</span> <span class="parameter">param</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_ProcessEvent</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">midiCh</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">eventtype</span> <span class="keyword">As</span> <span class="identifier">BASSMIDIEvent</span>,
+	<span class="parameter">param</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21917386_1">.</span>Int32</a><br />The VSTi channel to send a MIDI message to (as created by <a href="chap_2648.xhtml">BASS_VST_ChannelCreate(Int32, Int32, String, BASSFlag)</a>).</dd><dt><span class="parameter">midiCh</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21917386_2">.</span>Int32</a><br />The Midi channel number to use (0 to 15).</dd><dt><span class="parameter">eventtype</span></dt><dd>Type:&#160;<a href="chap_2267.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST21917386_3">.</span>BASSMIDIEvent</a><br />The Midi event/status value to use (see <a href="chap_2267.xhtml">BASSMIDIEvent</a> for details).</dd><dt><span class="parameter">param</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21917386_4">.</span>Int32</a><br />The data bytes to send with the message (use <a href="chap_1260.xhtml">MakeWord(Byte, Byte)</a> to compose a data byte 1 and 2).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST21917386_5"></span></span> is returned, else <span class="keyword"><span id="LST21917386_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST21917386_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Use one of the <a href="chap_2267.xhtml">BASSMIDIEvent</a> commands similar to <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a>.
+            <p>Set <span class="parameter">midiCh</span> to 0xFFFF and <span class="parameter">eventtype</span> to the raw command to send. 
+            The raw command must be encoded as 0x00xxyyzz with xx=MIDI command, yy=MIDI databyte #1, zz=MIDI databyte #2.<span class="parameter">param</span> should be set to 0 in this case.
+            </p><p>Send SysEx commands by setting <span class="parameter">midiCh</span> to 0xEEEE. 
+            <span class="parameter">eventtype</span> will denote the type of event to send (see <a href="chap_2267.xhtml">BASSMIDIEvent</a> about possible values for <span class="parameter">param</span> in such case).
+            </p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Vst;
+<span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Midi;
+
+<span class="highlight-keyword">int</span> vstHandle = BassVst.BASS_VST_ChannelCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-literal">"yourVSTi.dll"</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(vstHandle);
+BassVst.BASS_VST_ProcessEvent(vstHandle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, Utils.MakeWord(<span class="highlight-number">60</span>, <span class="highlight-number">100</span>));</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Vst
+<span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Midi
+
+<span class="highlight-keyword">Dim</span> vstHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassVst.BASS_VST_ChannelCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-literal">"yourVSTi.dll"</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(vstHandle)
+BassVst.BASS_VST_ProcessEvent(vstHandle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, Utils.MakeWord(<span class="highlight-number">60</span>, <span class="highlight-number">100</span>))</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

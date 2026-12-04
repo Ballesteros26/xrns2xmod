@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_EmbedEditor Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_EmbedEditor Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Many VST effects come along with an graphical parameters editor; with the following function, you can embed these editors to your user interface.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_EmbedEditor</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">parentWindow</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_EmbedEditor</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">parentWindow</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF491EE49_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">parentWindow</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF491EE49_2">.</span>IntPtr</a><br />The IntPtr to the window handle (HWND) of the parents window in which the editor should be embedded (e.g. use a new modeless dialog or user control).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTF491EE49_3"></span></span> is returned, else <span class="keyword"><span id="LSTF491EE49_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTF491EE49_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>To embed the editor to another window, call this function with parentWindow set to the HWND (this.Handle) of the parent window.
+            To check, if an effect has an editor, see the hasEditor flag set by <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.</p><p>To "unembed" the editor, call this function with parentWindow set to <span class="keyword"><span id="LSTF491EE49_6"></span></span>.</p><p>If you create the editor window independently of a real channel (by skipping the channel parameter when calling <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>) and the editor displays any spectrums, VU-meters or such, 
+            the data for this come from the most recent channel using the same effect  and the same scope.
+            The scope can be set by <a href="chap_2688.xhtml">BASS_VST_SetScope(Int32, Int32)</a> to any ID, the default is 0.</p><p>In order to create a new window in which the editor should be embedded, it is a good idea to call <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a> in order to retrieve the editors height and width.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _vstHandle = <span class="highlight-number">0</span>;
+...
+_vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                     <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span> );
+<span class="highlight-comment">// show the embedded editor</span>
+BASS_VST_INFO vstInfo = <span class="highlight-keyword">new</span> BASS_VST_INFO();
+<span class="highlight-keyword">if</span> ( BassVst.BASS_VST_GetInfo(vstHandle, vstInfo) &amp;&amp; vstInfo.hasEditor )
+{
+  <span class="highlight-comment">// create a new System.Windows.Forms.Form</span>
+  Form f = <span class="highlight-keyword">new</span> Form();
+  f.Width = vstInfo.editorWidth<span class="highlight-number">+4</span>;
+  f.Height = vstInfo.editorHeight<span class="highlight-number">+34</span>;
+  f.Closing += <span class="highlight-keyword">new</span> CancelEventHandler(f_Closing);
+  f.Text = vstInfo.effectName;
+  f.Show();
+  BassVst.BASS_VST_EmbedEditor(_vstHandle, f.Handle);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> f_Closing(<span class="highlight-keyword">object</span> sender, CancelEventArgs e)
+{
+  <span class="highlight-comment">// unembed the VST editor</span>
+  BassVst.BASS_VST_EmbedEditor(_vstHandle, IntPtr.Zero);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _vstHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+...
+_vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                     <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>)
+<span class="highlight-comment">' show the embedded editor</span>
+<span class="highlight-keyword">Dim</span> vstInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_VST_INFO()
+<span class="highlight-keyword">If</span> BassVst.BASS_VST_GetInfo(vstHandle, vstInfo) <span class="highlight-keyword">AndAlso</span> vstInfo.hasEditor <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' create a new System.Windows.Forms.Form</span>
+  <span class="highlight-keyword">Dim</span> f <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> Form()
+  f.Width = vstInfo.editorWidth + <span class="highlight-number">4</span>
+  f.Height = vstInfo.editorHeight + <span class="highlight-number">34</span>
+  <span class="highlight-keyword">AddHandler</span> f.Closing, <span class="highlight-keyword">AddressOf</span> f_Closing
+  f.Text = vstInfo.effectName
+  f.Show()
+  BassVst.BASS_VST_EmbedEditor(_vstHandle, f.Handle)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> f_Closing(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> CancelEventArgs)
+  <span class="highlight-comment">' unembed the VST editor</span>
+  BassVst.BASS_VST_EmbedEditor(_vstHandle, IntPtr.Zero)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

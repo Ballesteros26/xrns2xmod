@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4489.xhtml">BassWasapi</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4492.xhtml">BASS_WASAPI_CheckFormat(Int32, Int32, Int32, BASSWASAPIFormat)</a></td><td><div class="summary">
+            Checks if a particular sample format is supported by a device (endpoint) in exclusive mode.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4493.xhtml">BASS_WASAPI_CheckFormat(Int32, Int32, Int32, BASSWASAPIInit)</a></td><td><div class="summary">
+            Checks if a particular sample format is supported by a device (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4494.xhtml">BASS_WASAPI_Free</a></td><td><div class="summary">
+            Frees the Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4495.xhtml">BASS_WASAPI_GetCPU</a></td><td><div class="summary">
+            Retrieves the current CPU usage of BASSWASAPI.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4497.xhtml">BASS_WASAPI_GetData(IntPtr, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of the current Wasapi device/driver (endpoint).
+            This overload uses an IntPtr to reference the buffer data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4498.xhtml">BASS_WASAPI_GetData(<span id="LST69206C3E_0"></span>Single<span id="LST69206C3E_1">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of the current Wasapi device/driver (endpoint).
+            This overload uses a managed float[] to reference the buffer data as 32-bit!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4499.xhtml">BASS_WASAPI_GetDevice</a></td><td><div class="summary">
+            Retrieves the Wasapi device setting in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4500.xhtml">BASS_WASAPI_GetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available Wasapi devices (endpoints).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4502.xhtml">BASS_WASAPI_GetDeviceInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on a Wasapi device (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a></td><td><div class="summary">
+            Retrieves information on a Wasapi device (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4504.xhtml">BASS_WASAPI_GetDeviceInfos</a></td><td><div class="summary">
+            Returns all available Wasapi devices (endpoints).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4505.xhtml">BASS_WASAPI_GetDeviceLevel</a></td><td><div class="summary">
+            Gets the audio meter information of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4507.xhtml">BASS_WASAPI_GetInfo<span id="LST69206C3E_2">()</span></a></td><td><div class="summary">
+            Retrieves information on the Wasapi device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4508.xhtml">BASS_WASAPI_GetInfo(BASS_WASAPI_INFO)</a></td><td><div class="summary">
+            Retrieves information on the Wasapi device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4510.xhtml">BASS_WASAPI_GetLevel<span id="LST69206C3E_3">()</span></a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4511.xhtml">BASS_WASAPI_GetLevel(Single, BASSLevel)</a></td><td><div class="summary">
+            Retrieves the level of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4512.xhtml">BASS_WASAPI_GetLevel(<span id="LST69206C3E_4"></span>Single<span id="LST69206C3E_5">[]</span>, Single, BASSLevel)</a></td><td><div class="summary">
+            Retrieves the level of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4513.xhtml">BASS_WASAPI_GetMute</a></td><td><div class="summary">
+            Gets the mute status of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4515.xhtml">BASS_WASAPI_GetVersion<span id="LST69206C3E_6">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the basswasapi.dll that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4516.xhtml">BASS_WASAPI_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the basswasapi.dll that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4517.xhtml">BASS_WASAPI_GetVolume</a></td><td><div class="summary">
+            Retrieves the current volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a></td><td><div class="summary">
+            Initializes a Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4520.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, BASSWASAPIFormat, Single, Single, WASAPIPROC, IntPtr)</a></td><td><div class="summary">
+            Initializes a Wasapi device/driver (endpoint) in exclusive mode.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4521.xhtml">BASS_WASAPI_IsStarted</a></td><td><div class="summary">
+            Checks, if the current Wasapi device/driver (endpoint) has been already started (via <a href="chap_4530.xhtml">BASS_WASAPI_Start<span id="LST69206C3E_7">()</span></a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4522.xhtml">BASS_WASAPI_Lock</a></td><td><div class="summary">
+            Locks the device to the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4524.xhtml">BASS_WASAPI_PutData(IntPtr, Int32)</a></td><td><div class="summary">
+            Adds sample data to an output device buffer ("push" device).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4525.xhtml">BASS_WASAPI_PutData(<span id="LST69206C3E_8"></span>Single<span id="LST69206C3E_9">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds sample data to an output device buffer ("push" device).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4526.xhtml">BASS_WASAPI_SetDevice</a></td><td><div class="summary">
+            Sets the device to use for subsequent calls in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4527.xhtml">BASS_WASAPI_SetMute</a></td><td><div class="summary">
+            Sets the mute status of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4528.xhtml">BASS_WASAPI_SetNotify</a></td><td><div class="summary">
+            Sets a device change notification callback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4529.xhtml">BASS_WASAPI_SetVolume</a></td><td><div class="summary">
+            Sets the volume of the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4530.xhtml">BASS_WASAPI_Start</a></td><td><div class="summary">
+            Starts processing the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4531.xhtml">BASS_WASAPI_Stop</a></td><td><div class="summary">
+            Stops the current Wasapi device/driver (endpoint).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4532.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_4534.xhtml">LoadMe<span id="LST69206C3E_10">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4534.xhtml">LoadMe<span id="LST69206C3E_11">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4535.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_FLAC_CUE Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_FLAC_CUE Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            FLAC cuesheet tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_FLAC_CUE</a> flag.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST74C6AC12_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST74C6AC12_1">.</span>BASS_TAG_FLAC_CUE</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BASS_TAG_FLAC_CUE</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BASS_TAG_FLAC_CUE</span></pre></div></div><p>The <span class="selflink">BASS_TAG_FLAC_CUE</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1004.xhtml">Catalog</a></td><td><div class="summary">
+            The media catalog number.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1005.xhtml">IsCD</a></td><td><div class="summary">
+            The cuesheet corresponds to a CD?
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1006.xhtml">LeadIn</a></td><td><div class="summary">
+            The number of lead-in samples.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1007.xhtml">NumTracks</a></td><td><div class="summary">
+            The number of tracks.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1008.xhtml">Tracks</a></td><td><div class="summary">
+            The array of <a href="chap_1012.xhtml">BASS_TAG_FLAC_CUE_TRACK</a> tracks (or <span class="keyword"><span id="LST74C6AC12_2"></span></span>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1010.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Creates an instance of the <span class="selflink">BASS_TAG_FLAC_CUE</span> class from a pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1011.xhtml">GetTag</a></td><td><div class="summary">
+            Gets a BASS_TAG_FLAC_CUE tag from a given channel handle.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Further details can be found in the FLAC format specification, here: <a href="http://flac.sourceforge.net/format.html">flac.sourceforge.net</a>.</p><p>Use the static <a href="chap_1011.xhtml">GetTag(Int32)</a> method to get the FLAC cuesheet tag from a given channel handle.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Read the FLAC cuesheet tag:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_TAG_FLAC_CUE cuesheet = BASS_TAG_FLAC_CUE.GetTag(stream);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> cuesheet <span class="highlight-keyword">As</span> BASS_TAG_FLAC_CUE = BASS_TAG_FLAC_CUE.GetTag(stream)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

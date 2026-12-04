@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_BPM_DecodeGet Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_BPM_DecodeGet Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Get the original BPM of a decoding channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_FX_BPM_DecodeGet</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">double</span> <span class="parameter">startSec</span>,
+	<span class="identifier">double</span> <span class="parameter">endSec</span>,
+	<span class="identifier">int</span> <span class="parameter">minMaxBPM</span>,
+	<span class="identifier">BASSFXBpm</span> <span class="parameter">flags</span>,
+	<span class="identifier">BPMPROGRESSPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_BPM_DecodeGet</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">startSec</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">endSec</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">minMaxBPM</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFXBpm</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">BPMPROGRESSPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7ED7D3D_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format using a decoding channel.</dd><dt><span class="parameter">startSec</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST7ED7D3D_2">.</span>Double</a><br />Start detecting position in seconds (if &lt;0 it uses the current position).</dd><dt><span class="parameter">endSec</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST7ED7D3D_3">.</span>Double</a><br />End detecting position in seconds (&gt; 0).</dd><dt><span class="parameter">minMaxBPM</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7ED7D3D_4">.</span>Int32</a><br />Set min &amp; max bpm, e.g: <a href="chap_1255.xhtml">MakeLong(Int16, Int16)</a>(LowWord, HighWord), LowWord=Min, HighWord=Max. 0 = defaults to 45/230.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2067.xhtml">Un4seen.Bass.AddOn.Fx<span id="LST7ED7D3D_5">.</span>BASSFXBpm</a><br />Use one of the following (see <a href="chap_2067.xhtml">BASSFXBpm</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_FX_BPM_BKGRND</td><td>If in use, then you can do other stuff while detection's in process.</td></tr><tr><td>BASS_FX_BPM_MULT2</td><td>If in use, then the detected BPM will be automatically multiplied by 2 if (BPM &lt; minBPM*2) - recommended setting.</td></tr><tr><td>BASS_FX_FREESOURCE</td><td>Free the source handle as well?</td></tr></tbody></table></div></dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2073.xhtml">Un4seen.Bass.AddOn.Fx<span id="LST7ED7D3D_6">.</span>BPMPROGRESSPROC</a><br />User defined function to receive the process in percents (see <a href="chap_2073.xhtml">BPMPROGRESSPROC</a>), use <span class="keyword"><span id="LST7ED7D3D_7"></span></span> if not in use.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST7ED7D3D_8">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />If successful, the original BPM value is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST7ED7D3D_9">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The BPM detection algorithm works by detecting repeating low-frequency (&lt;250Hz) sound patterns and thus works mostly with most rock/pop music with bass or drum beat. 
+            The BPM detection doesn't work on pieces such as classical music without distinct, repeating bass frequency patterns. Also pieces with varying tempo, varying bass patterns or very complex bass patterns (jazz, hiphop) may produce odd BPM readings.</p><p>In cases when the bass pattern drifts a bit around a nominal beat rate (e.g. drummer is again drunken ;-), the BPM algorithm may report incorrect harmonic one-halft to one-thirdth of the correct BPM value.
+            In such case the system could for example report BPM value of 50 or 100 instead of correct BPM value of 150.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">channel</span> is not valid.</td></tr><tr><td>BASS_ERROR_DECODE</td><td>The <span class="parameter">channel</span> is not a decoding channel. Make sure the channel was created using the BASS_STREAM_DECODE or BASS_MUSIC_DECODE flag.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The <span class="parameter">channel</span>'s format is not supported. Make sure the channel is either Stereo or Mono.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal parameter was specified.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>BPM detection, for this <span class="parameter">channel</span> is already in use.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the BPM value for the first 120 seconds of a track:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BPMPROGRESSPROC _bpmProc;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE);
+_bpmProc = <span class="highlight-keyword">new</span> BPMPROGRESSPROC(MyBPMProc);
+<span class="highlight-keyword">float</span> bpm = BassFx.BASS_FX_BPM_DecodeGet(stream, <span class="highlight-number">0.0</span>, <span class="highlight-number">120.0</span>, <span class="highlight-number">0</span>, BASSFXBpm.BASS_FX_BPM_BKGRND | 
+                                                                BASSFXBpm.BASS_FX_FREESOURCE | 
+                                                                BASSFXBpm.BASS_FX_BPM_MULT2, _bpmProc);
+BassFx.BASS_FX_BPM_Free(stream);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyBPMProc(<span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">float</span> percent)
+{
+  Console.Write(<span class="highlight-literal">"{0}%\r"</span>, percent);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _bpmProc <span class="highlight-keyword">As</span> BPMPROGRESSPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE)
+_bpmProc = <span class="highlight-keyword">New</span> BPMPROGRESSPROC(<span class="highlight-keyword">AddressOf</span> MyBPMProc)
+<span class="highlight-keyword">Dim</span> bpm <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = BassFx.BASS_FX_BPM_DecodeGet(stream, <span class="highlight-number">0.0</span>, <span class="highlight-number">120.0</span>, <span class="highlight-number">0</span>, BASSFXBpm.BASS_FX_BPM_BKGRND <span class="highlight-keyword">Or</span> 
+                                                                        BASSFXBpm.BASS_FX_FREESOURCE <span class="highlight-keyword">Or</span> 
+                                                                        BASSFXBpm.BASS_FX_BPM_MULT2, _bpmProc)
+BassFx.BASS_FX_BPM_Free(stream)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyBPMProc(channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, percent <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>)
+  Console.Write(<span class="highlight-literal">"{0}%\r"</span>, percent)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

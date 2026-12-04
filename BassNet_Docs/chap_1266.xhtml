@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.SampleTo16Bit Method (Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.SampleTo16Bit Method (Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Converts a float 32-bit signed sample to a 16-bit signed sample.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">byte</span>[] <span class="identifier">SampleTo16Bit</span>(
+	<span class="identifier">float</span> <span class="parameter">sample</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">SampleTo16Bit</span> ( 
+	<span class="parameter">sample</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Byte</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">sample</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTC8568788_1">.</span>Single</a><br />The 32-bit signed sample to convert.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTC8568788_2"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LSTC8568788_3"></span><br />A byte array representing the converted 16-bit signed sample (byte[2]).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The byte order is represented in the "Little Endian" format as saved on Intel platforms (meaning lower byte first, the LSB is stored at index 0).
+            If you need a "Big Endian" format just traverse the array from the back.
+            <p>Note: values greater 1.0 or less than -1.0 are capped.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_1262.xhtml">SampleTo16Bit Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

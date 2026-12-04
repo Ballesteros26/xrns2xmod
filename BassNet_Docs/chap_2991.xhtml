@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCast.StartEncoder Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCast.StartEncoder Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts the underlying encoder (see <a href="chap_3972.xhtml">Encoder</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">StartEncoder</span>(
+	<span class="identifier">ENCODEPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">bool</span> <span class="parameter">paused</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">StartEncoder</span> ( 
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">ENCODEPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">paused</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1629.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST70AFB214_1">.</span>ENCODEPROC</a><br />Optional callback function to receive the encoded data. 
+            To have the encoded data received by a callback function, the encoder needs to be told to output to STDOUT (instead of a file), so <a href="chap_2933.xhtml">SupportsSTDOUT</a> must return true.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST70AFB214_2">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd><dt><span class="parameter">paused</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST70AFB214_3">.</span>Boolean</a><br />Start the encoder paused? If <span class="keyword"><span id="LST70AFB214_4"></span></span>, you might use <a href="chap_2948.xhtml">Pause(Boolean)</a> to unpause (and really start the encoder).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Return <span class="keyword"><span id="LST70AFB214_5"></span></span>, if the encoder was successfully started - else <span class="keyword"><span id="LST70AFB214_6"></span></span> is returned (see <a href="chap_3975.xhtml">LastError</a> or <a href="chap_3976.xhtml">LastErrorMessage</a> for details).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Do NOT call this method, if you are in <a href="chap_2973.xhtml">AutomaticMode</a>, since the encoder will be started automatically in this case.</p><p>If the encoder was already started, this method anyhow returns <span class="keyword"><span id="LST70AFB214_7"></span></span> - however no <a href="chap_2997.xhtml">Notification</a> event will be raised in this case.</p><p>If you <a href="chap_2986.xhtml">Connect<span id="LST70AFB214_8">()</span></a> manually, your <a href="chap_1629.xhtml">ENCODEPROC</a> must call <a href="chap_2990.xhtml">SendData(IntPtr, Int32)</a> manually as well, see the example below.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This example demonstrates a user defined ENCODEPROC:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BroadCast _broadCast;
+<span class="highlight-keyword">private</span> ENCODEPROC _myEncProc;
+...
+<span class="highlight-comment">// create your encoder (using a recording handle)</span>
+EncoderLAME lame = <span class="highlight-keyword">new</span> EncoderLAME(_recHandle);
+
+<span class="highlight-comment">// create an streaming server instance</span>
+SHOUTcast shoutcast = <span class="highlight-keyword">new</span> SHOUTcast(lame);
+
+<span class="highlight-comment">// create the broadcast instance</span>
+_broadCast = <span class="highlight-keyword">new</span> BroadCast(shoutcast);
+_broadCast.AutoReconnect = <span class="highlight-keyword">true</span>;
+_broadCast.Notification += <span class="highlight-keyword">new</span> BroadCastEventHandler(OnBroadCast_Notification);
+
+<span class="highlight-comment">// create your encoder callback</span>
+_myEncProc = <span class="highlight-keyword">new</span> ENCODEPROC(MyEncodingCallback);
+<span class="highlight-comment">// start the encoder (paused)</span>
+_broadCast.StartEncoder(_myEncProc, IntPtr.Zero, <span class="highlight-keyword">true</span>);
+<span class="highlight-comment">// now connect to start your broadcast</span>
+_broadCast.Connect();
+<span class="highlight-comment">// and really start the encoder</span>
+_broadCast.Server.Encoder.Pause(<span class="highlight-keyword">false</span>);
+...
+
+<span class="highlight-comment">// your broadcast encoder callback implementation</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyEncodingCallback(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// here we receive the encoded data back (manual mode)</span>
+  <span class="highlight-keyword">if</span> ( _broadCast.IsConnected )
+  {
+    _broadCast.SendData(buffer, length);
+  }
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OnBroadCast_Notification(<span class="highlight-keyword">object</span> sender, BroadCastEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (e.EventType == BroadCastEventType.EncoderRestartRequired)
+    _broadCast.StartEncoder(_myEncProc, <span class="highlight-number">0</span>);
+
+  <span class="highlight-keyword">if</span> (!_broadCast.IsConnected)
+  {
+    <span class="highlight-comment">// connection lost</span>
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _broadCast <span class="highlight-keyword">As</span> BroadCast
+<span class="highlight-keyword">Private</span> _myEncProc <span class="highlight-keyword">As</span> ENCODEPROC
+...
+<span class="highlight-comment">' create your encoder (using a recording handle)</span>
+<span class="highlight-keyword">Dim</span> lame <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderLAME(_recHandle)
+
+<span class="highlight-comment">' create an streaming server instance</span>
+<span class="highlight-keyword">Dim</span> shoutcast <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> SHOUTcast(lame)
+
+<span class="highlight-comment">' create the broadcast instance</span>
+_broadCast = <span class="highlight-keyword">New</span> BroadCast(shoutcast)
+_broadCast.AutoReconnect = <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">AddHandler</span> _broadCast.Notification, <span class="highlight-keyword">AddressOf</span> OnBroadCast_Notification
+
+<span class="highlight-comment">' create your encoder callback</span>
+_myEncProc = <span class="highlight-keyword">New</span> ENCODEPROC(<span class="highlight-keyword">AddressOf</span> MyEncodingCallback)
+<span class="highlight-comment">' start the encoder (paused)</span>
+_broadCast.StartEncoder(_myEncProc, IntPtr.Zero, <span class="highlight-keyword">True</span>)
+<span class="highlight-comment">' now connect to start your broadcast</span>
+_broadCast.Connect()
+<span class="highlight-comment">' and really start the encoder</span>
+_broadCast.Server.Encoder.Pause(<span class="highlight-keyword">False</span>)
+...
+
+<span class="highlight-comment">' your broadcast encoder callback implementation</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyEncodingCallback(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                               buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' here we receive the encoded data back (manual mode)</span>
+  <span class="highlight-keyword">If</span> _broadCast.IsConnected <span class="highlight-keyword">Then</span>
+    _broadCast.SendData(buffer, length)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OnBroadCast_Notification(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> BroadCastEventArgs)
+  <span class="highlight-keyword">If</span> e.EventType = BroadCastEventType.EncoderRestartRequired <span class="highlight-keyword">Then</span>
+    _broadCast.StartEncoder(_myEncProc, <span class="highlight-number">0</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _broadCast.IsConnected <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' connection lost</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2970.xhtml">BroadCast Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_PluginLoad Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_PluginLoad Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Plugs on "add-on" into the standard stream and sample creation functions.
+            <p>This overload implements the Unicode version for the file name.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_PluginLoad</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_PluginLoad</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTBB291C7B_1">.</span>String</a><br />Filename of the add-on/plugin. If only a name is provided then the platform's standard library prefix and suffix/extension will be added to it.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the loaded plugin's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTBB291C7B_2">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>There are 2 ways in which add-ons can provide support for additional formats. They can provide dedicated functions to create streams of the specific format(s) they support and/or they can plug into the standard stream creation functions: 
+            <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>, <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>, and <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a>. This function enables the latter method. Both methods can be used side by side. 
+            The obvious advantage of the plugin system is convenience, while the dedicated functions can provide extra options that are not possible via the shared function interfaces. See an add-on's documentation for more specific details on it.</p><p>As well as the stream creation functions, plugins also add their additional format support to <a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a>.</p><p>Information on what file formats a plugin supports is available via the <a href="chap_0500.xhtml">BASS_PluginGetInfo(Int32)</a> function.</p><p>When using multiple plugins, the stream/sample creation functions will try each of them in the order that they were loaded via this function, until one that accepts the file is found.
+            When an add-on is already loaded (eg. if you are using functions from it), the plugin system will use the same instance (the reference count will just be incremented); there will not be 2 copies of the add-on in memory.</p><p>Note: Only stream/music add-ons are loaded (e.g. bass_fx.dll or bassmix.dll are NOT loaded).</p><p><b>Platform-specific:</b></p><p>Dynamic libraries are not permitted on iOS, so add-ons are provided as static libraries instead, which means this function has to work a little differently. The add-on needs to be linked into the executable, and a "plugin" symbol declared and passed to this function (instead of a filename).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>The <span class="parameter">file</span> could not be opened.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>The <span class="parameter">file</span> is not a plugin.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>The <span class="parameter">file</span> is already plugged in.</td></tr><tr><td>BASS_ERROR_VERSION</td><td>The plugin requires a different BASS version. Due to the use of the 'stdcall' calling-convention, and so risk of stack faults from unexpected API differences, an add-on won't load at all on Windows if the BASS version is unsupported, and a BASS_ERROR_FILEFORM error will be generated instead of this.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Add-On residing in same directory:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// load the FLAC add-on</span>
+<span class="highlight-keyword">int</span> pluginFlac = Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>);
+...
+<span class="highlight-comment">// use the add-on</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"file.flac"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+...
+<span class="highlight-comment">// un-load the FLAC add-on</span>
+Bass.BASS_PluginFree(pluginFlac);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' load the FLAC add-on</span>
+<span class="highlight-keyword">Dim</span> pluginFlac <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>)
+...
+<span class="highlight-comment">' use the add-on</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"file.flac"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+...
+<span class="highlight-comment">' un-load the FLAC add-on</span>
+Bass.BASS_PluginFree(pluginFlac)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

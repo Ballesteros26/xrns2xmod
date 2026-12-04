@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamEvents Method (Int32, BASSMIDIEventMode, BASS_MIDI_EVENT[])</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamEvents Method (Int32, BASSMIDIEventMode, BASS_MIDI_EVENT[])</h1>
+<span class="introStyle"></span> <div class="summary">
+            Applies any number of events to a MIDI stream (BASS_MIDI_EVENTS_STRUCT).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_MIDI_StreamEvents</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSMIDIEventMode</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASS_MIDI_EVENT</span>[] <span class="parameter">events</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamEvents</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSMIDIEventMode</span>,
+	<span class="parameter">events</span> <span class="keyword">As</span> <span class="identifier">BASS_MIDI_EVENT</span>()
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1F119C43_3">.</span>Int32</a><br />The MIDI stream to apply the events to (as returned by <a href="chap_2218.xhtml">BASS_MIDI_StreamCreate(Int32, BASSFlag, Int32)</a>).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2268.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST1F119C43_4">.</span>BASSMIDIEventMode</a><br />BASS_MIDI_EVENTS_STRUCT, with optional flags (see <a href="chap_2268.xhtml">BASSMIDIEventMode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIDI_EVENTS_RAW</td><td>Raw MIDI event data, as would be sent to a MIDI device. Running status is supported. To overcome the 16 channel limit, the event data's channel information can optionally be overridden by adding the new channel number to this parameter, where +1 = the 1st channel.</td></tr><tr><td>BASS_MIDI_EVENTS_STRUCT</td><td>An array of <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structures.</td></tr><tr><td>BASS_MIDI_EVENTS_NORSTATUS</td><td>Flag: Disable running status, meaning each event must include a status byte. Only applicable with BASS_MIDI_EVENTS_RAW.</td></tr><tr><td>BASS_MIDI_EVENTS_SYNC</td><td>Flag: Trigger <a href="chap_1138.xhtml">BASS_SYNC_MIDI_xxx</a> syncs for the processed events (see <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>).</td></tr></tbody></table></div></dd><dt><span class="parameter">events</span></dt><dd>Type:&#160;<span id="LST1F119C43_5"></span><a href="chap_2118.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST1F119C43_6">.</span>BASS_MIDI_EVENT</a><span id="LST1F119C43_7"></span><br />The event data (an array of <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structures).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the number of events processed is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST1F119C43_8">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Events applied to a MIDI file stream can subsequently be overridden by events in the file itself, and will also be overridden when seeking or looping. That can be avoided by using additional channels, allocated via the <a href="chap_1078.xhtml">BASS_ATTRIB_MIDI_CHANS</a> attribute.</p><p>If the MIDI stream is being played (it's not a decoding channel), then there will be some delay in the effect of the event being heard. 
+            This latency can be reduced by making use of the <a href="chap_0561.xhtml">BASS_CONFIG_BUFFER</a> and <a href="chap_0561.xhtml">BASS_CONFIG_UPDATEPERIOD</a> config options when creating the stream.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">flags</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2229.xhtml">BASS_MIDI_StreamEvents Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

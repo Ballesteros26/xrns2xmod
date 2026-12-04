@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.Semitone2Samplerate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.Semitone2Samplerate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Calculates a new samplerate according to a shift of an original samplerate by a number of semitones.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">Semitone2Samplerate</span>(
+	<span class="identifier">float</span> <span class="parameter">origfreq</span>,
+	<span class="identifier">int</span> <span class="parameter">semitones</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">Semitone2Samplerate</span> ( 
+	<span class="parameter">origfreq</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">semitones</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">origfreq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTC8AB2C4_1">.</span>Single</a><br />The original samplerate which should be changed.</dd><dt><span class="parameter">semitones</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC8AB2C4_2">.</span>Int32</a><br />The number of semitones for which the original samplerate should be changed (negative values will slow down, positve numbers will fasten).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />The resulting samplerate which was changed by the number of given semitones.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A semitone, or half-step is a musical interval. An octave is 12 semitones wide.
+            Changing a samplerate in semitones will result in faster resp. slower playback - speed.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

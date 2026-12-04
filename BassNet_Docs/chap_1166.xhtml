@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>SYNCPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>SYNCPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined synchronizer callback function (see <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> for details).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">SYNCPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">int</span> <span class="parameter">data</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">SYNCPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">data</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD4D81CAC_0">.</span>Int32</a><br />The sync handle that has occured (as returned by <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>).</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD4D81CAC_1">.</span>Int32</a><br />The channel that the sync occured on.</dd><dt><span class="parameter">data</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD4D81CAC_2">.</span>Int32</a><br />Additional data associated with the sync's occurance.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTD4D81CAC_3">.</span>IntPtr</a><br />The user instance data given when <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASS creates a single thread dedicated to executing sync callback functions, so a callback function should be quick as other syncs cannot be processed until it has finished. Attribute slides (<a href="chap_0402.xhtml">BASS_ChannelSlideAttribute(Int32, BASSAttribute, Single, Int32)</a>) are also performed by the sync thread, so are also affected if a sync callback takes a long time.</p><p>"Mixtime" syncs (BASS_SYNC_MIXTIME) are not executed in the sync thread, but immediately in whichever thread triggers them. In most cases that will be an update thread, and so the same restrictions that apply to stream callbacks (<a href="chap_1165.xhtml">STREAMPROC</a>) also apply here.</p><p><a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> can be used in a mixtime sync to implement custom looping, eg. set a BASS_SYNC_POS sync at the loop end position and seek to the loop start position in the callback.</p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Do some processing until a MOD music reaches the 10th order
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">volatile</span> <span class="highlight-keyword">bool</span> _order10 = <span class="highlight-keyword">false</span>; <span class="highlight-comment">// the order 10 flag</span>
+<span class="highlight-keyword">private</span> SYNCPROC _mySyncProc;
+...
+<span class="highlight-comment">// set the one-time order 10 sync</span>
+_mySyncProc = <span class="highlight-keyword">new</span> SYNCPROC(MySync);
+Bass.BASS_ChannelSetSync(music, BASSSync.BASS_SYNC_MUSICPOS | BASSSync.BASS_SYNC_ONETIME, 
+     Utils.MakeLong64(<span class="highlight-number">10</span>,<span class="highlight-number">0</span>), _mySyncProc, IntPtr.Zero);
+<span class="highlight-keyword">while</span> (!_order10) 
+{
+  <span class="highlight-comment">// order 10 has not arrived, so do some processing</span>
+  Thread.Sleep(<span class="highlight-number">0</span>);
+}
+<span class="highlight-comment">// order 10 has arrived!</span>
+...
+<span class="highlight-comment">// the sync callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MySync(<span class="highlight-keyword">int</span> syncHandle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user) 
+{
+    _order10 = <span class="highlight-keyword">true</span>; <span class="highlight-comment">// set the order 10 flag</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBEABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _order10 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span> <span class="highlight-comment">' the order 10 flag</span>
+<span class="highlight-keyword">Private</span> _mySyncProc <span class="highlight-keyword">As</span> SYNCPROC
+...
+<span class="highlight-comment">' set the one-time order 10 sync</span>
+_mySyncProc = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> MySync)
+Bass.BASS_ChannelSetSync(music, BASSSync.BASS_SYNC_MUSICPOS <span class="highlight-keyword">Or</span> BASSSync.BASS_SYNC_ONETIME, 
+     Utils.MakeLong64(<span class="highlight-number">10</span>, <span class="highlight-number">0</span>), _mySyncProc, IntPtr.Zero)
+<span class="highlight-keyword">While</span> <span class="highlight-keyword">Not</span> _order10
+  <span class="highlight-comment">' order 10 has not arrived, so do some processing</span>
+  Thread.Sleep(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+<span class="highlight-comment">' order 10 has arrived!</span>
+...
+<span class="highlight-comment">' the sync callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MySync(syncHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  _order10 = <span class="highlight-keyword">True</span> <span class="highlight-comment">' set the order 10 flag</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Process metadata received from an internet stream:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// set a sync to get notified on stream title updates</span>
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(MetaSync);
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  <span class="highlight-comment">// BASS_SYNC_META is triggered</span>
+  <span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsMETA(channel);
+  <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> tag <span class="highlight-keyword">in</span> tags)
+    Console.WriteLine(tag);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>) 
+<span class="highlight-comment">' set a sync to get notified on stream title updates</span>
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> MetaSync)
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MetaSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' BASS_SYNC_META is triggered</span>
+  <span class="highlight-keyword">Dim</span> tags() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = Bass.BASS_ChannelGetTagsMETA(channel) 
+  <span class="highlight-keyword">Dim</span> tag <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+  <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> tag <span class="highlight-keyword">In</span> tags
+    Console.WriteLine(tag)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Perform a loop between a start and end position:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _loopSync = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> SYNCPROC _loopSyncCallback;
+...
+<span class="highlight-keyword">long</span> loopStartPos = <span class="highlight-number">1024</span>;  <span class="highlight-comment">// set to whatever you need</span>
+<span class="highlight-keyword">long</span> loopEndPos   = <span class="highlight-number">20480</span>; <span class="highlight-comment">// set to whatever you need</span>
+_loopSyncCallback = <span class="highlight-keyword">new</span> SYNCPROC(LoopSync);
+_loopSync = Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_POS | BASSSync.BASS_SYNC_MIXTIME, 
+                                     loopEndPos, _loopSyncCallback, <span class="highlight-keyword">new</span> IntPtr(loopStartPos));
+...
+<span class="highlight-comment">// to remove the loop call this</span>
+Bass.Bass.BASS_ChannelRemoveSync(stream, _loopSync);
+...
+<span class="highlight-comment">// the sync callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> LoopSync(<span class="highlight-keyword">int</span> syncHandle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user) 
+{
+    <span class="highlight-comment">// move the position to the start (which is given in the user data)</span>
+    Bass.BASS_ChannelSetPosition(channel, user.ToInt64());
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _loopSync <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span> 
+<span class="highlight-keyword">Private</span> _loopSyncCallback <span class="highlight-keyword">As</span> SYNCPROC 
+...
+<span class="highlight-keyword">Dim</span> loopStartPos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = <span class="highlight-number">1024</span>  <span class="highlight-comment">' set to whatever you need</span>
+<span class="highlight-keyword">Dim</span> loopEndPos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span>   = <span class="highlight-number">20480</span> <span class="highlight-comment">' set to whatever you need</span>
+_loopSyncCallback = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> LoopSync);
+_loopSync = Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_POS <span class="highlight-keyword">Or</span> BASSSync.BASS_SYNC_MIXTIME, 
+                                     loopEndPos, _loopSyncCallback, <span class="highlight-keyword">New</span> IntPtr(loopStartPos)) 
+...
+<span class="highlight-comment">' to remove the loop call this</span>
+Bass.Bass.BASS_ChannelRemoveSync(stream, _loopSync)
+...
+<span class="highlight-comment">' the sync callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> LoopSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+    <span class="highlight-comment">' move the position to the start (which is given in the user data)</span>
+    Bass.BASS_ChannelSetPosition(channel, user.ToInt64())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

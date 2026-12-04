@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_AddChunk Method (Int32, String, Byte[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_AddChunk Method (Int32, String, Byte[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sends a RIFF chunk to an encoder.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassenc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Encode_AddChunk</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">string</span> <span class="parameter">id</span>,
+	<span class="identifier">byte</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassenc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_AddChunk</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">id</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Byte</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7C04D22_3">.</span>Int32</a><br />The encoder handle... a HENCODE.</dd><dt><span class="parameter">id</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST7C04D22_4">.</span>String</a><br />The 4 character chunk id (e.g. 'bext').</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST7C04D22_5"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST7C04D22_6">.</span>Byte</a><span id="LST7C04D22_7"></span><br />The buffer containing the chunk data (without the id).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7C04D22_8">.</span>Int32</a><br />The number of bytes in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST7C04D22_9"></span></span> is returned, else <span class="keyword"><span id="LST7C04D22_10"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST7C04D22_11">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>BASSenc writes the minimum chunks required of a WAV file: "fmt" and "data", and "ds64" and "fact" when appropriate. This function can be used to add other chunks. 
+            For example, a BWF "bext" chunk or "INFO" tags.
+            <p>Chunks can only be added prior to sample data being sent to the encoder. The BASS_ENCODE_PAUSE flag can be used when starting the encoder to ensure that no sample data is sent before additional chunks have been set.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>No RIFF headers/chunks are being sent to the encoder (due to the BASS_ENCODE_NOHEAD flag being in effect), or sample data encoding has started.</td></tr><tr><td>BASS_ERROR_ENDED</td><td>The encoder has died.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Adding a BEXT chunk:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_TAG_BEXT bext = <span class="highlight-keyword">new</span> BASS_TAG_BEXT();
+... <span class="highlight-keyword">set</span> the bext member here
+<span class="highlight-keyword">string</span> codingHistory = <span class="highlight-literal">"..."</span>;
+<span class="highlight-keyword">byte</span>[] bextData = bext.AsByteArray(codingHistory);
+<span class="highlight-keyword">bool</span> ok = BassEnc.BASS_Encode_AddChunk(handle, <span class="highlight-literal">"bext"</span>, bextData, bextData.Length);</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1561.xhtml">BASS_Encode_AddChunk Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

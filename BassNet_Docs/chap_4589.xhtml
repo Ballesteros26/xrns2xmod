@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSWASAPINotify Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSWASAPINotify Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            BassWasapi sample formats to be used with <a href="chap_4476.xhtml">BASS_WASAPI_INFO</a> and <a href="chap_4508.xhtml">BASS_WASAPI_GetInfo(BASS_WASAPI_INFO)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSWASAPINotify</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSWASAPINotify</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.BassWasapi.BASSWASAPINotify.BASS_WASAPI_NOTIFY_ENABLED"><span class="selflink">BASS_WASAPI_NOTIFY_ENABLED</span></td><td>0</td><td>
+            The device's status has changed, ie. it has been enabled. The new status is also available from <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassWasapi.BASSWASAPINotify.BASS_WASAPI_NOTIFY_DISABLED"><span class="selflink">BASS_WASAPI_NOTIFY_DISABLED</span></td><td>1</td><td>
+            The device's status has changed, ie. it has been disabled. The new status is also available from <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassWasapi.BASSWASAPINotify.BASS_WASAPI_NOTIFY_DEFOUTPUT"><span class="selflink">BASS_WASAPI_NOTIFY_DEFOUTPUT</span></td><td>2</td><td>
+            The device is now the default input device.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassWasapi.BASSWASAPINotify.BASS_WASAPI_NOTIFY_DEFINPUT"><span class="selflink">BASS_WASAPI_NOTIFY_DEFINPUT</span></td><td>3</td><td>
+            The device is now the default input device.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassWasapi.BASSWASAPINotify.BASS_WASAPI_NOTIFY_FAIL"><span class="selflink">BASS_WASAPI_NOTIFY_FAIL</span></td><td>256</td><td>
+            The device has failed and been stopped. 
+            <p>If the device is still enabled and shared mode was being used, then it may be that the device's sample format has changed. 
+            It can be freed and reinitialized, with <a href="chap_4494.xhtml">BASS_WASAPI_Free<span id="LST4D4B8BAB_0">()</span></a> and <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a>, to resume in that case.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

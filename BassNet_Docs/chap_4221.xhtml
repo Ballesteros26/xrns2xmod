@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveWriter Constructor (String, Int32, Int32, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveWriter Constructor (String, Int32, Int32, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Create a WaveWrite instance from a given BASS stream channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">WaveWriter</span>(
+	<span class="identifier">string</span> <span class="parameter">fileName</span>,
+	<span class="identifier">int</span> <span class="parameter">stream</span>,
+	<span class="identifier">int</span> <span class="parameter">bitsPerSample</span>,
+	<span class="identifier">bool</span> <span class="parameter">rewrite</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">fileName</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">stream</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">bitsPerSample</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">rewrite</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">fileName</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST66398F19_0">.</span>String</a><br />Fully referenced path and file name of the Wave file to create.</dd><dt><span class="parameter">stream</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST66398F19_1">.</span>Int32</a><br />A BASS stream channel (HMUSIC, HSTREAM, HRECORD) for which to create a WaveWriter.</dd><dt><span class="parameter">bitsPerSample</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST66398F19_2">.</span>Int32</a><br />Bits per sample of the wave file (must be either 8, 16, 24 or 32). This overrides the actual stream resolution and the bit rate will be converted automatically (however quality might be effected but never increased).</dd><dt><span class="parameter">rewrite</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST66398F19_3">.</span>Boolean</a><br />Specifies, if an existing <span class="parameter">fileName</span> should be overwritten (<span class="keyword"><span id="LST66398F19_4"></span></span>=overwrite, <span class="keyword"><span id="LST66398F19_5"></span></span>=do not overwrite).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/3w1b3114">ArgumentException</a></td><td>The channel information could not be retrieved for the <span class="parameter">stream</span>.</td></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/hccy4eyd">IOException</a></td><td>The file already exists (only raised if the <span class="parameter">rewrite</span> has not been used). Or the Wave Header could not be written.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The sample data provided when calling the <a href="chap_4236.xhtml">Write(IntPtr, Int32)</a> method must conform the stream info settings. No resampling will be applied here.
+            <p>This overload already sets the <a href="chap_4226.xhtml">NumChannels</a> and <a href="chap_4228.xhtml">SampleRate</a> properties according to the given <span class="parameter">stream</span> stream. The <a href="chap_4224.xhtml">BitsPerSample</a> will be overwritten.</p><p>When you have specified a 32-bit resolution the Wave file will be written in 32-bit float format (WAVE_FORMAT_IEEE_FLOAT).
+            When you have specified an 8-bit resolution the Wave file will be written in 8-bit unsigned format (WAVE_FORMAT_PCM).
+            In all other cases the the Wave file will be written in 16-bit or 24-bit signed format (WAVE_FORMAT_PCM).</p><p>If the stream contains more than 2 channels (e.g. multi-channel) the Wave file will be written in the WAVE_FORMAT_EXTENSIBLE format.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4218.xhtml">WaveWriter Class</a></div><div class="seeAlsoStyle"><a href="chap_4219.xhtml">WaveWriter Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

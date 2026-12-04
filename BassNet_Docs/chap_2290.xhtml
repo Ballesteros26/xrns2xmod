@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelGetData Method (Int32, Single[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelGetData Method (Int32, Single[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a mixer source channel.
+            This overload uses a managed float[] to reference the buffer data as 32-bit!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_FLOAT!
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Mixer_ChannelGetData</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelGetData</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB1B65E8A_3">.</span>Int32</a><br />The handle of the mixer source channel (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LSTB1B65E8A_4"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTB1B65E8A_5">.</span>Single</a><span id="LSTB1B65E8A_6"></span><br />The array (float[]) to receive the data, use BASS_SAMPLE_FLOAT when creating the channel stream!</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB1B65E8A_7">.</span>Int32</a><br />Number of bytes wanted, and/or the following flags (<a href="chap_1105.xhtml">BASSData</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_DATA_FLOAT</td><td>Return floating-point sample data.</td></tr><tr><td>BASS_DATA_FFT256</td><td>256 sample FFT (returns 128 floating-point values)</td></tr><tr><td>BASS_DATA_FFT512</td><td>512 sample FFT (returns 256 floating-point values)</td></tr><tr><td>BASS_DATA_FFT1024</td><td>1024 sample FFT (returns 512 floating-point values)</td></tr><tr><td>BASS_DATA_FFT2048</td><td>2048 sample FFT (returns 1024 floating-point values)</td></tr><tr><td>BASS_DATA_FFT4096</td><td>4096 sample FFT (returns 2048 floating-point values)</td></tr><tr><td>BASS_DATA_FFT8192</td><td>8192 sample FFT (returns 4096 floating-point values)</td></tr><tr><td>BASS_DATA_FFT_INDIVIDUAL</td><td>Use this flag to request separate FFT data for each channel. The size of the data returned (as listed above) is multiplied by the number channels.</td></tr><tr><td>BASS_DATA_FFT_NOWINDOW</td><td>This flag can be used to prevent a hanning window being applied to the sample data when performing an FFT.</td></tr><tr><td>BASS_DATA_AVAILABLE</td><td>Query the amount of data the channel has buffered. This flag is primarily of use when recording, and can't be used with decoding channels as they do not have playback buffers. buffer can be <span class="keyword"><span id="LSTB1B65E8A_8"></span></span> when using this flag.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If an error occurs, -1 is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTB1B65E8A_9">()</span></a> to get the error code. 
+            <p>When requesting FFT data, the number of bytes read from the channel (to perform the FFT) is returned.</p><p>When requesting sample data, the number of bytes written to buffer will be returned (not necessarily the same as the number of bytes read when using the BASS_DATA_FLOAT flag).</p><p>When using the BASS_DATA_AVAILABLE flag, the number of bytes in the channel's buffer is returned.</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function is like the standard <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>, but it gets the data from the channel's buffer instead of decoding it from the channel, 
+            which means that the mixer doesn't miss out on any data. In order to do this, the source channel must have buffering enabled, via the BASS_MIXER_CHAN_BUFFER flag.</p><p>If the mixer is being played by BASS, the returned data will be in sync with what is currently being heard from the mixer. 
+            If another output system is being used, the <a href="chap_1078.xhtml">BASS_ATTRIB_MIXER_LATENCY</a> option can be used to tell the mixer what the latency is so that it can be taken account of, 
+            otherwise the channel's most recent data will be returned. The <a href="chap_0561.xhtml">BASS_CONFIG_MIXER_BUFFER</a> config option determines how far back data will be available from, 
+            so it should be set high enough to cover any latency.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The channel does not have buffering (BASS_MIXER_CHAN_BUFFER) enabled.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2285.xhtml">BASS_Mixer_ChannelGetData Overload</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

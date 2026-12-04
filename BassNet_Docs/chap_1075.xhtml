@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS3DAlgorithm Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS3DAlgorithm Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Software 3D mixing algorithm modes to be used with <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a> using the BASS_CONFIG_3DALGORITHM.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASS3DAlgorithm</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASS3DAlgorithm</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASS3DAlgorithm.BASS_3DALG_DEFAULT"><span class="selflink">BASS_3DALG_DEFAULT</span></td><td>0</td><td>
+            Default algorithm (currently translates to BASS_3DALG_OFF)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASS3DAlgorithm.BASS_3DALG_OFF"><span class="selflink">BASS_3DALG_OFF</span></td><td>1</td><td>
+            Uses normal left and right panning. The vertical axis is ignored except for scaling of volume due to distance. 
+            <p>Doppler shift and volume scaling are still applied, but the 3D filtering is not performed. 
+            This is the most CPU efficient software implementation, but provides no virtual 3D audio effect. 
+            Head Related Transfer Function processing will not be done. 
+            Since only normal stereo panning is used, a channel using this algorithm may be accelerated by a 2D hardware voice if no free 3D hardware voices are available.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASS3DAlgorithm.BASS_3DALG_FULL"><span class="selflink">BASS_3DALG_FULL</span></td><td>2</td><td>
+            This algorithm gives the highest quality 3D audio effect, but uses more CPU.
+            <p>Requires Windows 98 2nd Edition or Windows 2000 that uses WDM drivers, if this mode is not available then BASS_3DALG_OFF will be used instead.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASS3DAlgorithm.BASS_3DALG_LIGHT"><span class="selflink">BASS_3DALG_LIGHT</span></td><td>3</td><td>
+            This algorithm gives a good 3D audio effect, and uses less CPU than the FULL mode. 
+            <p>Requires Windows 98 2nd Edition or Windows 2000 that uses WDM drivers, if this mode is not available then BASS_3DALG_OFF will be used instead.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

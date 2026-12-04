@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSTag Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSTag Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Types of what's returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSTag</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSTag</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ID3"><span class="selflink">BASS_TAG_ID3</span></td><td>0</td><td>
+            ID3v1 tags : A pointer to a 128 byte block is returned (see <span class="selflink">BASS_TAG_ID3</span>).
+            <p>See <a href="http://www.id3.org/id3v1.html">www.id3.org</a> for details of the block's structure.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ID3V2"><span class="selflink">BASS_TAG_ID3V2</span></td><td>1</td><td>
+            ID3v2 tags : A pointer to a variable length block is returned.
+            <p>See <a href="http://www.id3.org/">www.id3.org</a> for details of the block's structure.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_OGG"><span class="selflink">BASS_TAG_OGG</span></td><td>2</td><td>
+            OGG comments : Only available when streaming an OGG file. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HTTP"><span class="selflink">BASS_TAG_HTTP</span></td><td>3</td><td>
+            HTTP headers : Only available when streaming from a HTTP server. A pointer to a series of null-terminated ANSI strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ICY"><span class="selflink">BASS_TAG_ICY</span></td><td>4</td><td>
+            ICY headers : A pointer to a series of null-terminated ANSI strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_META"><span class="selflink">BASS_TAG_META</span></td><td>5</td><td>
+            ICY (Shoutcast) metadata :  A single null-terminated ANSI string containing the current stream title and url (usually omitted). The format of the string is: StreamTitle='xxx';StreamUrl='xxx';
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_APE"><span class="selflink">BASS_TAG_APE</span></td><td>6</td><td>
+            APE (v1 or v2) tags : Only available when streaming an APE file. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MP4"><span class="selflink">BASS_TAG_MP4</span></td><td>7</td><td>
+            iTunes/MP4 metadata : Only available when streaming a MP4 file. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_WMA"><span class="selflink">BASS_TAG_WMA</span></td><td>8</td><td>
+            WMA header tags: WMA tags : Only available when streaming a WMA file. A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_VENDOR"><span class="selflink">BASS_TAG_VENDOR</span></td><td>9</td><td>
+            OGG encoder : A single null-terminated UTF-8 string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_LYRICS3"><span class="selflink">BASS_TAG_LYRICS3</span></td><td>10</td><td>
+            Lyric3v2 tag : A single ANSI string is returned, containing the Lyrics3v2 information. See <a href="http://www.id3.org/Lyrics3v2">www.id3.org/Lyrics3v2</a> for details of its format.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_WMA_META"><span class="selflink">BASS_TAG_WMA_META</span></td><td>11</td><td>
+            WMA mid-stream tag: a single UTF-8 string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_CA_CODEC"><span class="selflink">BASS_TAG_CA_CODEC</span></td><td>11</td><td>
+            Apple CoreAudio codec info : <a href="chap_0921.xhtml">BASS_TAG_CACODEC</a> structure.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_FLAC_CUE"><span class="selflink">BASS_TAG_FLAC_CUE</span></td><td>12</td><td>
+            FLAC cuesheet : <span class="selflink">BASS_TAG_FLAC_CUE</span> structure (which includes <a href="chap_1012.xhtml">BASS_TAG_FLAC_CUE_TRACK</a> and <a href="chap_1021.xhtml">BASS_TAG_FLAC_CUE_TRACK_INDEX</a>).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_WMA_CODEC"><span class="selflink">BASS_TAG_WMA_CODEC</span></td><td>12</td><td>
+            WMA codec: A description of the codec used by the file. 2 null-terminated UTF-8 strings are returned, with the 1st string being the name of the codec, and the 2nd containing additional information like what VBR setting was used.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MF"><span class="selflink">BASS_TAG_MF</span></td><td>13</td><td>
+            Media Foundation tags :  A pointer to a series of null-terminated UTF-8 strings is returned, the final string ending with a double null.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_WAVEFORMAT"><span class="selflink">BASS_TAG_WAVEFORMAT</span></td><td>14</td><td>
+            WAVE format : A pointer to a <a href="chap_1306.xhtml">WAVEFORMATEXT</a> structure is returned.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_AM_NAME"><span class="selflink">BASS_TAG_AM_NAME</span></td><td>16</td><td>
+            Android Media codec name : ASCII string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ID3V2_2"><span class="selflink">BASS_TAG_ID3V2_2</span></td><td>17</td><td>
+            ID3v2 tags (2nd block) : variable length block
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_AM_MIME"><span class="selflink">BASS_TAG_AM_MIME</span></td><td>18</td><td>
+            Android Media MIME type : ASCII string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_LOCATION"><span class="selflink">BASS_TAG_LOCATION</span></td><td>19</td><td>
+            // redirected URL : ASCII string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ID3V2_BINARY"><span class="selflink">BASS_TAG_ID3V2_BINARY</span></td><td>20</td><td>
+            ID3v2 tags : TAB_BINARY
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ID3V2_2_BINARY"><span class="selflink">BASS_TAG_ID3V2_2_BINARY</span></td><td>21</td><td>
+            ID3v2 tags (2nd block) : TAB_BINARY
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_INFO"><span class="selflink">BASS_TAG_RIFF_INFO</span></td><td>256</td><td>
+            RIFF/WAVE tags : array of null-terminated ANSI strings.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_BEXT"><span class="selflink">BASS_TAG_RIFF_BEXT</span></td><td>257</td><td>
+            BWF/RF64 tags (Broadcast Audio Extension) : A pointer to a variable length block is returned (see <a href="chap_0901.xhtml">BASS_TAG_BEXT</a>).
+            <p>See the <a href="http://www.ebu.ch/CMSimages/en/tec_doc_t3285_tcm6-10544.pdf">EBU specification</a> for details of the block's structure.</p><p>When reading BWF tags into a <a href="chap_2464.xhtml">TAG_INFO</a> structure e.g. via <a href="chap_2451.xhtml">BASS_TAG_GetFromFile(String)</a> the following mapping is performed if no RIFF_INFO tags are present:</p><p>Description = Title (max. 256 chars)</p><p>Originator = Artist (max. 32 chars)</p><p>OriginatorReference = EncodedBy (max. 32 chars)</p><p>OriginationDate = Year (in format 'yyyy-mm-dd hh:mm:ss')</p><p>TimeReference = Track</p><p>UMID = Copyright (max. 64 chars)</p><p>CodingHistory = Comment</p><p>However, if RIFF_INFO tags are present the BWF tags are present in the NativeTags.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_CART"><span class="selflink">BASS_TAG_RIFF_CART</span></td><td>258</td><td>
+            RIFF/BWF Radio Traffic Extension tags : A pointer to a variable length block is returned (see <a href="chap_0931.xhtml">BASS_TAG_CART</a>).
+            <p>See the <a href="ftp://ftp.orban.com/Audicy/Cart_Chunk_AES46/">EBU specifications</a> for details of the block's structure.</p><p>When reading BWF tags into a <a href="chap_2464.xhtml">TAG_INFO</a> structure e.g. via <a href="chap_2451.xhtml">BASS_TAG_GetFromFile(String)</a> the following mapping is performed if no RIFF_INFO tags are present:</p><p>Title = Title (max. 64 chars)</p><p>Artist = Artist (max. 64 chars)</p><p>Category = Grouping (max. 64 chars)</p><p>Classification = Mood (max. 64 chars)</p><p>ProducerAppID = Publisher (max. 64 chars)</p><p>ProducerAppVersion = EncodedBy (max. 64 chars)</p><p>TagText = Comment</p><p>However, if RIFF_INFO tags are present the CART tags are present in the NativeTags.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_DISP"><span class="selflink">BASS_TAG_RIFF_DISP</span></td><td>259</td><td>
+            RIFF DISP text chunk: a single ANSI string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_CUE"><span class="selflink">BASS_TAG_RIFF_CUE</span></td><td>260</td><td>
+            RIFF CUE chunk: see <a href="chap_0972.xhtml">BASS_TAG_CUE</a> structure.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_RIFF_SMPL"><span class="selflink">BASS_TAG_RIFF_SMPL</span></td><td>261</td><td>
+            RIFF SMPL chunk: see <a href="chap_1052.xhtml">BASS_TAG_SMPL</a> structure.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_APE_BINARY"><span class="selflink">BASS_TAG_APE_BINARY</span></td><td>4096</td><td>
+            + index# : <span class="selflink">BASS_TAG_APE_BINARY</span> structure.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MP4_COVERART"><span class="selflink">BASS_TAG_MP4_COVERART</span></td><td>5120</td><td>
+            + index #, MP4 cover art : TAG_BINARY structure
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_NAME"><span class="selflink">BASS_TAG_MUSIC_NAME</span></td><td>65536</td><td>
+            MOD music name : a single ANSI string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_MESSAGE"><span class="selflink">BASS_TAG_MUSIC_MESSAGE</span></td><td>65537</td><td>
+            MOD message : a single ANSI string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_ORDERS"><span class="selflink">BASS_TAG_MUSIC_ORDERS</span></td><td>65538</td><td>
+            MOD music order list: BYTE array of pattern numbers played at that order position.
+            <p>Pattern number 254 is "+++" (skip order) and 255 is "---" (end song). You can use <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a> with BASS_POS_MUSIC_ORDER to get the length of the array.
+            </p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_AUTH"><span class="selflink">BASS_TAG_MUSIC_AUTH</span></td><td>65539</td><td>
+            MOD music author: UTF-8 string, only available in files created with the OpenMPT tracker.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_INST"><span class="selflink">BASS_TAG_MUSIC_INST</span></td><td>65792</td><td>
+            + instrument#, MOD instrument name : ANSI string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_CHAN"><span class="selflink">BASS_TAG_MUSIC_CHAN</span></td><td>66048</td><td>
+            + channel #, MOD channel name : ANSI string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MUSIC_SAMPLE"><span class="selflink">BASS_TAG_MUSIC_SAMPLE</span></td><td>66304</td><td>
+            + sample#, MOD sample name : ANSI string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_MIDI_TRACK"><span class="selflink">BASS_TAG_MIDI_TRACK</span></td><td>69632</td><td>
+            + track#, track text : array of null-terminated ANSI strings
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_ADX_LOOP"><span class="selflink">BASS_TAG_ADX_LOOP</span></td><td>73728</td><td>
+             ADX tags: A pointer to the ADX loop structure (see <a href="chap_1353.xhtml">BASS_ADX_TAG_LOOP</a>).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_FLAC_PICTURE"><span class="selflink">BASS_TAG_FLAC_PICTURE</span></td><td>73728</td><td>
+            + index# : <span class="selflink">BASS_TAG_FLAC_PICTURE</span> structure.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_DSD_ARTIST"><span class="selflink">BASS_TAG_DSD_ARTIST</span></td><td>77824</td><td>
+            DSDIFF artist : ASCII string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_DSD_TITLE"><span class="selflink">BASS_TAG_DSD_TITLE</span></td><td>77825</td><td>
+            DSDIFF title : ASCII string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_DSD_COMMENT"><span class="selflink">BASS_TAG_DSD_COMMENT</span></td><td>78080</td><td>
+            + index, DSDIFF comment : A pointer to the DSDIFF comment tag structure (see <span class="selflink">BASS_TAG_DSD_COMMENT</span>).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HLS_EXTINF"><span class="selflink">BASS_TAG_HLS_EXTINF</span></td><td>81920</td><td>
+            HLS tags: segment's EXTINF tag, a single UTF-8 string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HLS_STREAMINF"><span class="selflink">BASS_TAG_HLS_STREAMINF</span></td><td>81921</td><td>
+            HLS tags: segment's EXT-X-STREAM-INF tag, a single UTF-8 string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HLS_DATE"><span class="selflink">BASS_TAG_HLS_DATE</span></td><td>81922</td><td>
+            HLS tags: segment's EXT-X-PROGRAM-DATE-TIME tag, a single UTF-8 string
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HLS_SDT"><span class="selflink">BASS_TAG_HLS_SDT</span></td><td>81923</td><td>
+            HLS tags: DVB SDT, variable length block
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_HLS_EMSG"><span class="selflink">BASS_TAG_HLS_EMSG</span></td><td>81924</td><td>
+            HLS tags: EMSG, variable length block
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_INCREF"><span class="selflink">BASS_TAG_INCREF</span></td><td>536870912</td><td>
+            Flag: increment channel's reference count. The reference count must be decremented with <a href="chap_0379.xhtml">BASS_ChannelRef(Int32, Boolean)</a> when done accessing the tag. 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSTag.BASS_TAG_UNKNOWN"><span class="selflink">BASS_TAG_UNKNOWN</span></td><td>-1</td><td>
+            Unknown tags : not supported tags
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

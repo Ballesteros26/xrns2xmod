@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Tags Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Tags Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains internal classes, enumerations and methods to give you better support for reading TAG information out of streams created with BASS.
+All defined classes are BASS.NET API specific and does not relate to any native BASS functionality. Just for your benefit.
+<p>The <a href="chap_2448.xhtml">BassTags</a> class allows you to extract specific TAG information from a stream or file. 
+The extracted tag values are formatted into a general <a href="chap_2464.xhtml">TAG_INFO</a> class structure.</p><p>Supported tags are ID3v1, ID3v2, WMA, OGG, RIFF, BWF, MOD, MP4, MF and APE.
+Note, that the <a href="chap_2448.xhtml">BassTags</a> methods leverage the BASS plug-in system to support the various audio formats. So make sure to load these plug-ins as needed before using it.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2448.xhtml">BassTags</a></td><td><div class="summary">
+            Internal Tag support of the BASS.NET API .
+            <p>Requires: bass.dll - for better Tag reading support.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2464.xhtml">TAG_INFO</a></td><td><div class="summary">
+            Used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> to retrieve information on the current tags of a stream.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2530.xhtml">TagPicture</a></td><td><div class="summary">
+            This class represents a picture tag.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2529.xhtml">TAGINFOEncoding</a></td><td><div class="summary">
+            Used with <a href="chap_2496.xhtml">UpdateFromMETA(IntPtr, Boolean, Boolean)</a> to define which encoding to use.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2552.xhtml">TagPicture<span id="LSTA4DF8378_0">.</span>PICTURE_STORAGE</a></td><td><div class="summary">
+            Picture Storage enumeration.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2553.xhtml">TagPicture<span id="LSTA4DF8378_1">.</span>PICTURE_TYPE</a></td><td><div class="summary">
+            Picture Type enumeration.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

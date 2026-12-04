@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>StreamingServer Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>StreamingServer Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Base class for all streaming server classes (e.g. <a href="chap_3928.xhtml">SHOUTcast</a> or <a href="chap_3872.xhtml">ICEcast</a>).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST81C2B592_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST81C2B592_1">.</span>StreamingServer</span><br />&#160;&#160;&#160;&#160;<a href="chap_3872.xhtml">Un4seen.Bass.Misc<span id="LST81C2B592_2">.</span>ICEcast</a><br />&#160;&#160;&#160;&#160;<a href="chap_3928.xhtml">Un4seen.Bass.Misc<span id="LST81C2B592_3">.</span>SHOUTcast</a><br />&#160;&#160;&#160;&#160;<a href="chap_4239.xhtml">Un4seen.Bass.Misc<span id="LST81C2B592_4">.</span>WMAcast</a><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">class</span> <span class="identifier">StreamingServer</span> : <span class="identifier">IStreamingServer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">MustInherit</span> <span class="keyword">Class</span> <span class="identifier">StreamingServer</span>
+	<span class="keyword">Implements</span> <span class="identifier">IStreamingServer</span></pre></div></div><p>The <span class="selflink">StreamingServer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3969.xhtml">StreamingServer(IBaseEncoder)</a></td><td><div class="summary">
+            Default constructor, creating an instance for a streaming server implementation (using BASSenc as the default processor).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3970.xhtml">StreamingServer(IBaseEncoder, Boolean)</a></td><td><div class="summary">
+            Default constructor, creating an instance for a streaming server implementation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3972.xhtml">Encoder</a></td><td><div class="summary">
+            Returns the encoder interface which is used with this instance.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3973.xhtml">ForceUTF8TitleUpdates</a></td><td><div class="summary">
+            Gets or Sets if title updates (via <a href="chap_3992.xhtml">UpdateTitle(String, String)</a>) should in any case use UTF-8 (default is <span class="keyword"><span id="LST81C2B592_5"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3974.xhtml">IsConnected</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST81C2B592_6"></span></span>, if connected to a boadcast server - else <span class="keyword"><span id="LST81C2B592_7"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3975.xhtml">LastError</a></td><td><div class="summary">
+            Gets or Sets the last streaming error.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3976.xhtml">LastErrorMessage</a></td><td><div class="summary">
+            Gets or Sets the last streaming error message.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3977.xhtml">LocalNetworkCardIPAddress</a></td><td><div class="summary">
+            Gets or Sets a local IP address to use for cast server connections (<span class="keyword"><span id="LST81C2B592_8"></span></span>=any, default):
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3978.xhtml">SongTitle</a></td><td><div class="summary">
+            The current/last song title.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3979.xhtml">SongUrl</a></td><td><div class="summary">
+            The current/last song url.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3980.xhtml">UseBASS</a></td><td><div class="summary">
+            Gets if native BASSenc should be used to connect and stream to the server (as specified in the constructor).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3982.xhtml">Connect</a></td><td><div class="summary">
+            Connects to a streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3983.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects from a streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3984.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_3985.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST81C2B592_9">.</span>Finalize<span id="LST81C2B592_10">()</span></a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_3986.xhtml">GetIPfromHost</a></td><td><div class="summary">
+            Resolved a given host name (DNS or IP) to its possible IP addesses.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3987.xhtml">GetListeners</a></td><td><div class="summary">
+            Returns the number of listeners currently connected.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3988.xhtml">GetStats</a></td><td><div class="summary">
+            Returns the XML stats of the server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3989.xhtml">Login</a></td><td><div class="summary">
+            Performs a login to and/or initializes the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3990.xhtml">SendData</a></td><td><div class="summary">
+            Sends encoded sample data (manually) to the streaming server (e.g. the data as received in an own <a href="chap_1629.xhtml">ENCODEPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3992.xhtml">UpdateTitle(String, String)</a></td><td><div class="summary">
+            Updates the song title of the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3993.xhtml">UpdateTitle(TAG_INFO, String)</a></td><td><div class="summary">
+            Updates the song title of the streaming server.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This base class is not intended for direct use, but defines all abstract properties and methods which needs to be implemented by an actual streaming server class.
+            A derived class must implement: <a href="chap_3974.xhtml">IsConnected</a>, <a href="chap_3982.xhtml">Connect<span id="LST81C2B592_11">()</span></a>, <a href="chap_3983.xhtml">Disconnect<span id="LST81C2B592_12">()</span></a>, <a href="chap_3989.xhtml">Login<span id="LST81C2B592_13">()</span></a>, <a href="chap_3990.xhtml">SendData(IntPtr, Int32)</a> and <a href="chap_3992.xhtml">UpdateTitle(String, String)</a>.
+            <p>The properties <a href="chap_3972.xhtml">Encoder</a>, <a href="chap_3975.xhtml">LastError</a> and <a href="chap_3976.xhtml">LastErrorMessage</a> have been already implemented.</p><p>You might use this base class to derive your own streaming server implementations.</p><p>If an instance of a derived class is being disposed, an already created connection to a streaming server will automatically be closed (using <a href="chap_3983.xhtml">Disconnect<span id="LST81C2B592_14">()</span></a>) and an <a href="chap_3972.xhtml">Encoder</a> will be stopped, if active.</p><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This example shows a basic implementation of an own streaming server class:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">class</span> MyOwnServer : StreamingServer
+{
+    <span class="highlight-comment">// Constructor</span>
+    <span class="highlight-keyword">public</span> MyOwnServer(IBaseEncoder encoder, <span class="highlight-keyword">bool</span> useBASS) : <span class="highlight-keyword">base</span>(encoder, useBASS)
+    {
+      <span class="highlight-comment">// validity check</span>
+      <span class="highlight-keyword">if</span> (encoder.EncoderType != BASSChannelType.BASS_CTYPE_STREAM_MP3 &amp;&amp;
+          encoder.EncoderType != BASSChannelType.BASS_CTYPE_STREAM_AAC)
+        <span class="highlight-keyword">throw</span> <span class="highlight-keyword">new</span> Exception( <span class="highlight-literal">"Invalid EncoderType (only MP3 and AAC is supported)!"</span> );
+    }
+
+    <span class="highlight-keyword">private</span> Socket _socket = <span class="highlight-keyword">null</span>;
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> _loggedIn = <span class="highlight-keyword">false</span>;
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _data = <span class="highlight-keyword">null</span>;
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">object</span> _lock = <span class="highlight-keyword">false</span>;
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">string</span> ServerAddress = <span class="highlight-literal">"localhost"</span>;
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">int</span> ServerPort = <span class="highlight-number">8000</span>;
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> IsConnected
+    {
+      <span class="highlight-keyword">get</span>
+      {
+        <span class="highlight-keyword">if</span> (_socket != <span class="highlight-keyword">null</span>)
+          <span class="highlight-keyword">return</span> _socket.Connected &amp;&amp; _loggedIn;
+        <span class="highlight-keyword">else</span>
+          <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      }
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> Connect()
+    {
+      <span class="highlight-comment">// check the encoder</span>
+      <span class="highlight-keyword">if</span> (!Encoder.IsActive)
+      {
+        LastError = STREAMINGERROR.Error_EncoderError;
+        LastErrorMessage = <span class="highlight-literal">"Encoder not active!"</span>;
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      }
+      <span class="highlight-comment">// close any connections, if still open</span>
+      <span class="highlight-keyword">if</span> (_socket != <span class="highlight-keyword">null</span> &amp;&amp; _socket.Connected)
+      {
+        _socket.Close();
+        _socket = <span class="highlight-keyword">null</span>;
+      }
+      <span class="highlight-comment">// create a connection at port+1</span>
+      _socket = CreateSocket( ServerAddress, ServerPort<span class="highlight-number">+1</span> );
+      <span class="highlight-keyword">return</span> (_socket != <span class="highlight-keyword">null</span> &amp;&amp; _socket.Connected);
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> Disconnect()
+    {
+      <span class="highlight-keyword">bool</span> ok = <span class="highlight-keyword">false</span>;
+      <span class="highlight-keyword">try</span>
+      {
+        _socket.Close();
+      }
+      <span class="highlight-keyword">catch</span> { }
+      <span class="highlight-keyword">finally</span>
+      {
+        <span class="highlight-keyword">if</span> (_socket != <span class="highlight-keyword">null</span> &amp;&amp; _socket.Connected) 
+        {
+          LastError = STREAMINGERROR.Error_Disconnect;
+          LastErrorMessage = <span class="highlight-literal">"Winsock error: "</span> + 
+            Convert.ToString(System.Runtime.InteropServices.Marshal.GetLastWin32Error());
+        }
+        <span class="highlight-keyword">else</span>
+        {
+          ok = <span class="highlight-keyword">true</span>;
+          _socket = <span class="highlight-keyword">null</span>;
+          _loggedIn = <span class="highlight-keyword">false</span>;
+        }
+      }
+      <span class="highlight-keyword">return</span> ok;
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> Login()
+    {
+      <span class="highlight-keyword">if</span> (_socket == <span class="highlight-keyword">null</span>)
+      {
+        LastError = STREAMINGERROR.Error_NotConnected;
+        LastErrorMessage = <span class="highlight-literal">"Not connected to server."</span>;
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      }
+      <span class="highlight-keyword">bool</span> ok = <span class="highlight-keyword">false</span>;
+      <span class="highlight-keyword">if</span> ( MyLogin() )
+      {
+        <span class="highlight-keyword">if</span> ( MyInit() )
+        {
+          ok = <span class="highlight-keyword">true</span>;
+          _loggedIn = <span class="highlight-keyword">true</span>;
+          LastError = STREAMINGERROR.Ok;
+          LastErrorMessage = String.Empty;
+        }
+        <span class="highlight-keyword">else</span>
+        {
+          LastError = STREAMINGERROR.Error_Login;
+          LastErrorMessage = <span class="highlight-literal">"Server could not be initialized."</span>;
+        }
+      }
+      <span class="highlight-keyword">else</span>
+      {
+        LastError = STREAMINGERROR.Error_Login;
+        LastErrorMessage = <span class="highlight-literal">"Invalid username or password."</span>;
+      }
+      <span class="highlight-keyword">return</span> ok;
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">int</span> SendData(IntPtr buffer, <span class="highlight-keyword">int</span> length)
+    {
+      <span class="highlight-keyword">if</span> (buffer == IntPtr.Zero || length == <span class="highlight-number">0</span>)
+        <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>;
+      <span class="highlight-keyword">int</span> sendData = <span class="highlight-number">-1</span>;
+      <span class="highlight-keyword">try</span>
+      {
+        <span class="highlight-keyword">lock</span> (_lock)
+        {
+          <span class="highlight-comment">// dynamic buffer allocation</span>
+          <span class="highlight-keyword">if</span> (_data == <span class="highlight-keyword">null</span> || _data.Length &lt; length)
+            _data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+          Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, length);
+          sendData = _socket.Send( _data, <span class="highlight-number">0</span>, length, SocketFlags.None );
+          <span class="highlight-keyword">if</span> (sendData &lt; <span class="highlight-number">0</span>)
+          {
+            LastError = STREAMINGERROR.Error_SendingData;
+            LastErrorMessage = String.Format( <span class="highlight-literal">"{0} bytes not send."</span>, length);
+            Disconnect();
+          }
+          <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (sendData != length)
+          {
+            LastError = STREAMINGERROR.Warning_LessDataSend;
+            LastErrorMessage = String.Format( <span class="highlight-literal">"{0} of {1} bytes send."</span>, sendData, length);
+          }
+        }
+      }
+      <span class="highlight-keyword">catch</span> (Exception e)
+      { 
+        LastError = STREAMINGERROR.Error_SendingData;
+        LastErrorMessage = e.Message;
+        sendData = <span class="highlight-number">-1</span>;
+        Disconnect();
+      }
+      <span class="highlight-keyword">return</span> sendData;
+    }
+
+    <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">bool</span> UpdateTitle(<span class="highlight-keyword">string</span> song, <span class="highlight-keyword">string</span> url)
+    {
+      SongTitle = song;
+      <span class="highlight-keyword">return</span> MyUpdateTitle(song);
+    }
+
+    <span class="highlight-keyword">private</span> Socket CreateSocket(<span class="highlight-keyword">string</span> serveraddress, <span class="highlight-keyword">int</span> port)
+    {
+      Socket socket = <span class="highlight-keyword">null</span>;
+      IPHostEntry hostEntry = <span class="highlight-keyword">null</span>;
+      <span class="highlight-keyword">try</span>
+      {
+        <span class="highlight-comment">// Get host related information</span>
+        hostEntry = Dns.GetHostEntry(serveraddress);
+        <span class="highlight-comment">// Loop through the AddressList to obtain the supported AddressFamily.</span>
+        <span class="highlight-keyword">foreach</span>(IPAddress address <span class="highlight-keyword">in</span> hostEntry.AddressList)
+        {
+          <span class="highlight-keyword">try</span>
+          {
+            IPEndPoint ipe = <span class="highlight-keyword">new</span> IPEndPoint(address, port);
+            Socket tempSocket = <span class="highlight-keyword">new</span> Socket(ipe.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+            tempSocket.Connect(ipe);
+            <span class="highlight-keyword">if</span> (tempSocket.Connected)
+            {
+              socket = tempSocket;
+              <span class="highlight-keyword">break</span>;
+            }
+            <span class="highlight-keyword">else</span>
+            {
+              <span class="highlight-keyword">continue</span>;
+            }
+          }
+          <span class="highlight-keyword">catch</span> (Exception e)
+          { 
+            LastError = STREAMINGERROR.Error_CreatingConnection;
+            LastErrorMessage = e.Message;
+            socket = <span class="highlight-keyword">null</span>; 
+          }
+        }
+      }
+      <span class="highlight-keyword">catch</span> (Exception e)
+      { 
+        LastError = STREAMINGERROR.Error_ResolvingServerAddress;
+        LastErrorMessage = e.Message;
+        socket = <span class="highlight-keyword">null</span>;
+      }
+      <span class="highlight-keyword">return</span> socket;
+    }
+
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyLogin() 
+    {
+      <span class="highlight-keyword">if</span> (_socket == <span class="highlight-keyword">null</span>)
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      <span class="highlight-comment">// e.g. send password here using the "_socket"</span>
+      ...
+    }
+
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyInit() 
+    {
+      <span class="highlight-keyword">if</span> (_socket == <span class="highlight-keyword">null</span>)
+        <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+      <span class="highlight-comment">// e.g. send some init data to the server here using the "_socket"</span>
+      ...
+    }
+
+    <span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyUpdateTitle(<span class="highlight-keyword">string</span> song)
+    {
+      <span class="highlight-keyword">bool</span> ok = <span class="highlight-keyword">false</span>;
+      Socket socket = <span class="highlight-keyword">null</span>;
+      <span class="highlight-keyword">try</span>
+      {
+        socket = CreateSocket( ServerAddress, ServerPort );
+        <span class="highlight-keyword">if</span> (socket != <span class="highlight-keyword">null</span>)
+        {
+          <span class="highlight-comment">// send the song title using the created "socket"</span>
+          ...
+          ok = <span class="highlight-keyword">true</span>;
+        }
+      }
+      <span class="highlight-keyword">catch</span> { }
+      <span class="highlight-keyword">finally</span>
+      {
+        <span class="highlight-comment">// disconnect</span>
+        <span class="highlight-keyword">if</span> (socket != <span class="highlight-keyword">null</span>)
+        {
+          socket.Close();
+          socket = <span class="highlight-keyword">null</span>;
+        }
+      }
+      <span class="highlight-keyword">return</span> ok;
+    }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Public</span> <span class="highlight-keyword">Class</span> MyOwnServer <span class="highlight-keyword">Inherits</span> StreamingServer
+
+    <span class="highlight-comment">' Constructor</span>
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> <span class="highlight-keyword">New</span>(encoder <span class="highlight-keyword">As</span> IBaseEncoder, useBASS <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>) <span class="highlight-keyword">MyBase</span>.<span class="highlight-keyword">New</span>(encoder, useBASS)
+      <span class="highlight-comment">' validity check</span>
+      <span class="highlight-keyword">If</span> encoder.EncoderType &lt;&gt; BASSChannelType.BASS_CTYPE_STREAM_MP3 <span class="highlight-keyword">AndAlso</span> 
+         encoder.EncoderType &lt;&gt; BASSChannelType.BASS_CTYPE_STREAM_AAC <span class="highlight-keyword">Then</span>
+         <span class="highlight-keyword">Throw</span> <span class="highlight-keyword">New</span> Exception(<span class="highlight-literal">"Invalid EncoderType (only MP3 and AAC is supported)!"</span>)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+    <span class="highlight-keyword">Private</span> _socket <span class="highlight-keyword">As</span> Socket = <span class="highlight-keyword">Nothing</span>
+    <span class="highlight-keyword">Private</span> _loggedIn <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span>
+    <span class="highlight-keyword">Private</span> _data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = <span class="highlight-keyword">Nothing</span>
+    <span class="highlight-keyword">Private</span> _lock <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span> = <span class="highlight-keyword">False</span>
+    <span class="highlight-keyword">Public</span> ServerAddress <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">"localhost"</span>
+    <span class="highlight-keyword">Public</span> ServerPort <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">8000</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">ReadOnly</span> <span class="highlight-keyword">Property</span> IsConnected() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">Get</span>
+        <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+          <span class="highlight-keyword">Return</span> _socket.Connected <span class="highlight-keyword">AndAlso</span> _loggedIn
+        <span class="highlight-keyword">Else</span>
+          <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Get</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Property</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> Connect() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-comment">' check the encoder</span>
+      <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> Encoder.IsActive <span class="highlight-keyword">Then</span>
+        LastError = STREAMINGERROR.Error_EncoderError
+        LastErrorMessage = <span class="highlight-literal">"Encoder not active!"</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-comment">' close any connections, if still open</span>
+      <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> _socket.Connected <span class="highlight-keyword">Then</span>
+        _socket.Close()
+        _socket = <span class="highlight-keyword">Nothing</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-comment">' create a connection at port+1</span>
+      _socket = CreateSocket(ServerAddress, ServerPort + <span class="highlight-number">1</span>)
+      <span class="highlight-keyword">Return</span> <span class="highlight-keyword">Not</span> (_socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> _socket.Connected
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> Disconnect() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">Dim</span> ok <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">Try</span>
+        _socket.Close()
+      <span class="highlight-keyword">Catch</span>
+      <span class="highlight-keyword">Finally</span>
+        <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> _socket.Connected <span class="highlight-keyword">Then</span>
+          LastError = STREAMINGERROR.Error_Disconnect
+          LastErrorMessage = <span class="highlight-literal">"Winsock error: "</span> + 
+                             Convert.ToString(System.Runtime.InteropServices.Marshal.GetLastWin32Error())
+        <span class="highlight-keyword">Else</span>
+          ok = <span class="highlight-keyword">True</span>
+          _socket = <span class="highlight-keyword">Nothing</span>
+          _loggedIn = <span class="highlight-keyword">False</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+      <span class="highlight-keyword">Return</span> ok
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> Login() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">If</span> _socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+        LastError = STREAMINGERROR.Error_NotConnected
+        LastErrorMessage = <span class="highlight-literal">"Not connected to server."</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Dim</span> ok <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">If</span> MyLogin() <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">If</span> MyInit() <span class="highlight-keyword">Then</span>
+          ok = <span class="highlight-keyword">True</span>
+          _loggedIn = <span class="highlight-keyword">True</span>
+          LastError = STREAMINGERROR.Ok
+          LastErrorMessage = [<span class="highlight-keyword">String</span>].Empty
+        <span class="highlight-keyword">Else</span>
+          LastError = STREAMINGERROR.Error_Login
+          LastErrorMessage = <span class="highlight-literal">"Server could not be initialized."</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Else</span>
+        LastError = STREAMINGERROR.Error_Login
+        LastErrorMessage = <span class="highlight-literal">"Invalid username or password."</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Return</span> ok
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> SendData(buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+      <span class="highlight-keyword">If</span> buffer = IntPtr.Zero <span class="highlight-keyword">OrElse</span> length = <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Dim</span> sendData <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">-1</span>
+      <span class="highlight-keyword">Try</span>
+        <span class="highlight-keyword">SyncLock</span> _lock
+        <span class="highlight-comment">' dynamic buffer allocation</span>
+        <span class="highlight-keyword">If</span> _data <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _data.Length &lt; length <span class="highlight-keyword">Then</span>
+          _data = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(length) {}
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+        Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, length)
+        sendData = _socket.Send(_data, <span class="highlight-number">0</span>, length, SocketFlags.None)
+        <span class="highlight-keyword">If</span> sendData &lt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+          LastError = STREAMINGERROR.Error_SendingData
+          LastErrorMessage = [<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"{0} bytes not send."</span>, length)
+          Disconnect()
+        <span class="highlight-keyword">Else</span>
+          <span class="highlight-keyword">If</span> sendData &lt;&gt; length <span class="highlight-keyword">Then</span>
+            LastError = STREAMINGERROR.Warning_LessDataSend
+            LastErrorMessage = [<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"{0} of {1} bytes send."</span>, sendData, length)
+          <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">SyncLock</span>
+      <span class="highlight-keyword">Catch</span> e <span class="highlight-keyword">As</span> Exception
+        LastError = STREAMINGERROR.Error_SendingData
+        LastErrorMessage = e.Message
+        sendData = <span class="highlight-number">-1</span>
+        Disconnect()
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+      <span class="highlight-keyword">Return</span> sendData
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> UpdateTitle(song <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      SongTitle = song
+      <span class="highlight-keyword">Return</span> MyUpdateTitle(song)
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> CreateSocket(serveraddress <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>, port <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>) <span class="highlight-keyword">As</span> Socket
+      <span class="highlight-keyword">Dim</span> socket <span class="highlight-keyword">As</span> Socket = <span class="highlight-keyword">Nothing</span>
+      <span class="highlight-keyword">Dim</span> hostEntry <span class="highlight-keyword">As</span> IPHostEntry = <span class="highlight-keyword">Nothing</span>
+      <span class="highlight-keyword">Try</span>
+        <span class="highlight-comment">' Get host related information</span>
+        hostEntry = Dns.GetHostEntry(serveraddress)
+        <span class="highlight-comment">' Loop through the AddressList to obtain the supported AddressFamily.</span>
+        <span class="highlight-keyword">Dim</span> address <span class="highlight-keyword">As</span> IPAddress
+        <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> address <span class="highlight-keyword">In</span> hostEntry.AddressList
+          <span class="highlight-keyword">Try</span>
+            <span class="highlight-keyword">Dim</span> ipe <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> IPEndPoint(address, port)
+            <span class="highlight-keyword">Dim</span> tempSocket <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> Socket(ipe.AddressFamily, SocketType.Stream, ProtocolType.Tcp)
+            tempSocket.Connect(ipe)
+            <span class="highlight-keyword">If</span> tempSocket.Connected <span class="highlight-keyword">Then</span>
+              socket = tempSocket
+              <span class="highlight-keyword">Exit</span> ForEach
+            <span class="highlight-keyword">Else</span>
+              <span class="highlight-keyword">GoTo</span> ContinueForEach1
+            <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+          <span class="highlight-keyword">Catch</span> e <span class="highlight-keyword">As</span> Exception
+            LastError = STREAMINGERROR.Error_CreatingConnection
+            LastErrorMessage = e.Message
+            socket = <span class="highlight-keyword">Nothing</span>
+          <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+          ContinueForEach1:
+        <span class="highlight-keyword">Next</span> address
+      <span class="highlight-keyword">Catch</span> e <span class="highlight-keyword">As</span> Exception
+        LastError = STREAMINGERROR.Error_ResolvingServerAddress
+        LastErrorMessage = e.Message
+        socket = <span class="highlight-keyword">Nothing</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+      <span class="highlight-keyword">Return</span> socket
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyLogin() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">If</span> _socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+      <span class="highlight-comment">' e.g. send password here using the "_socket"</span>
+      ...
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyInit() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">If</span> _socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+        <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+      <span class="highlight-comment">' e.g. send some init data to the server here using the "_socket"</span>
+      ...
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+    <span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyUpdateTitle(song <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+      <span class="highlight-keyword">Dim</span> ok <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span>
+      <span class="highlight-keyword">Dim</span> socket <span class="highlight-keyword">As</span> Socket = <span class="highlight-keyword">Nothing</span>
+      <span class="highlight-keyword">Try</span>
+        socket = CreateSocket(ServerAddress, ServerPort)
+        <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+          <span class="highlight-comment">' send the song title using the created "socket"</span>
+          ...
+          ok = <span class="highlight-keyword">True</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">Catch</span>
+      <span class="highlight-keyword">Finally</span>
+        <span class="highlight-comment">' disconnect</span>
+        <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (socket <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+          socket.Close()
+          socket = <span class="highlight-keyword">Nothing</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+      <span class="highlight-keyword">Return</span> ok
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Class</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

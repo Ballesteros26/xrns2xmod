@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp.BASS_WADSP_GetModuleName Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp.BASS_WADSP_GetModuleName Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the name of a certain module of a loaded Winamp DSP.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span> <span class="identifier">BASS_WADSP_GetModuleName</span>(
+	<span class="identifier">int</span> <span class="parameter">plugin</span>,
+	<span class="identifier">int</span> <span class="parameter">module</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WADSP_GetModuleName</span> ( 
+	<span class="parameter">plugin</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">module</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">String</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugin</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST85C49823_1">.</span>Int32</a><br />The plugin handle (returned by <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).</dd><dt><span class="parameter">module</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST85C49823_2">.</span>Int32</a><br />The module number to get the name from (the first module is 0).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><br />The name of the module on success or <span class="keyword"><span id="LST85C49823_3"></span></span> on error (or if no module with that number exists). Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST85C49823_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Winamp DSPs might provide multiple independent modules. You might get the number of available modules with <a href="chap_2714.xhtml">BASS_WADSP_GetModuleCount(Int32)</a>.
+            However, you can only start one module at a time for a certain Winamp DSP.
+            <p>You can use this method in a setup dialog to list all the available modules of a Winamp DSP.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The <span class="parameter">plugin</span> is not a valid plugin handle.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">module</span> number is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">string</span> name;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n=<span class="highlight-number">0</span>; (name = BassWaDsp.BASS_WADSP_GetModuleName(plugin, n)) != <span class="highlight-keyword">null</span>; n++)
+{
+  Console.WriteLine(name);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> name <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">""</span>
+<span class="highlight-keyword">While</span> <span class="highlight-keyword">Not</span> (name <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>)
+  name = BassWaDsp.BASS_WADSP_GetModuleName(plugin, n)
+  n += <span class="highlight-number">1</span>
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (name <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    Console.WriteLine(name)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

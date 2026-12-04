@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_StreamCopy Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_StreamCopy Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3137.xhtml">DSP_StreamCopy</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LST57F04697_0"></span></span>=assigned, <span class="keyword"><span id="LST57F04697_1"></span></span>=not assigned).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LST57F04697_2"></span></span>=bypass).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3142.xhtml">IsOutputBuffered</a></td><td><div class="summary">
+            Gets or Sets, if the <a href="chap_3145.xhtml">StreamCopy</a> should be buffered or not (default is <span class="keyword"><span id="LST57F04697_3"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3143.xhtml">OutputLatency</a></td><td><div class="summary">
+            Gets or Sets the output latency in milliseconds (default = 0).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3144.xhtml">SourceMixerStream</a></td><td><div class="summary">
+            Gets or Sets the mixer handle of the mixer from which you are cloning (see <a href="chap_2274.xhtml">BASSmix</a> addon).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3145.xhtml">StreamCopy</a></td><td><div class="summary">
+            Gets the copied BASS stream (the created custom push stream).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3146.xhtml">StreamCopyDevice</a></td><td><div class="summary">
+            Gets or Sets the BASS device, which should be used for the stream copy.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3147.xhtml">StreamCopyFlags</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_1112.xhtml">BASSFlag</a> flags which should be used to create the <a href="chap_3145.xhtml">StreamCopy</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3148.xhtml">TargetMixerStream</a></td><td><div class="summary">
+            Gets or Sets the mixer handle of the mixer to which the <a href="chap_3145.xhtml">StreamCopy</a> handle should be added (see <a href="chap_2274.xhtml">BASSmix</a> addon).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3137.xhtml">DSP_StreamCopy Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

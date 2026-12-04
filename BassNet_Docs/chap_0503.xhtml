@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_PluginLoadDirectory Method (String)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_PluginLoadDirectory Method (String)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Tries to loads all BASS add-ons (bass*.dll) contained in the specified directory.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">Dictionary</span>&lt;<span class="identifier">int</span>, <span class="identifier">string</span>&gt; <span class="identifier">BASS_PluginLoadDirectory</span>(
+	<span class="identifier">string</span> <span class="parameter">dir</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_PluginLoadDirectory</span> ( 
+	<span class="parameter">dir</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Dictionary</span>(<span class="keyword">Of</span> <span class="identifier">Integer</span>, <span class="identifier">String</span>)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">dir</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTDDA26A44_1">.</span>String</a><br />The directory in which to search for BASS add-ons (bass*.dll).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/xfhwa508">Dictionary</a><span id="LSTDDA26A44_2">&amp;lt;</span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a>, <a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTDDA26A44_3">&amp;gt;</span><br />A hash table containing all successfully loaded BASS add-ons.
+            <p>The hash table will be constructed as: Key=pluginHandle and Value=filename.</p><p>Note: Only stream/music add-ons are loaded (e.g. bass_fx.dll or bassenc.dll are NOT loaded).</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Internally the <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a> method will be used to load all add-ons contained in the specified directory folder (sub-folders are not scanned as well).<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Dictionary&lt;<span class="highlight-keyword">int</span>, <span class="highlight-keyword">string</span>&gt; loadedPlugIns = Bass.BASS_PluginLoadDirectory(<span class="highlight-literal">"C:\\BASS"</span>);
+<span class="highlight-keyword">if</span> (loadedPlugIns != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> file <span class="highlight-keyword">in</span> loadedPlugIns.Values)
+    Console.Writeln( file );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> loadedPlugIns <span class="highlight-keyword">As</span> Dictionary(<span class="highlight-keyword">Of</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">String</span>) = Bass.BASS_PluginLoadDirectory(<span class="highlight-literal">"C:\BASS"</span>)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (loadedPlugIns <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> file <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+  <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> file <span class="highlight-keyword">In</span> loadedPlugIns.Values
+    Console.Writeln(file)
+  <span class="highlight-keyword">Next</span> file
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0502.xhtml">BASS_PluginLoadDirectory Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

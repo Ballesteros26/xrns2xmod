@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassSfx.BASS_SFX_PluginCreate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassSfx.BASS_SFX_PluginCreate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a plugin object for use in the SFX.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_sfx", EntryPoint = "BASS_SFX_PluginCreateW")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_SFX_PluginCreate</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">hWnd</span>,
+	<span class="identifier">int</span> <span class="parameter">width</span>,
+	<span class="identifier">int</span> <span class="parameter">height</span>,
+	<span class="identifier">BASSSFXFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_sfx", EntryPoint := "BASS_SFX_PluginCreateW"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SFX_PluginCreate</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">hWnd</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">width</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">height</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSSFXFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST3CCA4FF7_1">.</span>String</a><br />The filename and path of the plugin to load.</dd><dt><span class="parameter">hWnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3CCA4FF7_2">.</span>IntPtr</a><br />The handle of the window where the plugin is to be rendered.</dd><dt><span class="parameter">width</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3CCA4FF7_3">.</span>Int32</a><br />The initial width for the plugins rendering window.</dd><dt><span class="parameter">height</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3CCA4FF7_4">.</span>Int32</a><br />The initial height for the plugins rendering window.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2430.xhtml">Un4seen.Bass.AddOn.Sfx<span id="LST3CCA4FF7_5">.</span>BASSSFXFlag</a><br />Any combination of these flags (see <a href="chap_2430.xhtml">BASSSFXFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SFX_SONIQUE_OPENGL</td><td>Render sonique plugins using OpenGL.</td></tr><tr><td>BASS_SFX_SONIQUE_OPENGL_DOUBLEBUFFER</td><td>Use OpenGL double buffering with sonique plugins.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new SFX plugin handle is returned, else 0 is returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Once you create a plugin using this function you can perform a number of different function calls on it.
+            The <span class="parameter">width</span> and <span class="parameter">height</span> parameters are only useful for BassBox, WMP, and Sonique plugins.
+            Winamp ignores these parameters so you can just pass in 0 for winamp plugins.
+            Windows Media Player plugins can be created using the full path to a dll file or by using the CLSID GUID from the registry.
+            <p>Mainly you might use the <a href="chap_2417.xhtml">BASS_SFX_PluginStart(Int32)</a>, <a href="chap_2416.xhtml">BASS_SFX_PluginSetStream(Int32, Int32)</a> or <a href="chap_2413.xhtml">BASS_SFX_PluginRender(Int32, Int32, IntPtr)</a> methods.</p><p>Note: This method uses the unicode overload of the native API (BASS_SFX_PluginCreateW).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_2429.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_SFX_ERROR_INIT</td><td><a href="chap_2401.xhtml">BASS_SFX_Init(IntPtr, IntPtr)</a> has not been successfully called.</td></tr><tr><td>BASS_SFX_ERROR_FILEOPEN</td><td>Can't open the plugin file.</td></tr><tr><td>BASS_SFX_ERROR_FORMAT</td><td>Unsupported plugin format.</td></tr><tr><td>BASS_SFX_ERROR_GUID</td><td>Can't open WMP plugin using specified GUID.</td></tr><tr><td>BASS_SFX_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_SFX_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a plugin object</span>
+<span class="highlight-keyword">int</span> sfx = BassSfx.BASS_SFX_PluginCreate(<span class="highlight-literal">"corona.svp"</span>, pictureBox1.Handle, pictureBox1.Width, pictureBox1.Height, BASSSFXFlag.BASS_SFX_DEFAULT);
+<span class="highlight-keyword">if</span> (sfx != <span class="highlight-number">0</span>)
+{
+    <span class="highlight-comment">// loaded file successfully</span>
+    BASS_SFX_PluginStart(sfx);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a plugin object</span>
+<span class="highlight-keyword">Dim</span> sfx <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassSfx.BASS_SFX_PluginCreate(<span class="highlight-literal">"corona.svp"</span>, pictureBox1.Handle, pictureBox1.Width, pictureBox1.Height, BASSSFXFlag.BASS_SFX_DEFAULT)
+<span class="highlight-keyword">If</span> sfx &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span> 
+    <span class="highlight-comment">' loaded file successfully</span>
+    BASS_SFX_PluginStart(sfx);
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2394.xhtml">BassSfx Class</a></div><div class="seeAlsoStyle"><a href="chap_2386.xhtml">Un4seen.Bass.AddOn.Sfx Namespace</a></div>
+  </div>
+</body>
+</html>

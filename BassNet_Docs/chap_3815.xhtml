@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWMA.WMA_Notify Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWMA.WMA_Notify Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets ot Sets a <a href="chap_1628.xhtml">ENCODENOTIFYPROC</a> on the WMA encoder.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">ENCODENOTIFYPROC</span> <span class="identifier">WMA_Notify</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">WMA_Notify</span> <span class="keyword">As</span> <span class="identifier">ENCODENOTIFYPROC</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="chap_1628.xhtml">ENCODENOTIFYPROC</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A WMA encoder can only have one notification callback set. Subsequent calls to this property can be used to change the callback, or disable notifications (<span class="keyword"><span id="LSTE87B9973_1"></span></span>).
+            <p>The WMA encoder's status can be one of the following (see <a href="chap_1624.xhtml">BASSEncodeNotify</a>):
+            </p><div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_NOTIFY_ENCODER</td><td>The encoder died.</td></tr><tr><td>BASS_ENCODE_NOTIFY_CAST</td><td>Cast server connection died (or any other mystery problem).</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3803.xhtml">EncoderWMA Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

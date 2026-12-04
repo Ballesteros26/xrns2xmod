@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiInputDevice.ColtrollerPairMatrix Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiInputDevice.ColtrollerPairMatrix Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the controller pair matrix to automatic combine any <a href="chap_0118.xhtml">ShortMessage</a> with a <a href="chap_0224.xhtml">StatusType</a> of <a href="chap_0248.xhtml">ControlChange</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span>[,] <span class="identifier">ColtrollerPairMatrix</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">ColtrollerPairMatrix</span> <span class="keyword">As</span> <span class="identifier">Byte</span>(,)
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<span id="LST2379F10D_1"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LST2379F10D_2"></span><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Some controllers are continuous controllers, which simply means that their value can be set to any value within the range from 0 to 16383 (for 14-bit coarse/fine resolution) or 0 to 127 (for 7-bit, coarse resolution).
+            Some Midi data messages might actually use two sub-sequent short messages to construct a paired message representing a single value range (e.g. the <a href="chap_0248.xhtml">ControlChange</a> with a <a href="chap_0097.xhtml">BankSelect</a>).
+            This to support paired values with a higher resolution (16384 instead of 128 values).</p><p>This matrix defines how sub-sequent short-messages with a <a href="chap_0224.xhtml">StatusType</a> of <a href="chap_0248.xhtml">ControlChange</a> are detected and which controller number defines the MSB (coarse) value and which defines the LSB (fine) value.
+            Furthermore the matrix defines which controller number is used in the single combined and paired short-message used in the resulting <a href="chap_0139.xhtml">MessageReceived</a> event.</p><p>When a continuous controller pair is detected (see <a href="chap_0210.xhtml">IsSetAsContinuousController</a>) by default only the last received short-message of the pair will be used when raising the <a href="chap_0139.xhtml">MessageReceived</a> event.
+            If the Midi input device follows the general rule and first sends the MSB (coarse) controller message and right after the LSB (fine) controller message this would mean, that in the <a href="chap_0139.xhtml">MessageReceived</a> event handle you would only see the last LSB (fine) message (the previous message with the MSB, coarse value will always be suppressed).
+            However, when accessing the <a href="chap_0204.xhtml">ControllerValue</a> of the fired message you will receive the combined and paired 14-bit conroller value between 0 and 16383.</p><p>Sometimes Midi devices do not send the paired messages in a particular order. This would mean that controller pairs can still be detected and combined, but that in such case still the last received short-message of the pair will be used when the <a href="chap_0139.xhtml">MessageReceived</a> event is raised.
+            This would result in the fact, that your application would sometimes receive the LSB short-message and sometimes the MSB short-message (see <a href="chap_0203.xhtml">ControllerType</a>).
+            To handle this circumstance the ColtrollerPairMatrix keeps a value allowing you to swap or redefine the <a href="chap_0203.xhtml">ControllerType</a> value being used with the <a href="chap_0118.xhtml">ShortMessage</a> fired with the <a href="chap_0139.xhtml">MessageReceived</a> event.</p><p>NOTE: This property is only evaluated, if the <a href="chap_0108.xhtml">AutoPairController</a> property is set to <span class="keyword"><span id="LST2379F10D_3"></span></span> and the ControlChannel messages are send exactly subsequently (with no other short-message in between)!</p><p>So how is the ColtrollerPairMatrix defined:</p><p>The matrix is defined as a two dimentional byte array meaning each element of the first dimention consists of 3 elements. Whereas the first dimention is simply the list of all defined controller pairs.</p><p>The matrix layout:
+            </p><div class="tableSection"><table><tbody><tr><td>Vertical</td><td>The list of defined controller pairs (each entry represents a controller pair to be combined).</td></tr><tr><td>Horizontal</td><td>The definition of each controller pair:
+            <p>First value : the MSB (coarse) controller number (see <a href="chap_0202.xhtml">Controller</a>).</p><p>Second value: the LSB (fine) controller number (see <a href="chap_0202.xhtml">Controller</a>).</p><p>Third value : the swap flag for the <a href="chap_0203.xhtml">ControllerType</a> of the forwarded message:
+            	</p><ul><li><strong>255</strong> - Leave current and previous message as is.</li><li><strong>254</strong> - Use the LSB message value, swap previous message if needed.</li><li><strong>253</strong> - Use the MSB message value, swap previous message if needed.</li><li><strong>252</strong> - Use the LSB message value, leave previous message as is.</li><li><strong>251</strong> - Use the MSB message value, leave previous message as is.</li><li><strong>&lt;128</strong> - Overwrite and use this value, leave previous message as is.</li></ul><p></p></td></tr></tbody></table></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAACBBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">      --MSB-LSB--SWAP-&gt; (definition)
+     |   0,  32, 255
+     |   1,  33, 255
+     |   2,  34, 255
+     | ...  ...  ...
+     |  99,  98, 254
+     | 101, 100, 254
+     v                  
+(Pairs)</pre></div></div><p></p><p>Here is the default definition of this property:
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABBBA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">byte[,] ColtrollerPairMatrix = new byte[34,3] 
+{ 
+        {  0,  32, 255},
+        {  1,  33, 255},
+        {  2,  34, 255},
+        {  3,  35, 255},
+        {  4,  36, 255},
+        {  5,  37, 255},
+        {  6,  38, 255},
+        {  7,  39, 255},
+        {  8,  40, 255},
+        {  9,  41, 255},
+        { 10,  42, 255},
+        { 11,  43, 255},
+        { 12,  44, 255},
+        { 13,  45, 255},
+        { 14,  46, 255},
+        { 15,  47, 255},
+        { 16,  48, 255},
+        { 17,  49, 255},
+        { 18,  50, 255},
+        { 19,  51, 255},
+        { 20,  52, 255},
+        { 21,  53, 255},
+        { 22,  54, 255},
+        { 23,  55, 255},
+        { 24,  56, 255},
+        { 25,  57, 255},
+        { 26,  58, 255},
+        { 27,  59, 255},
+        { 28,  60, 255},
+        { 29,  61, 255},
+        { 30,  62, 255},
+        { 31,  63, 255},
+        { 99,  98, 255},
+        {101, 100, 255}
+};</pre></div></div><p></p><p>You might use the <a href="chap_0225.xhtml">ThisIsMSB</a> and <a href="chap_0218.xhtml">PreviousIsMSB</a> properties to identify which message contains the coarse (MSB) or fine (LSB) controller value.
+            A access the paired short-message use the <a href="chap_0219.xhtml">PreviousShortMessage</a> member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiInputDevice _inDevice = <span class="highlight-keyword">null</span>;
+...
+_inDevice = <span class="highlight-keyword">new</span> MidiInputDevice(<span class="highlight-number">0</span>);
+_inDevice.AutoPairController = <span class="highlight-keyword">true</span>;
+_inDevice.MessageReceived += <span class="highlight-keyword">new</span> MidiMessageEventHandler(InDevice_MessageReceived);
+<span class="highlight-keyword">if</span> ( _inDevice.Open() )
+  _inDevice.Start();
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> InDevice_MessageReceived(<span class="highlight-keyword">object</span> sender, MidiMessageEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (e.IsShortMessage)
+  {
+    <span class="highlight-keyword">if</span> (e.ShortMessage.IsSetAsContinuousController)
+    {
+      Console.WriteLine(<span class="highlight-literal">"Continuous Controller {0}: Value={1}"</span>, 
+                        e.ShortMessage.Controller, 
+                        e.ShortMessage.ControllerValue);
+      Console.WriteLine(<span class="highlight-literal">"MSB ControllerType={0}, LSB ControllerType={1}"</span>, 
+                        e.ShortMessage.ThisIsMSB ? e.ShortMessage.ControllerType : 
+                                                   e.ShortMessage.PreviousShortMessage.ControllerType,
+                        e.ShortMessage.PreviousIsMSB ? e.ShortMessage.ControllerType : 
+                                                       e.ShortMessage.PreviousShortMessage.ControllerType);
+    }
+    <span class="highlight-keyword">else</span>
+      Console.WriteLine(e.ShortMessage.ToString());
+  }
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _inDevice <span class="highlight-keyword">As</span> MidiInputDevice = <span class="highlight-keyword">Nothing</span>
+...
+_inDevice = <span class="highlight-keyword">New</span> MidiInputDevice(<span class="highlight-number">0</span>)
+_inDevice.AutoPairController = <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">AddHandler</span> _inDevice.MessageReceived, <span class="highlight-keyword">AddressOf</span> InDevice_MessageReceived
+<span class="highlight-keyword">If</span> _inDevice.Open() <span class="highlight-keyword">Then</span>
+  _inDevice.Start()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> InDevice_MessageReceived(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> MidiMessageEventArgs)
+  <span class="highlight-keyword">If</span> e.IsShortMessage <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">If</span> e.ShortMessage.IsSetAsContinuousController <span class="highlight-keyword">Then</span>
+      Console.WriteLine(<span class="highlight-literal">"Continuous Controller {0}: Value={1}"</span>, 
+                        e.ShortMessage.Controller, 
+                        e.ShortMessage.ControllerValue)
+      <span class="highlight-keyword">If</span> e.ShortMessage.ThisIsMSB <span class="highlight-keyword">Then</span>
+        Console.WriteLine(<span class="highlight-literal">"MSB ControllerType={0}"</span>, e.ShortMessage.ControllerType)
+      <span class="highlight-keyword">Else</span>
+        Console.WriteLine(<span class="highlight-literal">"MSB ControllerType={0}"</span>, e.ShortMessage.PreviousShortMessage.ControllerType)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">If</span> e.ShortMessage.PreviousIsMSB <span class="highlight-keyword">Then</span>
+        Console.WriteLine(<span class="highlight-literal">"LSB ControllerType={0}"</span>, e.ShortMessage.ControllerType)
+      <span class="highlight-keyword">Else</span>
+        Console.WriteLine(<span class="highlight-literal">"LSB ControllerType={0}"</span>, e.ShortMessage.PreviousShortMessage.ControllerType)
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">Else</span>
+      Console.WriteLine(e.ShortMessage.ToString())
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0103.xhtml">MidiInputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSWADSPIpc Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSWADSPIpc Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Communication to Winamp is done via the classic Win32 Message API. Most DSP plugins use this to ask for certain values.
+            These definitions are the most commonly used messages, which might be handled by the fake winamp window which we create.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSWADSPIpc</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSWADSPIpc</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETOUTPUTTIME"><span class="selflink">BASS_WADSP_IPC_GETOUTPUTTIME</span></td><td>105</td><td>
+            IPC_GETOUTPUTTIME returns the position in milliseconds of the current song (mode = 0), 
+            or the song length, in seconds (mode = 1).Returns -1 if not playing or error.
+            <p>int res = SendMessage(hwnd_winamp,WM_WA_IPC,mode,IPC_GETOUTPUTTIME);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_ISPLAYING"><span class="selflink">BASS_WADSP_IPC_ISPLAYING</span></td><td>104</td><td>
+            IPC_ISPLAYING returns the status of playback.
+            If it returns 1, it is playing. if it returns 3, it is paused, if it returns 0, it is not playing.
+            <p>int res = SendMessage(hwnd_winamp,WM_WA_IPC,0,IPC_ISPLAYING);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETVERSION"><span class="selflink">BASS_WADSP_IPC_GETVERSION</span></td><td>0</td><td>
+            Version will be 0x20yx for winamp 2.yx. 
+            Versions previous to Winamp 2.0 typically use 0x1zyx for 1.zx versions. Weird, I know.
+            <p>int version = SendMessage(hwnd_winamp,WM_WA_IPC,0,IPC_GETVERSION);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_STARTPLAY"><span class="selflink">BASS_WADSP_IPC_STARTPLAY</span></td><td>102</td><td>
+            Using IPC_STARTPLAY is like hitting 'Play' in Winamp, mostly.
+            <p>SendMessage(hwnd_winamp,WM_WA_IPC,0,IPC_STARTPLAY);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETINFO"><span class="selflink">BASS_WADSP_IPC_GETINFO</span></td><td>126</td><td>
+            IPC_GETINFO returns info about the current playing song. The value it returns depends on the value of 'mode' (wParam):
+            <div class="tableSection"><table><tbody><tr><th>Mode</th><th>Meaning</th></tr><tr><td>0</td><td>Samplerate (i.e. 44100)</td></tr><tr><td>1</td><td>Bitrate  (i.e. 128)</td></tr><tr><td>2</td><td>Channels (i.e. 2)</td></tr></tbody></table></div><p>int inf=SendMessage(hwnd_winamp,WM_WA_IPC,mode,IPC_GETINFO);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETLISTLENGTH"><span class="selflink">BASS_WADSP_IPC_GETLISTLENGTH</span></td><td>124</td><td>
+            IPC_GETLISTLENGTH returns the length of the current playlist, in tracks.
+            <p>int length = SendMessage(hwnd_winamp,WM_WA_IPC,0,IPC_GETLISTLENGTH);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETLISTPOS"><span class="selflink">BASS_WADSP_IPC_GETLISTPOS</span></td><td>125</td><td>
+            IPC_GETLISTPOS returns the playlist position [index].
+            <p>int pos=SendMessage(hwnd_winamp,WM_WA_IPC,0,IPC_GETLISTPOS);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETPLAYLISTFILE"><span class="selflink">BASS_WADSP_IPC_GETPLAYLISTFILE</span></td><td>211</td><td>
+            IPC_GETPLAYLISTFILE gets the filename of the playlist entry [index]. Returns a pointer to it. Returns <span class="keyword"><span id="LSTD738B00C_0"></span></span> on error.
+            <p>char *name=SendMessage(hwnd_winamp,WM_WA_IPC,index,IPC_GETPLAYLISTFILE);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC_GETPLAYLISTTITLE"><span class="selflink">BASS_WADSP_IPC_GETPLAYLISTTITLE</span></td><td>212</td><td>
+            IPC_GETPLAYLISTTITLE gets the title of the playlist entry [index]. Returns a pointer to it. Returns <span class="keyword"><span id="LSTD738B00C_1"></span></span> on error.
+            <p>char *name=SendMessage(hwnd_winamp,WM_WA_IPC,index,IPC_GETPLAYLISTTITLE);</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.WaDsp.BASSWADSPIpc.BASS_WADSP_IPC"><span class="selflink">BASS_WADSP_IPC</span></td><td>1024</td><td>
+            Is defined as Win32's WM_USER an. When a message of this value arrives, we know, that we might handle it by ourself.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.SampleDither Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.SampleDither Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Applies a dither to a single sample value.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">double</span> <span class="identifier">SampleDither</span>(
+	<span class="identifier">double</span> <span class="parameter">sample</span>,
+	<span class="identifier">double</span> <span class="parameter">factor</span>,
+	<span class="identifier">double</span> <span class="parameter">max</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">SampleDither</span> ( 
+	<span class="parameter">sample</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">factor</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">max</span> <span class="keyword">As</span> <span class="identifier">Double</span>
+) <span class="keyword">As</span> <span class="identifier">Double</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">sample</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTF578043A_1">.</span>Double</a><br />The sample data to add a dither to (e.g. an 8- or 16-bit sample value as a double value).</dd><dt><span class="parameter">factor</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTF578043A_2">.</span>Double</a><br />The bit depth factor for the dither (typically between 0.3 and 0.9).</dd><dt><span class="parameter">max</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTF578043A_3">.</span>Double</a><br />The maximum sample data range (e.g. 256 for 8-bit samples or 32768 for 16-bit samples).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">Double</a><br />The dithered sample value: <div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Dithering adds a low level white noise to the sample data before truncating for the purpose of minimizing quantization error.
+            <p>Dithering here is implemented as a triangular probability density function (TPDF), actually a factor-bit triangular dither.</p><p>All parameters here are implemented as double values for maximum precision and performance. 
+            However, you might also pass 8-bit(byte) or 16-bit(short) values and then simply cast back the return value.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

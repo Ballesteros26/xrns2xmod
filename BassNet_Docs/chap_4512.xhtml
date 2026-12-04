@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_GetLevel Method (Single[], Single, BASSLevel)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_GetLevel Method (Single[], Single, BASSLevel)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the level of the current Wasapi device/driver (endpoint).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswasapi", EntryPoint = "BASS_WASAPI_GetLevelEx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_WASAPI_GetLevel</span>(
+	<span class="identifier">float</span>[] <span class="parameter">levels</span>,
+	<span class="identifier">float</span> <span class="parameter">length</span>,
+	<span class="identifier">BASSLevel</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswasapi", EntryPoint := "BASS_WASAPI_GetLevelEx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_GetLevel</span> ( 
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">levels</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSLevel</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">levels</span></dt><dd>Type:&#160;<span id="LST6DEA2EB6_3"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST6DEA2EB6_4">.</span>Single</a><span id="LST6DEA2EB6_5"></span><br />The array in which the levels are to be returned.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST6DEA2EB6_6">.</span>Single</a><br />The amount of data to inspect to calculate the level, in seconds. The maximum is 1 second. Less data than requested may be used if the full amount is not available, eg. if the device's buffer is shorter.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1121.xhtml">Un4seen.Bass<span id="LST6DEA2EB6_7">.</span>BASSLevel</a><br />What levels to retrieve. One of the following (see <a href="chap_1121.xhtml">BASSLevel</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_LEVEL_ALL</td><td>Retrieves a separate level for each channel.</td></tr><tr><td>BASS_LEVEL_MONO</td><td>Retrieve a single mono level.</td></tr><tr><td>BASS_LEVEL_STEREO</td><td>Get a stereo level. The left level will be from the even channels, and the right level will be from the odd channels. If there are an odd number of channels then the left and right levels will both include all channels.</td></tr><tr><td>BASS_LEVEL_RMS</td><td>Flag: Get the RMS level. Otherwise the peak level.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LST6DEA2EB6_8"></span></span> is returned - else <span class="keyword"><span id="LST6DEA2EB6_9"></span></span>, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6DEA2EB6_10">()</span></a> to get the error code.
+            <p>If successful, the requested levels are returned in the <span class="parameter">levels</span> array.</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function uses <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a> internally, so it behaves identically to that. 
+            The BASS_WASAPI_BUFFER flag needs to have been specified in the device's initialization to enable the use of this function.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The BASS_WASAPI_BUFFER flag was not specified in the device's initialization.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">length</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4509.xhtml">BASS_WASAPI_GetLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

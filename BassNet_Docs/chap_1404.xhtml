@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Cd Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Cd Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native basscd.dll.
+BASSCD is an extension enabling digital streaming and ripping of audio CDs. Also includes analog playback routines.
+<p>All BASSCD API calls are contained in the main class <a href="chap_1446.xhtml">BassCd</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_1446.xhtml">BassCd</a> class!</p><p>All BASSCD structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSCD would expect. Those classes needs to be instantiated before their use.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1405.xhtml">BASS_CD_INFO</a></td><td><div class="summary">
+            Used with <a href="chap_1471.xhtml">BASS_CD_GetInfo(Int32, BASS_CD_INFO)</a> to retrieve information on a drive.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1422.xhtml">BASS_CD_TOC</a></td><td><div class="summary">
+            Used with <span class="nolink">BASS_CD_GetTOC(Int32, BASSCDTOCMode, BASS_CD_TOC_INTERNAL<span id="LST3EDA1DE_0"></span>)</span> to retrieve the TOC from a CD.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1446.xhtml">BassCd</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASSCD.DLL
+            <p>Requires: basscd.dll - CD Audio Tracks (CD) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Structures</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="structureList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Structure</th><th>Description</th></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_1430.xhtml">BASS_CD_TOC_TRACK</a></td><td><div class="summary">
+            Represents one track of a CD's TOC (see <a href="chap_1422.xhtml">BASS_CD_TOC</a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1513.xhtml">CDDATAPROC</a></td><td><div class="summary">
+            User defined CD data callback delegate (to be used with <a href="chap_1494.xhtml">BASS_CD_StreamCreateEx(Int32, Int32, BASSFlag, CDDATAPROC, IntPtr)</a> or <a href="chap_1496.xhtml">BASS_CD_StreamCreateFileEx(String, BASSFlag, CDDATAPROC, IntPtr)</a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1506.xhtml">BASSCDDATAType</a></td><td><div class="summary">
+            The type of data received, used with <a href="chap_1513.xhtml">CDDATAPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1507.xhtml">BASSCDDoor</a></td><td><div class="summary">
+            The BASS_CD_Door actions to perform, used with <a href="chap_1459.xhtml">BASS_CD_Door(Int32, BASSCDDoor)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1508.xhtml">BASSCDId</a></td><td><div class="summary">
+            The identification to retrieve, used with <a href="chap_1466.xhtml">BASS_CD_GetID(Int32, BASSCDId)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1509.xhtml">BASSCDInterface</a></td><td><div class="summary">
+            The interface to use to access CD drives (used with <a href="chap_1488.xhtml">BASS_CD_SetInterface(BASSCDInterface)</a>).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1510.xhtml">BASSCDRWFlags</a></td><td><div class="summary">
+            The drive's reading &amp; writing capabilities used with <a href="chap_1471.xhtml">BASS_CD_GetInfo(Int32, BASS_CD_INFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1511.xhtml">BASSCDTOCFlags</a></td><td><div class="summary">
+            The <a href="chap_1430.xhtml">BASS_CD_TOC_TRACK</a> "adrcon" flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1512.xhtml">BASSCDTOCMode</a></td><td><div class="summary">
+            The mode to use with <span class="nolink">BASS_CD_GetTOC(Int32, BASSCDTOCMode, BASS_CD_TOC_INTERNAL<span id="LST3EDA1DE_1"></span>)</span>.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_DX8_PARAMEQ Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_DX8_PARAMEQ Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a parametric equalizer effect.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTBE8127E7_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LSTBE8127E7_1">.</span>BASS_DX8_PARAMEQ</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_DX8_PARAMEQ</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_DX8_PARAMEQ</span></pre></div></div><p>The <span class="selflink">BASS_DX8_PARAMEQ</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0760.xhtml">BASS_DX8_PARAMEQ<span id="LSTBE8127E7_2">()</span></a></td><td><div class="summary">
+            Default constructor.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0761.xhtml">BASS_DX8_PARAMEQ(Single, Single, Single)</a></td><td><div class="summary">
+            constructor already setting the members
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0763.xhtml">Preset_Default</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0764.xhtml">Preset_High</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0765.xhtml">Preset_Low</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0766.xhtml">Preset_Mid</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0768.xhtml">fBandwidth</a></td><td><div class="summary">
+            Bandwidth, in semitones, in the range from 1 to 36. Default 18 semitones.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0769.xhtml">fCenter</a></td><td><div class="summary">
+            Center frequency, in hertz, in the range from 80 to 16000. This value cannot exceed one-third of the frequency of the channel. Default 100 Hz.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0770.xhtml">fGain</a></td><td><div class="summary">
+            Gain, in the range from -15 to 15. Default 0 dB.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p><b>Platform-specific</b></p><p>On Windows, fCenter must be in the range of 80 to 16000, and not exceed one-third of the channel's sample rate. On other platforms, the range is above 0 Hz and below half the channel's sample rate.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Setting up a 3-band EQ:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span>[] _fxEQ = {<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>};
+...
+<span class="highlight-comment">// 3-band EQ</span>
+BASS_DX8_PARAMEQ eq = <span class="highlight-keyword">new</span> BASS_DX8_PARAMEQ();
+_fxEQ[<span class="highlight-number">0</span>] = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>);
+_fxEQ[<span class="highlight-number">1</span>] = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>);
+_fxEQ[<span class="highlight-number">2</span>] = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>);
+eq.fBandwidth = <span class="highlight-number">18</span>f;
+eq.fCenter = <span class="highlight-number">100</span>f;
+eq.fGain = <span class="highlight-number">0</span>f;
+Bass.BASS_FXSetParameters(_fxEQ[<span class="highlight-number">0</span>], eq);
+eq.fCenter = <span class="highlight-number">1000</span>f;
+Bass.BASS_FXSetParameters(_fxEQ[<span class="highlight-number">1</span>], eq);
+eq.fCenter = <span class="highlight-number">8000</span>f;
+Bass.BASS_FXSetParameters(_fxEQ[<span class="highlight-number">2</span>], eq);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> UpdateEQ(<span class="highlight-keyword">int</span> band, <span class="highlight-keyword">float</span> gain)
+{
+  BASS_DX8_PARAMEQ eq = <span class="highlight-keyword">new</span> BASS_DX8_PARAMEQ();
+  <span class="highlight-keyword">if</span> (Bass.BASS_FXGetParameters(_fxEQ[band], eq))
+  {
+    eq.fGain = gain;
+    Bass.BASS_FXSetParameters(_fxEQ[band], eq);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _fxEQ <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>() =  {<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>}
+...
+<span class="highlight-comment">' 3-band EQ</span>
+<span class="highlight-keyword">Dim</span> eq <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_DX8_PARAMEQ()
+_fxEQ(<span class="highlight-number">0</span>) = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>)
+_fxEQ(<span class="highlight-number">1</span>) = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>)
+_fxEQ(<span class="highlight-number">2</span>) = Bass.BASS_ChannelSetFX(_stream, BASSFXType.BASS_FX_DX8_PARAMEQ, <span class="highlight-number">0</span>)
+eq.fBandwidth = <span class="highlight-number">18</span>F
+eq.fCenter = <span class="highlight-number">100</span>F
+Bass.BASS_FXSetParameters(_fxEQ(<span class="highlight-number">0</span>), eq)
+eq.fCenter = <span class="highlight-number">1000</span>F
+Bass.BASS_FXSetParameters(_fxEQ(<span class="highlight-number">1</span>), eq)
+eq.fCenter = <span class="highlight-number">8000</span>F
+Bass.BASS_FXSetParameters(_fxEQ(<span class="highlight-number">2</span>), eq)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> UpdateEQ(band <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, gain <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>)
+  <span class="highlight-keyword">Dim</span> eq <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_DX8_PARAMEQ()
+  <span class="highlight-keyword">If</span> Bass.BASS_FXGetParameters(_fxEQ(band), eq) <span class="highlight-keyword">Then</span>
+    eq.fGain = gain
+    Bass.BASS_FXSetParameters(_fxEQ(band), eq)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

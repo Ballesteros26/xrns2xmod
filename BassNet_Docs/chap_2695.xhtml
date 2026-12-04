@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSVSTDispatcherOpCodes Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSVSTDispatcherOpCodes Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            VST Dispatcher OpCodes to be used within the <a href="chap_2697.xhtml">VST_AEFFECT_Dispatcher</a> callback when using <a href="chap_2569.xhtml">BASS_VST_AEFFECT</a>.
+            <p>For more info see the Steinberg VST SDK documentation.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSVSTDispatcherOpCodes</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSVSTDispatcherOpCodes</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effOpen"><span class="selflink">effOpen</span></td><td>0</td><td>
+            Initialise.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effClose"><span class="selflink">effClose</span></td><td>1</td><td>
+            Exit, release all memory and other resources!
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetProgram"><span class="selflink">effSetProgram</span></td><td>2</td><td>
+            Program number in "value".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetProgram"><span class="selflink">effGetProgram</span></td><td>3</td><td>
+            Returns the current program number.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetProgramName"><span class="selflink">effSetProgramName</span></td><td>4</td><td>
+            User changed program name (max 24 char + 0) to as passed in string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetProgramName"><span class="selflink">effGetProgramName</span></td><td>5</td><td>
+            Stuff program name (max 24 char + 0) into string.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetParamLabel"><span class="selflink">effGetParamLabel</span></td><td>6</td><td>
+            Stuff parameter "index" label (max 8 char + 0) into string.
+            <p>Examples: 'sec', 'dB', 'type'</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetParamDisplay"><span class="selflink">effGetParamDisplay</span></td><td>7</td><td>
+            Stuff parameter "index" textual representation into string.
+            <p>Examples: '0.5', '-3', 'PLATE'</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetParamName"><span class="selflink">effGetParamName</span></td><td>8</td><td>
+            Stuff parameter "index" label (max 8 char + 0) into string.
+            <p>Examples: 'Time', 'Gain', 'RoomType'</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetVu"><span class="selflink">effGetVu</span></td><td>9</td><td>
+            Called if (flags &amp; (effFlagsHasClip | effFlagsHasVu)).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetSampleRate"><span class="selflink">effSetSampleRate</span></td><td>10</td><td>
+            System: In opt (float value in Hz; for example 44100.0Hz).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetBlockSize"><span class="selflink">effSetBlockSize</span></td><td>11</td><td>
+            System: In value (this is the maximun size of an audio block, pls check sampleframes in process call).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effMainsChanged"><span class="selflink">effMainsChanged</span></td><td>12</td><td>
+            System: The user has switched the 'power on' button to value (0 off, else on). This only switches audio  processing; you should flush delay buffers etc.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditGetRect"><span class="selflink">effEditGetRect</span></td><td>13</td><td>
+            Editor: Stuff rect (top, left, bottom, right) into ptr.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditOpen"><span class="selflink">effEditOpen</span></td><td>14</td><td>
+            Editor: System dependant Window pointer in ptr.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditClose"><span class="selflink">effEditClose</span></td><td>15</td><td>
+            Editor: No arguments.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditDraw"><span class="selflink">effEditDraw</span></td><td>16</td><td>
+            Editor: Draw method, ptr points to rect (MAC Only).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditMouse"><span class="selflink">effEditMouse</span></td><td>17</td><td>
+            Editor: index: x, value: y (MAC Only).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditKey"><span class="selflink">effEditKey</span></td><td>18</td><td>
+            Editor: System keycode in value.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditIdle"><span class="selflink">effEditIdle</span></td><td>19</td><td>
+            Editor: no arguments. Be gentle!
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditTop"><span class="selflink">effEditTop</span></td><td>20</td><td>
+            Editor: Window has topped, no arguments.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditSleep"><span class="selflink">effEditSleep</span></td><td>21</td><td>
+            Editor: Window goes to background.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effIdentify"><span class="selflink">effIdentify</span></td><td>22</td><td>
+            Returns 'NvEf'.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetChunk"><span class="selflink">effGetChunk</span></td><td>23</td><td>
+            Host requests pointer to chunk into (void**)ptr, byteSize returned.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetChunk"><span class="selflink">effSetChunk</span></td><td>24</td><td>
+            Plug-in receives saved chunk, byteSize passed.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effProcessEvents"><span class="selflink">effProcessEvents</span></td><td>25</td><td>
+            VstEvents* in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effCanBeAutomated"><span class="selflink">effCanBeAutomated</span></td><td>26</td><td>
+            Parameter index in "index".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effString2Parameter"><span class="selflink">effString2Parameter</span></td><td>27</td><td>
+            Parameter index in "index", string in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetNumProgramCategories"><span class="selflink">effGetNumProgramCategories</span></td><td>28</td><td>
+            No arguments. This is for dividing programs into groups (like GM).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetProgramNameIndexed"><span class="selflink">effGetProgramNameIndexed</span></td><td>29</td><td>
+            Get program name of category "value", program "index" into "ptr".
+            <p>Category (that is, "value") may be -1, in which case program indices are enumerated linearily (as usual); otherwise, each category starts over with index 0.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effCopyProgram"><span class="selflink">effCopyProgram</span></td><td>30</td><td>
+            Copy current program to destination "index"
+            <p>Note: implies setParameter connections, configuration.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effConnectInput"><span class="selflink">effConnectInput</span></td><td>31</td><td>
+            Input at "index" has been (dis-)connected; "value" == 0: disconnected, else connected.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effConnectOutput"><span class="selflink">effConnectOutput</span></td><td>32</td><td>
+            Onput at "index" has been (dis-)connected; "value" == 0: disconnected, else connected.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetInputProperties"><span class="selflink">effGetInputProperties</span></td><td>33</td><td>
+            "index", VstPinProperties* in ptr, return != 0 means true.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetOutputProperties"><span class="selflink">effGetOutputProperties</span></td><td>34</td><td>
+            "index", VstPinProperties* in ptr, return != 0 means true.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetPlugCategory"><span class="selflink">effGetPlugCategory</span></td><td>35</td><td>
+            No parameter, return value is category.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetCurrentPosition"><span class="selflink">effGetCurrentPosition</span></td><td>36</td><td>
+            Realtime: for external dsp, see flag bits below.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetDestinationBuffer"><span class="selflink">effGetDestinationBuffer</span></td><td>37</td><td>
+            Realtime: for external dsp, see flag bits below. returns float*.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effOfflineNotify"><span class="selflink">effOfflineNotify</span></td><td>38</td><td>
+            Offline: ptr = VstAudioFile array, value = count, index = start flag.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effOfflinePrepare"><span class="selflink">effOfflinePrepare</span></td><td>39</td><td>
+            Offline: ptr = VstOfflineTask array, value = count.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effOfflineRun"><span class="selflink">effOfflineRun</span></td><td>40</td><td>
+            Offline: ptr = VstOfflineTask array, value = count.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effProcessVarIo"><span class="selflink">effProcessVarIo</span></td><td>41</td><td>
+            VstVariableIo* in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetSpeakerArrangement"><span class="selflink">effSetSpeakerArrangement</span></td><td>42</td><td>
+            VstSpeakerArrangement* pluginInput in "value"; VstSpeakerArrangement* pluginOutput in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetBlockSizeAndSampleRate"><span class="selflink">effSetBlockSizeAndSampleRate</span></td><td>43</td><td>
+            Block size in "value", sampleRate in "opt"
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetBypass"><span class="selflink">effSetBypass</span></td><td>44</td><td>
+            On/Off in "value" (0 = off, 1 = on).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetEffectName"><span class="selflink">effGetEffectName</span></td><td>45</td><td>
+            char* name (max 32 bytes) in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetErrorText"><span class="selflink">effGetErrorText</span></td><td>46</td><td>
+            char* text (max 256 bytes) in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetVendorString"><span class="selflink">effGetVendorString</span></td><td>47</td><td>
+            Fills "ptr" with a string identifying the vendor (max 64 char).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetProductString"><span class="selflink">effGetProductString</span></td><td>48</td><td>
+            Fills "ptr" with a string with product name (max 64 char).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetVendorVersion"><span class="selflink">effGetVendorVersion</span></td><td>49</td><td>
+            Returns vendor-specific version.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effVendorSpecific"><span class="selflink">effVendorSpecific</span></td><td>50</td><td>
+            No definition, vendor specific handling.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effCanDo"><span class="selflink">effCanDo</span></td><td>51</td><td>
+            "ptr" contains one of the 'plugCanDos' strings (e.g. "bypass").
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetTailSize"><span class="selflink">effGetTailSize</span></td><td>52</td><td>
+            Returns tail size; 0 is default (return 1 for 'no tail').
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effIdle"><span class="selflink">effIdle</span></td><td>53</td><td>
+            Idle call in response to audioMasterneedIdle. Must return 1 to keep idle calls beeing issued.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetIcon"><span class="selflink">effGetIcon</span></td><td>54</td><td>
+            GUI: void* in "ptr", not yet defined.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetViewPosition"><span class="selflink">effSetViewPosition</span></td><td>55</td><td>
+            GUI: set view position (in window) to x "index" y "value"
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetParameterProperties"><span class="selflink">effGetParameterProperties</span></td><td>56</td><td>
+            Of param "index", VstParameterProperties* in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effKeysRequired"><span class="selflink">effKeysRequired</span></td><td>57</td><td>
+            Returns 0: needs keys (default for 1.0 plugs), 1: don't need.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetVstVersion"><span class="selflink">effGetVstVersion</span></td><td>58</td><td>
+            Returns 2 for VST 2; older versions return 0; 2100 for VST 2.1...2400 for VST 2.4.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditKeyDown"><span class="selflink">effEditKeyDown</span></td><td>59</td><td>
+            Character in "index", virtual in "value", modifiers in "opt", return -1 if not used, return 1 if used.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEditKeyUp"><span class="selflink">effEditKeyUp</span></td><td>60</td><td>
+            Character in "index", virtual in "value", modifiers in "opt", return -1 if not used, return 1 if used.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetEditKnobMode"><span class="selflink">effSetEditKnobMode</span></td><td>61</td><td>
+            Mode in "value": 0: circular, 1:circular relativ, 2:linear.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetMidiProgramName"><span class="selflink">effGetMidiProgramName</span></td><td>62</td><td>
+            Passed "ptr" points to MidiProgramName struct.
+            <p>Struct will be filled with information for 'thisProgramIndex'.
+            Returns number of used programIndexes, if 0 is returned, no MidiProgramNames supported.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetCurrentMidiProgram"><span class="selflink">effGetCurrentMidiProgram</span></td><td>63</td><td>
+            Returns the programIndex of the current program.
+            <p>Passed "ptr" points to MidiProgramName struct, struct will be filled with information for the current program.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetMidiProgramCategory"><span class="selflink">effGetMidiProgramCategory</span></td><td>64</td><td>
+            Passed "ptr" points to MidiProgramCategory struct.
+            <p>Struct will be filled with information for 'thisCategoryIndex'.
+            Returns number of used categoryIndexes, if 0 is returned, no MidiProgramCategories supported.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effHasMidiProgramsChanged"><span class="selflink">effHasMidiProgramsChanged</span></td><td>65</td><td>
+            Returns 1 if the MidiProgramNames or MidiKeyNames had changed on this channel, 0 otherwise. "ptr" ignored.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetMidiKeyName"><span class="selflink">effGetMidiKeyName</span></td><td>66</td><td>
+            Passed "ptr" points to MidiKeyName struct.
+            <p>Struct will be filled with information for 'thisProgramIndex' and 'thisKeyNumber'.
+            If keyName is "" the standard name of the key will be displayed. If 0 is returned, no MidiKeyNames are defined for 'thisProgramIndex'.
+            </p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effBeginSetProgram"><span class="selflink">effBeginSetProgram</span></td><td>67</td><td>
+            Called before a new program is loaded.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effEndSetProgram"><span class="selflink">effEndSetProgram</span></td><td>68</td><td>
+            Called when the program is loaded.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetSpeakerArrangement"><span class="selflink">effGetSpeakerArrangement</span></td><td>69</td><td>
+            VstSpeakerArrangement** pluginInput in "value". VstSpeakerArrangement** pluginOutput in "ptr".
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effShellGetNextPlugin"><span class="selflink">effShellGetNextPlugin</span></td><td>70</td><td>
+            This opcode is only called, if plugin is of type kPlugCategShell. Returns the next plugin's uniqueID.
+            <p>"ptr" points to a char buffer of size 64, which is to be filled with the name of the plugin including the terminating zero.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effStartProcess"><span class="selflink">effStartProcess</span></td><td>71</td><td>
+            Called before the start of process call.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effStopProcess"><span class="selflink">effStopProcess</span></td><td>72</td><td>
+            Called after the stop of process call.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetTotalSampleToProcess"><span class="selflink">effSetTotalSampleToProcess</span></td><td>73</td><td>
+            Called in offline (non RealTime) Process before process is called, indicates how many sample will be processed.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetPanLaw"><span class="selflink">effSetPanLaw</span></td><td>74</td><td>
+            PanLaw : Type (Linear, Equal Power,.. see enum PanLaw Type) in "value", Gain in "opt": for Linear : [1.0 means 0dB PanLaw], [~0.58 means -4.5dB], [0.5 means -6.02dB].
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effBeginLoadBank"><span class="selflink">effBeginLoadBank</span></td><td>75</td><td>
+            Called before a Bank is loaded, "ptr" points to VstPatchChunkInfo structure.
+            <p>Return -1 if the Bank can not be loaded, return 1 if it can be loaded else 0 (for compatibility).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effBeginLoadProgram"><span class="selflink">effBeginLoadProgram</span></td><td>76</td><td>
+            Called before a Program is loaded, "ptr" points to VstPatchChunkInfo structure.
+            Return -1 if the Program can not be loaded, return 1 if it can be loaded else 0 (for compatibility).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effSetProcessPrecision"><span class="selflink">effSetProcessPrecision</span></td><td>77</td><td>
+            Sets the processing precision in "value" (0=32 bit, 1=64 bit).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetNumMidiInputChannels"><span class="selflink">effGetNumMidiInputChannels</span></td><td>78</td><td>
+            Returns the number of used MIDI input channels (1-15).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effGetNumMidiOutputChannels"><span class="selflink">effGetNumMidiOutputChannels</span></td><td>79</td><td>
+            Returns the number of used MIDI output channels (1-15).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTDispatcherOpCodes.effNumOpcodes"><span class="selflink">effNumOpcodes</span></td><td>80</td><td>
+            Returns the number of available OpCodes
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

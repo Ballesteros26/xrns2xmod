@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_StreamCreateFile Method (IntPtr, Int64, Int64, BASSFlag)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_StreamCreateFile Method (IntPtr, Int64, Int64, BASSFlag)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a sample stream from an MP3, MP2, MP1, OGG, WAV, AIFF or plugin supported memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_StreamCreateFile</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">memory</span>,
+	<span class="identifier">long</span> <span class="parameter">offset</span>,
+	<span class="identifier">long</span> <span class="parameter">length</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_StreamCreateFile</span> ( 
+	<span class="parameter">memory</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">offset</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">memory</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST2A07780_1">.</span>IntPtr</a><br />An unmanaged pointer to the memory location as an IntPtr.</dd><dt><span class="parameter">offset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST2A07780_2">.</span>Int64</a><br />Offset to begin streaming from (unused for memory streams, set to 0).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST2A07780_3">.</span>Int64</a><br />Data length (needs to be set to the length of the memory stream in bytes which should be played).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST2A07780_4">.</span>BASSFlag</a><br />Any combination of these flags <a href="chap_1112.xhtml">BASSFlag</a>, needs to casted into an (int) because we needed another method signature here.
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data. WDM drivers or the BASS_STREAM_DECODE flag are required to use this flag in Windows. See <a>Floating-point channels</a> for more info.</td></tr><tr><td>BASS_SAMPLE_MONO</td><td>Decode/play the stream (MP3/MP2/MP1 only) in mono, reducing the CPU usage (if it was originally stereo). This flag is automatically applied if BASS_DEVICE_MONO was specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>.</td></tr><tr><td>BASS_SAMPLE_3D</td><td>Use 3D functionality. This is ignored if BASS_DEVICE_3D wasn't specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 3D streams must be mono. The SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_SAMPLE_LOOP</td><td>Loop the file. This flag can be toggled at any time using <a href="chap_0313.xhtml">BASS_ChannelFlags(Int32, BASSFlag, BASSFlag)</a>.</td></tr><tr><td>BASS_STREAM_PRESCAN</td><td>Enable pin-point accurate seeking (to the exact byte) on the MP3/MP2/MP1 stream. This also increases the time taken to create the stream, due to the entire file being pre-scanned for the seek points.</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the stream when it ends. This allows you to stream a file and forget about it, as BASS will automatically free the stream's resources when it has reached the end or when <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> (or <a href="chap_0567.xhtml">BASS_Stop<span id="LST2A07780_5">()</span></a>) is called.</td></tr><tr><td>BASS_STREAM_DECODE</td><td>Decode the sample data, without outputting it. Use <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> to retrieve decoded sample data. The BASS_SAMPLE_SOFTWARE, BASS_SAMPLE_3D, BASS_SAMPLE_FX, BASS_STREAM_AUTOFREE and SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_SPEAKER_xxx</td><td><a>Speaker assignment flags</a>.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST2A07780_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASS has built-in support for MPEG, OGG, WAV and AIFF files. Support for additional formats is available via add-ons, which can be downloaded from the BASS website: <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p><p>MPEG 1.0, 2.0 and 2.5 layer 3 (MP3) files are supported, layers 1 (MP1) and 2 (MP2) are also supported. Standard RIFF and RF64 WAV files are supported, with the sample data in a PCM format or compressed with an ACM codec, but the codec is required to be installed on the user's system for the WAV to be decoded. So you should either distribute the codec with your software, or use a codec that comes with Windows (eg. Microsoft ADPCM). All PCM formats from 8 to 32-bit are supported in WAV and AIFF files, but the output will be restricted to 16-bit unless the BASS_SAMPLE_FLOAT flag is used. 64-bit floating-point WAV and AIFF files are also supported, but are rendered in 16-bit or 32-bit floating-point depending on the flags. The file's original resolution is available via <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a>.</p><p>Chained OGG files containing multiple logical bitstreams are supported, but seeking within them is only fully supported if the BASS_STREAM_PRESCAN flag is used (or the BASS_CONFIG_OGG_PRESCAN config option is enabled) to have them pre-scanned.
+            Without pre-scanning, seeking will only be possible back to the start. The BASS_POS_OGG "mode" can be used with <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a> to get the number of bitstreams and with <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> to seek to a particular one.
+            A BASS_SYNC_OGG_CHANGE sync can be set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> to be informed of when a new bitstream begins during decoding/playback.</p><p>Multi-channel (ie. more than stereo) OGG, WAV and AIFF files are supported.</p><p>Use <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a> to retrieve information on the format (sample rate, resolution, channels) of the stream. The playback length of the stream can be retrieved using <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a>.</p><p>If length = 0 (use all data up to the end of the file), and the file length increases after creating the stream (ie. the file is still being written), then BASS will play the extra data too, but the length returned by <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a> will not be updated until the end is reached. The <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a> return values will be updated during playback of the extra data though.</p><p>When streaming from memory, the memory must not be freed before the stream is freed. There may be exceptions to that with some add-ons (see the documentation).</p><p>To stream a file from the internet, use <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>. To stream from other locations, see <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a>.</p><p>Don't forget to pin your memory object when using this overload.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Only decoding channels (BASS_STREAM_DECODE) are allowed when using the "no sound" device. The BASS_STREAM_AUTOFREE flag is also unavailable to decoding channels.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">length</span> must be specified when streaming from memory.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>The file's format is not recognised/supported.</td></tr><tr><td>BASS_ERROR_NOTAUDIO</td><td>The file does not contain audio, or it also contains video and videos are disabled.</td></tr><tr><td>BASS_ERROR_CODEC</td><td>The file uses a codec that's not available/supported. This can apply to WAV and AIFF files, and also MP3 files when using the "MP3-free" BASS version.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The sample format is not supported by the device/drivers. If the stream is more than stereo or the BASS_SAMPLE_FLOAT flag is used, it could be that they are not supported.</td></tr><tr><td>BASS_ERROR_SPEAKER</td><td>The specified SPEAKER flags are invalid. The device/drivers do not support them, they are attempting to assign a stereo stream to a mono speaker or 3D functionality is enabled.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>Could not initialize 3D support.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>Away from Windows, all mixing is done in software (by BASS), so the BASS_SAMPLE_SOFTWARE flag is unnecessary. The BASS_SAMPLE_FX flag is also ignored.</p><p>On Windows and Windows CE, ACM codecs are supported with compressed WAV files. Media Foundation codecs are also supported on Windows 7 and updated versions of Vista, including support for AAC/MP4 and WMA. On iOS and OSX, CoreAudio codecs are supported, adding support for any file formats that have a codec installed. Media Foundation and CoreAudio codecs are only tried after the built-in decoders and any plugins have rejected the file.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following example demontrates how to stream from memory:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> GCHandle _hGCFile;
+...
+<span class="highlight-comment">// open a file</span>
+FileStream fs = File.OpenRead( <span class="highlight-literal">"test.mp3"</span> );
+<span class="highlight-comment">// get the legth of the file</span>
+<span class="highlight-keyword">long</span> length = fs.Length;
+<span class="highlight-comment">// create the buffer which will keep the file in memory</span>
+<span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+<span class="highlight-comment">// read the file into the buffer</span>
+fs.Read(buffer, <span class="highlight-number">0</span>, (<span class="highlight-keyword">int</span>)length);
+<span class="highlight-comment">// buffer is filled, file can be closed</span>
+fs.Close();
+
+<span class="highlight-comment">// now create a pinned handle, so that the Garbage Collector will not move this object</span>
+_hGCFile = GCHandle.Alloc( buffer, GCHandleType.Pinned );
+<span class="highlight-comment">// create the stream (AddrOfPinnedObject delivers the necessary IntPtr)</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(_hGCFile.AddrOfPinnedObject(),
+                  <span class="highlight-number">0</span>L, length, BASSFlag.BASS_SAMPLE_FLOAT);
+
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span> &amp;&amp; Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>) )
+{
+    <span class="highlight-comment">// playing...</span>
+}
+<span class="highlight-keyword">else</span>
+{
+    Console.WriteLine(<span class="highlight-literal">"Error = {0}"</span>, Bass.BASS_ErrorGetCode());
+}
+...
+<span class="highlight-comment">// when playback has ended and the pinned object is not needed anymore, </span>
+<span class="highlight-comment">// we need to free the handle!</span>
+<span class="highlight-comment">// Note: calling this method to early will crash the application, </span>
+<span class="highlight-comment">// since the buffer would be stolen from BASS while still playing!</span>
+_hGCFile.Free();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _hGCFile <span class="highlight-keyword">As</span> GCHandle
+...
+<span class="highlight-comment">' open a file</span>
+<span class="highlight-keyword">Dim</span> fs <span class="highlight-keyword">As</span> FileStream = File.OpenRead(<span class="highlight-literal">"test.mp3"</span>)
+<span class="highlight-comment">' get the legth of the file</span>
+<span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = fs.Length
+<span class="highlight-comment">' create the buffer which will keep the file in memory</span>
+<span class="highlight-keyword">Dim</span> buffer(length - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+<span class="highlight-comment">' read the file into the buffer</span>
+fs.Read(buffer, <span class="highlight-number">0</span>, length)
+<span class="highlight-comment">' buffer is filled, file can be closed</span>
+fs.Close()
+
+<span class="highlight-comment">' now create a pinned handle, so that the Garbage Collector will not move this object</span>
+_hGCFile = GCHandle.Alloc(buffer, GCHandleType.Pinned)
+<span class="highlight-comment">' create the stream (AddrOfPinnedObject delivers the necessary IntPtr)</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(_hGCFile.AddrOfPinnedObject(),
+                             <span class="highlight-number">0</span>L, length, BASSFlag.BASS_SAMPLE_FLOAT)
+
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' playing...</span>
+<span class="highlight-keyword">Else</span>
+  Console.WriteLine(<span class="highlight-literal">"Error = {0}"</span>, Bass.BASS_ErrorGetCode())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' when playback has ended and the pinned object is not needed anymore, </span>
+<span class="highlight-comment">' we need to free the handle!</span>
+<span class="highlight-comment">' Note: calling this method to early will crash the application, </span>
+<span class="highlight-comment">' since the buffer would be stolen from BASS while still playing!</span>
+_hGCFile.Free()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0575.xhtml">BASS_StreamCreateFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

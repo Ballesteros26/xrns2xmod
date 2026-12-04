@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_SetDevice Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_SetDevice Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the device to use for subsequent calls in the current thread.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_SetDevice</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SetDevice</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST59A18935_1">.</span>Int32</a><br />The device to use... 0 = no sound, 1 = first real output device.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, then <span class="keyword"><span id="LST59A18935_2"></span></span> is returned, else <span class="keyword"><span id="LST59A18935_3"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST59A18935_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Simultaneously using multiple devices is supported in the BASS API via a context switching system - instead of there being an extra "device" parameter in the function calls, the device to be used is set prior to calling the functions. The device setting is local to the current thread, so calling functions with different devices simultaneously in multiple threads is not a problem.</p><p>The functions that use the device selection are the following: 
+            <a href="chap_0407.xhtml">BASS_Free<span id="LST59A18935_5">()</span></a>, <a href="chap_0480.xhtml">BASS_GetDSoundObject(Int32)</a>, <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a>, <a href="chap_0566.xhtml">BASS_Start<span id="LST59A18935_6">()</span></a>, <a href="chap_0567.xhtml">BASS_Stop<span id="LST59A18935_7">()</span></a>, <a href="chap_0497.xhtml">BASS_Pause<span id="LST59A18935_8">()</span></a>, <a href="chap_0565.xhtml">BASS_SetVolume(Single)</a>, <a href="chap_0488.xhtml">BASS_GetVolume<span id="LST59A18935_9">()</span></a>, <a href="chap_0557.xhtml">BASS_Set3DFactors(Single, Single, Single)</a>, <a href="chap_0466.xhtml">BASS_Get3DFactors(Single<span id="LST59A18935_10"></span>, Single<span id="LST59A18935_11"></span>, Single<span id="LST59A18935_12"></span>)</a>, <a href="chap_0558.xhtml">BASS_Set3DPosition(BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a>, <a href="chap_0467.xhtml">BASS_Get3DPosition(BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a>. 
+            It also determines which device is used by a new sample/stream/music: <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a>, <a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a>, <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>, etc...</p><p>When one of the above functions (or <a href="chap_0473.xhtml">BASS_GetDevice<span id="LST59A18935_13">()</span></a>) is called, BASS will check the current thread's device setting, and if no device is selected (or the selected device is not initialized), BASS will automatically select the lowest device that is initialized. This means that when using a single device, there is no need to use this function; BASS will automatically use the device that is initialized. Even if you free the device, and initialize another, BASS will automatically switch to the one that is initialized.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">device</span> is invalid.</td></tr><tr><td>BASS_ERROR_INIT</td><td>The device has not been initialized.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// init device 1 and 2</span>
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// now device 1 is the current one</span>
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// now device 2 is the current one</span>
+...
+<span class="highlight-comment">// create the stream for device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>);
+<span class="highlight-comment">// now device 1 is the current one</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+...
+<span class="highlight-comment">// create the stream for device 2</span>
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>);
+<span class="highlight-comment">// now device 2 is the current one</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+...
+<span class="highlight-comment">// free any initialized device</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>);
+Bass.BASS_Free();
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>);
+Bass.BASS_Free();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' init device 1 and 2</span>
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' now device 1 is the current one</span>
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' now device 2 is the current one</span>
+...
+<span class="highlight-comment">' create the stream for device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>)
+<span class="highlight-comment">' now device 1 is the current one</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-comment">' create the stream for device 2</span>
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>)
+<span class="highlight-comment">' now device 2 is the current one</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+...
+<span class="highlight-comment">' free any initialized device</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>)
+Bass.BASS_Free()
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>)
+Bass.BASS_Free()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

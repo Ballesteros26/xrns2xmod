@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_GetProgramParam Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_GetProgramParam Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the parameters of a given program.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span>[] <span class="identifier">BASS_VST_GetProgramParam</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">int</span> <span class="parameter">programIndex</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_GetProgramParam</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">programIndex</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC5A568DD_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">programIndex</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC5A568DD_2">.</span>Int32</a><br />The program number for which to query the parameter values, must be smaller than <a href="chap_2667.xhtml">BASS_VST_GetProgramCount(Int32)</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTC5A568DD_3"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><span id="LSTC5A568DD_4"></span><br />An array of float values representing the parameter values of the given program or <span class="keyword"><span id="LSTC5A568DD_5"></span></span> if the program (VST effect) has no parameters or an error occurred.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The parameters of the currently selected program can also be queried by <a href="chap_2661.xhtml">BASS_VST_GetParam(Int32, Int32)</a>.</p><p>The function returns the parameters as an array of floats. The number of elements in the returned array is equal to <a href="chap_2662.xhtml">BASS_VST_GetParamCount(Int32)</a>.</p><p>This function does not change the selected program!</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List all parameter values of a certain program:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                    <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span> );
+<span class="highlight-comment">// get the number of available programs</span>
+<span class="highlight-keyword">int</span> vstProgCount = BassVst.BASS_VST_GetProgramCount(vstHandle);
+<span class="highlight-keyword">if</span> (vstProgCount &gt; <span class="highlight-number">1</span>)
+{
+  <span class="highlight-comment">// as an example get the parameters of program #1 (selected should be #0 in this case)</span>
+  <span class="highlight-keyword">float</span>[] progParams = BassVst.BASS_VST_GetProgramParam(vstHandle, <span class="highlight-number">1</span>);
+  <span class="highlight-keyword">if</span> (progParams != <span class="highlight-keyword">null</span>)
+  {
+    <span class="highlight-comment">// loop over all paramter</span>
+    <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> i=<span class="highlight-number">0</span>; i&lt;progParams.Length; i++)
+    {
+      <span class="highlight-comment">// print the program's param value</span>
+      Console.WriteLine( String.Format( <span class="highlight-literal">"{0} = {1}"</span>, i, progParams[i]) );
+    }
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                    <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>)
+<span class="highlight-comment">' get the number of available programs</span>
+<span class="highlight-keyword">Dim</span> vstProgCount <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassVst.BASS_VST_GetProgramCount(vstHandle)
+<span class="highlight-keyword">If</span> vstProgCount &gt; <span class="highlight-number">1</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' as an example get the parameters of program #1 (selected should be #0 in this case)</span>
+  <span class="highlight-keyword">Dim</span> progParams <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>() = BassVst.BASS_VST_GetProgramParam(vstHandle, <span class="highlight-number">1</span>)
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (progParams <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' loop over all paramter</span>
+    <span class="highlight-keyword">Dim</span> i <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+    <span class="highlight-keyword">For</span> i = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> progParams.Length - <span class="highlight-number">1</span>
+      <span class="highlight-comment">' print the program's param value</span>
+      Console.WriteLine([<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"{0} = {1}"</span>, i, progParams(i)))
+    <span class="highlight-keyword">Next</span> i
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

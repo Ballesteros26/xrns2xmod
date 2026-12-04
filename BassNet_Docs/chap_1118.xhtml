@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSInputType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSInputType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary"><a href="chap_0523.xhtml">BASS_RecordSetInput(Int32, BASSInput, Single)</a> flags.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSInputType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSInputType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_ERROR"><span class="selflink">BASS_INPUT_TYPE_ERROR</span></td><td>-1</td><td>
+            The type of input is errorness.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_MASK"><span class="selflink">BASS_INPUT_TYPE_MASK</span></td><td>-16777216</td><td>
+            The type of input is also indicated in the high 8-bits of <a href="chap_0517.xhtml">BASS_RecordGetInput(Int32, Single<span id="LSTE553DD50_0"></span>)</a> (use BASS_INPUT_TYPE_MASK to test the return value).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_UNDEF"><span class="selflink">BASS_INPUT_TYPE_UNDEF</span></td><td>0</td><td>
+            Anything that is not covered by the other types
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_DIGITAL"><span class="selflink">BASS_INPUT_TYPE_DIGITAL</span></td><td>16777216</td><td>
+            Digital input source, for example, a DAT or audio CD.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_LINE"><span class="selflink">BASS_INPUT_TYPE_LINE</span></td><td>33554432</td><td>
+            Line-in. On some devices, "Line-in" may be combined with other analog sources into a single BASS_INPUT_TYPE_ANALOG input.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_MIC"><span class="selflink">BASS_INPUT_TYPE_MIC</span></td><td>50331648</td><td>
+            Microphone.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_SYNTH"><span class="selflink">BASS_INPUT_TYPE_SYNTH</span></td><td>67108864</td><td>
+            Internal MIDI synthesizer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_CD"><span class="selflink">BASS_INPUT_TYPE_CD</span></td><td>83886080</td><td>
+            Analog audio CD.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_PHONE"><span class="selflink">BASS_INPUT_TYPE_PHONE</span></td><td>100663296</td><td>
+            Telephone.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_SPEAKER"><span class="selflink">BASS_INPUT_TYPE_SPEAKER</span></td><td>117440512</td><td>
+            PC speaker.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_WAVE"><span class="selflink">BASS_INPUT_TYPE_WAVE</span></td><td>134217728</td><td>
+            The device's WAVE/PCM output.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_AUX"><span class="selflink">BASS_INPUT_TYPE_AUX</span></td><td>150994944</td><td>
+            Auxiliary. Like "Line-in", "Aux" may be combined with other analog sources into a single BASS_INPUT_TYPE_ANALOG input on some devices.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSInputType.BASS_INPUT_TYPE_ANALOG"><span class="selflink">BASS_INPUT_TYPE_ANALOG</span></td><td>167772160</td><td>
+            Analog, typically a mix of all analog sources (what you hear).
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveWriter.Write Method (Single[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveWriter.Write Method (Single[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Use this method to provide 32-bit sample data to the WaveWriter and write these samples to the wave file.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">Write</span>(
+	<span class="identifier">float</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">Write</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST442B65EE_3"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST442B65EE_4">.</span>Single</a><span id="LST442B65EE_5"></span><br />An array of float values to write to the wave file.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST442B65EE_6">.</span>Int32</a><br />The number of BYTEs in the buffer.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method is best used with e.g. <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> and e.g. decoding channels.
+            <p>The data written to the wave file will be in <a href="chap_4224.xhtml">BitsPerSample</a> resolution (as specified in the constructor). 
+            If this is not 32 (float) an automatic bit resolution conversion will take place.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Converting an OGG file to WAV (32-bit quality):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a stream with the float option</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.ogg"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-comment">// set the target bit resolution to 32</span>
+WaveWriter WW = <span class="highlight-keyword">new</span> WaveWriter(<span class="highlight-literal">"test.wav"</span>, stream, <span class="highlight-number">32</span>, <span class="highlight-keyword">true</span>);
+<span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[<span class="highlight-number">32768</span>];
+<span class="highlight-keyword">while</span> (Bass.BASS_ChannelIsActive(stream) == BASSActive.BASS_ACTIVE_PLAYING)
+{
+  <span class="highlight-comment">// get the sample data as float values as well</span>
+  <span class="highlight-keyword">int</span> length = Bass.BASS_ChannelGetData(stream, data, <span class="highlight-number">32768</span>);
+  <span class="highlight-comment">// and write the data to the wave file</span>
+  <span class="highlight-keyword">if</span> (length &gt; <span class="highlight-number">0</span>)
+    WW.Write(data, length);
+}
+<span class="highlight-comment">// finilize the wave file!</span>
+WW.Close();
+Bass.BASS_StreamFree(stream);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a stream with the float option</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.ogg"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-comment">' set the target bit resolution to 32</span>
+<span class="highlight-keyword">Dim</span> WW <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> WaveWriter(<span class="highlight-literal">"test.wav"</span>, stream, <span class="highlight-number">32</span>, <span class="highlight-keyword">True</span>)
+<span class="highlight-keyword">Dim</span> data(<span class="highlight-number">32768</span> - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-keyword">While</span> Bass.BASS_ChannelIsActive(stream) = BASSActive.BASS_ACTIVE_PLAYING
+  <span class="highlight-comment">' get the sample data as float values as well</span>
+  <span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetData(stream, data, <span class="highlight-number">32768</span>)
+  <span class="highlight-comment">' and write the data to the wave file</span>
+  <span class="highlight-keyword">If</span> length &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+    WW.Write(data, length)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+<span class="highlight-comment">' finilize the wave file!</span>
+WW.Close()
+Bass.BASS_StreamFree(stream)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4218.xhtml">WaveWriter Class</a></div><div class="seeAlsoStyle"><a href="chap_4233.xhtml">Write Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

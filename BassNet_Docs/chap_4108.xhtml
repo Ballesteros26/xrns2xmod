@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.GetBytePositionFromX Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.GetBytePositionFromX Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Translates a X coordinate of a drawn WaveForm graphic to the related byte position within the rendered stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">long</span> <span class="identifier">GetBytePositionFromX</span>(
+	<span class="identifier">int</span> <span class="parameter">x</span>,
+	<span class="identifier">int</span> <span class="parameter">graphicsWidth</span>,
+	<span class="identifier">int</span> <span class="parameter">frameStart</span>,
+	<span class="identifier">int</span> <span class="parameter">frameEnd</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetBytePositionFromX</span> ( 
+	<span class="parameter">x</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">graphicsWidth</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameStart</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameEnd</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">x</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST705FE38B_1">.</span>Int32</a><br />The X coordinate from which to get the byte position (between 0 and graphicsWidth-1).</dd><dt><span class="parameter">graphicsWidth</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST705FE38B_2">.</span>Int32</a><br />The total width of the drawn WaveForm graphic (e.g. use pictureBox.Width).</dd><dt><span class="parameter">frameStart</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST705FE38B_3">.</span>Int32</a><br />The rendered frame which was used to start creating the image (specify 0 or -1 if the start was from the beginning).</dd><dt><span class="parameter">frameEnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST705FE38B_4">.</span>Int32</a><br />The rendered frame which was used to end creating the image (specify -1 for the end of the WaveForm).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />The converted byte position of the stream which relates to the given X coordinate, else -1.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method might be used to translate a graphics coordinate to a byte position within a stream. The return value might for example be used by <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> to set a new playback position.
+            <p>Note: The byte position relates to the resolution you used with <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>!
+            So if you for example used the BASS_SAMPLE_FLOAT with <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a> the byte position relates to 32-bit sample data.
+            However, if your playing stream uses only a 16-bit resolution (e.g. you used BASS_DEFAULT with <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>), the returned byte position will not match!
+            So make sure when you are calling <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> with this return value, that your stream resolution is the same as the resolution used with <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.
+            Otherwise you must convert the returned byte position (e.g. from 32-bit to 16-bit: pos = returnvalue/2).
+            Or for ease of use you might use the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> method to ensure, that the return value of this method will already be converted accordingly for you!
+            </p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Using a pictureBox and the MouseDown event handler:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// assuming the WaveForm is fully displayed in the pictureBox...</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> DrawWave()
+{
+  <span class="highlight-keyword">if</span> (WF != <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">this</span>.pictureBox1.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">this</span>.pictureBox1.Width, 
+                                                       <span class="highlight-keyword">this</span>.pictureBox1.Height, 
+                                                       <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">false</span>);
+  <span class="highlight-keyword">else</span>
+    <span class="highlight-keyword">this</span>.pictureBox1.BackgroundImage = <span class="highlight-keyword">null</span>;
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> pictureBox1_MouseDown(<span class="highlight-keyword">object</span> sender, System.Windows.Forms.MouseEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (WF == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-keyword">long</span> pos = WF.GetBytePositionFromX(e.X, <span class="highlight-keyword">this</span>.pictureBox1.Width, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>);
+  Console.WriteLine(<span class="highlight-literal">"Position = {0}, Seconds = {1}"</span>, pos, Bass.BASS_ChannelBytes2Seconds(_stream, pos));
+  Bass.BASS_ChannelSetPosition(_stream, pos);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' assuming the WaveForm is fully displayed in the pictureBox...</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> DrawWave()
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (WF <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Me</span>.pictureBox1.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">Me</span>.pictureBox1.Width, 
+                                                     <span class="highlight-keyword">Me</span>.pictureBox1.Height, 
+                                                     <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">False</span>)
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">Me</span>.pictureBox1.BackgroundImage = <span class="highlight-keyword">Nothing</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> pictureBox1_MouseDown(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> System.Windows.Forms.MouseEventArgs)
+  <span class="highlight-keyword">If</span> WF <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Dim</span> pos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = WF.GetBytePositionFromX(e.X, <span class="highlight-keyword">Me</span>.pictureBox1.Width, - <span class="highlight-number">1</span>, - <span class="highlight-number">1</span>)
+  Console.WriteLine(<span class="highlight-literal">"Position = {0}, Seconds = {1}"</span>, pos, Bass.BASS_ChannelBytes2Seconds(_stream, pos))
+  Bass.BASS_ChannelSetPosition(_stream, pos)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

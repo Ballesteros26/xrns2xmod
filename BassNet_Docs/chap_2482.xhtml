@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO.ConvertToRiffINFO Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO.ConvertToRiffINFO Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Converts the members of this instance to a WAV RIFF LIST INFO chunk.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span>[] <span class="identifier">ConvertToRiffINFO</span>(
+	<span class="identifier">bool</span> <span class="parameter">fromNativeTags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">ConvertToRiffINFO</span> ( 
+	<span class="parameter">fromNativeTags</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Byte</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">fromNativeTags</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST9ACA99D_1">.</span>Boolean</a><br /><span class="keyword"><span id="LST9ACA99D_2"></span></span> to create the INFO chunk out of the <a href="chap_2471.xhtml">NativeTags</a>, <span class="keyword"><span id="LST9ACA99D_3"></span></span> to create them from the standard members.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LST9ACA99D_4"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LST9ACA99D_5"></span><br />The byte array containing the LIST INFO chunk data.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>You might use this method to write a RIFF LIST INFO chunk to a wave file using the <a href="chap_1563.xhtml">BASS_Encode_AddChunk(Int32, String, IntPtr, Int32)</a> method.
+            <p>When creating the INFO chunk from the the standard members, the following mapping is used:
+            </p><div class="tableSection"><table><tbody><tr><th>INFO chunk id</th><th>Content</th></tr><tr><td>INAM</td><td>title</td></tr><tr><td>IART</td><td>artist</td></tr><tr><td>IPRD</td><td>album</td></tr><tr><td>ISBJ</td><td>albumartist</td></tr><tr><td>IPRT</td><td>track</td></tr><tr><td>IFRM</td><td>disc</td></tr><tr><td>ICRD</td><td>year</td></tr><tr><td>IGNR</td><td>genre</td></tr><tr><td>ICOP</td><td>copyright</td></tr><tr><td>ISFT</td><td>encodedby</td></tr><tr><td>ICMT</td><td>comment</td></tr><tr><td>IENG</td><td>composer</td></tr><tr><td>ICMS</td><td>publisher</td></tr><tr><td>ITCH</td><td>conductor</td></tr><tr><td>IWRI</td><td>lyricist</td></tr><tr><td>IEDT</td><td>remixer</td></tr><tr><td>IPRO</td><td>producer</td></tr><tr><td>ISRF</td><td>grouping</td></tr><tr><td>IKEY</td><td>mood</td></tr><tr><td>ISHP</td><td>rating</td></tr><tr><td>ISRC</td><td>isrc</td></tr><tr><td>IBPM</td><td>bpm</td></tr><tr><td>IRGP</td><td>replaygain_track_peak</td></tr><tr><td>IRGG</td><td>replaygain_track_gain</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">byte</span>[] listData = TAGs.ConvertToRiffINFO(<span class="highlight-keyword">false</span>);
+<span class="highlight-keyword">if</span> (listData != <span class="highlight-keyword">null</span>)
+    BassEnc.BASS_Encode_AddChunk(_encoderHandle, <span class="highlight-literal">"LIST"</span>, listData, listData.Length);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> listData <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = TAGs.ConvertToRiffINFO(<span class="highlight-keyword">False</span>)
+<span class="highlight-keyword">If</span> listData <span class="highlight-keyword">IsNot</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span> 
+    BassEnc.BASS_Encode_AddChunk(_encoderHandle, <span class="highlight-literal">"LIST"</span>, listData, listData.Length) 
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2464.xhtml">TAG_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

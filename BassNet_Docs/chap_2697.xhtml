@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>VST_AEFFECT_Dispatcher Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>VST_AEFFECT_Dispatcher Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            The general VST plugin dispatcher callback delegate).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">int</span> <span class="identifier">VST_AEFFECT_Dispatcher</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">effect</span>,
+	<span class="identifier">BASSVSTDispatcherOpCodes</span> <span class="parameter">opCode</span>,
+	<span class="identifier">int</span> <span class="parameter">index</span>,
+	<span class="identifier">int</span> <span class="parameter">value</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">ptr</span>,
+	<span class="identifier">float</span> <span class="parameter">opt</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">VST_AEFFECT_Dispatcher</span> ( 
+	<span class="parameter">effect</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">opCode</span> <span class="keyword">As</span> <span class="identifier">BASSVSTDispatcherOpCodes</span>,
+	<span class="parameter">index</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">value</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">ptr</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">opt</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">effect</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST1782C7A6_0">.</span>IntPtr</a><br />The aeffect as retrieved via <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.</dd><dt><span class="parameter">opCode</span></dt><dd>Type:&#160;<a href="chap_2695.xhtml">Un4seen.Bass.AddOn.Vst<span id="LST1782C7A6_1">.</span>BASSVSTDispatcherOpCodes</a><br />The operation code (OpCode), one of the <a href="chap_2695.xhtml">BASSVSTDispatcherOpCodes</a> values.</dd><dt><span class="parameter">index</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1782C7A6_2">.</span>Int32</a><br />The index parameter (see the VST SDK for further details).</dd><dt><span class="parameter">value</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1782C7A6_3">.</span>Int32</a><br />The value parameter (see the VST SDK for further details).</dd><dt><span class="parameter">ptr</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST1782C7A6_4">.</span>IntPtr</a><br />The user parameter, a pointer to an element, e.g. a string or structure (see the VST SDK for further details).</dd><dt><span class="parameter">opt</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST1782C7A6_5">.</span>Single</a><br />The optional parameter (see the VST SDK for further details).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />See Steinberg VST SDK documentaion for more information.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This delegate is only used internally within the <a href="chap_2569.xhtml">BASS_VST_AEFFECT</a> class and can not be used directly! It is also only supported in the .Net Framework version 2.0 or above!</p><p>See Steinberg VST SDK documentaion for more information.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

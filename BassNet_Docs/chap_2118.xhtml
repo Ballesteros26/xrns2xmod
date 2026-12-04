@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_MIDI_EVENT Structure</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_MIDI_EVENT Structure</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST850AC372_0"></span>BASS_MIDI_EVENT<span id="LST850AC372_1">[]</span>, Int32)</span> to apply events 
+            and <a href="chap_2237.xhtml">BASS_MIDI_StreamGetEvents(Int32, Int32, BASSMIDIEvent, <span id="LST850AC372_2"></span>BASS_MIDI_EVENT<span id="LST850AC372_3">[]</span>)</a> to retrieve events, 
+            and <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST850AC372_4"></span>BASS_MIDI_EVENT<span id="LST850AC372_5">[]</span>, Int32, BASSFlag, Int32)</a> to play event sequences.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">struct</span> <span class="identifier">BASS_MIDI_EVENT</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Structure</span> <span class="identifier">BASS_MIDI_EVENT</span></pre></div></div><p>The <span class="selflink">BASS_MIDI_EVENT</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2119.xhtml">BASS_MIDI_EVENT</a></td><td><div class="summary">
+            Constructor already setting the members.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2121.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Converts an IntPtr as received in an <a href="chap_2272.xhtml">MIDIFILTERPROC</a> to a <span class="selflink">BASS_MIDI_EVENT</span>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2122.xhtml">ToString</a></td><td><div class="summary">
+            A description of the MIDI event object (event, param, chan, tick)
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/wb77sz3h">ValueType<span id="LST850AC372_6">.</span>ToString<span id="LST850AC372_7">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2124.xhtml">chan</a></td><td><div class="summary">
+            The MIDI channel of the event... 0 = channel 1.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2125.xhtml">eventtype</a></td><td><div class="summary">
+            The event type (see <a href="chap_2267.xhtml">BASSMIDIEvent</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2126.xhtml">param</a></td><td><div class="summary">
+            The event parameter.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2127.xhtml">pos</a></td><td><div class="summary">
+            The position of the event, in bytes.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2128.xhtml">tick</a></td><td><div class="summary">
+            The position of the event, in ticks.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The tick and pos members are ignored by <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST850AC372_8"></span>BASS_MIDI_EVENT<span id="LST850AC372_9">[]</span>, Int32)</span>. pos is also ignored by <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST850AC372_10"></span>BASS_MIDI_EVENT<span id="LST850AC372_11">[]</span>, Int32, BASSFlag, Int32)</a>.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

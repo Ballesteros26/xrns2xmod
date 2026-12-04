@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO.ConvertToRiffCART Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO.ConvertToRiffCART Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Converts the members of this instance to a WAV RIFF CART chunk.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span>[] <span class="identifier">ConvertToRiffCART</span>(
+	<span class="identifier">bool</span> <span class="parameter">fromNativeTags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">ConvertToRiffCART</span> ( 
+	<span class="parameter">fromNativeTags</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Byte</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">fromNativeTags</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTA080D133_1">.</span>Boolean</a><br /><span class="keyword"><span id="LSTA080D133_2"></span></span> to create the CART chunk out of the <a href="chap_2471.xhtml">NativeTags</a>, <span class="keyword"><span id="LSTA080D133_3"></span></span> to create them from the standard members.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTA080D133_4"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LSTA080D133_5"></span><br />The byte array containing the CART chunk data.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>You might use this method to write a RIFF CART chunk to a wave file using the <a href="chap_1563.xhtml">BASS_Encode_AddChunk(Int32, String, IntPtr, Int32)</a> method.
+            <p>When creating the CART chunk from the the standard members, the following mapping is used:
+            </p><div class="tableSection"><table><tbody><tr><th>CART field</th><th>Content</th></tr><tr><td>Version</td><td>--</td></tr><tr><td>Title</td><td>title</td></tr><tr><td>Artist</td><td>artist</td></tr><tr><td>CutID</td><td>album</td></tr><tr><td>ClientID</td><td>copyright</td></tr><tr><td>Category</td><td>genre</td></tr><tr><td>Classification</td><td>grouping</td></tr><tr><td>OutCue</td><td>--</td></tr><tr><td>StartDate</td><td>--</td></tr><tr><td>StartTime</td><td>--</td></tr><tr><td>EndDate</td><td>--</td></tr><tr><td>EndTime</td><td>--</td></tr><tr><td>ProducerAppID</td><td>encodedby</td></tr><tr><td>ProducerAppVersion</td><td>--</td></tr><tr><td>UserDef</td><td>--</td></tr><tr><td>LevelReference</td><td>--</td></tr><tr><td>Timer1-8</td><td>--</td></tr><tr><td>URL</td><td>--</td></tr><tr><td>TagText</td><td>comment</td></tr></tbody></table></div>
+            Note: Broadcast Wave Format (cart) native tags are named as above with the prefix 'CART'.
+            <p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">byte</span>[] cartData = TAGs.ConvertToRiffCART(<span class="highlight-keyword">true</span>);
+<span class="highlight-keyword">if</span> (cartData != <span class="highlight-keyword">null</span>)
+    BassEnc.BASS_Encode_AddChunk(_encoderHandle, <span class="highlight-literal">"cart"</span>, cartData, cartData.Length);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> cartData <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = TAGs.ConvertToRiffCART(<span class="highlight-keyword">True</span>)
+<span class="highlight-keyword">If</span> cartData <span class="highlight-keyword">IsNot</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span> 
+    BassEnc.BASS_Encode_AddChunk(_encoderHandle, <span class="highlight-literal">"cart"</span>, cartData, cartData.Length) 
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2464.xhtml">TAG_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WINAMP_DSP.FindPlugins Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WINAMP_DSP.FindPlugins Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Finds all Winamp DSP plugins contained in a given directory and stores all related information in the <a href="chap_2762.xhtml">PlugIns</a> list.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="identifier">FindPlugins</span>(
+	<span class="identifier">string</span> <span class="parameter">path</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Sub</span> <span class="identifier">FindPlugins</span> ( 
+	<span class="parameter">path</span> <span class="keyword">As</span> <span class="identifier">String</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">path</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTBC7B721D_1">.</span>String</a><br />The directory in which to search for Winamp DSP plugins.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Using this method subsequently is allowed and ensures, that new Winamp plugins can be loaded and already loaded Winamp plugins are not loaded twice.
+            <p>Use the <a href="chap_2762.xhtml">PlugIns</a> property to access all found Winamp DSP plugins.</p><p>Note, that when calling this method multiple times only newly found Winamp plugins are added to the <a href="chap_2762.xhtml">PlugIns</a> list, already existing plugins will not be loaded or rescanned again.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">WINAMP_DSP.FindPlugins(<span class="highlight-literal">"C:\\Program Files\\Winamp\\Plugins"</span>);
+<span class="highlight-keyword">this</span>.listBox1.Items.AddRange(WINAMP_DSP.PlugIns);
+...
+<span class="highlight-comment">// and display all modules out of a certain dsp...</span>
+WINAMP_DSP dsp = (WINAMP_DSP)<span class="highlight-keyword">this</span>.listBox1.SelectedItem;
+<span class="highlight-keyword">if</span> (dsp.modulecount &gt; <span class="highlight-number">0</span>)
+{
+  <span class="highlight-comment">// display all modules</span>
+  <span class="highlight-keyword">this</span>.comboBox1.Items.Clear();
+  <span class="highlight-keyword">this</span>.comboBox1.Items.AddRange(dsp.modulenames);
+  <span class="highlight-keyword">this</span>.comboBox1.SelectedIndex = <span class="highlight-number">0</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">WINAMP_DSP.BASS_WADSP_FindPlugins(<span class="highlight-literal">"C:\Program Files\Winamp\Plugins"</span>)
+<span class="highlight-keyword">Me</span>.listBox1.Items.AddRange(WINAMP_DSP.PlugIns)
+...
+<span class="highlight-comment">' and display all modules out of a certain dsp...</span>
+<span class="highlight-keyword">Dim</span> dsp <span class="highlight-keyword">As</span> WINAMP_DSP = <span class="highlight-keyword">CType</span>(<span class="highlight-keyword">Me</span>.listBox1.SelectedItem, WINAMP_DSP)
+<span class="highlight-keyword">If</span> dsp.modulecount &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' display all modules</span>
+  <span class="highlight-keyword">Me</span>.comboBox1.Items.Clear()
+  <span class="highlight-keyword">Me</span>.comboBox1.Items.AddRange(dsp.modulenames)
+  <span class="highlight-keyword">Me</span>.comboBox1.SelectedIndex = <span class="highlight-number">0</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2753.xhtml">WINAMP_DSP Class</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

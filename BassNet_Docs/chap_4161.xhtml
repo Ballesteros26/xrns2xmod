@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.RenderStart Method (Boolean, ThreadPriority, BASSFlag)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.RenderStart Method (Boolean, ThreadPriority, BASSFlag)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Start the rendering process for the <a href="chap_4070.xhtml">FileName</a> given (peak levels will be scanned).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">RenderStart</span>(
+	<span class="identifier">bool</span> <span class="parameter">background</span>,
+	<span class="identifier">ThreadPriority</span> <span class="parameter">prio</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">RenderStart</span> ( 
+	<span class="parameter">background</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">prio</span> <span class="keyword">As</span> <span class="identifier">ThreadPriority</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">background</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST25AD1FF2_1">.</span>Boolean</a><br /><span class="keyword"><span id="LST25AD1FF2_2"></span></span>, if rendering should be performed in an independent background thread. <span class="keyword"><span id="LST25AD1FF2_3"></span></span>, if rendering should be executed synchronious.</dd><dt><span class="parameter">prio</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/4e2k3ayh">System.Threading<span id="LST25AD1FF2_4">.</span>ThreadPriority</a><br />The thread priority to be used with the background thread (note, that when using a Normal priority a ThreadPool thread will be used).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST25AD1FF2_5">.</span>BASSFlag</a><br />A combination of the <a href="chap_1112.xhtml">BASSFlag</a> flags on how to create the decoding stream. The <a href="chap_1112.xhtml">BASS_STREAM_DECODE</a> and <a href="chap_1112.xhtml">BASS_STREAM_PRESCAN</a> flags will be added automatically here, if not already set!</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST25AD1FF2_6"></span></span>, if rendering was started successfully, else <span class="keyword"><span id="LST25AD1FF2_7"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This overload creates an internal decoding channel allowing to render the peak levels independently.
+            <p>If you intend to use this overload to render the wave form in parallel while already playing out the file, it is recommended to specify the same flags as for your playing stream.
+            This is because <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a>, <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>, <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a>, <a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds(Int32, Int64)</a> etc. would return different values if you specified different resolutions for your playing stream and your rendering stream (eg. a stream with BASS_SAMPLE_FLOAT would return twice as much bytes as a stream created with the default 16-bit resolution).</p><p>If your playing stream and this call uses different flags, you might use the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> method, so that the members <a href="chap_4141.xhtml">Position2Frames(Int64)</a>, <a href="chap_4106.xhtml">Frame2Bytes(Int32)</a> or <a href="chap_4108.xhtml">GetBytePositionFromX(Int32, Int32, Int32, Int32)</a>
+            will return converted values according to your playing stream.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4158.xhtml">RenderStart Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

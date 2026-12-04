@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderTooLAME.TOO_VBRLevel Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderTooLAME.TOO_VBRLevel Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            -v: Enable VBR and set a quality level from -50 to 50 (default is disbaled).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">float</span> <span class="identifier">TOO_VBRLevel</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">TOO_VBRLevel</span> <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The higher the number the better the quality. Maximum range is -50 to 50 but useful range is -10 to 10. See vbr documentation file for details.
+            <p>If the <a href="chap_3678.xhtml">TOO_UseVBR</a> is set to <span class="keyword"><span id="LSTAA7106B3_1"></span></span>, this property is not evaluated!</p><p>Using for example "-v -5" will force the encoder to favour the lower bitrate. Whereas using "-v 5" will force the encoder to favour the upper bitrate.
+            The value can actually be any number. The larger the number, the greater the bitrate bias.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3649.xhtml">EncoderTooLAME Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

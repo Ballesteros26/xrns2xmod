@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_GetInfo Method (Int32, BASS_CD_INFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_GetInfo Method (Int32, BASS_CD_INFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on a drive.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_CD_GetInfo</span>(
+	<span class="identifier">int</span> <span class="parameter">drive</span>,
+	<span class="identifier">BASS_CD_INFO</span> <span class="parameter">info</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_GetInfo</span> ( 
+	<span class="parameter">drive</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">info</span> <span class="keyword">As</span> <span class="identifier">BASS_CD_INFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">drive</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8C2C562F_1">.</span>Int32</a><br />The drive to get info on... 0 = the first drive.</dd><dt><span class="parameter">info</span></dt><dd>Type:&#160;<a href="chap_1405.xhtml">Un4seen.Bass.AddOn.Cd<span id="LST8C2C562F_2">.</span>BASS_CD_INFO</a><br />An instance of the <a href="chap_1405.xhtml">BASS_CD_INFO</a> class to store the information at.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST8C2C562F_3"></span></span> is returned, else <span class="keyword"><span id="LST8C2C562F_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST8C2C562F_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">drive</span> is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_CD_INFO info = <span class="highlight-keyword">new</span> BASS_CD_INFO();
+<span class="highlight-keyword">if</span> ( BassCd.BASS_CD_GetInfo(<span class="highlight-number">0</span>, info) )
+    Console.WriteLine( info.ToString() );</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_CD_INFO()
+<span class="highlight-keyword">If</span> BassCd.BASS_CD_GetInfo(<span class="highlight-number">0</span>, info) <span class="highlight-keyword">Then</span>
+  Console.WriteLine(info.ToString())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Check if the first drive can read CD-TEXT:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">bool</span> canReadCDText = <span class="highlight-keyword">false</span>;
+BASS_CD_INFO info = <span class="highlight-keyword">new</span> BASS_CD_INFO();
+<span class="highlight-keyword">if</span> (BassCd.BASS_CD_GetInfo(<span class="highlight-number">0</span>, info) &amp;&amp; info.cdtext)
+{
+  canReadCDText = <span class="highlight-keyword">true</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> canReadCDText <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = <span class="highlight-keyword">False</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_CD_INFO()
+<span class="highlight-keyword">If</span> BassCd.BASS_CD_GetInfo(<span class="highlight-number">0</span>, info) <span class="highlight-keyword">AndAlso</span> info.cdtext <span class="highlight-keyword">Then</span>
+  canReadCDText = <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1468.xhtml">BASS_CD_GetInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

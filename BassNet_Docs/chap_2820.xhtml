@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_EncodeGetRates Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_EncodeGetRates Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the WMA encoding bitrates available for a specified sample format.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span>[] <span class="identifier">BASS_WMA_EncodeGetRates</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSWMAEncode</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_EncodeGetRates</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSWMAEncode</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1CAD20A3_1">.</span>Int32</a><br />The sample rate in Hz, or a BASS channel handle if the BASS_WMA_ENCODE_SOURCE flag is specified.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1CAD20A3_2">.</span>Int32</a><br />The number of channels (1=mono, 2=stereo, etc.).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2859.xhtml">Un4seen.Bass.AddOn.Wma<span id="LST1CAD20A3_3">.</span>BASSWMAEncode</a><br />Any combination of these flags (see <a href="chap_2859.xhtml">BASSWMAEncode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_WMA_ENCODE_RATES_VBR</td><td>Get available VBR (Variable BitRate) quality settings.</td></tr><tr><td>BASS_WMA_ENCODE_RATES_CBR</td><td>Get available CBR (Constant BitRate) quality settings.</td></tr><tr><td>BASS_WMA_ENCODE_STANDARD</td><td>Get only bitrates available for standard WMA encoding. If neither this or the BASS_WMA_ENCODE_PRO flag is specified, then the bitrates available for either codec are returned.</td></tr><tr><td>BASS_WMA_ENCODE_PRO</td><td>Get only bitrates available for WMA Pro encoding.</td></tr><tr><td>BASS_WMA_ENCODE_24BIT</td><td>Get available bitrates for 24-bit encoding, else 16-bit encoding rates.</td></tr><tr><td>BASS_WMA_ENCODE_SOURCE</td><td>Use the sample format of the BASS channel with the handle in <span class="parameter">freq</span>. The <span class="parameter">chans</span> parameter is ignored.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LST1CAD20A3_4"></span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><span id="LST1CAD20A3_5"></span><br />If succesful, an array of the available bitrates is returned (int[], in bits per second), else <span class="keyword"><span id="LST1CAD20A3_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST1CAD20A3_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>When requesting VBR rates, the rates returned are quality settings. For example, 10 = 10% quality, 25 = 25% quality, etc... 100% quality is lossless.</p><p>The WMA codec expects 16-bit or 24-bit sample data depending on the BASS_WMA_ENCODE_24BIT flag, but BASSWMA will accept 8-bit, 16-bit or floating-point data, and convert it to the appropriate format. Of course, it makes little sense to encode 8-bit or 16-bit data in 24-bit.</p><p>The WMA codec currently supports the following sample rates: 8000, 11025, 16000, 22050, 32000, 44100, 48000, 88200, 96000. And the following number of channels: 1, 2, 6, 8. But not all combinations of these are supported. To encode other sample formats, the data will first have to be resampled to a supported format.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WMA</td><td>The Windows Media modules (v9 or above) are not installed.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>No codec could be found to support the specified sample format.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List the CBR bitrates available at 44100hz 16-bit stereo:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span>[] bitrates = BassWma.BASS_WMA_EncodeGetRates(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_RATES_CBR );
+<span class="highlight-keyword">if</span> (bitrates != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">int</span> bitrate <span class="highlight-keyword">in</span> bitrates)
+    Console.WriteLine( bitrate );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> bitrates <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>() = BassWma.BASS_WMA_EncodeGetRates(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_RATES_CBR)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (bitrates <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> bitrate <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> bitrate <span class="highlight-keyword">In</span> bitrates
+    Console.WriteLine(bitrate)
+  <span class="highlight-keyword">Next</span> bitrate
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

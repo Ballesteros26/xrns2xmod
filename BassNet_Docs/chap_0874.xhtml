@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_SAMPLE Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_SAMPLE Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0865.xhtml">BASS_SAMPLE</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0875.xhtml">chans</a></td><td><div class="summary">
+            Number of channels... 1=mono, 2=stereo (default), etc.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0876.xhtml">flags</a></td><td><div class="summary">
+            A combination of these flags (<a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>The samples's resolution is 8-bit. If neither this or the BASS_SAMPLE_FLOAT flags are present, then the sample's resolution is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>The samples's resolution is 32-bit floating-point.</td></tr><tr><td>BASS_SAMPLE_LOOP</td><td>Looped?</td></tr><tr><td>BASS_SAMPLE_3D</td><td>The sample has 3D functionality enabled.</td></tr><tr><td>BASS_SAMPLE_MUTEMAX	</td><td>Mute the sample when it is at (or beyond) it's max distance (3D samples only).</td></tr><tr><td>BASS_SAMPLE_SOFTWARE</td><td>The sample is not using hardware mixing... it is being mixed in software by DirectSound.</td></tr><tr><td>BASS_SAMPLE_VAM</td><td>DX7 voice allocation and management features are enabled (see below).</td></tr><tr><td>BASS_SAMPLE_OVER_VOL</td><td>Override: the channel with the lowest volume is overriden.</td></tr><tr><td>BASS_SAMPLE_OVER_POS</td><td>Override: the longest playing channel is overriden.</td></tr><tr><td>BASS_SAMPLE_OVER_DIST</td><td>Override: the channel furthest away (from the listener) is overriden (3D samples only).</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0877.xhtml">freq</a></td><td><div class="summary">
+            Default playback rate (set to 44100 by default).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0878.xhtml">iangle</a></td><td><div class="summary">
+            The angle of the inside projection cone in degrees... 0 (no cone, default) - 360 (sphere).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0879.xhtml">length</a></td><td><div class="summary">
+            The length in bytes.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0880.xhtml">max</a></td><td><div class="summary">
+            Maximum number of simultaneous playbacks (defaulted to 1).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0881.xhtml">maxdist</a></td><td><div class="summary">
+            The maximum distance (default 0). The sample's volume stops decreasing when the listener is beyond this distance.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0882.xhtml">mindist</a></td><td><div class="summary">
+            The minimum distance (default 0). The sample's volume is at maximum when the listener is within this distance.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0883.xhtml">mingap</a></td><td><div class="summary">
+            Minimum time gap in milliseconds between creating channels using <a href="chap_0530.xhtml">BASS_SampleGetChannel(Int32, BASSFlag)</a>. 
+            This can be used to prevent flanging effects caused by playing a sample multiple times very close to eachother. 
+            The default setting, when loading/creating a sample, is 0 (disabled).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0884.xhtml">mode3d</a></td><td><div class="summary">
+            The 3D processing mode... one of these flags (see <a href="chap_1076.xhtml">BASS3DMode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_3DMODE_NORMAL</td><td>Normal 3D processing (default).</td></tr><tr><td>BASS_3DMODE_RELATIVE</td><td>The sample's 3D position (position/velocity/orientation) is relative to the listener. When the listener's position/velocity/orientation is changed with <a href="chap_0558.xhtml">BASS_Set3DPosition(BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a>, the sample's position relative to the listener does not change.</td></tr><tr><td>BASS_3DMODE_OFF</td><td>Turn off 3D processing on the sample, the sound will be played in the center.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0885.xhtml">oangle</a></td><td><div class="summary">
+            The angle of the outside projection cone in degrees... 0 (no cone, default) - 360 (sphere).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0886.xhtml">origres</a></td><td><div class="summary">
+            The original resolution (bits per sample)... 0 = undefined (default).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0887.xhtml">outvol</a></td><td><div class="summary">
+            The delta-volume outside the outer projection cone... 0 (silent) to 1 (full, default) - same as inside the cone.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0888.xhtml">pan</a></td><td><div class="summary">
+            Default panning position -1 (full left) to +1 (full right) - defaulted to 0 = centre.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0889.xhtml">priority</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0890.xhtml">vam</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0891.xhtml">volume</a></td><td><div class="summary">
+            Default volume... 0 (silent) to 1 (full, default).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0865.xhtml">BASS_SAMPLE Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

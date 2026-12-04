@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelGetLevel Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelGetLevel Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the level (peak amplitude) of a channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_ASIO_ChannelGetLevel</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelGetLevel</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTFB38314_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTFB38314_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTFB38314_3">.</span>Int32</a><br />The input/output channel number... 0 = first. The <a href="chap_4450.xhtml">BASS_ASIO_LEVEL_RMS</a> flag can optionally be used to get the RMS level, otherwise the peak level is given.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />If an error occurs, -1 is returned, use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTFB38314_4">()</span></a> to get the error code. 
+            If successful, the level of the channel is returned, ranging from 0 (silent) to 1 (max). If the channel's native sample format is floating-point, it is actually possible for the level to go above 1.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function measures the level of a single channel, and is not affected by any other channels that are joined with it.
+            <p>Volume settings made via <a href="chap_4346.xhtml">BASS_ASIO_ChannelSetVolume(Boolean, Int32, Single)</a> affect the level reading of output channels, but not input channels.</p><p>When an input channel is paused, it is still possible to get its level. Paused output channels will have a level of 0.</p><p>Level retrieval is not supported when the sample format is DSD.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid.</td></tr><tr><td>BASS_ERROR_START</td><td>The device hasn't been started, or the channel isn't enabled.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>Level retrieval is not supported for the channel's sample format (please report).</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// get the linear level</span>
+<span class="highlight-keyword">float</span> level = BassAsio.BASS_ASIO_ChannelSetVolume(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// translate it to logarithmic dB </span>
+<span class="highlight-keyword">double</span> db = <span class="highlight-number">20.0</span> * Math.Log10(level);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' get the linear level</span>
+<span class="highlight-keyword">Dim</span> level <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = BassAsio.BASS_ASIO_ChannelSetVolume(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' translate it to logarithmic dB </span>
+<span class="highlight-keyword">Dim</span> db <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = <span class="highlight-number">20.0</span> * Math.Log10(level)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

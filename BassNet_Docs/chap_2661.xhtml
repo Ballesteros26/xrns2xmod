@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_GetParam Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_GetParam Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Get the value of a single VST effect parameter.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_VST_GetParam</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">int</span> <span class="parameter">paramIndex</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_GetParam</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">paramIndex</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1D87529D_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">paramIndex</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1D87529D_2">.</span>Int32</a><br />The index of the parameter (must be smaller than <a href="chap_2662.xhtml">BASS_VST_GetParamCount(Int32)</a>).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br /><span class="keyword"><span id="LST1D87529D_3"></span></span> on success.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>All VST effect parameters are in the range from 0.0 to 1.0 (float), however, from the view of a VST effect, they may represent completely different values.
+            E.g. some might represent a multiplier to some internal constants and will result in number of samples or some might represent a value in dB etc.</p><p>You can use <a href="chap_2665.xhtml">BASS_VST_GetParamInfo(Int32, Int32, BASS_VST_PARAM_INFO)</a> to get further information about a single parameter, which will also present you with the current value in a readable format.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List all parameters and values of a loaded VST effect:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// assign and load the VST effect</span>
+vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                    <span class="highlight-literal">"C:\\VstPlugins\\DelayEditGUI.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>);
+<span class="highlight-comment">// get the total number of parameters</span>
+<span class="highlight-keyword">int</span> vstParams = BassVst.BASS_VST_GetParamCount(vstHandle);
+<span class="highlight-comment">// create a paramInfo object</span>
+BASS_VST_PARAM_INFO paramInfo = <span class="highlight-keyword">new</span> BASS_VST_PARAM_INFO();
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> i=<span class="highlight-number">0</span>; i&lt;vstParams; i++)
+{
+  <span class="highlight-comment">// get the info about the parameter</span>
+  <span class="highlight-keyword">float</span> paramValue = BassVst.BASS_VST_GetParam(vstHandle, i);
+  Console.WriteLine( paramValue.ToString() );
+
+  <span class="highlight-comment">// and get further info about the parameter</span>
+  BassVst.BASS_VST_GetParamInfo(vstHandle, i, paramInfo);
+  Console.WriteLine( paramInfo.ToString() );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' assign and load the VST effect</span>
+vstHandle = BassVst.BASS_VST_ChannelSetDSP(_stream, 
+                    <span class="highlight-literal">"C:\VstPlugins\DelayEditGUI.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>)
+<span class="highlight-comment">' get the total number of parameters</span>
+<span class="highlight-keyword">Dim</span> vstParams <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassVst.BASS_VST_GetParamCount(vstHandle)
+<span class="highlight-comment">' create a paramInfo object</span>
+<span class="highlight-keyword">Dim</span> paramInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_VST_PARAM_INFO()
+<span class="highlight-keyword">Dim</span> i <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">For</span> i = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> vstParams - <span class="highlight-number">1</span>
+  <span class="highlight-comment">' get the info about the parameter</span>
+  <span class="highlight-keyword">Dim</span> paramValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = BassVst.BASS_VST_GetParam(vstHandle, i)
+  Console.WriteLine(paramValue.ToString())
+
+  <span class="highlight-comment">' and get further info about the parameter</span>
+  BassVst.BASS_VST_GetParamInfo(vstHandle, i, paramInfo)
+  Console.WriteLine(paramInfo.ToString())
+<span class="highlight-keyword">Next</span> i</pre></div></div>
+            The output from the above might look like this:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">0,5
+Delay =   22049 samples
+0,5
+FeedBack = 0.500000 amount
+0,75
+Volume = -2.49877 dB</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

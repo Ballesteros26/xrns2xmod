@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS.NET Overview</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS.NET Overview</h1>
+<span class="introStyle"></span> <div class="introduction" id="Intro"><p>BASS.NET API is the .NET wrapper for the Un4seen BASS Audio libraray and all the Add-Ons.
+It is entirely written in C# (managed code) and works with the
+<a href="https://dotnet.microsoft.com/download/dotnet-framework">Microsoft .NET Full Framework</a> v4.8 or above (e.g. to target Windows x86 or x64 platforms)
+as well as with the
+<a href="https://dotnet.microsoft.com/en-us/download">.NET Core</a> v6.0 or above (e.g. to target Windows, Linux, macOS, iOS, Android)
+and supports any managed language, like C#, VB.Net, JScript, F# or managed C++
+	  </p><p>Content in this Topic:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#Usage">Usage</a></li><li class="outlineSectionEntry"><a href="#Disclaimer">Disclaimer</a></li><li class="outlineSectionEntry"><a href="#LicenseCost">License and Cost</a></li><li class="outlineSectionEntry"><a href="#Registration">Registration</a></li><li class="outlineSectionEntry"><a href="#Included">Included, Installed Files</a></li><li class="outlineSectionEntry"><a href="#ThirdParty">Third Party Intellectual Property Rights</a></li><li class="outlineSectionEntry"><a href="#Using">Using BASS.NET In Your Own Application</a></li><li class="outlineSectionEntry"><a href="#Using">My First BASS Application</a></li><li class="outlineSectionEntry"><a href="#Concepts">Basic Concepts</a></li><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#Initializing">Initializing BASS</a></li><li class="outlineSectionEntry"><a href="#Configuration">BASS Configuration</a></li><li class="outlineSectionEntry"><a href="#Channel">What Is a Stream/Channel?</a></li><li class="outlineSectionEntry"><a href="#Playing">Playing a Sound</a></li><li class="outlineSectionEntry"><a href="#FloatingPoint">Floating-Point Channels</a></li><li class="outlineSectionEntry"><a href="#SampleRate">Output Sample Rate and Resolution</a></li><li class="outlineSectionEntry"><a href="#BufferedDecoding">Buffered vs. Decoding Channels</a></li><li class="outlineSectionEntry"><a href="#SampleData">Sample Data</a></li><li class="outlineSectionEntry"><a href="#AddOns">Using Add-Ons</a></li><li class="outlineSectionEntry"><a href="#SpeakerAssignement">Speaker Assignement</a></li><li class="outlineSectionEntry"><a href="#MultiChannelStreams">Multi-Channel Streams</a></li><li class="outlineSectionEntry"><a href="#MultipleDevices">Using Multiple Devices</a></li><li class="outlineSectionEntry"><a href="#DSPs">Applying Effects (DSP)</a></li><li class="outlineSectionEntry"><a href="#DX8DMO">DX8/DMO Effects</a></li><li class="outlineSectionEntry"><a href="#Mixing">Mixing/Splitting Multiple Streams</a></li></ul><li class="outlineSectionEntry"><a href="#ImplementationDetails">Implementation Details</a></li><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#NamingConventions">Naming Conventions</a></li><li class="outlineSectionEntry"><a href="#AdditionalOverloads">Additional Overloads</a></li><li class="outlineSectionEntry"><a href="#Constants">Constants</a></li><li class="outlineSectionEntry"><a href="#32vs64">32-bit vs. 64-bit</a></li><li class="outlineSectionEntry"><a href="#Encoding">Encoding Streams</a></li><li class="outlineSectionEntry"><a href="#TAGReading">TAG Reading Support</a></li><li class="outlineSectionEntry"><a href="#BASSNETExtras">Other BASS.NET Extras</a></li><li class="outlineSectionEntry"><a href="#BASSisUnmanaged">BASS is unmanaged C/C++ code, BASS.NET is mananged code</a></li><li class="outlineSectionEntry"><a href="#DWORDQWORD">Int32, Int64 instead of DWORD, QWORD</a></li><li class="outlineSectionEntry"><a href="#Samples">Samples</a></li></ul><li class="outlineSectionEntry"><a href="#seeAlsoSection">See Also</a></li></ul><div class="alert"><table><tbody><tr><th><img alt="Note" src="images/a2.gif" />&#160;Note</th></tr><tr><td><p>
+© 2005-2025 by 
+<a href="http://www.bass.radio42.com/">radio42, Germany. Author: Bernd Niedergesaess</a> - All rights reserved.</p><p>
+BASS.NET is the property of radio42 and is protected by copyright laws and international copyright treaties. BASS.NET is not sold, it is licensed.</p><p>
+BASS and Add-Ons: All trademarks and other registered names contained in the BASS.NET package are the property of their respective owners.</p><p>
+Requires: BASS © 1999-2025 by Ian Luck.
+      </p></td></tr></tbody></table></div><div class="alert"><table><tbody><tr><th><img alt="Caution note" src="images/a3.gif" />&#160;Caution</th></tr><tr><td><p>
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BASS.NET IS PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY
+AND/OR FITNESS FOR A PARTICULAR PURPOSE. THE AUTHORS SHALL NOT BE HELD
+LIABLE FOR ANY DAMAGE THAT MAY RESULT FROM THE USE OF BASS.NET. BASICALLY,
+YOU USE BASS.NET ENTIRELY AT YOUR OWN RISK.</p><p></p></td></tr></tbody></table></div></div><div class="OH_CollapsibleAreaRegion" id="Usage"><h2>Usage</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        BASS and BASS.NET are available at
+<a href="http://www.un4seen.com/">www.un4seen.com</a>.
+        In addition the respective Add-Ons might be required as well, if you are using any classes or methods from the <span class="code">Un4seen.Bass.AddOn</span> or
+        <a href="chap_4266.xhtml">Un4seen.BassAsio</a> resp. <a href="chap_4453.xhtml">Un4seen.BassWasapi</a> namespace.
+        In addition many members of the <a href="chap_2879.xhtml">Un4seen.Bass.Misc</a> namespace make use of the BASS plugin system (see <a href="chap_0501.xhtml">BASS_PluginLoad</a>)
+        and as such also require the respective add-ons to be loaded first.</p><p>
+        The native BASS libraries need to be downloaded seperately 
+		- so make sure to place the BASS library and the needed add-on libraries (dlls)
+		to your project executable directory (e.g. place the <em>bass.dll</em> to your 
+		<em>.\bin\Debug</em> folder).
+        </p><p>
+        There is no guarantee that all future BASS.NET versions will be compatible
+        with all previous versions, so your program should use <a href="chap_0485.xhtml">BASS_GetVersion</a>
+        to check the version that is loaded. This also means that you should
+        put the BASS, Add-On and BASS.NET module in the same directory as your executable (not just
+        somewhere in the path), to avoid the possibility of a wrong version being loaded.
+        </p><p>
+        If you are updating your software from a previous BASS.NET version, then
+        you should check the <a href="chap_0005.xhtml">Version History</a> topic, to see if any 
+        of the functions that you are using have been affected by a change.
+        In addition see also here: <a href="chap_0004.xhtml">Upgrading from Previous Versions</a>.
+        </p><div class="OH_CollapsibleAreaRegion" id="Disclaimer"><h2>Disclaimer</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        The freeware version of BASS.NET is free for non-money making use.
+        If you are not charging for or making any money with your software AND you are an individual person (not a company) AND your software is intended for personal use only,
+        then you can use the BASS.NET API in your software for free. Free in this case means, that the you can use BASS.NET without any further license fees.
+        It does NOT mean that you are free to change, copy, redistribute, share or use BASS.NET in any purpose.</p><p>
+        By using this software, you agree to the following conditions:
+        </p><ul><li>The freeware version of BASS.NET is distributed under the license of radio42 (see <em>LICENSE.rtf</em>).</li><li>The LICENSEE (you) may not charge for or make any money with the software using the freeware version of BASS.NET.</li><li>It is prohibited to change any of the provided source code and ALL the files must at any time remain intact and unmodified.</li><li>You may not decompile, disassemble, reverse engineer or modify any part of BASS.NET.</li><li>The LICENSEE (you) may ONLY distribute the DLL part of BASS.NET (<em>Bass.Net.dll</em>). No other part of BASS.NET may be distributed.</li><li>You may not resell or sublicense BASS.NET.</li><li>An exception might be raised (unless you obtained a valid Registration-Key).</li><li>You are NOT allowed to pass your personal Registration-Key to anyone at anytime!</li><li>Your products must be end-user products, eg. not components used by other products. Please note that a licence only covers your own software, not the publishing of other's software.</li></ul>
+        Please note, that you also need to take care of all BASS modules and their respective rights.
+      <p></p><div class="OH_CollapsibleAreaRegion" id="LicenseCost"><h2>License and Cost</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        BASS.NET is free for non-commercial use. If you are a non-commercial entity (eg. an individual) and you are not charging for your product,
+        and the product has no other commercial purpose, then you can use BASS.NET in it for free.</p><p>
+        In any other case a license is required from 
+<a href="http://www.bass.radio42.com/">radio42, Bernd Niedergesaess</a> (e.g. if you wish to use BASS.NET in shareware or commercial products)!
+        </p><p>
+        BASS.NET is available for use in your shareware or commercial products. The licence
+        types available are as follows:
+        </p><ul><li><strong>Shareware license: 29.00 Euro</strong><p><em>Allows the usage of BASS.NET in an unlimited number of your shareware products, which must sell for no more than 40 Euros each. If you're an individual (not a corporation) making and selling your own software (and its price is within the limit), this is the licence for you.</em></p></li><li><strong>Single Commercial license: 199.00 Euro</strong><p><em>Allows the usage of BASS.NET in a single commercial product. If you are a company making and selling your own software (and use BASS.NET only in a single product), this is the licence for you.</em></p></li><li><strong>Unlimited Commercial license: 499.00 Euro</strong><p><em>Allows the usage of BASS.NET in an unlimited number of your commercial products. This licence is on a per site basis. So if your company has two sites that use BASS.NET, then two licences are required.</em></p></li></ul>
+        Please note, that the products must be end-user products, e.g. not components
+        used by other products.
+        These licences only cover your own software. Not the publishing of
+        other's software. If you publish other's software, its developers (or
+        the software itself) will need to be licensed to use BASS.NET.
+        <p>
+		You can obtain your license and Registration-Key here:
+<a href="http://www.bass.radio42.com/">http://www.bass.radio42.com</a></p><p>
+        In all cases there are no royalties to pay, and you can use future BASS.NET updates without further cost.
+        One licence covers one person or entity and is not transferable.
+        These licences do not allow reselling/sublicensing of BASS.NET. For example,
+        if a product is a development system, the users of said product are not
+        licensed to use BASS.NET in their productions - they will need their own
+        licences.
+        </p><p>
+        BASS.NET is a .Net wrapper of the product BASS (www.un4seen.com). In order to use BASS.NET an additional BASS license might need to be obtained separately.
+        </p><p>
+        If the standard licences do not meet your requirements, or if you have
+        any questions, please get in touch:</p><p>
+        radio42, Bernd Niedergesaess - Gryphiusstrasse 9 - 22299 Hamburg, Germany (<a href="https://www.radio42.com/cdn-cgi/l/email-protection#3b59557b495a5f52540f0915585456"><span class="__cf_email__" data-cfemail="b3d1ddf3c1d2d7dadc87819dd0dcde">[email&#160;protected]</span></a>)
+      </p><div class="OH_CollapsibleAreaRegion" id="Registration"><h2>Registration</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        You need to register BASS.NET in order to obtain a valid license.
+        Without registering BASS.NET an exception will be raised with the first call to any BASS.NET method.
+        You can obtain your license and Registration-Key here:
+<a href="http://www.bass.radio42.com/">http://www.bass.radio42.com/</a></p><p>
+        After you have received your Registration-Key, please call the following method prior to any other BASS method:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADBAHAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span>Un4seen.Bass.BassNet.Registration("your email", "your regkey")</pre></div></div>
+        A good place to call <a href="chap_1129.xhtml">Registration</a> 
+        is the static Main method of your application.
+      <p></p><p>
+        If you would like to support the development of BASS.NET in any other form, please donate something to the following PayPal account:
+        </p><ul><li><a href="https://www.paypal.com/xclick/business=bn@radio42.com&amp;amp;cy_code=EUR&amp;amp;item_name=BASS+.NET+API&amp;amp;item_number=53BASS&amp;amp;no_shipping=0">Make a donation in Euro</a></li><li><a href="https://www.paypal.com/xclick/business=bn@radio42.com&amp;amp;cy_code=USD&amp;amp;item_name=BASS+.NET+API&amp;amp;item_number=53BASS&amp;amp;no_shipping=0">Make a donation in USD</a></li></ul><p></p><div class="OH_CollapsibleAreaRegion" id="Included"><h2>Included, Installed Files</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        Files that you should have found after you installed BASS.NET:
+        </p><div class="tableSection"><table><tbody><tr><th><p>Folder</p></th><th><p>Content</p></th></tr><tr><td><p><strong>&lt;InstallDir&gt;</strong></p></td><td><p>e.g. <em>C:\Program Files (x86)\BASS.NET</em></p><p>Note, that even if the <strong>Installer</strong> might install BASS.NET 
+		    	   within your x86 directory, you can use it in any x64 environment, as BASS.NET is compiled for 'Any CPU'.</p></td></tr><tr><td><p><em>LICENSE.rtf</em></p></td><td><p>The BASS.NET API license file.</p></td></tr><tr><td><p><em>readme.txt</em></p></td><td><p>Setup and general information text file.</p></td></tr><tr><td><p><strong>.\core</strong></p></td><td><p>Sub-Folder containing the Bass.Net for .Net 6 (core)) assembly (<em>Bass.Net.dll</em>)</p><p>Targeting a platform independ development e.g. for Windows, Linux, macOS, iOS and Android.</p></td></tr><tr><td><p><em>Bass.Net.dll</em></p></td><td><p>The BASS.NET API assembly (targeting .Net 6.0 or above).</p></td></tr><tr><td><p><em>Bass.Net.xml</em></p></td><td><p>The BASS.NET API xml documentation file (needed for IntelliSense).</p></td></tr><tr><td><p><strong>.\full</strong></p></td><td><p>Sub-Folder containing the Bass.Net for .Net 4.8 or above assembly (<em>Bass.Net.dll</em>)</p><p>Targeting the Full Framework x86 and x64 Windows development.</p></td></tr><tr><td><p><em>Bass.Net.dll</em></p></td><td><p>The BASS.NET API assembly (targeting the .Net Framework 4.8 or above).</p></td></tr><tr><td><p><em>Bass.Net.xml</em></p></td><td><p>The BASS.NET API xml documentation file (needed for IntelliSense).</p></td></tr><tr><td><p><strong>.\Help</strong></p></td><td><p>Sub-Folder containing the Bass.Net help files.</p></td></tr><tr><td><p><em>Bass.Net.chm</em></p></td><td><p>The MS Help 1.x offline help file.</p></td></tr><tr><td><p><strong>.\Samples</strong></p></td><td><p>Sub-Folder containing various C# and VB examples.</p></td></tr><tr><td><p><strong>.\CS</strong></p></td><td><p>This sub-folder contains all C# examples and a global solution for it (<em>sample.sln</em>).</p></td></tr><tr><td><p><strong>.\VB</strong></p></td><td><p>This sub-folder contains all VB.Net examples and a global solution for it (<em>sample.sln</em>).</p></td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="ThirdParty"><h2>Third Party Intellectual Property Rights</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        MP3 technology is patented, and Thomson license the use of their and
+        Fraunhofer's patents. The inclusion of an MP3 decoder (e.g. BASS) in a
+        commercial product requires an MP3 patent licence. Contact Thomson for
+        details: <a href="http://www.mp3licensing.com/">www.mp3licensing.com</a></p><p>
+        Alternatively, the 'MP3-FREE' BASS version doesn't include its own MP3
+        decoder but instead makes use of the operating system's already licensed
+        decoder.</p><p>
+        NOTE: When using the OS's MP3 decoder, BASS still does the file handling
+        so all the usual features are still supported, including streaming,
+        tag reading, pre-scanning, gapless playback, etc.
+      </p><p>
+        Other Add-Ons might require additional licenses - see the respective add-on documentation for details.
+      </p><div class="OH_CollapsibleAreaRegion" id="Using"><h2>Using BASS.NET In Your Own Application</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        When writing your own application using BASS.NET, you can simply add 
+        a new project reference and select the BASS.NET API from the standard .NET components tab
+        (make sure to select the appropriate assembly for the framework you are targeting).</p><p>
+        By default the local copy attribute is selected and so the <em>Bass.Net.dll</em> will be copied 
+        to your output directory of your own application or own class library.</p><p>
+        NOTE: Do NOT copy the <em>Bass.Net.dll</em> manually to another location (e.g. the windows system directory)!
+        </p><p></p><div class="alert"><table><tbody><tr><th><img alt="Note" src="images/a2.gif" />&#160;Note</th></tr><tr><td><p>In addition to the <em>Bass.Net</em> assembly you also need the native BASS libraries (e.g. <em>bass.dll</em>)!
+			So make sure to download BASS or any needed Add-Ons from <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p><p>
+			You then need to manually copy the <em>bass.dll</em> or any other native add-on dll to your output directory (e.g. <em>.\bin\Debug</em> resp. <em>.\bin\Release</em>).
+			Typically your executable application as well as the <em>Bass.Net.dll</em> and the native <em>bass.dll</em> resp. the add-on dlls must reside within the same folder.
+			If you want to deploy your application using different locations see
+			<a href="chap_0599.xhtml">LoadMe</a> resp. <a href="chap_0502.xhtml">BASS_PluginLoadDirectory</a>
+			for more information (Note, that these helper methods are only available under the Full Framework and Windows).</p></td></tr></tbody></table></div>
+        Also note, that BASS.NET is not installed to your gobal assembly cache (GAC) automatically.
+        However you might do so by yourself (if that is really desired, even this is under normal circumstances really not needed).
+        Use the Global Assembly Cache tool (<strong>Gacutil.exe</strong>) to install or remove an assembly to or from the global assembly cache.
+        At the command prompt in the BASS.NET [install-directory], type the following command:
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAEDAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span>gacutil -i Bass.Net.dll</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADDAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span>gacutil -u Bass.Net.dll</pre></div></div>
+        NOTE: <strong>Gacutil.exe</strong> is only for development purposes and should not be used to install production assemblies into the global assembly cache.
+      <p></p><p>
+        It's a good idea to permit the use of the BASS.NET types contained in the BASS.NET namespaces
+        so you do not have to specify the fully qualified name - or you might also want to create an alias for the BASS.NET namespace in your source code.
+        E.g. add the following lines to your source code:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACCAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> Un4seen.Bass;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> Un4seen.Bass.Misc;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Wma;</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABCAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> Un4seen.Bass
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> Un4seen.Bass.Misc
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Wma</pre></div></div>
+        Add as much BASS.NET namespaces as needed and used in your source code.
+      <p></p><p>
+        Bass.Net comes with various build versions being installed. All versions are based on the 
+        exact same source code, but the build versions differ in various aspects, which are listed below:
+      </p><p>
+        The .Net 6 (core) versions has the following limitations:
+</p><ul><li><p>no support for any Image or Bitmaps</p></li><li><p>no picture tag reading support (Image, Bitmap support)</p></li><li><p>no WaveForm rendering support</p></li><li><p>no Visuals helper support</p></li></ul><p></p><div class="OH_CollapsibleAreaRegion" id="Using"><h2>My First BASS Application</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><ol><li>Create a new "Project" from your Visual Studio Environment (Console Application).</li><li>Add a "Reference" to the BASS.NET library to your project.</li><li>Paste the following code to your source file.</li><li>Copy the 'bass.dll' to your executable directory (e.g. .\bin\Debug).</li><li>Copy a MP3 audio test file named 'test.mp3' to the executable directory (e.g. .\bin\Debug).</li><li>Compile and start the project.</li></ol><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> System;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> Un4seen.Bass;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">namespace</span> MyFirstBass
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">class</span> Program
+<span class="highlight-spacerShort"></span>  {
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">static</span> <span class="highlight-keyword">void</span> Main(<span class="highlight-keyword">string</span>[] args)
+<span class="highlight-spacerShort"></span>    {
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">// init BASS using the default output device</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">if</span> ( Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero) )
+<span class="highlight-spacerShort"></span>      {
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">// create a stream channel from a file</span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>        {
+<span class="highlight-spacerShort"></span>          <span class="highlight-comment">// play the stream channel</span>
+<span class="highlight-spacerShort"></span>          Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>        }
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">else</span>
+<span class="highlight-spacerShort"></span>        {
+<span class="highlight-spacerShort"></span>          <span class="highlight-comment">// error creating the stream</span>
+<span class="highlight-spacerShort"></span>          Console.WriteLine(<span class="highlight-literal">"Stream error: {0}"</span>, Bass.BASS_ErrorGetCode());
+<span class="highlight-spacerShort"></span>        }
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">// wait for a key</span>
+<span class="highlight-spacerShort"></span>        Console.WriteLine(<span class="highlight-literal">"Press any key to exit"</span>);
+<span class="highlight-spacerShort"></span>        Console.ReadKey(<span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">// free the stream</span>
+<span class="highlight-spacerShort"></span>        Bass.BASS_StreamFree(stream);
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">// free BASS</span>
+<span class="highlight-spacerShort"></span>        Bass.BASS_Free();
+<span class="highlight-spacerShort"></span>      }
+<span class="highlight-spacerShort"></span>    }
+<span class="highlight-spacerShort"></span>  }
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> System
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> Un4seen.Bass
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Namespace</span> MyFirstBass
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Class</span> Program
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Shared</span>  <span class="highlight-keyword">Sub</span> Main(<span class="highlight-keyword">ByVal</span> args() <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>)
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">' init BASS using the default output device</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">If</span> Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero) <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">' create a stream channel from a file</span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT) 
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>          <span class="highlight-comment">' play the stream channel</span>
+<span class="highlight-spacerShort"></span>          Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">Else</span> 
+<span class="highlight-spacerShort"></span>          <span class="highlight-comment">' error creating the stream</span>
+<span class="highlight-spacerShort"></span>          Console.WriteLine(<span class="highlight-literal">"Stream error: {0}"</span>, Bass.BASS_ErrorGetCode())
+<span class="highlight-spacerShort"></span>        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">' wait for a key</span>
+<span class="highlight-spacerShort"></span>        Console.WriteLine(<span class="highlight-literal">"Press any key to exit"</span>)
+<span class="highlight-spacerShort"></span>        Console.ReadKey(<span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">' free the stream</span>
+<span class="highlight-spacerShort"></span>        Bass.BASS_StreamFree(stream)
+<span class="highlight-spacerShort"></span>        <span class="highlight-comment">' free BASS</span>
+<span class="highlight-spacerShort"></span>        Bass.BASS_Free()
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">End</span> <span class="highlight-keyword">Class</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Namespace</span></pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="Concepts"><h2>Basic Concepts</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This chapter contains general information about BASS and its implementation details.</p><p>Content:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#Initializing">Initializing BASS</a></li><li class="outlineSectionEntry"><a href="#Configuration">BASS Configuration</a></li><li class="outlineSectionEntry"><a href="#Channel">What Is a Stream/Channel?</a></li><li class="outlineSectionEntry"><a href="#Playing">Playing a Sound</a></li><li class="outlineSectionEntry"><a href="#FloatingPoint">Floating-Point Channels</a></li><li class="outlineSectionEntry"><a href="#SampleRate">Output Sample Rate and Resolution</a></li><li class="outlineSectionEntry"><a href="#BufferedDecoding">Buffered vs. Decoding Channels</a></li><li class="outlineSectionEntry"><a href="#SampleData">Sample Data</a></li><li class="outlineSectionEntry"><a href="#AddOns">Using Add-Ons</a></li><li class="outlineSectionEntry"><a href="#SpeakerAssignement">Speaker Assignement</a></li><li class="outlineSectionEntry"><a href="#MultiChannelStreams">Multi-Channel Streams</a></li><li class="outlineSectionEntry"><a href="#MultipleDevices">Using Multiple Devices</a></li><li class="outlineSectionEntry"><a href="#DSPs">Applying Effects (DSP)</a></li><li class="outlineSectionEntry"><a href="#DX8DMO">DX8/DMO Effects</a></li><li class="outlineSectionEntry"><a href="#Mixing">Mixing/Splitting Multiple Streams</a></li></ul><div class="OH_CollapsibleAreaRegion" id="Initializing"><h2>Initializing BASS</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Before you can use any other BASS method you must first initialize BASS using the
+        <a href="chap_0489.xhtml">BASS_Init</a> method (which actually initializes an output device).</p><p>
+        When you are done with BASS (e.g. you are about to exit or close the application) make sure to free BASS to cleanup any
+        unmanaged resources being used by calling <a href="chap_0407.xhtml">BASS_Free</a>.
+            </p><div class="OH_CollapsibleAreaRegion" id="Configuration"><h2>BASS Configuration</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            There are various configuration options to fine tune the behaviour of BASS.
+        Call <a href="chap_0559.xhtml">BASS_SetConfig</a> to set a new configuration option or <a href="chap_0468.xhtml">BASS_GetConfig</a> to retrieve a current setting.
+        Take a look to the <a href="chap_1104.xhtml">BASSConfig</a> enum for a complete list of options.
+        </p><p>
+        Here is a list of commonly used options:</p><p><a href="chap_1104.xhtml">BASS_CONFIG_BUFFER</a> : Playback buffer length (controls the latency for buffered streams).</p><p><a href="chap_1104.xhtml">BASS_CONFIG_UPDATEPERIOD</a> : Update period of playback buffers (controls the period of time between updates).</p><p><a href="chap_1104.xhtml">BASS_CONFIG_FLOATDSP</a> : Pass 32-bit floating-point sample data to all DSP functions?</p><p><a href="chap_1104.xhtml">BASS_CONFIG_REC_BUFFER</a> : The buffer length for recording channels.</p><p>
+        And many many more...
+            </p><div class="OH_CollapsibleAreaRegion" id="Channel"><h2>What Is a Stream/Channel?</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Within BASS the term "stream" or "channel" is used when you open an audio item for processing, e.g. from a file location, URL, user defined callback, sample or recording.
+			Thus you are using functions like e.g. <a href="chap_0575.xhtml">BASS_StreamCreateFile</a> etc.
+			These function return a <span class="literal">handle</span> for such created stream,
+			as such <span class="literal">handle</span> is also called a <span class="literal">stream handle</span> or <span class="literal">channel handle</span>.
+			So do not get confused, if sometimes the terms <span class="literal">stream</span> or <span class="literal">channel</span> are used in exchange - both typically refer to the underlying <span class="literal">handle</span> being used.
+			There are different types of handles you might create:</p><p><span class="literal">HCHANNEL</span> : Returned by e.g. <span class="nolink">BASS_SampleGetChannel</span>.</p><p><span class="literal">HSTREAM</span> : Returned by e.g. <a href="chap_0569.xhtml">BASS_StreamCreate</a>, <a href="chap_0575.xhtml">BASS_StreamCreateFile</a>, <a href="chap_0579.xhtml">BASS_StreamCreateFileUser</a> 
+			or various other add-on functions like e.g. <a href="chap_2058.xhtml">BASS_FX_TempoCreate</a>.</p><p><span class="literal">HMUSIC</span> : Returned by e.g. <a href="chap_0492.xhtml">BASS_MusicLoad</a>.</p><p><span class="literal">HRECORD</span> : Returned by e.g. <a href="chap_0524.xhtml">BASS_RecordStart</a>.</p><p>
+			As you can see, different names for the same thing resp. different things having the same name!
+			The above <span class="literal">handle</span> names always mean: H=Handle for a certain type.
+			</p><p>
+			Once you created a 'stream channel handle' and want/need to manipulate it, you are using the 'Channel' functions.
+			As such you are using functions like e.g. <a href="chap_0396.xhtml">BASS_ChannelSetPosition</a> or <a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a>.
+			As a <span class="literal">channel</span> can be a sample playback channel (HCHANNEL), a sample stream (HSTREAM), a MOD music (HMUSIC), or a recording (HRECORD), each 'Channel' function can be used with one or more of these channel types. 
+			</p><p>
+			And now it gets completely confusing:
+			As seen above you have 'Channel' functions which operate on a HANDLE.
+			But the name 'channel' might mean and reference something completely different in other contexts:
+			E.g.: there are 'ASIO Channels' representing distinct hardware I/Os. or
+			'Audio Channels' representing the number of audio channels within the sample data (ie. left and right channel) etc.
+			</p><p>
+        	When a sound is loaded, it is either decompressed as a static sample into memory as PCM (samples), 
+        	loaded into memory in its native format and decompressed at runtime, 
+        	or streamed and decoded in realtime (in chunks) from an external media such as a file or a URL.
+        	The main differences are:</p><p></p><ul><li><em>Samples (raw PCM):</em> Are loaded into memory or provided by the user in realtime in the specified PCM sample format (raw).<p>
+	            Samples are good for small sounds that need to be played more than once at a time, for example sound effects. 
+	            These generally use very little or no CPU to play back, since there is no additional decoding process involved.
+	          </p></li><li><em>Recording:</em> A special case of a "sample" as the PCM sample data is created from an input device in realtime as they are recorded.
+	          </li><li><em>Streams (native):</em> Are typically loaded from a file or URL (but might also be provided by the user in realtime or loaded into memory) in the native (e.g. compressed) format.<p>
+	            Streams are good for large sounds that are too large to fit into memory and need to be streamed from the given location into a buffer that BASS manages.
+	            These take a small amount of CPU and I/O bandwidth based on the file format, since here an additional decoding process is involved.
+	          </p></li><li><em>MOD music:</em> A special case of a "stream" supporting MOD music file - MO3/IT/XM/S3M/MTM/MOD/UMX formats.
+	          </li></ul>
+	        So in essence a sample provides the data already in raw PCM format whereas a stream first needs to decode the format and convert it to the raw PCM format.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="Playing"><h2>Playing a Sound</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            In order to play any audio sound with BASS you first need to create a stream or sample (as explained above).
+        There are various ways to create a stream or sample (from memory, from a file or URL, by a user method -
+        take a look to all the "BASS_StreamCreate*", "BASS_SampleCreate*", "BASS_SampleLoad*", "BASS_MusicLoad*" and "BASS_RecordStart*" methods).
+        The most easiest way is of course to create a stream or sample from a file. E.g. use the <a href="chap_0575.xhtml">BASS_StreamCreateFile</a> method to do so.
+        </p><p>
+        After a stream/sample/music/recording is created you'll receive a channel handle which can be used in further BASS ("BASS_Channel*") methods.
+        Note, that you should call <a href="chap_0582.xhtml">BASS_StreamFree</a>, <a href="chap_0529.xhtml">BASS_SampleFree</a>, 
+        <a href="chap_0491.xhtml">BASS_MusicFree</a> or <a href="chap_0505.xhtml">BASS_RecordFree</a> in order to free all resources once you don't need the channel handle anymore.
+        </p><p>
+        Use <a href="chap_0378.xhtml">BASS_ChannelPlay</a> to start the playback of the created channel resp. to start the recording.</p><p>
+        Typical other methods which are used with a channel handle are:</p><p><a href="chap_0329.xhtml">BASS_ChannelGetInfo</a> : Retrieves information on a channel (sample rate, resolution, format etc).</p><p><a href="chap_0332.xhtml">BASS_ChannelGetLength</a> : Retrieves the playback length (in bytes) of a channel.</p><p><a href="chap_0344.xhtml">BASS_ChannelGetPosition</a>/<a href="chap_0396.xhtml">BASS_ChannelSetPosition</a> : Retrieves/Sets the playback position (in bytes) of a channel.</p><p><a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds</a>/<a href="chap_0384.xhtml">BASS_ChannelSeconds2Bytes</a> : Translates a byte position into seconds (vice versa).</p><p><a href="chap_0335.xhtml">BASS_ChannelGetLevel</a> : Retrieves the level (peak amplitude) of a channel.</p><p><a href="chap_0377.xhtml">BASS_ChannelPause</a> : Pauses a channel.</p><p>
+        And many many more...
+            </p><div class="OH_CollapsibleAreaRegion" id="FloatingPoint"><h2>Floating-Point Channels</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Channels can be made to use 32-bit floating-point sample data (see <a href="chap_1112.xhtml">BASS_SAMPLE_FLOAT</a> and <a href="chap_1104.xhtml">BASS_CONFIG_FLOATDSP</a>).
+        When a channel uses floating-point sample data, BASS takes full advantage of the extra resolution when generating the decoded sample data, it does not simply convert 16-bit data to floating-point.
+        </p><p>
+        The main advantage of floating-point channels, aside from the increased resolution/quality, is that they are not clipped until output. 
+        This makes them particularly good for DSP/FX, because the quality is not degraded as the data passes through a chain of DSP/FX. 
+        So even if the output device is not capable of outputting the channel in its full quality, the quality is still improved. 
+        Note that to use DX8 effects (see <a href="chap_0394.xhtml">BASS_ChannelSetFX</a>) with floating-point channels requires DirectX 9 or above.
+        <a href="chap_0482.xhtml">BASS_GetInfo</a> can be used to check the DirectX version in use.
+        </p><p>
+        The floating-point sample data values range from -1.0 to +1.0 (or above). Though as mentioned above, it's not clipped to this range until output, 
+        so it's very possible that <a href="chap_1157.xhtml">DSPPROC</a> callback functions or 
+        <a href="chap_0322.xhtml">BASS_ChannelGetData</a> calls could receive data beyond this range.
+        </p><p>
+        When a floating-point channel is played, it is converted to whatever resolution the output device supports in the final mix.
+        </p><p>
+        Floating-point channels are not supported when using VxD drivers (on Windows 98/95), except for "decoding channels". Windows Vista (and later) audio is natively floating-point, 
+        so for optimum performance (not to mention quality), BASS channels should also be floating-point. That particularly applies to formats that are decoded in floating-point anyway, 
+        ie. lossy formats like MP3 and OGG. It also applies to Linux and OSX, where BASS's mix format is floating-point.
+        </p><p>
+        Floating-point channels are not supported on Android or Windows CE. That includes 'decoding channels'.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAAKACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">bool</span> floatable = <span class="highlight-keyword">true</span>;
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// try creating a floating-point stream</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, BASSFlag.BASS_SAMPLE_FLOAT, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">if</span> (stream == <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>    floatable = <span class="highlight-keyword">false</span>;</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAAKACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> floatable <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> =  <span class="highlight-keyword">True</span> 
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' try creating a floating-point stream</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, BASSFlag.BASS_SAMPLE_FLOAT, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>) 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">If</span> stream = <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>    floatable = <span class="highlight-keyword">False</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="SampleRate"><h2>Output Sample Rate and Resolution</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The quality of audio data is mainly determined by its sample rate (given in Hz, how many samples are present/used per second) and
+        the resolution of the data itself (the bitwidth, number of bits used to store a single sample data item, which is typically either 8-, 16, 24- or 32-bit).
+        Note, that one audio sample consists of multiple data item values according to the number of channels used in the audio 
+        (e.g. a stereo audio contains 2 data items per sample - one for the left and one for the right channel - each data item having the given resolution).
+        E.g. a 44.1kHz, 16-bit, stereo audio will have 44100 samples per second each containing two 16-bit values.
+        </p><p>
+        The format (sample rate and resolution) specified when calling <a href="chap_0489.xhtml">BASS_Init</a> only actually has effect on the device's output with VxD drivers.
+        With WDM drivers, the output format is automatically set depending on the format of the channels that are played and what the device supports.
+        </p><p>
+        While in Windows Vista/7, the output format is determined by the user's choice in the control panel - <a href="chap_0482.xhtml">BASS_GetInfo</a> can be used to check what that is. 
+        For reference: Windows XP/2000 use only WDM drivers. Windows Me/98SE can use either WDM or the older VxD driver model. 
+        Windows 98/95 only use VxD drivers.
+		</p><p>
+        This means, if you create for example a 16-bit stereo stream from a compressed MP3 file
+        who's sample rate is 44100Hz - so the output will be: 44100Hz, 16-bit, stereo.
+        Creating a 32-bit floating-point stream of the same file will result in: 44100Hz, 32-bit, stereo
+        (assuming your output device supports this format).</p><p>
+        Note: On Windows Vista/7 the sample rate is set in the control panel and the resolution is always 32-bit float,
+        so any stream format will automatically be converted as needed.
+        </p><p>
+        You can play multiple stream/sample channels on the same output device in parallel except when using ASIO or BASSWASPI
+        (either using Hardware or Software Mixing as defined per stream/sample in it's create method - using the <a href="chap_1112.xhtml">BASS_SAMPLE_SOFTWARE</a> flag).
+        Using Hardware Mixing is more efficient and uses less CPU, as the mixing is performed directly by the hardware/driver, but that needs a good and clean device driver, which supports the formats being used.
+        Unfortunately a lot of soundcards come shipped with poor device drivers which might produce a distorted sound
+        when using certain output formats. If you discover such problems try using the <a href="chap_1112.xhtml">BASS_SAMPLE_SOFTWARE</a> flag 
+        when creating a stream or sample and try again. Software Mixing means the mixing is performed by Windows/DirectSound
+        (note, that on Windows Vista/7 Software Mixing is always used as Hardware Mixing isn't supported there).</p><p>
+        So it is a good idea to give the user a choice within your application on whether to use hardware or software mixing.
+        </p><p>
+        If multiple playing channels do use different formats the theory is, that Windows should set (when possible) the device's output rate to the highest rate of the sounds that are playing. 
+        Of course, some device's have a fixed sample rate anyway, fixed either by the hardware or the driver control panel.
+      		</p><div class="OH_CollapsibleAreaRegion" id="BufferedDecoding"><h2>Buffered vs. Decoding Channels</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Unless you specify the <a href="chap_1112.xhtml">BASS_STREAM_DECODE</a> flag
+        with your stream/sample creation method all channels are "buffered".
+        Meaning there is an internal BASS playback buffer involved (as specified with the <a href="chap_1104.xhtml">BASS_CONFIG_BUFFER</a> option).
+        Increasing the buffer length, decreases the chance of the sound possibly breaking-up on slower computers, but also increases the latency for DSP/FX.
+        </p><p>
+        Decoding channles might be created using the above flags at creation.
+        However, decoding channels can not directly be used for playback (<a href="chap_0378.xhtml">BASS_ChannelPlay</a> has no effect on decoding channels,
+        instead <a href="chap_0322.xhtml">BASS_ChannelGetData</a> must be used).
+        Decoding channels however might be usefull in e.g. the following scenarios:
+        </p><ul><li>If you <em>only</em> want to get the decoded (PCM) sample data without playing it (e.g. for visualisation, analysis or transcoding purposes).</li><li>If you want to feed the decoding stream to other add-on streams (e.g. with <a href="chap_2325.xhtml">BASS_Mixer_StreamCreate</a>, <a href="chap_2058.xhtml">BASS_FX_TempoCreate</a> or <a href="chap_2056.xhtml">BASS_FX_ReverseCreate</a>).</li><li>If you want to feed the decoding stream using the <a href="chap_4266.xhtml">Un4seen.BassAsio</a> or <a href="chap_4453.xhtml">Un4seen.BassWasapi</a> add-on.</li></ul>
+        Decoding channels are particularly fast and are perfectly suited for any kind of non-realtime batch processing.<p>
+        Note: When requesting data from a "decoding channel" via <a href="chap_0322.xhtml">BASS_ChannelGetData</a>, 
+        there are no intermediate buffers involved, so as much data as is available can be decoded in one go.
+        This means the data is 'taken away' immediately. So don't call <a href="chap_0322.xhtml">BASS_ChannelGetData</a>
+        when you use the decoding channel to feed an output channel.</p><p>
+        The opposite is true when requesting data from a "buffered channel".
+        If you call <a href="chap_0322.xhtml">BASS_ChannelGetData</a> on a "buffered channel"
+        the last data of the BASS internal buffer is returned without having any effect on playback.
+        This makes it possible to perform any kind of PeakLevel or FFT calculation based on the current buffered sample data.
+            </p><div class="OH_CollapsibleAreaRegion" id="SampleData"><h2>Sample Data</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            When retrieving sample data, 8-bit samples are unsigned (0 to 255; <em>byte</em> datatype),
+        16-bit samples are signed (-32768 to 32767; <em>Int16</em> datatype), 32-bit floating-point samples range from -1.0 to +1.0 or above (<em>float/Single</em> datatype; not clipped, so can actually be outside this range).
+        You can retrive sample data via the <a href="chap_0322.xhtml">BASS_ChannelGetData</a> method.
+        Note, that any compressed file format (e.g. MP3, OGG, WMA etc.) will first be decoded, so that you will always receive PCM sample data.
+        The resolution (bitwidth) of the returned sample data depends on the <a href="chap_1112.xhtml">BASSFlag</a> flag used with your sample/stream creation 
+        resp. the <a href="chap_1105.xhtml">BASSData</a> flag used when requesting the data.
+        </p><p>
+        In the digital audio world the <span class="literal">sample rate</span> defines the number of <span class="literal">samples</span> per second (measured in Hz) taken from a continuous signal to make a discrete signal.
+        A <span class="literal">sample</span> consists of all bytes needed to represent the discrete signal for all channels.</p><p>
+        Example: 16-bit, stereo, 44.1kHz</p><p></p><ul><li>16-bit = 2 byte per channel (left/right) = 4 bytes per sample</li><li>the sample rate is 44100 samples per second</li><li>one sample is 1/44100th of a second long (or 1/44th of a millisecond)</li><li>44100 samples represent 1 second which is worth 176400 bytes</li></ul>
+        To convert between the different values, the following formulas can be used:<p><em>milliseconds</em> = samples * 1000 / samplerate</p><p><em>samples</em> = ms * samplerate / 1000</p><p><em>samplerate</em> = samples * 1000 / ms</p><p><em>bytes</em> = samples * bits * channels / 8</p><p><em>samples</em> = bytes * 8 / bits / channels</p><p>
+        The Nyquist–Shannon sampling theorem states that perfect reconstruction of a signal is possible when the sample rate is greater than twice the maximum frequency of the signal being sampled,
+        or equivalently, that the Nyquist frequency (half the sample rate) exceeds the bandwidth of the signal being sampled.
+        If lower sampling rates are used, the original signal's information may not be completely recoverable from the sampled signal.
+        That's why standard Audio-CDs use a sample rate of 44100Hz, as the human ear can typically only recognize frequencies up to 20000Hz.
+        </p><p>
+        In case of streams with more than one channel (ie. stereo or above) the data of the individual channels
+        are interleaved within the sample data:
+        </p><div class="tableSection"><table><tbody><tr><td>Stereo</td><td>Left, Right = 1 sample</td></tr><tr><td>3 channels</td><td>LeftFront, RightFront, Center = 1 sample</td></tr><tr><td>4 channels</td><td>LeftFront, RightFront, LeftRear, RightRear = 1 sample</td></tr><tr><td>6 channels (5.1)</td><td>LeftFront, RightFront, Center, LFE, LeftRear, RightRear = 1 sample</td></tr><tr><td>8 channels (7.1)</td><td>LeftFront, RightFront, Center, LFE, LeftRear, RightRear, LeftCenter, RightCenter = 1 sample</td></tr></tbody></table></div>
+        When retrieving sample data (or when seeking/positioning within a channel via <a href="chap_0344.xhtml">BASS_ChannelGetPosition</a>/<a href="chap_0396.xhtml">BASS_ChannelSetPosition</a>)
+        the position is always aligned to the next sample, so that the returned buffer always starts with a full "sample".
+        You might extract the individual channel data by counting the channel number:
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAAHACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _stream = <span class="highlight-number">0</span>;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a 32-bit floating-point stream</span>
+<span class="highlight-spacerShort"></span>_stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                    BASSFlag.BASS_SAMPLE_FLOAT | BASSFlag.BASS_STREAM_PRESCAN);
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">if</span> (_stream != <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  Bass.BASS_ChannelPlay(_stream, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// e.g. use a (windows)timer to periodically invoke this </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> timerUpdate_Tick(<span class="highlight-keyword">object</span> sender, System.EventArgs e)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// calculate the sound level</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> peakL = <span class="highlight-number">0</span>;
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> peakR = <span class="highlight-number">0</span>;
+<span class="highlight-spacerShort"></span>  GetLevel(_stream, <span class="highlight-keyword">out</span> peakL, <span class="highlight-keyword">out</span> peakR);
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// convert the level to dB</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">double</span> dBlevelL = Utils.LevelToDB(peakL, <span class="highlight-number">65535</span>);
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">double</span> dBlevelR = Utils.LevelToDB(peakR, <span class="highlight-number">65535</span>);
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// calculates the level of a stereo signal between 0 and 65535</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// where 0 = silent, 32767 = 0dB and 65535 = +6dB</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> GetLevel(<span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">out</span> <span class="highlight-keyword">int</span> peakL, <span class="highlight-keyword">out</span> <span class="highlight-keyword">int</span> peakR)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">float</span> maxL = <span class="highlight-number">0</span>f;
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">float</span> maxR = <span class="highlight-number">0</span>f;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// length of a 20ms window in bytes</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> length20ms = (<span class="highlight-keyword">int</span>)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.02</span>);
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// the number of 32-bit floats required (since length is in bytes!)</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> l4 = length20ms/<span class="highlight-number">4</span>; <span class="highlight-comment">// 32-bit = 4 bytes</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// create a data buffer as needed</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">float</span>[] sampleData = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[l4];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> length = Bass.BASS_ChannelGetData(channel, sampleData, length20ms);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// the number of 32-bit floats received</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// as less data might be returned by BASS_ChannelGetData as requested</span>
+<span class="highlight-spacerShort"></span>  l4 = length/<span class="highlight-number">4</span>;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a &lt; l4; a++)
+<span class="highlight-spacerShort"></span>  {
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">float</span> absLevel = Math.Abs(sampleData[a]);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// decide on L/R channel</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">if</span> (a % <span class="highlight-number">2</span> == <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>    {
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">// Left channel</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">if</span> (absLevel &gt; maxL)
+<span class="highlight-spacerShort"></span>        maxL = absLevel;
+<span class="highlight-spacerShort"></span>    }
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">else</span>
+<span class="highlight-spacerShort"></span>    {
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">// Right channel</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">if</span> (absLevel &gt; maxR)
+<span class="highlight-spacerShort"></span>        maxR = absLevel;
+<span class="highlight-spacerShort"></span>    }
+<span class="highlight-spacerShort"></span>  }
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// limit the maximum peak levels to +6bB = 65535 = 0xFFFF</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// the peak levels will be int values, where 32767 = 0dB</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// and a float value of 1.0 also represents 0db.</span>
+<span class="highlight-spacerShort"></span>  peakL = (<span class="highlight-keyword">int</span>)Math.Round(<span class="highlight-number">32767</span>f * maxL) &amp; <span class="highlight-number">0xFFFF</span>;
+<span class="highlight-spacerShort"></span>  peakR = (<span class="highlight-keyword">int</span>)Math.Round(<span class="highlight-number">32767</span>f * maxR) &amp; <span class="highlight-number">0xFFFF</span>;
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAAHACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span> 
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a 32-bit floating-point stream</span>
+<span class="highlight-spacerShort"></span>_stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                    BASSFlag.BASS_SAMPLE_FLOAT <span class="highlight-keyword">Or</span> BASSFlag.BASS_STREAM_PRESCAN)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">If</span> _stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>  Bass.BASS_ChannelPlay(_stream, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' e.g. use a (windows)timer to periodically invoke this </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> timerUpdate_Tick(<span class="highlight-keyword">ByVal</span> sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, <span class="highlight-keyword">ByVal</span> e <span class="highlight-keyword">As</span> System.EventArgs)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' calculate the sound level</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> peakL <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span> 
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> peakR <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span> 
+<span class="highlight-spacerShort"></span>  GetLevel(_stream, peakL, peakR)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' convert the level to dB</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> dBlevelL <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = Utils.LevelToDB(peakL, <span class="highlight-number">65535</span>) 
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> dBlevelR <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = Utils.LevelToDB(peakR, <span class="highlight-number">65535</span>) 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' calculates the level of a stereo signal between 0 and 65535</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' where 0 = silent, 32767 = 0dB and 65535 = +6dB</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> GetLevel(<span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByRef</span> peakL <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByRef</span> peakR <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> maxL <span class="highlight-keyword">As</span> <span class="highlight-keyword">single</span> = <span class="highlight-number">0</span>f 
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> maxR <span class="highlight-keyword">As</span> <span class="highlight-keyword">single</span> = <span class="highlight-number">0</span>f 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' length of a 20ms window in bytes</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> length20ms <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CType</span>(Bass.BASS_ChannelSeconds2Bytes(channel,<span class="highlight-number">0.02</span>), <span class="highlight-keyword">Integer</span>)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' the number of 32-bit floats required (since length is in bytes!)</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> l4 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = length20ms/<span class="highlight-number">4</span>  <span class="highlight-comment">' 32-bit = 4 bytes</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' create a data buffer as needed</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Dim</span> sampleData(l4 - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetData(channel, sampleData, length20ms) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' the number of 32-bit floats received</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' as less data might be returned by BASS_ChannelGetData as requested</span>
+<span class="highlight-spacerShort"></span>  l4 = length/<span class="highlight-number">4</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">For</span>  a=<span class="highlight-number">0</span> <span class="highlight-keyword">To</span> l4-<span class="highlight-number">1</span> <span class="highlight-keyword">Step</span> a<span class="highlight-number">+1</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Dim</span> absLevel <span class="highlight-keyword">As</span> <span class="highlight-keyword">single</span> = Math.Abs(sampleData(a)) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">' decide on L/R channel</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">If</span> a <span class="highlight-keyword">Mod</span> <span class="highlight-number">2</span> = <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">' Left channel</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">If</span> absLevel &gt; maxL <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>        maxL = absLevel
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Else</span> 
+<span class="highlight-spacerShort"></span>      <span class="highlight-comment">' Right channel</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">If</span> absLevel &gt; maxR <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>        maxR = absLevel
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Next</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' limit the maximum peak levels to +6bB = 65535 = 0xFFFF</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' the peak levels will be int values, where 32767 = 0dB</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' and a float value of 1.0 also represents 0db.</span>
+<span class="highlight-spacerShort"></span>  peakL = <span class="highlight-keyword">CInt</span>(Math.Round(<span class="highlight-number">32767</span>F * maxL)) <span class="highlight-keyword">And</span> <span class="highlight-number">&amp;Hffff</span> 
+<span class="highlight-spacerShort"></span>  peakR = <span class="highlight-keyword">CInt</span>(Math.Round(<span class="highlight-number">32767</span>F * maxR)) <span class="highlight-keyword">And</span> <span class="highlight-number">&amp;Hffff</span> 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="AddOns"><h2>Using Add-Ons</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            There are two types of Add-Ons:</p><p>
+        1. <span class="literal">PlugIns</span></p><p>
+        2. <span class="literal">Add-Ons</span></p><p>
+        The simple distinction between a "plugin" and an "add-on" is that a "plugin" plugs into standard BASS functions (eg. stream/sample creation),
+        while an "add-on" provides additional functions. All "plugins" are "add-ons" (they can be used either way), but not all "add-ons" are "plugins".
+        For example, there's no way that the BASS_VST features can be accessed via standard BASS functions.
+        </p><p>
+        BASS has built-in support for various audio codecs, like MPEG, OGG, WAV and AIFF files (and more). But if you want to support playback of other audio formats (e.g. FLAC or AAC) 
+        you can use the <a href="chap_0501.xhtml">BASS_PluginLoad</a> method to load a plugin.
+        Once plugged, you can use the standard BASS stream creation methods (e.g. <a href="chap_0575.xhtml">BASS_StreamCreateFile</a>)
+        to play any other supported audio format - just don't forget to also download the resp. add-on and place the dll to your executable directory!
+        Also make sure to call <a href="chap_0499.xhtml">BASS_PluginFree</a> to unload the plugin and free it's resources once it is not needed anymore.
+        </p><p>
+        Please see the <a href="chap_0501.xhtml">BASS_PluginLoad</a> documentation for further details.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EA1AAGACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> plg = Bass.BASS_PluginLoad(<span class="highlight-literal">"basswma.dll"</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wma"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>Bass.BASS_PluginFree(plg);</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAZAAGACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> plg <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_PluginLoad(<span class="highlight-literal">"basswma.dll"</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.wma"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>Bass.BASS_PluginFree(plg)</pre></div></div>
+        All other (none plugin) add-ons typically doesn't need to be loaded explititly, as they are loaded automatically with the first call to an add-on method.
+        These other add-ons extend the functionality of BASS, e.g. provide encoding support (<a href="chap_1559.xhtml">BassEnc</a>),
+        support for mixing/splitting multiple streams (<a href="chap_2282.xhtml">BassMix</a>),
+        provide several DSP and effect functions (<a href="chap_2038.xhtml">BassFx</a>) etc.
+        <p>
+        Some BASS add-ons introduce new configuration options to the <a href="chap_0559.xhtml">BASS_SetConfig</a>/<a href="chap_0468.xhtml">BASS_GetConfig</a> methods
+        respectively new channel attributes to the <a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a>/<a href="chap_0319.xhtml">BASS_ChannelGetAttribute</a>
+        or even new effects to the <a href="chap_0394.xhtml">BASS_ChannelSetFX</a>.
+        Note, that the respective add-on must have already been loaded before being able to use these new options.
+        So if the first thing you try to do with an add-on is to set one of it's new options, then you need to explititly load the add-on first.</p><p>
+        There are 2 ways to load an add-on library explititly into memory:
+        </p><ol><li>by calling any of the add-on methods for the very first time before using a new option (e.g. use the <em>_GetVersion</em> method, if available) - which is the recommended way
+              (this results in the very first call to a library method being a little slower than all subsequent calls).</li><li>by calling a BASS.NET specific "LoadMe" method associated with each add-on, e.g. <a href="chap_1611.xhtml">LoadMe</a>
+              (when manually loading an add-on, make sure to call <a href="chap_1610.xhtml">FreeMe</a> when you are done with the add-on).</li></ol>
+        Remember: For all plugins it is recommended to use <a href="chap_0501.xhtml">BASS_PluginLoad</a>.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="SpeakerAssignement"><h2>Speaker Assignement</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Most soundcards these days are capable of more than plain stereo output. 
+        To take advantage of this, channels can be assigned to specific speakers. 
+        For example, channels can be played on the front or rear speakers to effectively have 2 separate stereo outputs from the one device. 
+        A 3rd stereo output is available on 5.1 cards, and a 4th on 7.1 cards.
+        </p><p>
+        To use speaker assignment, the output device obviously needs to support more than 2 speakers - 
+        the speakers member of the <a href="chap_0806.xhtml">BASS_INFO</a> class can be used to check that.
+        The device's speaker config (in its control panel) will need to be set accordingly too.
+        Speaker assignment is not available with VxD drivers. Windows XP/2000 use only WDM drivers.
+        Windows Me/98SE can use either WDM or the older VxD driver model.
+        Windows 98/95 only use VxD drivers.</p><p>
+        If BASS doesn't detect the number of speaker correctly you might use the <a href="chap_1116.xhtml">BASS_DEVICE_SPEAKERS</a> or the <a href="chap_1116.xhtml">BASS_DEVICE_CPSPEAKERS</a> flag
+        in the <a href="chap_0489.xhtml">BASS_Init</a> call).
+        </p><p>
+        Use the BASS_SPEAKER_* flags of the <a href="chap_1112.xhtml">BASSFlag</a> enum
+        at creation of a sample/stream to assigned the output to specific speakers.</p><p><strong>Stereo speaker assignment flags:</strong></p><div class="tableSection"><table><tbody><tr><td>BASS_SPEAKER_FRONT</td><td>The front speakers.</td></tr><tr><td>BASS_SPEAKER_REAR</td><td>The rear/side speakers.</td></tr><tr><td>BASS_SPEAKER_CENLFE</td><td>The center and LFE (subwoofer) speakers in a 5.1 setup.</td></tr><tr><td>BASS_SPEAKER_REAR2</td><td>The rear center speakers in a 7.1 setup.</td></tr></tbody></table></div><strong>Mono speaker assignment flags:</strong><div class="tableSection"><table><tbody><tr><td>BASS_SPEAKER_FRONTLEFT</td><td>The left-front speaker.</td></tr><tr><td>BASS_SPEAKER_FRONTRIGHT</td><td>The right-front speaker.</td></tr><tr><td>BASS_SPEAKER_REARLEFT</td><td>The left-rear/side speaker.</td></tr><tr><td>BASS_SPEAKER_REARRIGHT</td><td>The right-rear/side speaker.</td></tr><tr><td>BASS_SPEAKER_CENTER</td><td>The center speaker in a 5.1 speaker setup.</td></tr><tr><td>BASS_SPEAKER_LFE</td><td>The LFE (subwoofer) speaker in a 5.1 setup.</td></tr><tr><td>BASS_SPEAKER_REAR2LEFT</td><td>The left-rear center speaker in a 7.1 setup.</td></tr><tr><td>BASS_SPEAKER_REAR2RIGHT</td><td>The right-rear center speaker in a 7.1 setup.</td></tr></tbody></table></div>
+        The stereo speaker assignment flags can also be used with mono channels, so that, for example, 
+        a mono channel can be played on both the front speakers. But mono speaker assignment flags can not be used with stereo channels, 
+        so, for example, it's not possible to play a stereo channel on just the center speaker.<p>
+        Here is an example on how to stream two different files on the same device but using different speaker flags, 
+        so that one file plays on the front speakers and the other file plays on the rear speakers:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAAFACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// init the output device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a first stream using the front speakers</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream1 = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test1.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_SPEAKER_FRONT);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream1, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a second stream using the rear speakers</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream2 = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test2.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_SPEAKER_REAR);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream2, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>...</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAAFACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' init the output device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a first stream using the front speakers</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test1.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_SPEAKER_FRONT)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream1, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a second stream using the rear speakers</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test2.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_SPEAKER_REAR)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream2, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>...</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="MultiChannelStreams"><h2>Multi-Channel Streams</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Most soundcards these days are capable of more than plain stereo output. 
+        To take advantage of this, as well as the speaker assignment flags, BASS has support for multi-channel user streams, 
+        and also has built-in support for multi-channel OGG, WAV and AIFF files. 
+        Add-ons provide support for other multi-channel formats.
+        </p><p>
+        Except on Windows Vista/7, to use multi-channel streams in Windows requires the output device to have WDM drivers installed. 
+        The device should also support more than 2 speakers - the <em>speakers</em> member of the <a href="chap_0806.xhtml">BASS_INFO</a> class can be used to check that. 
+        When a stream having more channels than there are speakers is played, the extra channels may be heard on other speakers, 
+        or not heard at all.
+        </p><p>
+        One limitation when using multi-channel streams is that <a href="chap_0394.xhtml">BASS_ChannelSetFX</a> can not be used to set DX8 effects on the stream.
+            </p><div class="OH_CollapsibleAreaRegion" id="MultipleDevices"><h2>Using Multiple Devices</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Simultaneously using multiple devices is supported in the BASS API via a context switching system - 
+        instead of there being an extra "device" parameter in the function calls, 
+        the device to be used is set prior to calling the functions (via <a href="chap_0564.xhtml">BASS_SetDevice</a>). 
+        The device setting is local to the current thread, so calling functions with different devices simultaneously in multiple threads is not a problem.
+        </p><p>
+        The functions that use the device selection are the following: 
+        <a href="chap_0407.xhtml">BASS_Free</a>,
+        <a href="chap_0479.xhtml">BASS_GetDSoundObject</a>, 
+        <a href="chap_0482.xhtml">BASS_GetInfo</a>,
+        <a href="chap_0566.xhtml">BASS_Start</a>,
+        <a href="chap_0567.xhtml">BASS_Stop</a>,
+        <a href="chap_0497.xhtml">BASS_Pause</a>,
+        <a href="chap_0565.xhtml">BASS_SetVolume</a>,
+        <a href="chap_0488.xhtml">BASS_GetVolume</a>,
+        <a href="chap_0557.xhtml">BASS_Set3DFactors</a>,
+        <a href="chap_0464.xhtml">BASS_Get3DFactors</a>,
+        <a href="chap_0558.xhtml">BASS_Set3DPosition</a>,
+        <a href="chap_0467.xhtml">BASS_Get3DPosition</a>,
+        <span class="nolink">BASS_SetEAXParameters</span>,
+        <span class="nolink">BASS_GetEAXParameters</span>.
+        </p><p>
+        It also determines which device is used by a new sample/stream/music: <a href="chap_0492.xhtml">BASS_MusicLoad</a>, <a href="chap_0544.xhtml">BASS_SampleLoad</a>, <a href="chap_0575.xhtml">BASS_StreamCreateFile</a>, etc.
+        </p><p>
+        When one of the above functions (or <a href="chap_0473.xhtml">BASS_GetDevice</a>/<a href="chap_0564.xhtml">BASS_SetDevice</a>) is called, 
+        BASS will check the current thread's device setting, and if no device is selected (or the selected device is not initialized), 
+        BASS will automatically select the lowest device that is initialized. 
+        This means that when using a single device, there is no need to use the <a href="chap_0564.xhtml">BASS_SetDevice</a> function - 
+        BASS will automatically use the device that's initialized. 
+        Even if you free the device, and initialize another, BASS will automatically switch to the one that is initialized.
+        </p><p>
+        Here is an example on how to stream two different files on two different devices, 
+        so that one file plays on the first output and the other file plays on the second output device:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAADACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// init the two output devices</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// set the device context to the first device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetDevice(<span class="highlight-number">1</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a first stream in this context</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream1 = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test1.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream1, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// set the device context to the second device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetDevice(<span class="highlight-number">2</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a second stream using this context</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream2 = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test2.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream2, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// if you want to change the output of the first stream to the second output</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// you might call this (even during playback)</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDevice(stream1, <span class="highlight-number">2</span>);
+<span class="highlight-spacerShort"></span>...</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAADACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' init the two output devices</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+<span class="highlight-spacerShort"></span>Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' set the device context to the first device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetDevice(<span class="highlight-number">1</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a first stream using this context</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test1.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream1, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' set the device context to the second device</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetDevice(<span class="highlight-number">2</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a second stream using this context</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test2.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_DEFAULT)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream2, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' if you want to change the output of the first stream to the second output</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' you might call this (even during playback)</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDevice(stream1, <span class="highlight-number">2</span>)
+<span class="highlight-spacerShort"></span>...</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="DSPs"><h2>Applying Effects (DSP)</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            A digital signal processor (DSP) is used to modify the signal (sample data) of the audio sound (e.g. chorus, reverb, flanger, echo, EQ, I3DL etc).
+        With BASS you have a lot of capabilities to use DSPs:
+        </p><ul><li>Set up your own user DSP function via <a href="chap_0391.xhtml">BASS_ChannelSetDSP</a>.</li><li>
+            Make use of any of the provided DX8/DMO effects (using <a href="chap_0394.xhtml">BASS_ChannelSetFX</a>, see below for details).</li><li>Make use of the effects provided by the <a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a> add-on (also using <a href="chap_0394.xhtml">BASS_ChannelSetFX</a>).</li><li>Make use of Steinberg VST plugin effects using the <a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a> add-on.</li><li>Make use of Winamp DSP plugin effects using the <a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a> add-on.</li><li>Leverage the BASS.NET DSP-Framework:<p>
+              The <a href="chap_2880.xhtml">BaseDSP</a> class is the abstract base class for the currently implemented DSPs,
+              which are: <a href="chap_3085.xhtml">DSP_PeakLevelMeter</a>,
+              <a href="chap_3028.xhtml">DSP_Gain</a>, <a href="chap_3073.xhtml">DSP_Pan</a>,
+              <a href="chap_3061.xhtml">DSP_Mono</a>, <a href="chap_3124.xhtml">DSP_StereoEnhancer</a>,
+              <a href="chap_3041.xhtml">DSP_IIRDelay</a>, <a href="chap_3110.xhtml">DSP_SoftSaturation</a>,
+              <a href="chap_3137.xhtml">DSP_StreamCopy</a> and <a href="chap_3007.xhtml">DSP_BufferStream</a>.</p><p>
+              You might use the base class to derive your own DSP implementations.
+          </p></li></ul><p></p><div class="OH_CollapsibleAreaRegion" id="DX8DMO"><h2>DX8/DMO Effects</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            DX8 effects are otherwise known as DirectX Media Object (DMO) effects, 
+        and as the name suggests, requires DirectX 8 (or above) to be installed. 
+        BASS provides 2 different implementations of DX8 effects, each with its advantages. 
+        The method used by a sample/stream depends on whether the <a href="chap_1112.xhtml">BASS_SAMPLE_FX</a> flag is used in its creation.
+        Effects are set on a channel using the <a href="chap_0394.xhtml">BASS_ChannelSetFX</a> method.
+        </p><p></p><ul><li>With the BASS_SAMPLE_FX flag:<p>
+            This is the standard way of using DX8 effects. 
+            The main advantage of this method is that effect parameter changes are audible instantaneously. 
+            The main disadvantages are that the channel's sample rate can not be changed (can now with DX9), 
+            and it can not be used with decoding channels or speaker assignment.
+          </p></li><li>Without the BASS_SAMPLE_FX flag:<p>
+            The advantages/disadvantages of this method are basically the opposite of the other method - 
+            the channel's sample rate can be changed, but there's a delay in effect parameter changes being audible. 
+            The reason being that, using this method, the effects are applied at the same stage as user DSP functions. 
+            There are also other advantages to this method, as shown in the table below.
+          </p></li></ul><div class="tableSection"><table><tbody><tr><td></td><td><strong>With FX flag</strong></td><td><strong>Without FX flag</strong></td></tr><tr><td>Adding &amp; Removing:</td><td>Channel need be stopped/paused when adding or removing an effect.</td><td>Can add and remove effects without stopping playback.</td></tr><tr><td>Decoding channels:</td><td>Not possible.</td><td>Automatically used for decoding channels.</td></tr><tr><td>Speaker assignment:</td><td>Not possible.</td><td>Can be used with speaker assignment.</td></tr><tr><td>Recording:</td><td>Not possible.</td><td>Automatically used for recording channels.</td></tr><tr><td>Parameter changes:</td><td>Audible instantaneously.</td><td>Delayed by the length of the channel's buffer - using a smaller buffer means less delay.</td></tr><tr><td>Channel sample rate:</td><td>Can only be changed when using DirectX 9.</td><td>Can be changed.</td></tr><tr><td>Effected sample data:</td><td>Not available. DSP functions, <a href="chap_0322.xhtml">BASS_ChannelGetData</a> and <a href="chap_0335.xhtml">BASS_ChannelGetLevel</a> receive the original data (without the effects applied).</td><td>The effected data is available to BASS functions.</td></tr><tr><td>Effect chain ordering:</td><td>Not possible.</td><td>The effects can be applied in any order you want, and can be intermingled with DSP functions.</td></tr><tr><td>Channel buffer length:</td><td>Must be at least 150ms.</td><td>No restriction.</td></tr><tr><td>CPU usage:</td><td>CPU use is not included in <a href="chap_0472.xhtml">BASS_GetCPU</a>.</td><td>CPU use is included in <a href="chap_0472.xhtml">BASS_GetCPU</a>. Also slightly lower CPU usage.</td></tr></tbody></table></div>
+        In both cases, DX8 effects are not supported on channels that are more than stereo, and floating-point support is not available prior to DirectX 9.
+        <p>
+        Away from Windows, the DX8 effects are emulated by BASS and the 'With FX flag' system is unavailable.
+        Floating-point is supported (8.24 bit fixed-point on Windows CE and Android), and the PARAMEQ effect also supports more than stereo.
+            </p><div class="OH_CollapsibleAreaRegion" id="Mixing"><h2>Mixing/Splitting Multiple Streams</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            Beside the fact, that you are able to play multiple streams on the same output device in parallel,
+        it is sometimes desired to mix multiple source streams into one single stream for further processing,
+        or you might want to duplicate (split) a single stream into multiple streams procressing the same audio data.
+        </p><p>
+        The <a href="chap_2282.xhtml">BassMix</a> add-on provides this ability, including resampling and matrix mixing features.
+        </p><p>
+        The usage concept is pretty simple: Instead of using the stream handles directly you first create a new mixer channel.
+        Then you create the sources as decoding channels and plug them into the mixer channel.
+        You do then play out the mixer channel. Source can be plugged or removed to/from the mixer at any time.
+        In addition the mixer channel itself might also be a decoding channel (e.g. to be used with ASIO or WASAPI).</p><p>
+        The mixer ensures, that the needed data is automatically requested from the sources as needed
+        (by calling <a href="chap_0322.xhtml">BASS_ChannelGetData</a> internally).
+        </p><p>
+        Splitting works similar but the other way around: Based on an existing source stream you create one or more splitter streams on top of it.
+        These splitter streams can then be further used independently (e.g. each splitter can be used to feed a different output).
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAAAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Mix;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a mixer output stream</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> mixerStream = BassMix.BASS_Mixer_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_SAMPLE_FLOAT );
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// now we need some source channels (must be decoding)</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> streamA = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"testA.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                        BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> streamB = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"testB.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                        BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// finally we plug them into the mixer</span>
+<span class="highlight-spacerShort"></span>BassMix.BASS_Mixer_StreamAddChannel(mixerStream, streamA, 
+<span class="highlight-spacerShort"></span>                   BASSFlag.BASS_STREAM_AUTOFREE | BASSFlag.BASS_MIXER_DOWNMIX);
+<span class="highlight-spacerShort"></span>BassMix.BASS_Mixer_StreamAddChannel(mixerStream, streamB, 
+<span class="highlight-spacerShort"></span>                   BASSFlag.BASS_STREAM_AUTOFREE | BASSFlag.BASS_MIXER_DOWNMIX);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// and play the mixer channel</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(mixerStream, <span class="highlight-keyword">false</span>);</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAAAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Mix
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a mixer output stream</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> mixerStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMix.BASS_Mixer_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_SAMPLE_FLOAT) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' now we need some source channels (must be decoding)</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> streamA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"testA.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                                   BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT) 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> streamB <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"testB.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+<span class="highlight-spacerShort"></span>                                   BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' finally we plug them into the mixer</span>
+<span class="highlight-spacerShort"></span>BassMix.BASS_Mixer_StreamAddChannel(mixerStream, streamA, 
+<span class="highlight-spacerShort"></span>                   BASSFlag.BASS_STREAM_AUTOFREE <span class="highlight-keyword">Or</span> BASSFlag.BASS_MIXER_DOWNMIX)
+<span class="highlight-spacerShort"></span>BassMix.BASS_Mixer_StreamAddChannel(mixerStream, streamB, 
+<span class="highlight-spacerShort"></span>                   BASSFlag.BASS_STREAM_AUTOFREE <span class="highlight-keyword">Or</span> BASSFlag.BASS_MIXER_DOWNMIX)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' and play the mixer channel</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(mixerStream, <span class="highlight-keyword">False</span>)</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="ImplementationDetails"><h2>Implementation Details</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This chapter contains general information about Bass.Net and its implementation details.</p><p>Content:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#NamingConventions">Naming Conventions</a></li><li class="outlineSectionEntry"><a href="#AdditionalOverloads">Additional Overloads</a></li><li class="outlineSectionEntry"><a href="#Constants">Constants</a></li><li class="outlineSectionEntry"><a href="#32vs64">32-bit vs. 64-bit</a></li><li class="outlineSectionEntry"><a href="#Encoding">Encoding Streams</a></li><li class="outlineSectionEntry"><a href="#TAGReading">TAG Reading Support</a></li><li class="outlineSectionEntry"><a href="#BASSNETExtras">Other BASS.NET Extras</a></li><li class="outlineSectionEntry"><a href="#BASSisUnmanaged">BASS is unmanaged C/C++ code, BASS.NET is mananged code</a></li><li class="outlineSectionEntry"><a href="#DWORDQWORD">Int32, Int64 instead of DWORD, QWORD</a></li><li class="outlineSectionEntry"><a href="#Samples">Samples</a></li></ul><div class="OH_CollapsibleAreaRegion" id="NamingConventions"><h2>Naming Conventions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The goal was to implement the BASS.NET API as close as possible to the original BASS C/C++ API. 
+        However, some changes have been made in order to be .NET compliant and to offer you a little bit more convenience.
+        </p><p>
+        The main namespace reflecting the BASS implementation is called <a href="chap_0304.xhtml">Un4seen.Bass</a> 
+        Here you will find the main class called <a href="chap_0305.xhtml">Bass</a>, which contains all static BASS methods.
+        The native API functions have been implemented as static methods! So there is no need to create an instance of the Bass class!</p><p>
+        In addition the namespace hosts various enumerations, callback delegates and other helper structures (represented in capital letters)
+        which are exposed by BASS (e.g. <a href="chap_0806.xhtml">BASS_INFO</a>).
+        Those original BASS structures have been implemented as classes in the BASS.NET API.
+        This because they are much easier to use and reflect exactly what BASS would expect (no additional casting is needed). 
+        Those classes need to be instantiated before their use
+        </p><p>
+        BASS Add-Ons are represented in their own namespace called <strong>Un4seen.Bass.AddOn.Xyz</strong> where <strong>.Xyz</strong> denotes the abbreviated add-on name.
+        Each add-on namespace again hosts a main class called <strong>BassXyz</strong> containing all static add-on methods.</p><p>
+        E.g. the BASSWMA add-on is located in the <a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a> namespace and contains the <a href="chap_2813.xhtml">BassWma</a> class exposing all BASSWMA methods.
+        </p><p>
+        Beside these native BASS and Add-On namespaces and classes there are several BASS.NET specific ones (to make your life easier). 
+        Namely: <a href="chap_1167.xhtml">Utils</a> (helper and conversion class), <a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a> (TAG reading namespace), 
+        <a href="chap_2879.xhtml">Un4seen.Bass.Misc</a> (namespace containing broadcast and streaming, DSP, BPM, encoding, wave form rendering, visualization and other miscellaneous classes),
+        <a href="chap_4390.xhtml">BassAsioHandler</a> (Asio helper class), <a href="chap_4541.xhtml">BassWasapiHandler</a> (Wasapi helper class) and the <a href="chap_0007.xhtml">radio42.Multimedia.Midi</a> (native MIDI in/out support namespace).
+      </p><p></p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAAJABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span>[DllImport("bass.dll", CharSet=CharSet.Auto)]
+<span class="highlight-spacerShort"></span>[return: MarshalAs(UnmanagedType.Bool)]
+<span class="highlight-spacerShort"></span>public static extern bool BASS_StreamFree(int handle);</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="AdditionalOverloads"><h2>Additional Overloads</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            For various methods multiple overloads have been implemented. 
+        The BASS.NET API offers more methods than the original APIs. 
+        This is due to the fact, that the BASS.NET API wants to offer as much convenience as possible. 
+        In addition the original APIs often make use of void pointers or non type safe structures or references. 
+        Since .NET is always type safe, there was the need to offer multiple overloads to enable all possibilities of the original APIs.</p><p>
+        An example are the overloads for the <a href="chap_0575.xhtml">BASS_StreamCreateFile</a> method:
+        </p><ol><li>
+            Implementing Ansi Filename support:<p><em>public static int BASS_StreamCreateFile(string file, int offset, int length, int flags)</em></p></li><li>
+            Implementing Unicode Filename support:<p><em>public static int BASS_StreamCreateFile(string file, int offset, int length, BASSFlag flags)</em></p></li><li>
+            Implementing Memory streaming support as an IntPtr:<p><em>public static int BASS_StreamCreateFile(IntPtr memory, int offset, int length, BASSFlag flags)</em></p></li><li>
+            Implementing Memory streaming support as a byte[]:<p><em>public static int BASS_StreamCreateFile(byte[] memory, int offset, int length, BASSFlag flags)</em></p></li></ol>
+        Some overloads make use of an <em>IntPtr</em> references. Note, that the native BASS API often exposes a <em>void *pointer</em>,
+        so make sure to handle these pointers correctly (e.g. as a <em>pinned GCHandle</em>) - see the respective method documentation for details.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="Constants"><h2>Constants</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            In contrast to native BASS, the BASS.NET API does not make use of any plain constants. 
+        All constants have been encapsulated as static enumerations! 
+        Enums exist in its API namespace (e.g. the <a href="chap_1112.xhtml">BASSFlag</a> enum exists in the <a href="chap_0304.xhtml">Un4seen.Bass</a> namespace).</p><p>
+        However, most add-on related constants (like all additional stream create options) have been incorporated into the main Bass enums.
+            </p><div class="OH_CollapsibleAreaRegion" id="32vs64"><h2>32-bit vs. 64-bit</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            BASS.NET is a pure .Net assembly which is compiled with the for <span class="literal">Any CPU</span> switch.
+      This means it can directly be used on any 32-bit or 64-bit operating system. In a 32-bit environment BASS.NET will automatically be executed as a 32-bit assembly and in a 64-bit environment as a 64-bit assembly.
+      </p><p>
+      As BASS.NET is the .Net wrapper for native BASS and all add-ons you still need these native dlls to run your application.
+      So make sure to use the correct native BASS/add-on dlls (either the 32-bit or the 64-bit once)!
+      </p><p>
+      In general .Net (not BASS.NET) tries to automatically load an assembly resp. library with the very first call made to one of its referenced functions – this unless it was already loaded.
+      The same is true with all native dlls. E.g. the first call to one of the BASS functions will actually load the library the function is contained in (if not already loaded).
+      </p><p>
+      The .Net runtime environment typically tries to locate a library which needs to be loaded in the current executable directory.
+      So in order to run your application you need to make sure to have the <em>Bass.Net.dll</em> as well as any used native dll (e.g. <em>bass.dll</em>) in your current executable directory.
+      And for the native dlls you have to also make sure to use the correct version (32-bit or 64-bit) depending on your environment resp. operating system.
+      </p><p>
+      In normal situations (when you are targeting only one operating system, e.g. only 32-bit systems) you don't have worry any more, as the automatic .Net library loading feature is just working great for you.
+      But when it comes to shipping your application (which you created with BASS and BASS.NET) this might get a bit more complex, e.g. if you are targeting both 32-bit and 64-bit systems.
+      In some cases you want to provide a way to support both OS versions in parallel on a target machine (e.g. because your installer doesn't support any OS depended installation steps and thus picking the correct native dll versions, 
+      32-bit vs. 64-bit, is impossible and needs to be handled manually).</p><p>
+      To support these scenarios you need to bypass the automatic loading feature of .Net and load any native library manually (since once they are loaded .Net knows that and wouldn't try to load them again).
+      </p><p>
+      For exactly this reason a little helper method exists for each of Bass's module/add-on called: <a href="chap_0599.xhtml">LoadMe</a>.
+      In addition there is a method in the Utils namespace called <a href="chap_1169.xhtml">Is64Bit</a>.
+      </p><p>
+      To manually load native BASS libraries and to support both 32-bit and 64-bit operating systems you might create two sub-directories underneath your executable directory called e.g. <em>x86</em> and <em>x64</em>.
+      Make sure, that these directories contain the correct native BASS libraries.</p><p>
+      Your code to load the native libraries manually might then look like this (make sure to execute it before calling any BASS or add-on function!):
+      </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAKAAGABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span>Dim stream As String = <span class="highlight-literal">""</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">if</span> (Utils.Is64Bit)
+<span class="highlight-spacerShort"></span>    targetPath = Path.Combine(Application.StartupPath, <span class="highlight-literal">"x64"</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">else</span>
+<span class="highlight-spacerShort"></span>    targetPath = Path.Combine(Application.StartupPath, <span class="highlight-literal">"x86"</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// now load all libs manually</span>
+<span class="highlight-spacerShort"></span>Bass.LoadMe(targetPath);
+<span class="highlight-spacerShort"></span>BassMix.LoadMe(targetPath);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>loadedPlugIns = Bass.BASS_PluginLoadDirectory(targetPath);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// at the end of your application call this!</span>
+<span class="highlight-spacerShort"></span>Bass.FreeMe(targetPath);
+<span class="highlight-spacerShort"></span>BassMix.FreeMe(targetPath);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">int</span> plugin <span class="highlight-keyword">in</span> LoadedBassPlugIns.Keys)
+<span class="highlight-spacerShort"></span>    Bass.BASS_PluginFree(plugin);</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAJAAGABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">string</span> targetPath = <span class="highlight-literal">""</span>;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">If</span> Utils.Is64Bit <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>    targetPath = Path.Combine(Application.StartupPath, <span class="highlight-literal">"x64"</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Else</span>
+<span class="highlight-spacerShort"></span>    targetPath = Path.Combine(Application.StartupPath, <span class="highlight-literal">"x86"</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>// now load all libs manually
+<span class="highlight-spacerShort"></span>Bass.LoadMe(targetPath)
+<span class="highlight-spacerShort"></span>BassMix.LoadMe(targetPath)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>loadedPlugIns = Bass.BASS_PluginLoadDirectory(targetPath)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>// at the <span class="highlight-keyword">end</span> <span class="highlight-keyword">of</span> your application <span class="highlight-keyword">call</span> this!
+<span class="highlight-spacerShort"></span>Bass.FreeMe(targetPath)
+<span class="highlight-spacerShort"></span>BassMix.FreeMe(targetPath)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> plugin <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> <span class="highlight-keyword">In</span> LoadedBassPlugIns.Keys 
+<span class="highlight-spacerShort"></span>    Bass.BASS_PluginFree(plugin) 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Next</span></pre></div></div>
+      Nore1: Make sure to call the above code before you call any other BASS or add-on method, as this would try to load the respective library automatically<p>
+      Note2: Make sure, if you are using <a href="chap_0599.xhtml">LoadMe</a> to also call <a href="chap_0598.xhtml">FreeMe</a> at the end of your program to unload all the libs you loaded manually!</p><p>
+      Also note, that the above code is only needed, if you really want to dynamically support both versions 32-bit and 64-bit in parallel.
+            </p><div class="OH_CollapsibleAreaRegion" id="Encoding"><h2>Encoding Streams</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The <a href="chap_1559.xhtml">BassEnc</a> add-on allows BASS channels 
+        to be encoded using any command-line encoder with STDIN support (e.g. LAME/OGGENC2/FAAC/etc.), 
+        or any ACM codec. It also includes Shoutcast and Icecast sourcing features, and PCM/WAV file writing.
+        See the <span class="nolink">Enc</span> namespace for details.
+        </p><p>
+        Beside the native BASS encoding support BASS.NET has implemented a complete Encoding-Framework, StreamingServer-Framework and Broadcasting-Solution on top of it:
+        </p><div class="tableSection"><table><tbody><tr><td>Encoding-Framework:</td><td>
+              The <a href="chap_2911.xhtml">BaseEncoder</a> class is the base class for the currently implemented encoders,
+              which are: <a href="chap_3432.xhtml">EncoderLAME</a>, <a href="chap_3494.xhtml">EncoderMP3S</a>, <a href="chap_3568.xhtml">EncoderOGG</a>,
+              <a href="chap_3803.xhtml">EncoderWMA</a>, <a href="chap_3719.xhtml">EncoderWAV</a>,
+              <a href="chap_3360.xhtml">EncoderFAAC</a>, <a href="chap_3649.xhtml">EncoderTooLAME</a>,
+              <a href="chap_3408.xhtml">EncoderFLAC</a>, <a href="chap_3683.xhtml">EncoderTwoLAME</a>,
+              <a href="chap_3774.xhtml">EncoderWinampAACplus</a>,<a href="chap_3388.xhtml">EncoderFHGAACplus</a>, <a href="chap_3624.xhtml">EncoderQTAAC</a>, <a href="chap_3541.xhtml">EncoderNeroAAC</a>,
+              <a href="chap_3158.xhtml">EncoderACM</a>, <a href="chap_3327.xhtml">EncoderCMDLN</a>,
+              <a href="chap_3742.xhtml">EncoderWavPack</a> and <a href="chap_3517.xhtml">EncoderMPC</a>.
+              <p>
+              They all implement the <a href="chap_3846.xhtml">IBaseEncoder</a> interface, which is used by the StreamingServer-Framework.</p><p>
+              You might also use the base class to derive your own encoder implementations.</p><p>
+              In addition the base class contains various <a href="chap_2938.xhtml">EncodeFile</a> methods which allows you to easily transcode files from one audio format to another one.
+            </p></td></tr><tr><td>StreamingServer-Framework:</td><td>The <a href="chap_3967.xhtml">StreamingServer</a> class is the base class for the currently implemented streaming servers,
+              which are: <a href="chap_3928.xhtml">SHOUTcast</a>, <a href="chap_3872.xhtml">ICEcast</a> and <a href="chap_4239.xhtml">WMAcast</a>.
+              <p>
+                They all implement the <a href="chap_3907.xhtml">IStreamingServer</a> interface, which is used by the broadcasting solution.
+                </p><p>
+                You might also use the base class to derive your own streaming server implementations.
+            </p></td></tr><tr><td>Broadcasting Solution:</td><td>
+              Enables streaming of audio content to the internet (acting as e.g. a source to a SHOUTcast or ICEcast server).<p>
+              See the <a href="chap_2970.xhtml">BroadCast</a> class for details.
+            </p></td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="TAGReading"><h2>TAG Reading Support</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            You might retrieve tags/headers from a BASS channel using the <a href="chap_0348.xhtml">BASS_ChannelGetTags</a> method.
+        However this method basically delivers a pointer to the native TAG structure of the respective audio format.
+        Which means it is up to you to evaluate the tags/headers pointers depending on the audio format used.
+        </p><p>
+        For your convenience BASS.NET comes with an extra <a href="chap_2448.xhtml">BassTags</a> class,
+        which supports a structured way to read ID3v1, ID3v2, WMA, OGG, RIFF, BEXT, MOD, MP4 and APE tags.</p><p>
+        The <a href="chap_2450.xhtml">BASS_TAG_GetFromFile</a> method returns
+        an instance of the <a href="chap_2464.xhtml">TAG_INFO</a> class, which represents the tags being read in.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACAAEABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">using</span> <span class="highlight-keyword">using</span> Un4seen.Bass.AddOn.Tags;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>TAG_INFO tagInfo = BassTags.BASS_TAG_GetFromFile(<span class="highlight-literal">"test.mp3"</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">if</span> ( tagInfo != <span class="highlight-keyword">null</span> )
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// display the tags...</span>
+<span class="highlight-spacerShort"></span>  Console.WriteLine(tagInfo.artist);
+<span class="highlight-spacerShort"></span>  Console.WriteLine(tagInfo.title);
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAAEABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Imports</span> <span class="highlight-keyword">Imports</span> Un4seen.Bass.AddOn.Tags
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> tagInfo <span class="highlight-keyword">As</span> TAG_INFO =  BassTags.BASS_TAG_GetFromFile(<span class="highlight-literal">"test.mp3"</span>) 
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> tagInfo <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' display the tags...</span>
+<span class="highlight-spacerShort"></span>  Console.WriteLine(tagInfo.artist)
+<span class="highlight-spacerShort"></span>  Console.WriteLine(tagInfo.title)
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+        TAG editing/writing is not supported by BASS or BASS.NET.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="BASSNETExtras"><h2>Other BASS.NET Extras</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            There is more stuff added to the BASS.NET API to make your life easier.
+        So make sure to check the stuff below as well:
+        </p><div class="tableSection"><table><tbody><tr><td>General Conversion and Helpers:</td><td>Check the <a href="chap_1167.xhtml">Utils</a> class.</td></tr><tr><td>Display visual Spectrums:</td><td>Check the <a href="chap_3995.xhtml">Visuals</a> class.</td></tr><tr><td>Render a visual WaveForm:</td><td>Check the <a href="chap_4041.xhtml">WaveForm</a> class.</td></tr><tr><td>Creating WAVE files:</td><td>Check the <a href="chap_4218.xhtml">WaveWriter</a> class.</td></tr><tr><td>DSP Framework:</td><td>Check the <a href="chap_2880.xhtml">BaseDSP</a> class.</td></tr><tr><td>Encoder Framework:</td><td>Check the <a href="chap_2911.xhtml">BaseEncoder</a> class.</td></tr><tr><td>Streaming Framework:</td><td>Check the <a href="chap_3967.xhtml">StreamingServer</a> and <a href="chap_2970.xhtml">BroadCast</a> class.</td></tr><tr><td>TAG Reading:</td><td>Check the <a href="chap_2448.xhtml">BassTags</a> class.</td></tr><tr><td>MIDI Input/Output:</td><td>Check the <a href="chap_0007.xhtml">radio42.Multimedia.Midi</a> namespace.</td></tr><tr><td>BPM Detection:</td><td>See the <a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a> add-on for details.<p>
+                Or as an alternative, check the <a href="chap_2957.xhtml">BPMCounter</a> class.</p></td></tr><tr><td>Using BASSASIO:</td><td>Beside using the native <a href="chap_4327.xhtml">BassAsio</a> add-on you might
+                also check the <a href="chap_4390.xhtml">BassAsioHandler</a> class, 
+                which provides ready-made members for direct and more simple ASIO usage.</td></tr><tr><td>Using BASSWASAPI:</td><td>Beside using the native <a href="chap_4489.xhtml">BassWasapi</a> add-on you might
+                also check the <a href="chap_4541.xhtml">BassWasapiHandler</a> class, 
+                which provides ready-made members for direct and more simple WASAPI usage.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="BASSisUnmanaged"><h2>BASS is unmanaged C/C++ code, BASS.NET is mananged code</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            This is one of the most ignored facts. Everytime you make a call to a BASS method you are entering the unmanaged world.
+        BASS.NET tries to already marshal as much as possible in each BASS interface call so that you don't have to worry too much about
+        specific interop handling. However, sometimes you have to understand the details about interop marshaling, PInvoke
+        and the concept of the .NET Garbage Collector - so please refer to the related Microsoft documentation.</p><p>
+        Make sure to also read this: <a href="chap_0003.xhtml">Interoperating with Unmanaged Code</a></p><div class="OH_CollapsibleAreaRegion" id="DWORDQWORD"><h2>Int32, Int64 instead of DWORD, QWORD</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            BASS.NET is type-save, strong-named and CLS-compliant.
+        Even if BASS sometimes uses unsigned DWORD or QWORD values - BASS.NET uses signed values (Int32 or Int64) to ensure language interoperability.</p><p> 
+        However, internal type casting from <em>Int32</em> to <em>UInt32</em> or <em>Int64</em> to <em>UInt64</em> is always possible,
+        as integral promotions preserve the value.
+            </p><div class="OH_CollapsibleAreaRegion" id="Samples"><h2>Samples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The included samples are quick and dirty! They should just give you a good starting or reference point - 
+        but they do NOT cover all exceptions and possible errors which might occur. 
+        They are NOT designed for cut and paste to your code.
+        So it is easy to break the samples. Time was spend for a clean API design. 
+        The samples therefore lack a little bit in design patterns and nice code.</p><p>
+				Note: The provided samples are installed to the '<span class="code">AppUserData</span>' directory as on Windows Vista/7 projects can/should not be installed
+				to the '<span class="code">Program Files</span>' directory due to UAC reasons.</p><p>
+				As a menu group called "<strong>BASS.NET API</strong>" is added to the Program menu of your Windows Start menu during installation,
+				just check that menu to locate the samples!
+            </p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Other Resources</h4><div class="seeAlsoStyle"><a href="chap_0003.xhtml">Interoperating with Unmanaged Code</a></div><div class="seeAlsoStyle"><a href="chap_0004.xhtml">Upgrading from Previous Versions</a></div><div class="seeAlsoStyle"><a href="chap_0005.xhtml">Version History</a></div>
+  </div>
+</body>
+</html>

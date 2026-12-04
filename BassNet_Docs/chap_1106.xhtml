@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSDeviceInfo Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSDeviceInfo Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS_DEVICEINFO flags to be used with <a href="chap_0638.xhtml">BASS_DEVICEINFO</a></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSDeviceInfo</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSDeviceInfo</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_NONE"><span class="selflink">BASS_DEVICE_NONE</span></td><td>0</td><td>
+            The device is not enabled and not initialized.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_ENABLED"><span class="selflink">BASS_DEVICE_ENABLED</span></td><td>1</td><td>
+            The device is enabled. It will not be possible to initialize the device if this flag is not present.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_DEFAULT"><span class="selflink">BASS_DEVICE_DEFAULT</span></td><td>2</td><td>
+            The device is the system default.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_INIT"><span class="selflink">BASS_DEVICE_INIT</span></td><td>4</td><td>
+            The device is initialized, ie. <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> or <a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has been called.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_LOOPBACK"><span class="selflink">BASS_DEVICE_LOOPBACK</span></td><td>8</td><td>
+            The device is a loopback device.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_INPUT"><span class="selflink">BASS_DEVICE_INPUT</span></td><td>16</td><td>
+            The device is an input (capture) device.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_UNPLUGGED"><span class="selflink">BASS_DEVICE_UNPLUGGED</span></td><td>32</td><td>
+            The device is unplugged.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_DISABLED"><span class="selflink">BASS_DEVICE_DISABLED</span></td><td>64</td><td>
+            The device is disabled.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_DEFAULTCOM"><span class="selflink">BASS_DEVICE_DEFAULTCOM</span></td><td>128</td><td>
+            The device is the system default communication device.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICES_AIRPLAY"><span class="selflink">BASS_DEVICES_AIRPLAY</span></td><td>16777216</td><td>
+            Flag: Used in the device paramater to enumerate Airplay receivers instead of soundcards.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_NETWORK"><span class="selflink">BASS_DEVICE_TYPE_NETWORK</span></td><td>16777216</td><td>
+            An audio endpoint device that the user accesses remotely through a network.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_SPEAKERS"><span class="selflink">BASS_DEVICE_TYPE_SPEAKERS</span></td><td>33554432</td><td>
+            A set of speakers.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_LINE"><span class="selflink">BASS_DEVICE_TYPE_LINE</span></td><td>50331648</td><td>
+            An audio endpoint device that sends a line-level analog signal to a line-input jack on an audio adapter or that receives a line-level analog signal from a line-output jack on the adapter.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_HEADPHONES"><span class="selflink">BASS_DEVICE_TYPE_HEADPHONES</span></td><td>67108864</td><td>
+            A set of headphones.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_MICROPHONE"><span class="selflink">BASS_DEVICE_TYPE_MICROPHONE</span></td><td>83886080</td><td>
+            A microphone.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_HEADSET"><span class="selflink">BASS_DEVICE_TYPE_HEADSET</span></td><td>100663296</td><td>
+            An earphone or a pair of earphones with an attached mouthpiece for two-way communication.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_HANDSET"><span class="selflink">BASS_DEVICE_TYPE_HANDSET</span></td><td>117440512</td><td>
+            The part of a telephone that is held in the hand and that contains a speaker and a microphone for two-way communication.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_DIGITAL"><span class="selflink">BASS_DEVICE_TYPE_DIGITAL</span></td><td>134217728</td><td>
+            An audio endpoint device that connects to an audio adapter through a connector for a digital interface of unknown type.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_SPDIF"><span class="selflink">BASS_DEVICE_TYPE_SPDIF</span></td><td>150994944</td><td>
+            An audio endpoint device that connects to an audio adapter through a Sony/Philips Digital Interface (S/PDIF) connector.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_HDMI"><span class="selflink">BASS_DEVICE_TYPE_HDMI</span></td><td>167772160</td><td>
+            An audio endpoint device that connects to an audio adapter through a High-Definition Multimedia Interface (HDMI) connector.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_DISPLAYPORT"><span class="selflink">BASS_DEVICE_TYPE_DISPLAYPORT</span></td><td>1073741824</td><td>
+            An audio endpoint device that connects to an audio adapter through a DisplayPort connector.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSDeviceInfo.BASS_DEVICE_TYPE_MASK"><span class="selflink">BASS_DEVICE_TYPE_MASK</span></td><td>-16777216</td><td>
+            Bitmask to identify the device type.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

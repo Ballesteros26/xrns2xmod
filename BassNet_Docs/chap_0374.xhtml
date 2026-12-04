@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelIsActive Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelIsActive Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Checks if a sample, stream, or MOD music is active (playing) or stalled. Can also check if a recording is in progress.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSActive</span> <span class="identifier">BASS_ChannelIsActive</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelIsActive</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASSActive</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAC3E918_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM, or HRECORD.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1077.xhtml">BASSActive</a><br />The return value is one of the folowing (see <a href="chap_1077.xhtml">BASSActive</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ACTIVE_STOPPED</td><td>The channel is not active, or handle is not a valid channel.</td></tr><tr><td>BASS_ACTIVE_PLAYING</td><td>The channel is playing (or recording).</td></tr><tr><td>BASS_ACTIVE_PAUSED</td><td>The channel is paused.</td></tr><tr><td>BASS_ACTIVE_PAUSED_DEVICE</td><td>The channel's device is paused.</td></tr><tr><td>BASS_ACTIVE_STALLED</td><td>Playback of the stream has been stalled due to there not being enough sample data to continue playing. The playback will automatically resume once there's sufficient data to do so.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>When using this function with a decoding channel, BASS_ACTIVE_PLAYING will be returned while there is still data to decode. 
+            Once the end has been reached, BASS_ACTIVE_STOPPED will be returned. 
+            BASS_ACTIVE_STALLED is never returned for decoding channels; you can tell a decoding channel is stalled if <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> returns less data than requested, and this function still returns BASS_ACTIVE_PLAYING.</p><p>The BASS_ACTIVE_PAUSED_DEVICE state can be the result of a <a href="chap_0497.xhtml">BASS_Pause<span id="LSTAC3E918_2">()</span></a> call or of the device stopping unexpectedly (eg. a USB soundcard being disconnected). In either case, playback will be resumed by <a href="chap_0566.xhtml">BASS_Start<span id="LSTAC3E918_3">()</span></a>.</p><p><a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTAC3E918_4">()</span></a> can be used to differentiate a stopped channel from an invalid channel. The error code will be BASS_OK if the channel is valid and stopped.
+            Syncs can be set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> to be notified when a channel reaches the end(BASS_SYNC_END sync) or stalls/resumes(BASS_SYNC_STALL sync) or pauses due to device failure(BASS_SYNC_DEV_FAIL sync).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASSActive status = BASS_ChannelIsActive(stream);
+<span class="highlight-keyword">if</span> (status == BASSActive.BASS_ACTIVE_PLAYING)
+{
+  <span class="highlight-comment">// the stream is still playing</span>
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> status <span class="highlight-keyword">As</span> BASSActive = BASS_ChannelIsActive(stream)
+<span class="highlight-keyword">If</span> status = BASSActive.BASS_ACTIVE_PLAYING <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' the stream is still playing</span>
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

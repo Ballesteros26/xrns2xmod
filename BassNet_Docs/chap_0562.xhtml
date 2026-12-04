@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_SetConfigPtr Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_SetConfigPtr Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the value of a pointer config option.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_SetConfigPtr</span>(
+	<span class="identifier">BASSConfig</span> <span class="parameter">option</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">newvalue</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SetConfigPtr</span> ( 
+	<span class="parameter">option</span> <span class="keyword">As</span> <span class="identifier">BASSConfig</span>,
+	<span class="parameter">newvalue</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">option</span></dt><dd>Type:&#160;<a href="chap_1104.xhtml">Un4seen.Bass<span id="LST5286D562_1">.</span>BASSConfig</a><br />The option to set the value of... one of the following (<a href="chap_1104.xhtml">BASSConfig</a>).</dd><dt><span class="parameter">newvalue</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST5286D562_2">.</span>IntPtr</a><br />The new option value (as an IntPtr). See the option's documentation for details on the possible values.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST5286D562_3"></span></span> is returned, else <span class="keyword"><span id="LST5286D562_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST5286D562_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Other config options may be supported by Add-Ons, see the documentation.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">option</span> is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            As the BASS_CONFIG_NET_PROXY and BASS_CONFIG_NET_AGENT options take a pointer to an ANSI string as an argument (unless you add the BASS_UNICODE flag).
+            Alternatively you might also use the <a href="chap_0563.xhtml">BASS_SetConfigString(BASSConfig, String)</a> method, which always supports unicode.
+            <p>The following example copies the contents of a managed String into unmanaged memory:</p><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create an unmanaged pointer containing a copy of the string</span>
+IntPtr myUserAgentPtr = Marshal.StringToHGlobalAnsi(<span class="highlight-literal">"radio42"</span>);
+Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, myUserAgentPtr);
+<span class="highlight-comment">// make sure to free the myUserAgentPtr!</span>
+Marshal.FreeHGlobal(myUserAgentPtr);</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create an unmanaged pointer containing a copy of the string</span>
+<span class="highlight-keyword">Dim</span> myUserAgentPtr <span class="highlight-keyword">As</span> IntPtr = Marshal.StringToHGlobalAnsi(<span class="highlight-literal">"radio42"</span>)
+Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, myUserAgentPtr)
+<span class="highlight-comment">' make sure to free the myUserAgentPtr!</span>
+Marshal.FreeHGlobal(myUserAgentPtr)</pre></div></div>
+            If you need to dynamically change the BASS_CONFIG_NET_PROXY or BASS_CONFIG_NET_AGENT option, 
+            you will need to call <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a> each time again!
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

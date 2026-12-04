@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_StartCAFile Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_StartCAFile Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts encoding on a channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Encode_StartCAFile</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">ftype</span>,
+	<span class="identifier">int</span> <span class="parameter">atype</span>,
+	<span class="identifier">BASSEncode</span> <span class="parameter">flags</span>,
+	<span class="identifier">int</span> <span class="parameter">bitrate</span>,
+	<span class="identifier">string</span> <span class="parameter">filename</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_StartCAFile</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">ftype</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">atype</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSEncode</span>,
+	<span class="parameter">bitrate</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">filename</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB44CDCE5_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">ftype</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB44CDCE5_2">.</span>Int32</a><br />The file type to use.</dd><dt><span class="parameter">atype</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB44CDCE5_3">.</span>Int32</a><br />The audio type to use.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1620.xhtml">Un4seen.Bass.AddOn.Enc<span id="LSTB44CDCE5_4">.</span>BASSEncode</a><br />A combination of these flags (see <a href="chap_1620.xhtml">BASSEncode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_FP_8BIT, BASS_ENCODE_FP_16BIT, BASS_ENCODE_FP_24BIT, BASS_ENCODE_FP_32BIT</td><td>When you want to encode a floating-point channel, but the encoder does not support 32-bit floating-point sample data, then you can use one of these flags to have the sample data converted to 8/16/24/32 bit integer data before it's passed on to the encoder. These flags are ignored if the channel's sample data isn't floating-point.</td></tr><tr><td>BASS_ENCODE_FP_AUTO</td><td>Convert floating-point sample data back to the channel's format (8/16 bit integer) if the data is only floating-point due to the BASS_CONFIG_FLOATDSP option being enabled.</td></tr><tr><td>BASS_ENCODE_DITHER</td><td>Apply dither (TPDF) when converting floating-point sample data to integer.</td></tr><tr><td>BASS_ENCODE_QUEUE</td><td>Queue data to feed the encoder asynchronously. This prevents the data source (DSP system or <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> call) getting blocked by the encoder, but if data is queud more quickly than the encoder can process it, that could result in lost data.</td></tr><tr><td>BASS_ENCODE_LIMIT</td><td>Limit the data rate to real-time speed, by introducing a delay when the rate is too high. With BASS 2.4.6 or above, this flag is ignored when the encoder is fed in a playback buffer update cycle (including <a href="chap_0597.xhtml">BASS_Update(Int32)</a> and <a href="chap_0405.xhtml">BASS_ChannelUpdate(Int32, Int32)</a> calls), to avoid possibly causing playback buffer underruns. Except for in those instances, this flag is applied automatically when the encoder is feeding a Shoutcast or Icecast server.</td></tr><tr><td>BASS_ENCODE_CAST_NOLIMIT</td><td>Don't limit the data rate (to real-time speed) when sending to a Shoutcast or Icecast server.</td></tr><tr><td>BASS_ENCODE_PAUSE</td><td>Start the encoder paused.</td></tr><tr><td>BASS_ENCODE_MONO</td><td>Convert to mono (if not already).</td></tr><tr><td>BASS_ENCODE_AUTOFREE</td><td>Automatically free the encoder when the source channel is freed.</td></tr><tr><td>BASS_UNICODE</td><td>cmdline is Unicode (16-bit characters) (not needed here, since the overloads already take care of it).</td></tr></tbody></table></div></dd><dt><span class="parameter">bitrate</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB44CDCE5_5">.</span>Int32</a><br />The bitrate to use (bits per second).</dd><dt><span class="parameter">filename</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTB44CDCE5_6">.</span>String</a><br />The target filename.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The encoder process handle is returned if the encoder is successfully started, else 0 is returned.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

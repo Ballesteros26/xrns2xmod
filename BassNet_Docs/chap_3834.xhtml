@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWMA.WMA_UseNetwork Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWMA.WMA_UseNetwork Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enables WMA encoding to the network (default is <span class="keyword"><span id="LSTF95C804B_1"></span></span>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">WMA_UseNetwork</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">WMA_UseNetwork</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>When encoding to a network it will not be possible to receive the encoded data (see <a href="chap_3820.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>).
+            However, you might use the <a href="chap_4239.xhtml">WMAcast</a> streaming server implementation in this case.
+            <p>Also note, that if streaming to a network you must set the properties: <a href="chap_3829.xhtml">WMA_NetworkPort</a> and optionally <a href="chap_3828.xhtml">WMA_NetworkClients</a>.</p><p>If you set the <a href="chap_3836.xhtml">WMA_UsePublish</a> property to <span class="keyword"><span id="LSTF95C804B_2"></span></span> (default), encoding will directly be done to the network (pull mode): <a href="chap_3828.xhtml">WMA_NetworkClients</a> users might connect directly to the specified <a href="chap_3829.xhtml">WMA_NetworkPort</a>.</p><p>Set the <a href="chap_3836.xhtml">WMA_UsePublish</a> property to <span class="keyword"><span id="LSTF95C804B_3"></span></span>, in order to enable encoding to a publishing point on a Windows Media server (push mode).</p><p>If you are using this encoder in the <a href="chap_4239.xhtml">WMAcast</a> class, there will be no need to set this member, since it will automatically be done by the <a href="chap_4239.xhtml">WMAcast</a> class implementation!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3803.xhtml">EncoderWMA Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

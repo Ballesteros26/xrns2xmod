@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWinamp.BASS_WINAMP_AboutPlugin Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWinamp.BASS_WINAMP_AboutPlugin Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Shows the about dialog of the loaded Winamp input plug-in.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2790.xhtml">Un4seen.Bass.AddOn.Winamp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_winamp")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="identifier">BASS_WINAMP_AboutPlugin</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">win</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_winamp"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Sub</span> <span class="identifier">BASS_WINAMP_AboutPlugin</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">win</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST93BD988_1">.</span>Int32</a><br />The handle of the winamp input plugin.</dd><dt><span class="parameter">win</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST93BD988_2">.</span>IntPtr</a><br />The application's main window... IntPtr.Zero = the current foreground window (use this for console applications, or pass this.Handle).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> pluginHandle = BassWinamp.BASS_WINAMP_LoadPlugin( <span class="highlight-literal">@"C:\Programme\Winamp\Plugins\in_mp3.dll"</span> );
+<span class="highlight-keyword">if</span> (pluginHandle != <span class="highlight-number">0</span>)
+{
+    BassWinamp.BASS_WINAMP_AboutPlugin( pluginHandle, <span class="highlight-keyword">this</span>.Handle );
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2791.xhtml">BassWinamp Class</a></div><div class="seeAlsoStyle"><a href="chap_2790.xhtml">Un4seen.Bass.AddOn.Winamp Namespace</a></div>
+  </div>
+</body>
+</html>

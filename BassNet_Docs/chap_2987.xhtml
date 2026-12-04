@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCast.Disconnect Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCast.Disconnect Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Disconnects from the broadcast server calling <a href="chap_3983.xhtml">Disconnect<span id="LSTF7EA60FD_1">()</span></a> (also stops the encoder using <a href="chap_2952.xhtml">Stop<span id="LSTF7EA60FD_2">()</span></a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Disconnect</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Disconnect</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTF7EA60FD_3"></span></span> on success (not connected), else <span class="keyword"><span id="LSTF7EA60FD_4"></span></span> (connection status unknown, see <a href="chap_3975.xhtml">LastError</a> or <a href="chap_3976.xhtml">LastErrorMessage</a> for details).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method disconnects no matter if you started broadcasting in the automatic mode (via <a href="chap_2985.xhtml">AutoConnect<span id="LSTF7EA60FD_5">()</span></a>) or manually (via <a href="chap_2986.xhtml">Connect<span id="LSTF7EA60FD_6">()</span></a>).
+            <p>Note: If you stop or free the underlying stream channel you must also call this method in order to disconnect from the server.</p><p>Caution: Disconnecting will in any case also stop the underlying server encoder in use (<a href="chap_2992.xhtml">StopEncoder<span id="LSTF7EA60FD_7">()</span></a> will be called!).
+            So if you started broadcasting in the manual mode (via <a href="chap_2986.xhtml">Connect<span id="LSTF7EA60FD_8">()</span></a>) you need to manually start your encoder again.
+            If you have enabled the <a href="chap_2974.xhtml">AutoReconnect</a> feature a <a href="chap_3006.xhtml">EncoderRestartRequired</a> event <a href="chap_2997.xhtml">Notification</a> will be raised.</p><p>If this method returns <span class="keyword"><span id="LSTF7EA60FD_9"></span></span>, check the <a href="chap_2981.xhtml">Status</a>, it might be the case, that you are still connected (e.g. if the encoder could not be stopped)!</p><p>Once disconnected successfully, the <a href="chap_2985.xhtml">AutoConnect<span id="LSTF7EA60FD_10">()</span></a> feature will also be disabled (no further connect retries will be made). 
+            You need to start broadcasting again via <a href="chap_2986.xhtml">Connect<span id="LSTF7EA60FD_11">()</span></a> or <a href="chap_2985.xhtml">AutoConnect<span id="LSTF7EA60FD_12">()</span></a> in order to restart.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2970.xhtml">BroadCast Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

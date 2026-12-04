@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelFlags Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelFlags Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Modifies and/or retrieves a channel's mixer flags.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSFlag</span> <span class="identifier">BASS_Mixer_ChannelFlags</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">mask</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelFlags</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">mask</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">BASSFlag</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST65E97317_1">.</span>Int32</a><br />The handle of the mixer source channel to modify (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST65E97317_2">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIXER_CHAN_BUFFER</td><td>Buffer the sample data, for use by <a href="chap_2289.xhtml">BASS_Mixer_ChannelGetData(Int32, IntPtr, Int32)</a> and <a href="chap_2295.xhtml">BASS_Mixer_ChannelGetLevel(Int32)</a>.</td></tr><tr><td>BASS_MIXER_CHAN_NORAMPIN</td><td>Don't ramp-in the start, including after seeking (<a href="chap_2317.xhtml">BASS_Mixer_ChannelSetPosition(Int32, Int64, BASSMode)</a>). This is useful for gap-less playback, where a source channel is intended to seamlessly follow another. This does not affect volume and pan changes, which are always ramped.</td></tr><tr><td>BASS_MIXER_CHAN_PAUSE</td><td>Don't process the source channel (paused mode).</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the source channel when it ends. This allows you to add a channel to a mixer and forget about it, as it will automatically be freed when it has reached the end, or when the source is removed from the mixer or when the mixer is freed.</td></tr><tr><td>BASS_SPEAKER_xxx</td><td>Speaker assignment flags.</td></tr></tbody></table></div></dd><dt><span class="parameter">mask</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST65E97317_3">.</span>BASSFlag</a><br />The flags (as above) to modify. Flags that are not included in this are left as they are, so it can be set to 0 (<a href="chap_1112.xhtml">BASS_DEFAULT</a>) in order to just retrieve the current flags. 
+            To modify the speaker flags, any of the BASS_SPEAKER_xxx flags can be used in the mask (no need to include all of them).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1112.xhtml">BASSFlag</a><br />If successful, the channel's updated flags are returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST65E97317_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function only deals with the channel's mixer related flags. The channel's standard flags, for example looping (BASS_SAMPLE_LOOP), are unaffected - use <a href="chap_0313.xhtml">BASS_ChannelFlags(Int32, BASSFlag, BASSFlag)</a> to modify them.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The channel is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_SPEAKER</td><td>The mixer does not support the requested speaker(s), or the channel has matrix mixing enabled.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// Disable ramping-in of a channel:</span>
+BassMix.BASS_Mixer_ChannelFlags(channel, BASSFlag.BASS_MIXER_CHAN_NORAMPIN, BASSFlag.BASS_MIXER_CHAN_NORAMPIN);
+
+<span class="highlight-comment">// Enable ramping-in of a channel:</span>
+BassMix.BASS_Mixer_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_MIXER_CHAN_NORAMPIN);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' Disable ramping-in of a channel:</span>
+BassMix.BASS_Mixer_ChannelFlags(channel, BASSFlag.BASS_MIXER_CHAN_NORAMPIN, BASSFlag.BASS_MIXER_CHAN_NORAMPIN)
+
+<span class="highlight-comment">' Enable ramping-in of a channel:</span>
+BassMix.BASS_Mixer_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_MIXER_CHAN_NORAMPIN)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

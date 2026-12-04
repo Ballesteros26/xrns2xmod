@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSVam Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSVam Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Voice allocation management flags.
+            These flags enable hardware resource stealing... if the hardware has no	available voices, a currently playing buffer will be stopped to make room for the new buffer. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSVam</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSVam</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSVam.BASS_VAM_HARDWARE"><span class="selflink">BASS_VAM_HARDWARE</span></td><td>1</td><td>
+            Play the sample in hardware. If no hardware voices are available then the "play" call will fail
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSVam.BASS_VAM_SOFTWARE"><span class="selflink">BASS_VAM_SOFTWARE</span></td><td>2</td><td>
+            Play the sample in software (ie. non-accelerated). No other VAM flags may be used together with this flag.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSVam.BASS_VAM_TERM_TIME"><span class="selflink">BASS_VAM_TERM_TIME</span></td><td>4</td><td>
+            If there are no free hardware voices, the buffer to be terminated will be the one with the least time left to play.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSVam.BASS_VAM_TERM_DIST"><span class="selflink">BASS_VAM_TERM_DIST</span></td><td>8</td><td>
+            If there are no free hardware voices, the buffer to be terminated will be one that was loaded/created with the BASS_SAMPLE_MUTEMAX flag and is beyond it's max distance. 
+            If there are no buffers that match this criteria, then the "play" call will fail.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSVam.BASS_VAM_TERM_PRIO"><span class="selflink">BASS_VAM_TERM_PRIO</span></td><td>16</td><td>
+            If there are no free hardware voices, the buffer to be terminated will be the one with the lowest priority.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            NOTE: only samples loaded/created with the BASS_SAMPLE_VAM flag are considered for termination by the DX7 voice management.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

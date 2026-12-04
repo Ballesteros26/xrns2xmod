@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.DecodeAllData Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.DecodeAllData Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Decodes all the available data of the given channel right away.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">DecodeAllData</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">bool</span> <span class="parameter">autoFree</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">DecodeAllData</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">autoFree</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST27B016FD_1">.</span>Int32</a><br />The channel handle who's channel data should be decoded (should typically be a decoding channel).</dd><dt><span class="parameter">autoFree</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST27B016FD_2">.</span>Boolean</a><br /><span class="keyword"><span id="LST27B016FD_3"></span></span>, if the channel should be freed (via <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a>) when all the data has been decoded.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />The total number of bytes actually decoded.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Internally <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> will be called in a loop as long as the channel is active (BASS_ACTIVE_PLAYING).
+            This method might be useful, if you want to quickly decode all the data of the channel to e.g. feed it through a DSP.
+            <p>When using with a mixer channel (<a href="chap_2325.xhtml">BASS_Mixer_StreamCreate(Int32, Int32, BASSFlag)</a>) make sure to use the <a href="chap_1112.xhtml">BASS_MIXER_END</a> flag, since otherwise the mixer channel would never end.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

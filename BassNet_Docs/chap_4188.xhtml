@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.WaveFormSaveToMemory Method (Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.WaveFormSaveToMemory Method (Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Saves a rendered WaveForm to a byte array.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">byte</span>[] <span class="identifier">WaveFormSaveToMemory</span>(
+	<span class="identifier">bool</span> <span class="parameter">binary</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">WaveFormSaveToMemory</span> ( 
+	<span class="parameter">binary</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Byte</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">binary</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTD74C2B5B_1">.</span>Boolean</a><br />If <span class="keyword"><span id="LSTD74C2B5B_2"></span></span> the WaveForm will be saved in binary format - else standard serialization will be carried out.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTD74C2B5B_3"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LSTD74C2B5B_4"></span><br />The byte array containing the serialized data of the wave form.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The binary format is much more compact and faster, so it is advised to use this format. 
+            Note, that you must load the WaveForm using the save format as it was saved.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] waveformSave;
+...
+<span class="highlight-comment">// save the wave form to a byte array</span>
+waveformSave = WF.WaveFormSaveToMemory(<span class="highlight-keyword">true</span>);
+..
+<span class="highlight-comment">// load the wave form to a byte array</span>
+WF = <span class="highlight-keyword">new</span> Un4seen.Bass.Misc.WaveForm();
+WF.WaveFormLoadFromMemory( waveformSave, <span class="highlight-keyword">true</span> );
+WF.DrawMarker = WaveForm.MARKERDRAWTYPE.Line | WaveForm.MARKERDRAWTYPE.Name | WaveForm.MARKERDRAWTYPE.NamePositionAlternate;
+<span class="highlight-keyword">this</span>.pictureBox1.BackgroundImage = WF.CreateBitmap( <span class="highlight-keyword">this</span>.pictureBox1.Width, <span class="highlight-keyword">this</span>.pictureBox1.Height, <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">true</span>);</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4186.xhtml">WaveFormSaveToMemory Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

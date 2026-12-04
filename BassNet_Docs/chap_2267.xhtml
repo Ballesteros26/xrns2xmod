@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSMIDIEvent Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSMIDIEvent Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The MIDI event type, to be used with <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a> resp. <a href="chap_2234.xhtml">BASS_MIDI_StreamGetEvent(Int32, Int32, BASSMIDIEvent)</a> or <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST700AD3BE_0"></span>BASS_MIDI_EVENT<span id="LST700AD3BE_1">[]</span>, Int32, BASSFlag, Int32)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSMIDIEvent</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSMIDIEvent</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_NONE"><span class="selflink">MIDI_EVENT_NONE</span></td><td>0</td><td>
+            No event.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_NOTE"><span class="selflink">MIDI_EVENT_NOTE</span></td><td>1</td><td>
+            Press or release a key, or stop without sustain/decay.
+            <p>param : LOBYTE = key number (0-127, 60=middle C), HIBYTE = velocity (0=release, 1-127=press, 255=stop).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PROGRAM"><span class="selflink">MIDI_EVENT_PROGRAM</span></td><td>2</td><td>
+            Select the preset/instrument to use. Standard soundfont presets follow the General MIDI standard, and generally also include Roland GS variations in other banks (accessible via the MIDI_EVENT_BANK event).
+            <p>param : preset number (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHANPRES"><span class="selflink">MIDI_EVENT_CHANPRES</span></td><td>3</td><td>
+            Set the channel pressure.
+            <p>param : pressure level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PITCH"><span class="selflink">MIDI_EVENT_PITCH</span></td><td>4</td><td>
+            Set the pitch wheel.
+            <p>param : pitch wheel position (0-16383, 8192=normal/middle).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PITCHRANGE"><span class="selflink">MIDI_EVENT_PITCHRANGE</span></td><td>5</td><td>
+            Set pitch wheel range (MIDI RPN 0).
+            <p>param : range in semitones.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUMS"><span class="selflink">MIDI_EVENT_DRUMS</span></td><td>6</td><td>
+            Set the percussion/drums channel switch. The bank and program are reset to 0 when this changes.
+            <p>param : use drums? (0=no, 1=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_FINETUNE"><span class="selflink">MIDI_EVENT_FINETUNE</span></td><td>7</td><td>
+            Set the fine tuning (MIDI RPN 1).
+            <p>param : finetune in cents (0-16383, 0=-100, 8192=normal, 16383=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_COARSETUNE"><span class="selflink">MIDI_EVENT_COARSETUNE</span></td><td>8</td><td>
+            Set the coarse tuning (MIDI RPN 2).
+            <p>param : finetune in semitones (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MASTERVOL"><span class="selflink">MIDI_EVENT_MASTERVOL</span></td><td>9</td><td>
+            Set the master volume.
+            <p>param : volume level (0-16383, 0=silent, 16363=normal/full).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_BANK"><span class="selflink">MIDI_EVENT_BANK</span></td><td>10</td><td>
+            Select the bank to use (MIDI controller 0).
+            <p>param : bank number (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MODULATION"><span class="selflink">MIDI_EVENT_MODULATION</span></td><td>11</td><td>
+            Set the modulation (MIDI controller 1).
+            <p>param : modulation level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_VOLUME"><span class="selflink">MIDI_EVENT_VOLUME</span></td><td>12</td><td>
+            Set the volume (MIDI controller 7).
+            <p>param : volume level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PAN"><span class="selflink">MIDI_EVENT_PAN</span></td><td>13</td><td>
+            Set the pan position (MIDI controller 10).
+            <p>param : pan position (0-128, 0=left, 64=middle, 127=right, 128=random).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_EXPRESSION"><span class="selflink">MIDI_EVENT_EXPRESSION</span></td><td>14</td><td>
+            Set the expression (MIDI controller 11).
+            <p>param : expression level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SUSTAIN"><span class="selflink">MIDI_EVENT_SUSTAIN</span></td><td>15</td><td>
+            Set the sustain switch (MIDI controller 64).
+            <p>param : enable sustain? (0-63=no, 64-127=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SOUNDOFF"><span class="selflink">MIDI_EVENT_SOUNDOFF</span></td><td>16</td><td>
+            Stop all sounds (MIDI controller 120).
+            <p>param : not used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_RESET"><span class="selflink">MIDI_EVENT_RESET</span></td><td>17</td><td>
+            Reset controllers (MIDI controller 121), that is modulation=0, expression=127, sustain=0, pitch wheel=8192, channel pressure=0.
+            <p>param : not used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_NOTESOFF"><span class="selflink">MIDI_EVENT_NOTESOFF</span></td><td>18</td><td>
+            Release all keys (MIDI controller 123).
+            <p>param : not used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PORTAMENTO"><span class="selflink">MIDI_EVENT_PORTAMENTO</span></td><td>19</td><td>
+            Set the portamento switch (MIDI controller 65).
+            <p>param : enable portamento? (0-63=no, 64-127=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PORTATIME"><span class="selflink">MIDI_EVENT_PORTATIME</span></td><td>20</td><td>
+            Set the portamento time (MIDI controller 5).
+            <p>param : portamento time (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_PORTANOTE"><span class="selflink">MIDI_EVENT_PORTANOTE</span></td><td>21</td><td>
+            Set the portamento start key - the next note starts at this key (MIDI controller 84).
+            <p>param : key number (1-127, 60=middle C).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MODE"><span class="selflink">MIDI_EVENT_MODE</span></td><td>22</td><td>
+            Set poly/mono mode (MIDI controllers 126 &amp; 127).
+            <p>param : mode (0=poly, 1=mono).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB"><span class="selflink">MIDI_EVENT_REVERB</span></td><td>23</td><td>
+            Set the reverb send level (MIDI controller 91).
+            <p>param : reverb level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS"><span class="selflink">MIDI_EVENT_CHORUS</span></td><td>24</td><td>
+            Set the chorus send level (MIDI controller 93).
+            <p>param : chorus level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CUTOFF"><span class="selflink">MIDI_EVENT_CUTOFF</span></td><td>25</td><td>
+            Set the low-pass filter cutoff (MIDI controller 74, NRPN 120h).
+            <p>param : cutoff level (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_RESONANCE"><span class="selflink">MIDI_EVENT_RESONANCE</span></td><td>26</td><td>
+            Set the low-pass filter resonance (MIDI controller 71, NRPN 121h).
+            <p>param : resonance level (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_RELEASE"><span class="selflink">MIDI_EVENT_RELEASE</span></td><td>27</td><td>
+            Set the release time (MIDI controller 72, NRPN 166h).
+            <p>param : release time (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_ATTACK"><span class="selflink">MIDI_EVENT_ATTACK</span></td><td>28</td><td>
+            Set the attack time (MIDI controller 73, NRPN 163h).
+            <p>param : attack time (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DECAY"><span class="selflink">MIDI_EVENT_DECAY</span></td><td>29</td><td>
+            Set the decay time (MIDI controller 75, NRPN 164h).
+            <p>param : decay time (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_MACRO"><span class="selflink">MIDI_EVENT_REVERB_MACRO</span></td><td>30</td><td>
+            To be defined.
+            <p>param : to be defined.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_MACRO"><span class="selflink">MIDI_EVENT_CHORUS_MACRO</span></td><td>31</td><td>
+            To be defined.
+            <p>param : to be defined.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_TIME"><span class="selflink">MIDI_EVENT_REVERB_TIME</span></td><td>32</td><td>
+            Set the reverb time.
+            <p>param : reverb time in milliseconds.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_DELAY"><span class="selflink">MIDI_EVENT_REVERB_DELAY</span></td><td>33</td><td>
+            Set the reverb delay.
+            <p>param : reverb delay in millisecond 10ths.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_LOCUTOFF"><span class="selflink">MIDI_EVENT_REVERB_LOCUTOFF</span></td><td>34</td><td>
+            Set the reverb low-pass cutoff.
+            <p>param :  reverb low-pass cutoff in hertz (0=off).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_HICUTOFF"><span class="selflink">MIDI_EVENT_REVERB_HICUTOFF</span></td><td>35</td><td>
+            Set the reverb high-pass cutoff.
+            <p>param : reverb high-pass cutoff in hertz (0=off).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_REVERB_LEVEL"><span class="selflink">MIDI_EVENT_REVERB_LEVEL</span></td><td>36</td><td>
+            Set the reverb level.
+            <p>param : reverb level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_DELAY"><span class="selflink">MIDI_EVENT_CHORUS_DELAY</span></td><td>37</td><td>
+            Set the chorus delay.
+            <p>param : chorus delay in millisecond 10ths.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_DEPTH"><span class="selflink">MIDI_EVENT_CHORUS_DEPTH</span></td><td>38</td><td>
+            Set the chorus depth.
+            <p>param : chorus depth in millisecond 10ths.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_RATE"><span class="selflink">MIDI_EVENT_CHORUS_RATE</span></td><td>39</td><td>
+            Set the chorus rate.
+            <p>param : chorus rate in hertz 100ths.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_FEEDBACK"><span class="selflink">MIDI_EVENT_CHORUS_FEEDBACK</span></td><td>40</td><td>
+            Set the chorus feedback level.
+            <p>param : chorus feedback level (0=-100%, 100=off, 200=+100%).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_LEVEL"><span class="selflink">MIDI_EVENT_CHORUS_LEVEL</span></td><td>41</td><td>
+            Set the chorus level.
+            <p>param : chorus level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHORUS_REVERB"><span class="selflink">MIDI_EVENT_CHORUS_REVERB</span></td><td>42</td><td>
+            Set the chorus send to reverb level.
+            <p>param : chorus send to reverb level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_USERFX"><span class="selflink">MIDI_EVENT_USERFX</span></td><td>43</td><td>
+            Set the user effect send level (MIDI controller 94). This will have no audible effect unless custom processing is applied to the user effect mix via <a href="chap_2233.xhtml">BASS_MIDI_StreamGetChannel(Int32, Int32)</a>.
+            <p>param : user effect level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_USERFX_LEVEL"><span class="selflink">MIDI_EVENT_USERFX_LEVEL</span></td><td>44</td><td>
+            Set the user effect level.
+            <p>param : user effect level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_USERFX_REVERB"><span class="selflink">MIDI_EVENT_USERFX_REVERB</span></td><td>45</td><td>
+            Set the user effect send to reverb level.
+            <p>param : user effect send to reverb level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_USERFX_CHORUS"><span class="selflink">MIDI_EVENT_USERFX_CHORUS</span></td><td>46</td><td>
+            Set the user effect send to chorus level.
+            <p>param : user effect send to chorus level (0=off, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_FINETUNE"><span class="selflink">MIDI_EVENT_DRUM_FINETUNE</span></td><td>50</td><td>
+            Set the fine tuning of a drum key (MIDI NRPN 19knh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = finetune in cents (0-127, 0=-100, 64=normal, 127=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_COARSETUNE"><span class="selflink">MIDI_EVENT_DRUM_COARSETUNE</span></td><td>51</td><td>
+            Set the coarse tuning of a drum key (MIDI NRPN 18knh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = finetune in semitones (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_PAN"><span class="selflink">MIDI_EVENT_DRUM_PAN</span></td><td>52</td><td>
+            Set the pan position of a drum key (MIDI NRPN 1Cknh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = pan position (0-127, 0=random, 64=middle).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_REVERB"><span class="selflink">MIDI_EVENT_DRUM_REVERB</span></td><td>53</td><td>
+            Set the reverb send level of a drum key (MIDI NRPN 1Dknh).
+            <p>param :  LOBYTE = key number (0-127), HIBYTE = reverb level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_CHORUS"><span class="selflink">MIDI_EVENT_DRUM_CHORUS</span></td><td>54</td><td>
+            Set the chorus send level of a drum key (MIDI NRPN 1Eknh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = chorus level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_CUTOFF"><span class="selflink">MIDI_EVENT_DRUM_CUTOFF</span></td><td>55</td><td>
+            Set the low-pass filter cutoff of a drum key (MIDI NRPN 14knh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = cutoff level (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_RESONANCE"><span class="selflink">MIDI_EVENT_DRUM_RESONANCE</span></td><td>56</td><td>
+            Set the low-pass filter resonance of a drum key (MIDI NRPN 15knh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = resonance level (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_LEVEL"><span class="selflink">MIDI_EVENT_DRUM_LEVEL</span></td><td>57</td><td>
+            Set the drum level NRPN of a drum key (MIDI NRPN 16knh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = level (0-127, 127=full/normal).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DRUM_USERFX"><span class="selflink">MIDI_EVENT_DRUM_USERFX</span></td><td>58</td><td>
+            Set the user effect send level of a drum key (MIDI NRPN 1Fknh).
+            <p>param : LOBYTE = key number (0-127), HIBYTE = user effect level (0-127, 127=normal/full).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SOFT"><span class="selflink">MIDI_EVENT_SOFT</span></td><td>60</td><td>
+            Set the soft pedal/switch (MIDI controller 67).
+            <p>param : soft is on? (0-63=no, 64-127=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SYSTEM"><span class="selflink">MIDI_EVENT_SYSTEM</span></td><td>61</td><td>
+            Set the system mode, resetting everything to the system's defaults.
+            MIDI_SYSTEM_DEFAULT is identical to MIDI_SYSTEM_GS, except that channel 10 is melodic if there are not 16 channels. MIDI_EVENT_SYSTEM does not reset things in any additional channels allocated to a MIDI file stream via the <a href="chap_1078.xhtml">BASS_ATTRIB_MIDI_CHANS</a> attribute, while MIDI_EVENT_SYSTEMEX does.
+            <p>param : system mode (see <a href="chap_2271.xhtml">BASSMIDISystem</a>).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_TEMPO"><span class="selflink">MIDI_EVENT_TEMPO</span></td><td>62</td><td>
+            Set the tempo (MIDI meta event 81). Changing the tempo affects the stream length, and the <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a> value will no longer be valid.
+            <p>param : tempo in microseconds per quarter note.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SCALETUNING"><span class="selflink">MIDI_EVENT_SCALETUNING</span></td><td>63</td><td>
+            Set the tuning of a note in every octave.
+            <p>param : LOWORD = tuning change in cents (0-16383, 0=-100, 8192=normal, 16383=+100), HIWORD = note (0-11, 0=C).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CONTROL"><span class="selflink">MIDI_EVENT_CONTROL</span></td><td>64</td><td>
+            Control event.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHANPRES_VIBRATO"><span class="selflink">MIDI_EVENT_CHANPRES_VIBRATO</span></td><td>65</td><td>
+            Change Preset Vibrato.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHANPRES_PITCH"><span class="selflink">MIDI_EVENT_CHANPRES_PITCH</span></td><td>66</td><td>
+            Change Preset Pitch.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHANPRES_FILTER"><span class="selflink">MIDI_EVENT_CHANPRES_FILTER</span></td><td>67</td><td>
+            Change Preset Filter.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_CHANPRES_VOLUME"><span class="selflink">MIDI_EVENT_CHANPRES_VOLUME</span></td><td>68</td><td>
+            Change Preset Volume.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MOD_VIBRATO"><span class="selflink">MIDI_EVENT_MOD_VIBRATO</span></td><td>69</td><td>
+            Set the maximum effect of modulation (MIDI controller 1) on vibrato depth (MIDI RPN 5).
+            <p>param :  vibrato depth effect in cents (0=none, 128=100, 256=200, etc).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MODRANGE"><span class="selflink">MIDI_EVENT_MODRANGE</span></td><td>69</td><td>
+            Mod Range.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_BANK_LSB"><span class="selflink">MIDI_EVENT_BANK_LSB</span></td><td>70</td><td>
+            Bank LSB.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_KEYPRES"><span class="selflink">MIDI_EVENT_KEYPRES</span></td><td>71</td><td>
+            Set a key's pressure/aftertouch.
+            <p>param : LOBYTE = key number (0-127), HIBYTE = pressure level (0-127).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_KEYPRES_VIBRATO"><span class="selflink">MIDI_EVENT_KEYPRES_VIBRATO</span></td><td>72</td><td>
+            Set the maximum effect of key pressure/aftertouch on vibrato depth.
+            <p>param : vibrato depth effect in cents (0=none, 128=100, 256=200, etc).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_KEYPRES_PITCH"><span class="selflink">MIDI_EVENT_KEYPRES_PITCH</span></td><td>73</td><td>
+            Set the maximum effect of key pressure/aftertouch on pitch.
+            <p>param : pitch effect in semitones (0=-24, 24=none, 48=+24).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_KEYPRES_FILTER"><span class="selflink">MIDI_EVENT_KEYPRES_FILTER</span></td><td>74</td><td>
+            Set the maximum effect of key pressure/aftertouch on filter cutoff.
+            <p>param : filter cutoff effect in cents (0=-9600, 9600=none, 19200=+9600).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_KEYPRES_VOLUME"><span class="selflink">MIDI_EVENT_KEYPRES_VOLUME</span></td><td>75</td><td>
+            Set the maximum effect of key pressure/aftertouch on volume.
+            <p>param : volume effect percentage (0=-100, 100=none, 200=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SOSTENUTO"><span class="selflink">MIDI_EVENT_SOSTENUTO</span></td><td>76</td><td>
+            Set the sostenuto pedal/switch (MIDI controller 66).
+            <p>param : sostenuto is on? (0-63=no, 64-127=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MOD_PITCH"><span class="selflink">MIDI_EVENT_MOD_PITCH</span></td><td>77</td><td>
+            Set the maximum effect of modulation (MIDI controller 1) on pitch.
+            <p>param : pitch effect in semitones (0=-24, 24=none, 48=+24).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MOD_FILTER"><span class="selflink">MIDI_EVENT_MOD_FILTER</span></td><td>78</td><td>
+            Set the maximum effect of modulation (MIDI controller 1) on filter cutoff.
+            <p>param : filter cutoff effect in cents (0=-9600, 9600=none, 19200=+9600).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MOD_VOLUME"><span class="selflink">MIDI_EVENT_MOD_VOLUME</span></td><td>79</td><td>
+            Set the maximum effect of modulation (MIDI controller 1) on volume.
+            <p>param : volume effect percentage (0=-100, 100=none, 200=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_VIBRATO_RATE"><span class="selflink">MIDI_EVENT_VIBRATO_RATE</span></td><td>80</td><td>
+            Set the vibrato rate (MIDI controller 76, NRPN 108h).
+            <p>param : vibrato rate (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_VIBRATO_DEPTH"><span class="selflink">MIDI_EVENT_VIBRATO_DEPTH</span></td><td>81</td><td>
+            Set the vibrato depth (MIDI controller 77, NRPN 109h).
+            <p>param : vibrato depth (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_VIBRATO_DELAY"><span class="selflink">MIDI_EVENT_VIBRATO_DELAY</span></td><td>82</td><td>
+            Set the vibrato delay (MIDI controller 78, NRPN 10ah).
+            <p>param : vibrato delay (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MASTER_FINETUNE"><span class="selflink">MIDI_EVENT_MASTER_FINETUNE</span></td><td>83</td><td>
+            Set the master fine tuning.
+            <p>param : finetune in cents (0-16383, 0=-100, 8192=normal, 16383=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MASTER_COARSETUNE"><span class="selflink">MIDI_EVENT_MASTER_COARSETUNE</span></td><td>84</td><td>
+            Set the master coarse tuning.
+            <p>param : finetune in semitones (0-127, 0=-64, 64=normal, 127=+63).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_MIXLEVEL"><span class="selflink">MIDI_EVENT_MIXLEVEL</span></td><td>65536</td><td>
+            Set the level.
+            <p>param : the level (0=silent, 100=0dB, 200=+6dB).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_TRANSPOSE"><span class="selflink">MIDI_EVENT_TRANSPOSE</span></td><td>65537</td><td>
+            Transpose all notes. Changes take effect from the next note played, and affect melodic channels only (not drum channels).
+            <p>param : transposition amount in semitones (0=-100, 100=normal, 200=+100).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SYSTEMEX"><span class="selflink">MIDI_EVENT_SYSTEMEX</span></td><td>65538</td><td>
+            Set the system mode, resetting everything to the system's defaults.
+            MIDI_SYSTEM_DEFAULT is identical to MIDI_SYSTEM_GS, except that channel 10 is melodic if there are not 16 channels. MIDI_EVENT_SYSTEM does not reset things in any additional channels allocated to a MIDI file stream via the <a href="chap_1078.xhtml">BASS_ATTRIB_MIDI_CHANS</a> attribute, while MIDI_EVENT_SYSTEMEX does.
+            <p>param : system mode (see <a href="chap_2271.xhtml">BASSMIDISystem</a>).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_END_TRACK"><span class="selflink">MIDI_EVENT_END_TRACK</span></td><td>65539</td><td>
+            Used with <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST700AD3BE_2"></span>BASS_MIDI_EVENT<span id="LST700AD3BE_3">[]</span>, Int32, BASSFlag, Int32)</a> to mark the end of a track (the next event will be in a new track).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_SPEED"><span class="selflink">MIDI_EVENT_SPEED</span></td><td>65540</td><td>
+            Set a tempo modification. Changing the tempo affects the stream length, and the <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a> byte value will no longer be valid. The modification does not affect seeking.
+            <p>param : speed in 100ths of a percent (100=1%/min, 10000=100%/normal, 20000=200%).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_DEFDRUMS"><span class="selflink">MIDI_EVENT_DEFDRUMS</span></td><td>65542</td><td>
+            Set the percussion/drums channel switch (same as MIDI_EVENT_DRUMS) and make it the default state (eg. applied by MIDI_EVENT_SYSTEM and MIDI_EVENT_SYSTEMEX).
+            <p>param : use drums? (0=no, 1=yes).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_NOTES"><span class="selflink">MIDI_EVENT_NOTES</span></td><td>131072</td><td>
+            Flag to check how many keys are pressed.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_VOICES"><span class="selflink">MIDI_EVENT_VOICES</span></td><td>131073</td><td>
+            Flag to check how many voices are active.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENTS_NORSTATUS"><span class="selflink">MIDI_EVENTS_NORSTATUS</span></td><td>33554432</td><td>
+            Flag: no running status.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIEvent.MIDI_EVENT_END"><span class="selflink">MIDI_EVENT_END</span></td><td>0</td><td>
+            Used with <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST700AD3BE_4"></span>BASS_MIDI_EVENT<span id="LST700AD3BE_5">[]</span>, Int32, BASSFlag, Int32)</a> to mark the end of the event array.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

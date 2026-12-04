@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWMA.Start Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWMA.Start Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            This method starts the actual WMA encoder. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">override</span> <span class="identifier">bool</span> <span class="identifier">Start</span>(
+	<span class="identifier">ENCODEPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">bool</span> <span class="parameter">paused</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Overrides</span> <span class="keyword">Function</span> <span class="identifier">Start</span> ( 
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">ENCODEPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">paused</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1629.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST3DC1F782_1">.</span>ENCODEPROC</a><br />Optional callback function to receive the encoded data... <span class="keyword"><span id="LST3DC1F782_2"></span></span> = no callback.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3DC1F782_3">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd><dt><span class="parameter">paused</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST3DC1F782_4">.</span>Boolean</a><br />Start the encoder paused? If <span class="keyword"><span id="LST3DC1F782_5"></span></span>, you might use <a href="chap_3817.xhtml">Pause(Boolean)</a> to unpause (and really start the encoder).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Returns <span class="keyword"><span id="LST3DC1F782_6"></span></span>, if the encoder was successfully started - else <span class="keyword"><span id="LST3DC1F782_7"></span></span> is returned.<h4 class="subHeading">Implements</h4><a href="chap_3870.xhtml">IBaseEncoder<span id="LST3DC1F782_8">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a><br /><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method calls <a href="chap_2821.xhtml">BASS_WMA_EncodeOpen(Int32, Int32, BASSWMAEncode, Int32, WMENCODEPROC, IntPtr)</a>, <a href="chap_2822.xhtml">BASS_WMA_EncodeOpenFile(Int32, Int32, BASSWMAEncode, Int32, String)</a>, <a href="chap_2823.xhtml">BASS_WMA_EncodeOpenNetwork(Int32, Int32, BASSWMAEncode, Int32, Int32, Int32)</a> or <a href="chap_2825.xhtml">BASS_WMA_EncodeOpenPublish(Int32, Int32, BASSWMAEncode, Int32, String, String, String)</a> (resp. <a href="chap_2824.xhtml">BASS_WMA_EncodeOpenNetworkMulti(Int32, Int32, BASSWMAEncode, <span id="LST3DC1F782_9"></span>Int32<span id="LST3DC1F782_10">[]</span>, Int32, Int32)</a> or <a href="chap_2826.xhtml">BASS_WMA_EncodeOpenPublishMulti(Int32, Int32, BASSWMAEncode, <span id="LST3DC1F782_11"></span>Int32<span id="LST3DC1F782_12">[]</span>, String, String, String)</a> if the <a href="chap_3827.xhtml">WMA_MultiBitrate</a> was set) internally depending on the <a href="chap_3834.xhtml">WMA_UseNetwork</a> and <a href="chap_3836.xhtml">WMA_UsePublish</a> properties.
+            <p>If you have specified a file name for <a href="chap_2927.xhtml">InputFile</a> (instead of <span class="keyword"><span id="LST3DC1F782_13"></span></span>), a default stream using <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> will be created internally and all it's data will immediately be encoded (meaning the <span class="parameter">paused</span> flag will have no effect).</p><p>After the encoder was started successfully the <a href="chap_2924.xhtml">EncoderHandle</a> returns a valid HENCODE handle.
+            If the encoder was not started successfully or was stopped <a href="chap_2924.xhtml">EncoderHandle</a> returns 0 (zero).</p><p>The <span class="parameter">proc</span> is only used, if you have set the <a href="chap_3834.xhtml">WMA_UseNetwork</a> property to <span class="keyword"><span id="LST3DC1F782_14"></span></span> and are encoding to STDOUT (<a href="chap_2932.xhtml">OutputFile</a> must be <span class="keyword"><span id="LST3DC1F782_15"></span></span>).
+            If in such case the <span class="parameter">proc</span> is invoked you need to be aware of one special WMA case:
+            When encoding begins, an initial header is given. When encoding is completed, an updated header is given (the initial header should be replaced by the updated one).
+            The WMA header can be recognized by a negative 'length' parameter, whereas positive 'length' values will indicate plain WMA encoded data.
+            </p><p>Internally, the sending of sample data to the encoder is implemented via a DSP callback on the channel. 
+            That means when you play the channel (or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> if it's a decoding channel), the sample data will be sent to the encoder at the same time.
+            So in contrast to the standard <a href="chap_2813.xhtml">BASSwma</a> implementation there is no need to manually feed (write) any sample data to the encoder.</p><p>If an encoder stops running prematurely, <a href="chap_2952.xhtml">Stop<span id="LST3DC1F782_16">()</span></a> should still be called to release resources that were allocated for the encoding.
+            You might use the <a href="chap_3815.xhtml">WMA_Notify</a> property to get informed when this happens.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3803.xhtml">EncoderWMA Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

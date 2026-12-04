@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderQTAAC Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderQTAAC Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encoder class implementation for the QuickTime AAC encoder using "qtaacenc.exe".
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTFAFD5F57_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2911.xhtml">Un4seen.Bass.Misc<span id="LSTFAFD5F57_1">.</span>BaseEncoder</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTFAFD5F57_2">.</span>EncoderQTAAC</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">EncoderQTAAC</span> : <span class="identifier">BaseEncoder</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">EncoderQTAAC</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseEncoder</span></pre></div></div><p>The <span class="selflink">EncoderQTAAC</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3625.xhtml">EncoderQTAAC</a></td><td><div class="summary">
+            Creates an instance of a QuickTime AAC encoder implementation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3627.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This return the default extension of an output file for this encoder (".m4a").
+            </div> (Overrides <a href="chap_2919.xhtml">BaseEncoder<span id="LSTFAFD5F57_3">.</span>DefaultOutputExtension</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3628.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div> (Overrides <a href="chap_2920.xhtml">BaseEncoder<span id="LSTFAFD5F57_4">.</span>EffectiveBitrate</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3629.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            Gets the actual encoder command-line string (using all QT_xxx properties).
+            </div> (Overrides <a href="chap_2921.xhtml">BaseEncoder<span id="LSTFAFD5F57_5">.</span>EncoderCommandLine</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3630.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property return <span class="keyword"><span id="LSTFAFD5F57_6"></span></span>, if the file "qtaacenc.exe" exists in the <a href="chap_2922.xhtml">EncoderDirectory</a> - else <span class="keyword"><span id="LSTFAFD5F57_7"></span></span> is returned.
+            </div> (Overrides <a href="chap_2923.xhtml">BaseEncoder<span id="LSTFAFD5F57_8">.</span>EncoderExists</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3631.xhtml">EncoderType</a></td><td><div class="summary">
+            Gets a value indicating the type of content. Here BASS_CTYPE_STREAM_AAC is always returned.
+            </div> (Overrides <a href="chap_2925.xhtml">BaseEncoder<span id="LSTFAFD5F57_9">.</span>EncoderType</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2926.xhtml">Force16Bit</a></td><td><div class="summary">
+            Gets or Sets if a encoding in 16-bit sample data should be forced (default is <span class="keyword"><span id="LSTFAFD5F57_10"></span></span>).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2928.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LSTFAFD5F57_11"></span></span> will be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2929.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_2948.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LSTFAFD5F57_12"></span></span> must be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3632.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            QuickTime AAC does NOT implement STDOUT, so FASLE is always returned.
+            </div> (Overrides <a href="chap_2933.xhtml">BaseEncoder<span id="LSTFAFD5F57_13">.</span>SupportsSTDOUT</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2937.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2947.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_3634.xhtml">IsQuickTimeInstalled</a></td><td><div class="summary">
+            Determines, if QuickTime is installed on your machine (only work on Windows using the Full Framework).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2948.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or resumes an encoder. 
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3635.xhtml">SettingsString</a></td><td><div class="summary">
+            Returns the string representation of the current encoder settings.
+            </div> (Overrides <a href="chap_2949.xhtml">BaseEncoder<span id="LSTFAFD5F57_14">.</span>SettingsString<span id="LSTFAFD5F57_15">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3636.xhtml">Start</a></td><td><div class="summary">
+            This method starts the actual QuickTime AAC encoder. 
+            </div> (Overrides <a href="chap_2950.xhtml">BaseEncoder<span id="LSTFAFD5F57_16">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2952.xhtml">Stop<span id="LSTFAFD5F57_17">()</span></a></td><td><div class="summary">
+            Stops the encoder immediately (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2953.xhtml">Stop(Boolean)</a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3637.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the Encoder.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTFAFD5F57_18">.</span>ToString<span id="LSTFAFD5F57_19">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3639.xhtml">QT_Bitrate</a></td><td><div class="summary">
+            --cbr, --abr or --cvbr: Choose a nominal bitrate to encode at for the selected <a href="chap_3642.xhtml">QT_Mode</a> (only used for CBR, ABR and CVBR).
+            Attempt to encode at a bitrate averaging this. Takes an argument in kbps.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3640.xhtml">QT_CustomOptions</a></td><td><div class="summary">
+            The custom parameter string, which should be used, if the <a href="chap_3646.xhtml">QT_UseCustomOptionsOnly</a> property is set to <span class="keyword"><span id="LSTFAFD5F57_20"></span></span>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3641.xhtml">QT_HE</a></td><td><div class="summary">
+            --he: Enable the high efficiency (HE-AAC) encoder. Cannot be used with True VBR mode.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3642.xhtml">QT_Mode</a></td><td><div class="summary">
+            --cbr, --abr, --cvbr or --tvbr: Gets or Sets the QuickTime encoding mode (CBR, ABR, CVBR, TVBR).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3643.xhtml">QT_Quality</a></td><td><div class="summary">
+            --tvbr: Choose the quality value for the selected <a href="chap_3642.xhtml">QT_Mode</a> (only used for TVBR).
+            Available quality range is 0-127 (default is 65).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3644.xhtml">QT_QualityMode</a></td><td><div class="summary">
+            Gets or Sets which encoder quality mode to use? (default is High).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3645.xhtml">QT_Samplerate</a></td><td><div class="summary">
+            --samplerate: Control the samplerate of the output file.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3646.xhtml">QT_UseCustomOptionsOnly</a></td><td><div class="summary">
+            Use the <a href="chap_3640.xhtml">QT_CustomOptions</a> parameter string only (default=<span class="keyword"><span id="LSTFAFD5F57_21"></span></span>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This class uses the <a href="chap_1103.xhtml">BASS_CTYPE_STREAM_AAC</a> encoder type.
+            <p>The QuickTime AAC Encoder must be downloaded separately (e.g. from <a href="http://tmkk.pv.land.to/qtaacenc/">here</a>).</p><p>Since "qtaacenc.exe" does support 8-, 16-, and 32-bit(IEEE float) sample data as input, no BASS_ENCODE_FP_ flag will be used.</p><p>Make sure to set the QT_xxx flags before retrieving the <a href="chap_3629.xhtml">EncoderCommandLine</a> or calling <a href="chap_3636.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>.</p><p>Note: <a href="http://www.apple.com/quicktime/download/">QuickTime v7.6.4</a> or higher and maybe the <a href="http://www.microsoft.com/downloads/details.aspx?familyid=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2">VC2008 runtime</a> needs to be installed on your machine.</p><p>This implementation uses the automatic DSP system for encoding. 
+            Meaning the sending of sample data to the encoder is done automatically when you play the channel (<a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>) or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (if it's a decoding channel).
+            So there is no need to call <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> manually!
+            </p><p>If you simply want to encode a physical file please also take a look to the <a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTFAFD5F57_22">.</span>ENCODEFILEPROC, Boolean, Boolean)</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

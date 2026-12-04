@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.AsioToAsioFullDuplexCallback Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.AsioToAsioFullDuplexCallback Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Provides a ready made <a href="chap_4289.xhtml">ASIOPROC</a> callback procedure which might be used for full-duplex ASIO input to Asio output.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">virtual</span> <span class="identifier">int</span> <span class="identifier">AsioToAsioFullDuplexCallback</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Overridable</span> <span class="keyword">Function</span> <span class="identifier">AsioToAsioFullDuplexCallback</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTB6A8E6C8_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTB6A8E6C8_2"></span></span> = an output channel, <span class="keyword"><span id="LSTB6A8E6C8_3"></span></span> = an input channel (both input and output must be supported by this callback).</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB6A8E6C8_4">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTB6A8E6C8_5">.</span>IntPtr</a><br />The pointer to the buffer containing the recorded data (if input), or in which to put the data to output (if output).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB6A8E6C8_6">.</span>Int32</a><br />The number of BYTES to process.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTB6A8E6C8_7">.</span>IntPtr</a><br />Not used.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes written (if output), else 0 (if input).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            To apply DSP/FX independetly to the input and output you might use the <a href="chap_4404.xhtml">InputChannel</a> and <a href="chap_4411.xhtml">OutputChannel</a> respectively.
+            <p>If you intend to overload this callback in a derive implementation make sure to call the base method to not loose any functionatily.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Implementing your own callback in a derived implementation:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">class</span> MyAsioHandler : BassAsioHandler
+{
+
+  <span class="highlight-keyword">public</span> <span class="highlight-keyword">override</span> <span class="highlight-keyword">int</span> AsioToAsioFullDuplexCallback(<span class="highlight-keyword">bool</span> input, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+  {
+    <span class="highlight-comment">// FullDuplex not applied yet</span>
+    <span class="highlight-keyword">if</span> (input)
+    {
+      <span class="highlight-comment">// do your own input stuff here...</span>
+    }
+    <span class="highlight-keyword">else</span>
+    {
+      <span class="highlight-comment">// do your own output stuff here...</span>
+    }
+    <span class="highlight-keyword">int</span> len = <span class="highlight-keyword">base</span>.AsioToAsioFullDuplexCallback(input, channel, buffer, length, user);
+    <span class="highlight-comment">// FullDuplex already applied</span>
+    <span class="highlight-keyword">if</span> (input)
+    {
+      <span class="highlight-comment">// do your own input stuff here...</span>
+    }
+    <span class="highlight-keyword">else</span>
+    {
+      <span class="highlight-comment">// do your own output stuff here...</span>
+    }
+    <span class="highlight-keyword">return</span> len;
+  }
+
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Public</span> <span class="highlight-keyword">Class</span> MyAsioHandler 
+  <span class="highlight-keyword">Inherits</span> BassAsioHandler
+
+  <span class="highlight-keyword">Public</span> <span class="highlight-keyword">Overrides</span> <span class="highlight-keyword">Function</span> AsioToAsioFullDuplexCallback(input <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+    <span class="highlight-comment">' FullDuplex not applied yet</span>
+    <span class="highlight-keyword">If</span> input <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' do your own input stuff here...</span>
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-comment">' do your own output stuff here...</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">MyBase</span>.AsioToAsioFullDuplexCallback(input, channel, buffer, length, user)
+    <span class="highlight-comment">' FullDuplex already applied</span>
+    <span class="highlight-keyword">If</span> input <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' do your own input stuff here...</span>
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-comment">' do your own output stuff here...</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">Return</span> len
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Class</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

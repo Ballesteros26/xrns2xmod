@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetTagsArrayNullTermAnsi Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetTagsArrayNullTermAnsi Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the header tags from a channel, if they are available.
+            <p>NOTE: This method evaluates the header as a series/array of null-terminated Ansi strings.</p><p>Might be used e.g. with: RIFF_INFO, ICY and HTTP.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span>[] <span class="identifier">BASS_ChannelGetTagsArrayNullTermAnsi</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSTag</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetTagsArrayNullTermAnsi</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">BASSTag</span>
+) <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTFFE5BB8E_1">.</span>Int32</a><br />The stream's handle.</dd><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="chap_1139.xhtml">Un4seen.Bass<span id="LSTFFE5BB8E_2">.</span>BASSTag</a><br />The type of tags/headers wanted... one of the following (see <a href="chap_1139.xhtml">BASSTag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_TAG_HTTP</td><td>HTTP headers, only available when streaming from a HTTP server. A pointer to a series of null-terminated strings is returned, the final string ending with a double null.</td></tr><tr><td>BASS_TAG_ICY</td><td>ICY (Shoutcast) tags. A pointer to a series of null-terminated strings is returned, the final string ending with a double null.</td></tr><tr><td>BASS_TAG_RIFF_INFO</td><td>RIFF/WAVE 'INFO' tags. A pointer to a series of null-terminated ANSI strings is returned, the final string ending with a double null. The tags are in the form of 'XXXX=text', where 'XXXX' is the chunk ID.</td></tr></tbody></table></div>
+            Other tags may be supported by Add-Ons, see the documentation (ASNI only).
+            </dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTFFE5BB8E_3"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTFFE5BB8E_4"></span><br /><span class="keyword"><span id="LSTFFE5BB8E_5"></span></span> or an array of strings. Each array element will represent one tag, e.g. "TITLE=this is a title"
+            <div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Only available when streaming a file containing tags/headers which are defined as a series of null-terminated ASNI strings! So make sure to use this method only with appropriate formats!
+            <p>In addition you might also use the <a href="chap_2448.xhtml">BassTags</a> class, which provides extended TAG reading support.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The requested tags are not available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

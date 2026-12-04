@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordGetInputType Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordGetInputType Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the type of input of a recording input source.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSInputType</span> <span class="identifier">BASS_RecordGetInputType</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordGetInputType</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASSInputType</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST13A845BA_1">.</span>Int32</a><br />The input to get the settings of... 0 = first, -1 = master.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1118.xhtml">BASSInputType</a><br />One of the <a href="chap_1118.xhtml">BASSInputType</a> values (BASS_INPUT_TYPE_ERROR on error).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="chap_0517.xhtml">BASS_RecordGetInput(Int32, Single<span id="LST13A845BA_2"></span>)</a> returns both, the <a href="chap_1118.xhtml">BASSInputType</a> (in the high-word) 
+            as well as the <a href="chap_1117.xhtml">BASSInput</a> (in the low-word).
+            Use this overload to only retrieve the <a href="chap_1117.xhtml">BASSInput</a> without the <a href="chap_1118.xhtml">BASSInputType</a>.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">input</span> is invalid.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>The input type information is only available on Windows. There is no "what you hear" type of input defined; if the device has one, it will typically come under BASS_INPUT_TYPE_ANALOG or BASS_INPUT_TYPE_UNDEF.</p><p>On OSX, there is no master input (-1), and only the currently enabled input has its volume setting available (if it has a volume control).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Find a microphone input:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(<span class="highlight-number">-1</span>); <span class="highlight-comment">// init the default device</span>
+<span class="highlight-keyword">int</span> mic = <span class="highlight-number">-1</span>;
+BASSInputType flags;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n=<span class="highlight-number">0</span>; (flags=Bass.BASS_RecordGetInputType(n)) != BASSInputType.BASS_INPUT_TYPE_ERROR; n++)
+{
+  <span class="highlight-keyword">if</span> ( (flags &amp; BASSInputType.BASS_INPUT_TYPE_MASK) == BASSInputType.BASS_INPUT_TYPE_MIC )
+  { 
+    <span class="highlight-comment">// found the mic!</span>
+    mic = n;
+    <span class="highlight-keyword">break</span>;
+  }
+}
+<span class="highlight-keyword">if</span> (mic != <span class="highlight-number">-1</span>)
+  Console.WriteLine( <span class="highlight-literal">"Found a MIC at input {0}"</span>, mic );
+<span class="highlight-keyword">else</span>
+  Console.WriteLine( <span class="highlight-literal">"No MIC found!"</span> );</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_RecordInit(- <span class="highlight-number">1</span>)
+<span class="highlight-keyword">Dim</span> mic <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">-1</span>
+<span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> flags <span class="highlight-keyword">As</span> BASSInputType = BASSInputType.BASS_INPUT_TYPE_UNDEF
+<span class="highlight-keyword">While</span> flags &lt;&gt; BASSInputType.BASS_INPUT_TYPE_ERROR
+  <span class="highlight-comment">' get the settings of that input</span>
+  flags = Bass.BASS_RecordGetInputType(n)
+  <span class="highlight-keyword">If</span> (flags <span class="highlight-keyword">And</span> BASSInputType.BASS_INPUT_TYPE_MASK) = BASSInputType.BASS_INPUT_TYPE_MIC) <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' found the mic!</span>
+    mic = n
+    <span class="highlight-keyword">Exit</span> <span class="highlight-keyword">While</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  n += <span class="highlight-number">1</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+<span class="highlight-keyword">If</span> mic &lt;&gt; <span class="highlight-number">-1</span> <span class="highlight-keyword">Then</span>
+  Console.WriteLine(<span class="highlight-literal">"Found a MIC at input {0}"</span>, mic)
+<span class="highlight-keyword">Else</span>
+  Console.WriteLine(<span class="highlight-literal">"No MIC found!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

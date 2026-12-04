@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_SampleGetChannels Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_SampleGetChannels Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves all a sample's existing channels.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span>[] <span class="identifier">BASS_SampleGetChannels</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_SampleGetChannels</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTA135130F_1">.</span>Int32</a><br />Handle of the sample.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTA135130F_2"></span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><span id="LSTA135130F_3"></span><br />If successful, the array of existing channels is returned (which might have zero elements), else <span class="keyword"><span id="LSTA135130F_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTA135130F_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This overload only returns the existing channels in the array.
+            <p>If you need to determine whether a particular sample channel still exists, it is simplest to just try it in a function call, eg. <a href="chap_0320.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, Single<span id="LSTA135130F_6"></span>)</a>.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid sample handle.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Set the sample rate of all a sample's channels to 10000hz:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span>[] chans = Bass.BASS_SampleGetChannels(handle);
+<span class="highlight-keyword">if</span> (chans != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-comment">// go through them all and...</span>
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;chans.Length; a++)
+  {
+    <span class="highlight-comment">// set the sample rate to 10000</span>
+    Bass.BASS_ChannelSetAttribute(chans[a], BASSAttribute.BASS_ATTRIB_FREQ, <span class="highlight-number">10000</span>f);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> chans <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>() = Bass.BASS_SampleGetChannels(handle)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (chans <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' go through them all and...</span>
+  <span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">For</span> a = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> chans.Length - <span class="highlight-number">1</span>
+    <span class="highlight-comment">' set the sample rate to 10000</span>
+    Bass.BASS_ChannelSetAttribute(chans(a), BASSAttribute.BASS_ATTRIB_FREQ, <span class="highlight-number">10000</span>F)
+  <span class="highlight-keyword">Next</span> a
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0532.xhtml">BASS_SampleGetChannels Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

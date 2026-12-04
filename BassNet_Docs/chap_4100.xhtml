@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.CreateBitmap Method (Int32, Int32, Int32, Int32, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.CreateBitmap Method (Int32, Int32, Int32, Int32, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a bitmap from a rendered wave form.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">Bitmap</span> <span class="identifier">CreateBitmap</span>(
+	<span class="identifier">int</span> <span class="parameter">width</span>,
+	<span class="identifier">int</span> <span class="parameter">height</span>,
+	<span class="identifier">int</span> <span class="parameter">frameStart</span>,
+	<span class="identifier">int</span> <span class="parameter">frameEnd</span>,
+	<span class="identifier">bool</span> <span class="parameter">highQuality</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">CreateBitmap</span> ( 
+	<span class="parameter">width</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">height</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameStart</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">frameEnd</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">highQuality</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Bitmap</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">width</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST305266EC_1">.</span>Int32</a><br />The width (in pixel) of the image to create.</dd><dt><span class="parameter">height</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST305266EC_2">.</span>Int32</a><br />The height (in pixel) of the image to create.</dd><dt><span class="parameter">frameStart</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST305266EC_3">.</span>Int32</a><br />The rendered frame from where to start creating the image (specify 0 or -1 to start from the beginning).</dd><dt><span class="parameter">frameEnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST305266EC_4">.</span>Int32</a><br />The rendered frame til where to creating the image (specify -1 to create til the end). This value must be greater than frameStart.</dd><dt><span class="parameter">highQuality</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST305266EC_5">.</span>Boolean</a><br /><span class="keyword"><span id="LST305266EC_6"></span></span>, if anti alias should be used when drawing. <span class="keyword"><span id="LST305266EC_7"></span></span> will draw in high speed mode.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/4e7y164x">Bitmap</a><br />The created bitmap image representing the wave form.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> Un4seen.Bass.Misc.WaveForm WF = <span class="highlight-keyword">null</span>;
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> GetWaveForm()
+{
+  <span class="highlight-comment">// render a wave form</span>
+  WF = <span class="highlight-keyword">new</span> Un4seen.Bass.Misc.WaveForm(<span class="highlight-literal">"test.mp3"</span>, 
+                        <span class="highlight-keyword">new</span> Un4seen.Bass.Misc.WAVEFORMPROC(MyWaveFormCallback), <span class="highlight-keyword">this</span>);
+  WF.CallbackFrequency = <span class="highlight-number">500</span>; <span class="highlight-comment">// every 10 seconds rendered</span>
+  WF.ColorBackground = Color.Black;
+  WF.ColorBase = Color.Lime;
+  WF.ColorPeak = Color.Red;
+  <span class="highlight-comment">// it is important to use the same resolution flags as for the playing stream</span>
+  <span class="highlight-comment">// e.g. if an already playing stream is 32-bit float, so this should also be</span>
+  <span class="highlight-comment">// or use 'SyncPlayback' as shown below</span>
+  WF.RenderStart(<span class="highlight-keyword">true</span>, BASSFlag.BASS_DEFAULT);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyWaveFormCallback(<span class="highlight-keyword">int</span> framesDone, <span class="highlight-keyword">int</span> framesTotal, TimeSpan elapsedTime, <span class="highlight-keyword">bool</span> finished)
+{
+  <span class="highlight-comment">// will be called during rendering...</span>
+  DrawWave();
+  <span class="highlight-keyword">if</span> (finished)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Finished rendering in {0}sec."</span>, elapsedTime);
+    Console.WriteLine(<span class="highlight-literal">"FramesRendered={0} of {1}"</span>, WF.FramesRendered, WF.FramesToRender);
+    <span class="highlight-comment">// if your playback stream uses a different resolution than the WF</span>
+    <span class="highlight-comment">// use this to sync them</span>
+    WF.SyncPlayback(_stream);
+  }
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> DrawWave()
+{
+  <span class="highlight-keyword">if</span> (WF != <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">this</span>.pictureBox1.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">this</span>.pictureBox1.Width, 
+                                                       <span class="highlight-keyword">this</span>.pictureBox1.Height, 
+                                                       <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">false</span>);
+  <span class="highlight-keyword">else</span>
+    <span class="highlight-keyword">this</span>.pictureBox1.BackgroundImage = <span class="highlight-keyword">null</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> WF <span class="highlight-keyword">As</span> Un4seen.Bass.Misc.WaveForm = <span class="highlight-keyword">Nothing</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> GetWaveForm()
+  <span class="highlight-comment">' render a wave form</span>
+  WF = <span class="highlight-keyword">New</span> Un4seen.Bass.Misc.WaveForm(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-keyword">New</span> Un4seen.Bass.Misc.WAVEFORMPROC(<span class="highlight-keyword">AddressOf</span> MyWaveFormCallback), <span class="highlight-keyword">Me</span>)
+  WF.CallbackFrequency = <span class="highlight-number">500</span> <span class="highlight-comment">' every 10 seconds rendered</span>
+  WF.ColorBackground = Color.Black
+  WF.ColorBase = Color.Lime
+  WF.ColorPeak = Color.Red
+  <span class="highlight-comment">' it is important to use the same resolution flags as for the playing stream</span>
+  <span class="highlight-comment">' e.g. if an already playing stream is 32-bit float, so this should also be</span>
+  <span class="highlight-comment">' or use 'SyncPlayback' as shown below</span>
+  WF.RenderStart(<span class="highlight-keyword">True</span>, BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyWaveFormCallback(framesDone <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, framesTotal <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                               elapsedTime <span class="highlight-keyword">As</span> TimeSpan, finished <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>)
+  <span class="highlight-comment">' will be called during rendering...</span>
+  DrawWave()
+  <span class="highlight-keyword">If</span> finished <span class="highlight-keyword">Then</span>
+    Console.WriteLine(<span class="highlight-literal">"Finished rendering in {0}sec."</span>, elapsedTime)
+    Console.WriteLine(<span class="highlight-literal">"FramesRendered={0} of {1}"</span>, WF.FramesRendered, WF.FramesToRender)
+    <span class="highlight-comment">' if your playback stream uses a different resolution than the WF</span>
+    <span class="highlight-comment">' use this to sync them</span>
+    WF.SyncPlayback(_stream)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> DrawWave()
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (WF <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Me</span>.pictureBox1.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">Me</span>.pictureBox1.Width, 
+                                                     <span class="highlight-keyword">Me</span>.pictureBox1.Height, 
+                                                     <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">False</span>)
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">Me</span>.pictureBox1.BackgroundImage = <span class="highlight-keyword">Nothing</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4098.xhtml">CreateBitmap Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

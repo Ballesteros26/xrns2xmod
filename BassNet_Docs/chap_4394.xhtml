@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler Constructor (Boolean, Int32, Int32, Int32, BASSASIOFormat, Double)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler Constructor (Boolean, Int32, Int32, Int32, BASSASIOFormat, Double)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance of the ASIO handler - initializing and enabling the given ASIO device and channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BassAsioHandler</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">asioDevice</span>,
+	<span class="identifier">int</span> <span class="parameter">asioChannel</span>,
+	<span class="identifier">int</span> <span class="parameter">asioNumChans</span>,
+	<span class="identifier">BASSASIOFormat</span> <span class="parameter">asioFormat</span>,
+	<span class="identifier">double</span> <span class="parameter">asioSamplerate</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">asioDevice</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">asioChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">asioNumChans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">asioFormat</span> <span class="keyword">As</span> <span class="identifier">BASSASIOFormat</span>,
+	<span class="parameter">asioSamplerate</span> <span class="keyword">As</span> <span class="identifier">Double</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTE94A0CF6_0">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTE94A0CF6_1"></span></span>=an output channel, <span class="keyword"><span id="LSTE94A0CF6_2"></span></span> = an input channel (in which case the <a href="chap_4415.xhtml">UseInput</a> will automatically set to <span class="keyword"><span id="LSTE94A0CF6_3"></span></span>, so that you can use the <a href="chap_4404.xhtml">InputChannel</a>.).</dd><dt><span class="parameter">asioDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE94A0CF6_4">.</span>Int32</a><br />The ASIO device to use (0=first).</dd><dt><span class="parameter">asioChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE94A0CF6_5">.</span>Int32</a><br />The ASIO input/output channel number (0=first).</dd><dt><span class="parameter">asioNumChans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE94A0CF6_6">.</span>Int32</a><br />The total number of ASIO channels to use (following channels will be joined - e.g. 2 for stereo).</dd><dt><span class="parameter">asioFormat</span></dt><dd>Type:&#160;<a href="chap_4388.xhtml">Un4seen.BassAsio<span id="LSTE94A0CF6_7">.</span>BASSASIOFormat</a><br />The ASIO sample format to use for the channel(s) - see <a href="chap_4388.xhtml">BASSASIOFormat</a> for details.</dd><dt><span class="parameter">asioSamplerate</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTE94A0CF6_8">.</span>Double</a><br />The desired samplerate to use with the channel(s) - use <a href="chap_4365.xhtml">BASS_ASIO_GetRate<span id="LSTE94A0CF6_9">()</span></a> or -1 if uncertain and to prevent resampling.
+            If the ASIO device samplerate could not be set to the desired samplerate, the device's current samplerate will be taken instead.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Use this constructor for either manual Asio handler use or for Asio input recording.
+            <p>The following will be done internally:</p><p>1. The ASIO device will be initialized (if already done, the ASIO device will just be set).</p><p>2. The ASIO device's samplerate will be set to the given <span class="parameter">asioSamplerate</span> - if the ASIO device samplerate could not be changed the device's current samplerate will be taken!</p><p>3a. If input: use the <a href="chap_4419.xhtml">AsioInputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> as the internal <a href="chap_4289.xhtml">ASIOPROC</a>. Also <a href="chap_4415.xhtml">UseInput</a> will be set to <span class="keyword"><span id="LSTE94A0CF6_10"></span></span>, so that you can use the <a href="chap_4404.xhtml">InputChannel</a> to retrieve the recorded sample data.</p><p>3b. If output: use the <a href="chap_4420.xhtml">AsioOutputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> as the internal <a href="chap_4289.xhtml">ASIOPROC</a>.</p><p>4. If the ASIO device was already started, it will be stopped when necessary (only if the ASIO channel has not yet been enabled). The device will be started again.</p><p>5. Enable and join the given <span class="parameter">asioChannel</span> with the following channels according to the total <span class="parameter">asioNumChans</span>.</p><p>6. Set the ASIO channel format and samplerate according to the given <span class="parameter">asioSamplerate</span> and <span class="parameter">asioFormat</span>.</p><p>Note: If the given <span class="parameter">asioChannel</span> has already been enabled, it will be reused and not enabled and joined again!
+            This means, that the channel number of the already joined channel will not be changed as well and might not match to the channel number of the given <span class="parameter">asioNumChans</span> parameter.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (Asio recording input, Asio full-duplex output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">// the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// when you want to disbale all associated channels, call:</span>
+_asio.Dispose();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">' the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' when you want to disbale all associated channels, call:</span>
+_asio.Dispose()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4391.xhtml">BassAsioHandler Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

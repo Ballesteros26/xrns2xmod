@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.BASSAddOnGetSupportedFileExtensions Method (Dictionary(Int32, String), Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.BASSAddOnGetSupportedFileExtensions Method (Dictionary(Int32, String), Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the supported stream file extensions for all loaded plugins.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span> <span class="identifier">BASSAddOnGetSupportedFileExtensions</span>(
+	<span class="identifier">Dictionary</span>&lt;<span class="identifier">int</span>, <span class="identifier">string</span>&gt; <span class="parameter">plugins</span>,
+	<span class="identifier">bool</span> <span class="parameter">includeBASS</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASSAddOnGetSupportedFileExtensions</span> ( 
+	<span class="parameter">plugins</span> <span class="keyword">As</span> <span class="identifier">Dictionary</span>(<span class="keyword">Of</span> <span class="identifier">Integer</span>, <span class="identifier">String</span>),
+	<span class="parameter">includeBASS</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">String</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugins</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/xfhwa508">System.Collections.Generic<span id="LST48609354_3">.</span>Dictionary</a><span id="LST48609354_4">&amp;lt;</span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a>, <a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LST48609354_5">&amp;gt;</span><br />The hash table as returned by the <a href="chap_0503.xhtml">BASS_PluginLoadDirectory(String)</a> method.</dd><dt><span class="parameter">includeBASS</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST48609354_6">.</span>Boolean</a><br /><span class="keyword"><span id="LST48609354_7"></span></span>, if also the native BASS formats should be added.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><br />The supported stream file extension string (*.ext1;*.ext2;...*.extN)<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method uses <a href="chap_1178.xhtml">BASSAddOnGetSupportedFileExtensions(String)</a> internally and might include all native BASS extensions.
+            <p>Note: This list reports a set of file extensions which might be supported.
+            There is no guarantee that the list is complete or might contain formats not being supported on your particular OS/machine (due to additional or missing audio codecs).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Dictionary&lt;<span class="highlight-keyword">int</span>, <span class="highlight-keyword">string</span>&gt; loadedPlugIns = Bass.BASS_PluginLoadDirectory(dir);
+<span class="highlight-keyword">string</span> exts = Utils.BASSAddOnGetSupportedFileExtensions(loadedPlugIns, <span class="highlight-keyword">true</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> loadedPlugIns <span class="highlight-keyword">As</span> Dictionary(<span class="highlight-keyword">Of</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">String</span>) = Bass.BASS_PluginLoadDirectory(dir)
+<span class="highlight-keyword">Dim</span> exts <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = Utils.BASSAddOnGetSupportedFileExtensions(loadedPlugIns, <span class="highlight-keyword">True</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_1177.xhtml">BASSAddOnGetSupportedFileExtensions Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

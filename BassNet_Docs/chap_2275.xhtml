@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_MIXER_NODE Structure</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_MIXER_NODE Structure</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_2311.xhtml">BASS_Mixer_ChannelSetEnvelope(Int32, BASSMIXEnvelope, <span id="LSTEA454893_0"></span>BASS_MIXER_NODE<span id="LSTEA454893_1">[]</span>, Int32)</a> to set an envelope on a mixer source channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">struct</span> <span class="identifier">BASS_MIXER_NODE</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Structure</span> <span class="identifier">BASS_MIXER_NODE</span></pre></div></div><p>The <span class="selflink">BASS_MIXER_NODE</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2276.xhtml">BASS_MIXER_NODE</a></td><td><div class="summary">
+            Constructor to initialize the members.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2278.xhtml">ToString</a></td><td><div class="summary">
+            A description of the mixer envelope node (position, value).
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/wb77sz3h">ValueType<span id="LSTEA454893_2">.</span>ToString<span id="LSTEA454893_3">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2280.xhtml">pos</a></td><td><div class="summary">
+            The postion of the node in bytes. This is based on the mixer's sample format, not the source channel's format!
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2281.xhtml">val</a></td><td><div class="summary">
+            The envelope value at the position.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Envelopes are applied on top of the channel's attributes, as set via <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            In the case of <a href="chap_2340.xhtml">BASS_MIXER_ENV_FREQ</a> and <a href="chap_2340.xhtml">BASS_MIXER_ENV_VOL</a>, 
+            the final sample rate and volume is a product of the channel attribute and the envelope. 
+            While in the <a href="chap_2340.xhtml">BASS_MIXER_ENV_PAN</a> case, the final panning is a sum of the channel attribute and envelope.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

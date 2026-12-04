@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WINAMP_DSP Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WINAMP_DSP Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            General helper class to retrieve information about a Winamp DSP.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST1D89A468_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.WaDsp<span id="LST1D89A468_1">.</span>WINAMP_DSP</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">WINAMP_DSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">WINAMP_DSP</span></pre></div></div><p>The <span class="selflink">WINAMP_DSP</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2754.xhtml">WINAMP_DSP</a></td><td><div class="summary">
+            Default constructor initialising and retrieving information about a Winamp DSP.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2756.xhtml">Description</a></td><td><div class="summary">
+            Gets the description of the Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2757.xhtml">File</a></td><td><div class="summary">
+            Gets the fully qualified path and name of the Winamp DSP file.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2758.xhtml">IsLoaded</a></td><td><div class="summary">
+            Is the Winamp DSP plugin already loaded?
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2759.xhtml">IsStarted</a></td><td><div class="summary">
+            Is the Winamp DSP plugin already started and assigned to a channel?
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2760.xhtml">ModuleCount</a></td><td><div class="summary">
+            Gets the number of modules contained in this Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2761.xhtml">ModuleNames</a></td><td><div class="summary">
+            Gets an array of available module names.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2762.xhtml">PlugIns</a></td><td><div class="summary">
+            Gets the list of available Winamp DSPs (as loaded by <a href="chap_2765.xhtml">FindPlugins(String)</a>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2763.xhtml">StartedModule</a></td><td><div class="summary">
+            Returns the currently selected and started module index - or -1 if no module is started.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2765.xhtml">FindPlugins</a></td><td><div class="summary">
+            Finds all Winamp DSP plugins contained in a given directory and stores all related information in the <a href="chap_2762.xhtml">PlugIns</a> list.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2766.xhtml">Load</a></td><td><div class="summary">
+            Loads the Winamp DSP plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2767.xhtml">SetFilename</a></td><td><div class="summary">
+            Sets a global song title for the loaded and started Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2768.xhtml">SetSongTitle</a></td><td><div class="summary">
+            Sets a global song title for the loaded and started Winamp DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2769.xhtml">ShowEditor</a></td><td><div class="summary">
+            Shows the Winamp DSP config dialog.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2770.xhtml">Start</a></td><td><div class="summary">
+            Starts a certain module of a Wianmp DSP plugin and assignes it to a channel as a new DSP.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2771.xhtml">Stop</a></td><td><div class="summary">
+            Stops the currently started Winamp DSP plugin module.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2772.xhtml">ToString</a></td><td><div class="summary">
+            A description of the Winamp DSP info object (description - filename).
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST1D89A468_2">.</span>ToString<span id="LST1D89A468_3">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2773.xhtml">Unload</a></td><td><div class="summary">
+            Unloads the Winamp DSP plugin.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

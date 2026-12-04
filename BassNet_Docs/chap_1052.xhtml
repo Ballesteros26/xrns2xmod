@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_SMPL Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_SMPL Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            RIFF "smpl" tag cue point structure to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> 
+            and the <a href="chap_1139.xhtml">BASS_TAG_RIFF_SMPL</a> option.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST8AA306B8_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST8AA306B8_1">.</span>BASS_TAG_SMPL</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BASS_TAG_SMPL</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack := 1, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BASS_TAG_SMPL</span></pre></div></div><p>The <span class="selflink">BASS_TAG_SMPL</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1054.xhtml">Manufacturer</a></td><td><div class="summary">
+            Specifies the MMA Manufacturer code for the intended target device. 
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1055.xhtml">MIDIPitchFraction</a></td><td><div class="summary">
+            Specifies the fraction of a semitone up from the specified MIDIUnityNote.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1056.xhtml">MIDIUnityNote</a></td><td><div class="summary">
+            Specifies the MIDI note which will replay the sample at original pitch.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1057.xhtml">NumSampleLoops</a></td><td><div class="summary">
+            Specifies the number (count) of <a href="chap_1067.xhtml">BASS_TAG_SMPL_LOOP</a> records that are contained in SampleLoops.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1058.xhtml">Product</a></td><td><div class="summary">
+            Specifies the Product code of the intended target device for the Manufacturer. 
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1059.xhtml">SampleData</a></td><td><div class="summary">
+            Specifies the size in bytes of the optional sampler-specific data. Sampler specific data is stored imediately following the SampleLoops records. The cbSamplerData field will be zero if no extended sampler specific information is stored in the chunk.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1060.xhtml">SampleLoops</a></td><td><div class="summary">
+            The array of <a href="chap_1067.xhtml">BASS_TAG_SMPL_LOOP</a> loops (or <span class="keyword"><span id="LST8AA306B8_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1061.xhtml">SamplePeriod</a></td><td><div class="summary">
+            Specifies the period of one sample in nanoseconds (normally 1/nSamplesPerSec from the WAVEFORMAT structure for the RIFF WAVE file--however, this field allows fine tuning).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1062.xhtml">SMPTEFormat</a></td><td><div class="summary">
+            Specifies the SMPTE time format used in the SMPTEOffset field.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1063.xhtml">SMPTEOffset</a></td><td><div class="summary">
+            Specifies a time offset for the sample if it is to be syncronized or calibrated according to a start time other than 0.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1065.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Creates an instance of the <span class="selflink">BASS_TAG_SMPL</span> class from a pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1066.xhtml">GetTag</a></td><td><div class="summary">
+            Gets a BASS_TAG_SMPL tag from a given channel handle.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Use the static <a href="chap_1066.xhtml">GetTag(Int32)</a> or <a href="chap_1065.xhtml">FromIntPtr(IntPtr)</a> methods to retrieve an instance.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

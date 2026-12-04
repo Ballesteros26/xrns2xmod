@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSMode Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSMode Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Channel Position Mode flags to be used with e.g. <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a>, <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>, <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> or <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSMode</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSMode</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_BYTE"><span class="selflink">BASS_POS_BYTE</span></td><td>0</td><td>
+            Byte position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_MUSIC_ORDER"><span class="selflink">BASS_POS_MUSIC_ORDER</span></td><td>1</td><td>
+            Order.Row position (HMUSIC only).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_MIDI_TICK"><span class="selflink">BASS_POS_MIDI_TICK</span></td><td>2</td><td>
+            Tick position (MIDI streams only).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_OGG"><span class="selflink">BASS_POS_OGG</span></td><td>3</td><td>
+            OGG bitstream number.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_CD_TRACK"><span class="selflink">BASS_POS_CD_TRACK</span></td><td>4</td><td>
+            CD Add-On: the track number.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_TRACK"><span class="selflink">BASS_POS_TRACK</span></td><td>4</td><td>
+            AAC Add-On: the track position in samples.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_MIXER_DELAY"><span class="selflink">BASS_POS_MIXER_DELAY</span></td><td>5</td><td>
+            BASSmix Add-On: Get the amount remaining of any start delay that was set via <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>. 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_RAW"><span class="selflink">BASS_POS_RAW</span></td><td>6</td><td>
+            Represents a raw byte position mode for seeking or querying in a stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_END"><span class="selflink">BASS_POS_END</span></td><td>16</td><td>
+            Trimmed end position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_LOOP"><span class="selflink">BASS_POS_LOOP</span></td><td>17</td><td>
+            Loop start position
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_DSP"><span class="selflink">BASS_POS_DSP</span></td><td>8388608</td><td>
+            Flag: Get the DSP position
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_FLUSH"><span class="selflink">BASS_POS_FLUSH</span></td><td>16777216</td><td>
+            Flag: flush decoder/FX buffers
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_RESET"><span class="selflink">BASS_POS_RESET</span></td><td>33554432</td><td>
+            Flag: Reset user file buffers. This allows a user file stream with the BASS_STREAM_BLOCK flag set to be reset, so that it is ready to process new data. 
+            This flag can only be used with the BASS_POS_BYTE mode, and pos must be 0.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_RELATIVE"><span class="selflink">BASS_POS_RELATIVE</span></td><td>67108864</td><td>
+            Flag: The requested position is relative to the current position. pos is treated as signed in this case and can be negative.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_INEXACT"><span class="selflink">BASS_POS_INEXACT</span></td><td>134217728</td><td>
+            Flag: Allow inexact seeking. For speed, seeking may stop at the beginning of a block rather than partially processing the block to reach the requested position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_MUSIC_POSRESET"><span class="selflink">BASS_MUSIC_POSRESET</span></td><td>32768</td><td>
+            MOD Music Flag: Stop all notes when moving position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_MUSIC_POSRESETEX"><span class="selflink">BASS_MUSIC_POSRESETEX</span></td><td>4194304</td><td>
+            MOD Music Flag: Stop all notes and reset bmp/etc when moving position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_MIXER_CHAN_NORAMPIN"><span class="selflink">BASS_MIXER_CHAN_NORAMPIN</span></td><td>8388608</td><td>
+            Mixer Flag: Don't ramp-in the start after seeking.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_MIXER_RESET"><span class="selflink">BASS_POS_MIXER_RESET</span></td><td>65536</td><td>
+            Mixer Flag: Clear mixer's playback buffer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_DECODE"><span class="selflink">BASS_POS_DECODE</span></td><td>268435456</td><td>
+            Get the decoding (not playing) position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_DECODETO"><span class="selflink">BASS_POS_DECODETO</span></td><td>536870912</td><td>
+            Flag: decode to the position instead of seeking.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_POS_SCAN"><span class="selflink">BASS_POS_SCAN</span></td><td>1073741824</td><td>
+            Flag: Scan the file to build a seek table up to the position, if it has not already been scanned.
+            <p>Scanning will continue from where it left off previously rather than restarting from the beginning of the file each time. 
+            This flag only applies to MP3/MP2/MP1 files and will be ignored with other file formats.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSMode.BASS_MIDI_DECAYSEEK"><span class="selflink">BASS_MIDI_DECAYSEEK</span></td><td>16384</td><td>
+            Midi Add-On: Let the old sound decay naturally (including reverb) when changing the position, including looping and such can also be used in <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> calls to have it apply to particular position changes.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

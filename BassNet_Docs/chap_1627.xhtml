@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ENCODECLIENTPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ENCODECLIENTPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to receive notification of client connections and disconnections, and optionally refuse connections.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">bool</span> <span class="identifier">ENCODECLIENTPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">bool</span> <span class="parameter">connect</span>,
+	<span class="identifier">string</span> <span class="parameter">client</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">headers</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">ENCODECLIENTPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">connect</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">client</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">headers</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST29CFB434_0">.</span>Int32</a><br />The encoder/server that the client is connecting to or disconnecting from (as returned by <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>).</dd><dt><span class="parameter">connect</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST29CFB434_1">.</span>Boolean</a><br />The client is connecting? TRUE = connecting, FALSE = disconnecting.</dd><dt><span class="parameter">client</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST29CFB434_2">.</span>String</a><br />The client's IP address and port number... "xxx.xxx.xxx.xxx:port".</dd><dt><span class="parameter">headers</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST29CFB434_3">.</span>IntPtr</a><br />The request headers... <span class="keyword"><span id="LST29CFB434_4"></span></span> = the client is disconnecting or HTTP headers have been disabled via the BASS_ENCODE_SERVER_NOHTTP flag.
+            The headers are in the same form as would be given by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>, which is a series of null-terminated strings, the final string ending with a double null.
+            The request headers can optionally be replaced with response headers to send back to the client, each ending with a carriage return and line feed ("\r\n").
+            The response headers should not exceed 1KB in length.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST29CFB434_5">.</span>IntPtr</a><br />The user instance data given when <a href="chap_1584.xhtml">BASS_Encode_ServerInit(Int32, String, Int32, Int32, BASSEncodeServer, ENCODECLIENTPROC, IntPtr)</a> was called.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If the client is connecting, <span class="keyword"><span id="LST29CFB434_6"></span></span> means the connection is denied, otherwise it is accepted. The return value is ignored if the client is disconnecting.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function can be used to keep track of how many clients are connected, and who is connected.
+            The request headers can be used to authenticate clients, and response headers can be used to pass information back to the clients.
+            By default, connecting clients will be sent an "HTTP/1.0 200 OK" status line if accepted, and an "HTTP/1.0 403 Forbidden" status line if denied.
+            That can be overridden in the first response header.</p><p>Disconnection notifications will be received for clients that have disconnected themselves or that have been kicked by <a href="chap_1585.xhtml">BASS_Encode_ServerKick(Int32, String)</a>, but there will no notification of any clients that are disconnected by the encoder being freed.</p><p>Each server has its own thread that handles new connections and sends data to its clients. The notification callbacks also come from that thread, so the callback function should avoid introducing long delays as that could result in clients missing some data and delay other clients connecting.</p><p>To access the 'headers' data use one of the following utility methods:
+            To read the headers use the <a href="chap_1237.xhtml">IntPtrToArrayNullTermAnsi(IntPtr)</a> helper method;
+            to write to the headers use the <a href="chap_1284.xhtml">StringToNullTermAnsi(String, IntPtr)</a> helper method.
+            </p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A callback function that only allows connections from the 196.168/16 network, and only 5 clients:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> _listeners = <span class="highlight-number">0</span>; <span class="highlight-comment">// client count</span>
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> EncodeClientProc(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">bool</span> connect, <span class="highlight-keyword">string</span> client, IntPtr headers, IntPtr user)
+{
+   <span class="highlight-keyword">if</span> (connect)
+   {
+       <span class="highlight-keyword">if</span> (_listeners == <span class="highlight-number">5</span>)
+       {
+           <span class="highlight-comment">// hit client limit</span>
+           <span class="highlight-keyword">string</span>[] resHeaders = <span class="highlight-keyword">new</span> <span class="highlight-keyword">string</span>[<span class="highlight-number">1</span>] { <span class="highlight-literal">"HTTP/1.0 403 Server Full"</span> };
+           <span class="highlight-comment">// set custom status</span>
+           Utils.StringToNullTermAnsi(resHeaders, headers, <span class="highlight-keyword">true</span>);
+           <span class="highlight-comment">// refuse the connection</span>
+           <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+       }
+       <span class="highlight-keyword">if</span> (!client.StartsWith(<span class="highlight-literal">"192.168."</span>))
+       {
+           <span class="highlight-comment">// not on the 196.168/16 network</span>
+           <span class="highlight-comment">// refuse the connection</span>
+           <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+       }
+       <span class="highlight-comment">// increment the client count</span>
+       _listeners++;
+   }
+   <span class="highlight-keyword">else</span>
+   {
+       <span class="highlight-comment">// decrement the client count</span>
+       _listeners--;
+   }
+   <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+}</pre></div></div>
+            A callback function that only allows connections with a particular "User-Agent" request header:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> EncodeClientProc(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">bool</span> connect, <span class="highlight-keyword">string</span> client, IntPtr headers, IntPtr user)
+{
+   <span class="highlight-keyword">if</span> (connect)
+   {
+       <span class="highlight-comment">// get the received headers</span>
+       <span class="highlight-keyword">string</span>[] getHeaders = Utils.IntPtrToArrayNullTermAnsi(headers);
+       <span class="highlight-comment">// find the User-Agent header</span>
+       <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> content <span class="highlight-keyword">in</span> getHeaders)
+       {
+           <span class="highlight-keyword">if</span> (content.StartsWith(<span class="highlight-literal">"User-Agent:"</span>))
+           {
+               <span class="highlight-comment">// found the User-Agent header</span>
+               <span class="highlight-keyword">if</span> (content.Substring(<span class="highlight-number">11</span>) != <span class="highlight-literal">"Special Agent"</span>)
+                   <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+               <span class="highlight-keyword">break</span>;
+           }
+       }
+   }
+   <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

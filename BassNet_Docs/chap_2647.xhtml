@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_2646.xhtml">BassVst</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2648.xhtml">BASS_VST_ChannelCreate</a></td><td><div class="summary">
+            Creates a new BASS stream based on any VST instrument plugin (VSTi).
+            <p>This overload implements the Unicode overload for the dllFile name, so the BASS_UNICODE flag will automatically be added if not already set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2649.xhtml">BASS_VST_ChannelFree</a></td><td><div class="summary">
+            Deletes and frees a VST instrument channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2650.xhtml">BASS_VST_ChannelRemoveDSP</a></td><td><div class="summary">
+            Removes a VST effect from a channel and destroys the VST instance.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a></td><td><div class="summary">
+            Assigns a VST effects (defined by a DLL file name) to any BASS channels.
+            <p>This overload implements the Unicode overload for the dllFile name, so the BASS_UNICODE flag will automatically be added if not already set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2653.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32, String<span id="LSTCEDDFC76_0"></span>, Int32)</a></td><td><div class="summary">
+            Assigns a Shell-VST effect (defined by a DLL file name) to any BASS channels resp. retrieves the list of Shell-VST plugins.
+            <p>This overload implements the Unicode overload for the dllFile name, so the BASS_UNICODE flag will automatically be added if not already set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2654.xhtml">BASS_VST_Dispatcher</a></td><td><div class="summary">
+            Calls the VST dispatcher method.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2655.xhtml">BASS_VST_EmbedEditor</a></td><td><div class="summary">
+            Many VST effects come along with an graphical parameters editor; with the following function, you can embed these editors to your user interface.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2656.xhtml">BASS_VST_GetBypass</a></td><td><div class="summary">
+            Gets the current bypasses state of the the effect processing (state=<span class="keyword"><span id="LSTCEDDFC76_1"></span></span> or <span class="keyword"><span id="LSTCEDDFC76_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2657.xhtml">BASS_VST_GetChunk</a></td><td><div class="summary">
+            Gets the VST plug-in state as a plain byte array (memory chunk storage).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2659.xhtml">BASS_VST_GetInfo(Int32)</a></td><td><div class="summary">
+            Gets general information about a VST effect plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a></td><td><div class="summary">
+            Gets general information about a VST effect plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2661.xhtml">BASS_VST_GetParam</a></td><td><div class="summary">
+            Get the value of a single VST effect parameter.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2662.xhtml">BASS_VST_GetParamCount</a></td><td><div class="summary">
+            Returns the number of editable parameters for the VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2664.xhtml">BASS_VST_GetParamInfo(Int32, Int32)</a></td><td><div class="summary">
+            Get some common information about an editable parameter to a <a href="chap_2637.xhtml">BASS_VST_PARAM_INFO</a> class.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2665.xhtml">BASS_VST_GetParamInfo(Int32, Int32, BASS_VST_PARAM_INFO)</a></td><td><div class="summary">
+            Get some common information about an editable parameter to a <a href="chap_2637.xhtml">BASS_VST_PARAM_INFO</a> class.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2666.xhtml">BASS_VST_GetProgram</a></td><td><div class="summary">
+            Returns the currently selected program for the VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2667.xhtml">BASS_VST_GetProgramCount</a></td><td><div class="summary">
+            Returns the number of editable programs for the VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2668.xhtml">BASS_VST_GetProgramName</a></td><td><div class="summary">
+            Gets the name of any program of a VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2669.xhtml">BASS_VST_GetProgramNames</a></td><td><div class="summary">
+            Returns a list of all available program names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2670.xhtml">BASS_VST_GetProgramParam</a></td><td><div class="summary">
+            Returns the parameters of a given program.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2671.xhtml">BASS_VST_ProcessEvent</a></td><td><div class="summary">
+            Sends a MIDI message/event to the VSTi plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2673.xhtml">BASS_VST_ProcessEventRaw(Int32, MidiShortMessage)</a></td><td><div class="summary">
+            Sends a MIDI (short)message to the VSTi plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2674.xhtml">BASS_VST_ProcessEventRaw(Int32, MidiSysExMessage)</a></td><td><div class="summary">
+            Sends a MIDI system exclusive message to the VSTi plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2675.xhtml">BASS_VST_ProcessEventRaw(Int32, <span id="LSTCEDDFC76_3"></span>Byte<span id="LSTCEDDFC76_4">[]</span>, Int32)</a></td><td><div class="summary">
+            Sends a SysEx or MIDI (short)message/event to the VSTi plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2676.xhtml">BASS_VST_ProcessEventRaw(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Sends a SysEx or MIDI (short)message/event to the VSTi plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2677.xhtml">BASS_VST_Resume</a></td><td><div class="summary">
+            Call this function after position changes or sth. like that.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2678.xhtml">BASS_VST_SetBypass</a></td><td><div class="summary">
+            Bypasses the effect processing (state=<span class="keyword"><span id="LSTCEDDFC76_5"></span></span>) or switch back to normal processing (state=<span class="keyword"><span id="LSTCEDDFC76_6"></span></span>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2679.xhtml">BASS_VST_SetCallback</a></td><td><div class="summary">
+            Assign a callback function to a vstHandle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2680.xhtml">BASS_VST_SetChunk</a></td><td><div class="summary">
+            Sets the VST plug-in state with a plain byte array (memory chunk storage).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2681.xhtml">BASS_VST_SetLanguage</a></td><td><div class="summary">
+            Set the VST language to be used by any plugins.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2682.xhtml">BASS_VST_SetParam</a></td><td><div class="summary">
+            Set a value of a single VST effect parameter.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2683.xhtml">BASS_VST_SetParamCopyParams</a></td><td><div class="summary">
+            Copies all parameters from one vstHandle to another one.
+            <p>Both vstHandles must be of the same VST effect plugin!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2684.xhtml">BASS_VST_SetParamRestoreDefaults</a></td><td><div class="summary">
+            Restores all default values for all VST effect parameters (on the current selected program).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2685.xhtml">BASS_VST_SetProgram</a></td><td><div class="summary">
+            Sets (changes) the selected program for the VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2686.xhtml">BASS_VST_SetProgramName</a></td><td><div class="summary">
+            Sets the name of any program of a VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2687.xhtml">BASS_VST_SetProgramParam</a></td><td><div class="summary">
+            Set all parameters of any program in a VST effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2688.xhtml">BASS_VST_SetScope</a></td><td><div class="summary">
+            Sets the scope of an Editor to a given ID.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2689.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2691.xhtml">LoadMe<span id="LSTCEDDFC76_7">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2691.xhtml">LoadMe<span id="LSTCEDDFC76_8">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2692.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

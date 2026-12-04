@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.PreviousShortMessage Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.PreviousShortMessage Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets or Sets the previous short message (preceding this short message) if set (or <span class="keyword"><span id="LSTB1A609B1_1"></span></span> if not set).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">MidiShortMessage</span> <span class="identifier">PreviousShortMessage</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">PreviousShortMessage</span> <span class="keyword">As</span> <span class="identifier">MidiShortMessage</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="chap_0189.xhtml">MidiShortMessage</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Note: Some <a href="chap_0248.xhtml">ControlChange</a> messages might actually use two short messages (e.g. the <a href="chap_0097.xhtml">BankSelect</a>) to support paired values with a higher resolution (16384 instead of 128 values).
+            In such case two messages will be send, where one contains the the LSB value (single steps) in it's <a href="chap_0207.xhtml">Data2</a> byte and the other on the MSB value (128th steps) in it's <a href="chap_0207.xhtml">Data2</a> byte.</p><p>For this special case it might be useful to keep in your <a href="chap_0102.xhtml">MIDIINPROC</a> handler always the current and the last (previous) message.
+            Use this property to keep your previous message with the current short message.</p><p>To access the single value assigned to the <a href="chap_0202.xhtml">Controller</a>/<a href="chap_0203.xhtml">ControllerType</a> access the <a href="chap_0204.xhtml">ControllerValue</a> property.</p><p>You might use the <a href="chap_0240.xhtml">GetPairedData(Byte, Byte)</a>, <a href="chap_0242.xhtml">GetPairedData2(MidiShortMessage, MidiShortMessage)</a> resp. the <a href="chap_0241.xhtml">GetPairedData1(MidiShortMessage, MidiShortMessage)</a> method to retrieve a combined value from two short messages resp. two data value.</p><p>Typically the messages with a <a href="chap_0224.xhtml">StatusType</a> of <a href="chap_0248.xhtml">ControlChange</a> and with a <a href="chap_0202.xhtml">Controller</a> value between 0 and 31 (MSB, coarse) are paired with a message of a <a href="chap_0202.xhtml">Controller</a> value between 32 and 63 (LSB, fine).
+            But also a <a href="chap_0202.xhtml">Controller</a> value of 98 (LSB, fine) will be paired with a <a href="chap_0202.xhtml">Controller</a> value of 99 (MSB, coarse) as well as a <a href="chap_0202.xhtml">Controller</a> value of 100 (LSB, fine) will be paired with a <a href="chap_0202.xhtml">Controller</a> value of 101 (MSB, coarse).
+            Other pairs might be hardware specific.</p><p>If no previous message was set (e.g. see constructor overloads) this member might return <span class="keyword"><span id="LSTB1A609B1_2"></span></span>.
+            It is also not possible to get a series of previous messages (i.e. the previous of the previous etc.) - only the last previous message is kept here.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

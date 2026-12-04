@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_BFX_PEAKEQ Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_BFX_PEAKEQ Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_1957.xhtml">BASS_BFX_PEAKEQ</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1963.xhtml">fBandwidth</a></td><td><div class="summary">
+            Bandwidth in octaves (0.1...4...n), Q is not in use (fBandwidth has priority over fQ). Default = 1 (0=not in use).
+            <p>In most cases users should use the minimum of 0.5 octave.</p><p>The bandwidth in octaves (between -3 dB frequencies for BPF and notch or between midpoint (dBgain/2) gain frequencies for peaking EQ).</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1964.xhtml">fCenter</a></td><td><div class="summary">
+            Center frequency in Hz (1Hz...nHz). Default = 1000 (max. is 1/2 of the samplerate).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1965.xhtml">fGain</a></td><td><div class="summary">
+            Gain in dB (-15...0...+15). Default 0dB.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1966.xhtml">fQ</a></td><td><div class="summary">
+            EE kinda definition of Q (0.1...1...n), if bandwidth is not in use. Default = 0.0 (0=not in use).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1967.xhtml">lBand</a></td><td><div class="summary">
+            Number of bands (0...n), more bands means more memory and cpu usage. Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1968.xhtml">lChannel</a></td><td><div class="summary">
+            A <a href="chap_2069.xhtml">BASSFXChan</a> flag to define on which channels to apply the effect.
+            <p>Default: -1 (BASS_BFX_CHANALL) - all channels.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1957.xhtml">BASS_BFX_PEAKEQ Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

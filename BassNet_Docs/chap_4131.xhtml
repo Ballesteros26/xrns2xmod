@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.GetVolumeLevel Method (Int64, Boolean, Int64, Single)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.GetVolumeLevel Method (Int64, Boolean, Int64, Single)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the volume level at the given position of the volume curve.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">float</span> <span class="identifier">GetVolumeLevel</span>(
+	<span class="identifier">long</span> <span class="parameter">position</span>,
+	<span class="identifier">bool</span> <span class="parameter">reverse</span>,
+	<span class="keyword">ref</span> <span class="identifier">long</span> <span class="parameter">duration</span>,
+	<span class="keyword">ref</span> <span class="identifier">float</span> <span class="parameter">nextLevel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetVolumeLevel</span> ( 
+	<span class="parameter">position</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">reverse</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">duration</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="keyword">ByRef</span> <span class="parameter">nextLevel</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">position</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST700A3940_3">.</span>Int64</a><br />The position (in bytes) of the volume point to get.</dd><dt><span class="parameter">reverse</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST700A3940_4">.</span>Boolean</a><br /><span class="keyword"><span id="LST700A3940_5"></span></span>, if to search in reverse direction - else <span class="keyword"><span id="LST700A3940_6"></span></span>.</dd><dt><span class="parameter">duration</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LST700A3940_7">.</span>Int64</a><span id="LST700A3940_8"></span><br />Returns the duration (in bytes) to the next volume point in bytes.</dd><dt><span class="parameter">nextLevel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST700A3940_9">.</span>Single</a><span id="LST700A3940_10"></span><br />Returns the volume level at the next volume point.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />The volume level (0=silent, 1.0=maximum=0dB) at the given position.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Note: This method always returns a volume level, even if the position does not reflect a volume point. In such case the volume level of the volume curve at this position will be returned.
+            If no volume points have been defined at all this method will return 1.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4129.xhtml">GetVolumeLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

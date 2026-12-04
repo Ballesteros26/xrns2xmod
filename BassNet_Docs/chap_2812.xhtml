@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Wma Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Wma Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native basswma.dll.
+BASSWMA is an extension enabling the playback of WMA files and streams (including user file streams), and also WMA file encoding and network broadcasting. Requires the Windows Media Format modules, which come installed with Windows Media Player, or can be installed separately (<a href="http://www.un4seen.com/download.php?wmfdist.exe">wmfdist.exe</a>). DRM support is available for commercial users.
+<p>All BASSWMA API calls are contained in the main class <a href="chap_2813.xhtml">BassWma</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_2813.xhtml">BassWma</a> class!</p><p>All BASSWMA structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSWMA would expect. Those classes needs to be instantiated before their use.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2813.xhtml">BassWma</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASSWMA.DLL
+            <p>Requires: basswma.dll - Windows Media Audio Format (WMA) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p><p>The Windows Media Format modules are also required to be installed on the user's system. They are installed with Windows Media Player, so will already be on most users' systems, but they can also be installed separately (WMFDIST.EXE).</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2862.xhtml">CLIENTCONNECTPROC</a></td><td><div class="summary">
+            User defined client connection notification callback function.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2863.xhtml">WMENCODEPROC</a></td><td><div class="summary">
+            Encoded data processing callback function.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2859.xhtml">BASSWMAEncode</a></td><td><div class="summary">
+            WMA encoding flags for use with <a href="chap_2821.xhtml">BASS_WMA_EncodeOpen(Int32, Int32, BASSWMAEncode, Int32, WMENCODEPROC, IntPtr)</a>, <a href="chap_2822.xhtml">BASS_WMA_EncodeOpenFile(Int32, Int32, BASSWMAEncode, Int32, String)</a>, <a href="chap_2823.xhtml">BASS_WMA_EncodeOpenNetwork(Int32, Int32, BASSWMAEncode, Int32, Int32, Int32)</a>, <a href="chap_2825.xhtml">BASS_WMA_EncodeOpenPublish(Int32, Int32, BASSWMAEncode, Int32, String, String, String)</a> or <a href="chap_2820.xhtml">BASS_WMA_EncodeGetRates(Int32, Int32, BASSWMAEncode)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2860.xhtml">BASSWMAEncodeCallback</a></td><td><div class="summary">
+            WMA encoding callback flags for use with <a href="chap_2863.xhtml">WMENCODEPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2861.xhtml">BASSWMATag</a></td><td><div class="summary">
+            The "type" of the tag and values strings for use with <a href="chap_2830.xhtml">BASS_WMA_EncodeSetTag(Int32, IntPtr, IntPtr, BASSWMATag)</a>.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

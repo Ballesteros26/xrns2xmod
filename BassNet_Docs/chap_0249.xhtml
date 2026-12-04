@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class represents a Midi system-exclusive message as for example received in a <a href="chap_0141.xhtml">MIM_LONGDATA</a> message of a <a href="chap_0102.xhtml">MIDIINPROC</a>
+            or as being used with the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> and returned back in the <a href="chap_0158.xhtml">MIDIOUTPROC</a> with the <a href="chap_0141.xhtml">MOM_DONE</a> message.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTF07FAA69_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">radio42.Multimedia.Midi<span id="LSTF07FAA69_1">.</span>MidiSysExMessage</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">MidiSysExMessage</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">MidiSysExMessage</span></pre></div></div><p>The <span class="selflink">MidiSysExMessage</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0251.xhtml">MidiSysExMessage(Boolean, IntPtr)</a></td><td><div class="summary">
+            Creates a new and empty instance of the MidiSysExMessage.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0252.xhtml">MidiSysExMessage(Boolean, IntPtr, IntPtr)</a></td><td><div class="summary">
+            Creates a new instance of the MidiSysExMessage from a pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0253.xhtml">MidiSysExMessage(Boolean, IntPtr, IntPtr, MidiSysExMessage)</a></td><td><div class="summary">
+            Creates a new instance of the MidiSysExMessage from a pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> and also evaluates a previous system-exclusive message.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0255.xhtml">Device</a></td><td><div class="summary">
+            Gets the handle to the MIDI device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0256.xhtml">ID</a></td><td><div class="summary">
+            Gets a unique overall short message ID.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0257.xhtml">IsDone</a></td><td><div class="summary"><span class="keyword"><span id="LSTF07FAA69_2"></span></span>, if the data in the buffer is complete and contains all data (else <span class="keyword"><span id="LSTF07FAA69_3"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0258.xhtml">IsInput</a></td><td><div class="summary">
+            Dealing with a Midi input device? (<span class="keyword"><span id="LSTF07FAA69_4"></span></span>=input, <span class="keyword"><span id="LSTF07FAA69_5"></span></span>=output).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0259.xhtml">IsPrepared</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTF07FAA69_6"></span></span>, if the <a href="chap_0263.xhtml">Message</a> data buffer is prepared and can not be changed anymore (else <span class="keyword"><span id="LSTF07FAA69_7"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0260.xhtml">IsUniversalNonRealtime</a></td><td><div class="summary"><span class="keyword"><span id="LSTF07FAA69_8"></span></span>, if the system-exclusive message contains a <a href="chap_0262.xhtml">Manufacturer</a> ID of <a href="chap_0140.xhtml">NonRealTime</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0261.xhtml">IsUniversalRealtime</a></td><td><div class="summary"><span class="keyword"><span id="LSTF07FAA69_9"></span></span>, if the system-exclusive message contains a <a href="chap_0262.xhtml">Manufacturer</a> ID of <a href="chap_0140.xhtml">RealTime</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0262.xhtml">Manufacturer</a></td><td><div class="summary">
+            Gets the manufacturer ID from a system-exclusive message (or -32768 if not applicable or no <a href="chap_0263.xhtml">Message</a> data buffer is present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0263.xhtml">Message</a></td><td><div class="summary">
+            Gets the raw data buffer bytes representing the system-exclusive message.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0264.xhtml">MessageAsIntPtr</a></td><td><div class="summary">
+            Gets the prepared pointer to the <a href="chap_0035.xhtml">MIDI_HEADER</a> structure ready to be used with a Midi device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0265.xhtml">MessageLength</a></td><td><div class="summary">
+            Gets the length of the system exclusive <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0266.xhtml">MessageType</a></td><td><div class="summary">
+            Gets the Midi message type (one of the <a href="chap_0155.xhtml">MIDIMessageType</a> values).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0267.xhtml">MMCCommand</a></td><td><div class="summary">
+            Gets the MMC Device ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0268.xhtml">MMCDeviceID</a></td><td><div class="summary">
+            Gets the MMC Device ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0269.xhtml">StatusType</a></td><td><div class="summary">
+            Gets the Midi status type (one of the <a href="chap_0248.xhtml">MIDIStatus</a> values) from the first byte of the <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0270.xhtml">UniversalChannel</a></td><td><div class="summary">
+            Gets the Universal SysEx Channel number (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0271.xhtml">UniversalSubID</a></td><td><div class="summary">
+            Gets the Universal SysEx Sub ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0272.xhtml">UniversalSubID2</a></td><td><div class="summary">
+            Gets the Universal SysEx Sub ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0273.xhtml">User</a></td><td><div class="summary">
+            Gets the user instance data as passed with the <a href="chap_0298.xhtml">Prepare<span id="LSTF07FAA69_10">()</span></a> method.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0276.xhtml">CreateBuffer(<span id="LSTF07FAA69_11"></span>Byte<span id="LSTF07FAA69_12">[]</span>)</a></td><td><div class="summary">
+            Creates a <a href="chap_0263.xhtml">Message</a> data buffer with the given data buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0277.xhtml">CreateBuffer(Int32)</a></td><td><div class="summary">
+            Creates an empty <a href="chap_0263.xhtml">Message</a> data buffer of the given size (between 2 and 65536).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0278.xhtml">MessageRead</a></td><td><div class="summary">
+            Reads an 8-bit value from the <a href="chap_0263.xhtml">Message</a> data buffer (full).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0279.xhtml">MessageRead16</a></td><td><div class="summary">
+            Reads a 14-bit value (2 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0280.xhtml">MessageRead16Wave</a></td><td><div class="summary">
+            Reads a 16-bit waveform value (3 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0281.xhtml">MessageRead24</a></td><td><div class="summary">
+            Reads a 21-bit value (3 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0282.xhtml">MessageRead24Wave</a></td><td><div class="summary">
+            Reads a 24-bit waveform value (4 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0283.xhtml">MessageRead32</a></td><td><div class="summary">
+            Reads a 28-bit value (4 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0284.xhtml">MessageRead8</a></td><td><div class="summary">
+            Reads a 7-bit value from the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0285.xhtml">MessageRead8Wave</a></td><td><div class="summary">
+            Reads an 8-bit waveform value (2 bytes) from the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0286.xhtml">MessageWrite</a></td><td><div class="summary">
+            Writes an 8-bit value to the <a href="chap_0263.xhtml">Message</a> data buffer (full).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0287.xhtml">MessageWrite16</a></td><td><div class="summary">
+            Writes a 14-bit value (2 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0289.xhtml">MessageWrite16Wave(Int32<span id="LSTF07FAA69_13"></span>, Int16)</a></td><td><div class="summary">
+            Writes a 16-bit waveform value (3 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0290.xhtml">MessageWrite16Wave(Int32<span id="LSTF07FAA69_14"></span>, Int32)</a></td><td><div class="summary">
+            Writes a 24-bit waveform value (4 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0291.xhtml">MessageWrite24</a></td><td><div class="summary">
+            Writes a 21-bit value (3 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0292.xhtml">MessageWrite32</a></td><td><div class="summary">
+            Writes a 28-bit value (4 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0293.xhtml">MessageWrite8</a></td><td><div class="summary">
+            Writes a 7-bit value to the <a href="chap_0263.xhtml">Message</a> data buffer (right-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0294.xhtml">MessageWrite8Wave</a></td><td><div class="summary">
+            Writes an 8-bit waveform value (2 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0295.xhtml">MessageWriteEoX</a></td><td><div class="summary">
+            Writes the <a href="chap_0248.xhtml">EOX</a> byte (0xF7) to the last byte of the <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0296.xhtml">MessageWriteSoX</a></td><td><div class="summary">
+            Writes the <a href="chap_0248.xhtml">SystemMsgs</a> byte (0xF0) to the first byte of the <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0298.xhtml">Prepare<span id="LSTF07FAA69_15">()</span></a></td><td><div class="summary">
+            Prepares the <a href="chap_0264.xhtml">MessageAsIntPtr</a> out of the <a href="chap_0263.xhtml">Message</a> data buffer ready to be used with a device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0299.xhtml">Prepare(IntPtr)</a></td><td><div class="summary">
+            Prepares the <a href="chap_0264.xhtml">MessageAsIntPtr</a> out of the <a href="chap_0263.xhtml">Message</a> data buffer ready to be used with a device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0300.xhtml">Send</a></td><td><div class="summary">
+            Sends this system-exclusive message to the given <a href="chap_0255.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0301.xhtml">ToString</a></td><td><div class="summary">
+            Returns the <a href="chap_0263.xhtml">Message</a> data buffer as a string.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTF07FAA69_16">.</span>ToString<span id="LSTF07FAA69_17">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0302.xhtml">Validate</a></td><td><div class="summary">
+            Validates the given <a href="chap_0263.xhtml">Message</a> data buffer to ensure it contains a valid system-exclusive message.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>You might use the class to pack (encode, construct) or unpack (decode) any Midi system-exclusive message.
+            <p>System-Exclusive message use a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure as the transport vehicle between devices. Internally a <a href="chap_0263.xhtml">Message</a> data buffer needs to be prepared when sending or providing the buffer to a device. When the device finishes with the message processing you will be notified and you'll need to unprepare the buffer.</p><p>Sending system-exclusive messages to an output device:</p><p>Use this class with the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> method to send a message to an output device.
+            Beforehand use the <a href="chap_0277.xhtml">CreateBuffer(Int32)</a> method to construct your message buffer. You might then use the <a href="chap_0286.xhtml">MessageWrite(Int32<span id="LSTF07FAA69_18"></span>, Byte)</a> methods to write data to the <a href="chap_0263.xhtml">Message</a> data buffer. When done call the <a href="chap_0298.xhtml">Prepare<span id="LSTF07FAA69_19">()</span></a> method to prepare the data buffer and make it ready to be send to the device. Once prepared the data buffer can not be changed anymore.
+            Finally use the <a href="chap_0264.xhtml">MessageAsIntPtr</a> property in the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> call to get the pointer to the constructed and prepared <a href="chap_0035.xhtml">MIDI_HEADER</a> structure.
+            After sending the message make sure to capture the <a href="chap_0141.xhtml">MOM_DONE</a> message in your <a href="chap_0158.xhtml">MIDIOUTPROC</a> in order to unprepare the data buffer. This is actually automatically being done within the constructor of this class when using the overload taking an IntPtr argument.</p><p>Receiving system-exclusive messages at an input device:</p><p>Use this class with the <a href="chap_0141.xhtml">MIM_LONGDATA</a> message of a <a href="chap_0102.xhtml">MIDIINPROC</a> to decode the received message.
+            Before you can receive system-exclusive messages you must constantly provide data buffers to the device (which will then be filled with data by the device and returned to your input). So you might use the <a href="chap_0277.xhtml">CreateBuffer(Int32)</a> method to create such empty buffer and then call <a href="chap_0298.xhtml">Prepare<span id="LSTF07FAA69_20">()</span></a> to prepare the data buffer and make it ready to be send to the device. Once prepared the data buffer can not be changed anymore.
+            Finally use the <a href="chap_0264.xhtml">MessageAsIntPtr</a> property in the <a href="chap_0013.xhtml">MIDI_InAddBuffer(IntPtr, IntPtr)</a> call to get the pointer to the constructed and prepared <a href="chap_0035.xhtml">MIDI_HEADER</a> structure and provide the buffer to the device.
+            After providing the buffer make sure to capture the <a href="chap_0141.xhtml">MIM_LONGDATA</a> resp. <a href="chap_0141.xhtml">MIM_LONGERROR</a> message in your <a href="chap_0102.xhtml">MIDIINPROC</a> in order to unprepare the data buffer. This is actually automatically being done within the constructor of this class when using the overload taking an IntPtr argument.
+            You might use the <a href="chap_0284.xhtml">MessageRead8(Int32<span id="LSTF07FAA69_21"></span>)</a>, <a href="chap_0279.xhtml">MessageRead16(Int32<span id="LSTF07FAA69_22"></span>)</a>, <a href="chap_0281.xhtml">MessageRead24(Int32<span id="LSTF07FAA69_23"></span>)</a> etc. methods to fianlly read data from the <a href="chap_0263.xhtml">Message</a> data buffer you received and interpret it's content accordingly.</p><p>The <a href="chap_0103.xhtml">MidiInputDevice</a> and <a href="chap_0159.xhtml">MidiOutputDevice</a> already handle most of these tasks (e.g. preparing and unpreparing of system-exclusive messages) for you.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Sending system-exclusive messages to an output device:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIOUTPROC _midiProc;
+<span class="highlight-keyword">private</span> IntPtr _midiOutHandle;
+...
+<span class="highlight-comment">// Open the Midi device #0</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIOUTPROC(MyMidiOutProc);
+MIDIError ret = Midi.MIDI_OutOpen(<span class="highlight-keyword">ref</span> _midiOutHandle, <span class="highlight-number">0</span>, _midiProc, <span class="highlight-number">0</span>);
+<span class="highlight-keyword">if</span> (ret == MIDIError.MIDI_OK)
+{
+  <span class="highlight-comment">// output ready</span>
+}
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> SendSysExBuffer(IntPtr handle, <span class="highlight-keyword">byte</span>[] data)
+{
+  MidiSysExMessage msg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">false</span>, handle);
+  msg.CreateBuffer(data);
+  <span class="highlight-keyword">if</span> (msg.Prepare())
+  {
+    <span class="highlight-comment">// if the message was perpared successfully</span>
+    <span class="highlight-comment">// send a system-exclusive message to the output device</span>
+    Midi.MIDI_OutLongMsg(handle, msg.MessageAsIntPtr);
+  }
+}
+
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiOutProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-comment">// handle all Midi messages here</span>
+  <span class="highlight-keyword">if</span> (msg == MIDIMessage.MOM_DONE)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    <span class="highlight-comment">// param1 will contain the pointer to the MIDI_HEADER</span>
+    MidiSysExMessage sysexMsg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">false</span>, handle, param1);
+    <span class="highlight-comment">// the internal header is already unprepared here</span>
+    <span class="highlight-comment">// so you can still use the data...</span>
+    Console.WriteLine( sysexMsg.ToString() );
+  }
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIOUTPROC
+<span class="highlight-keyword">Private</span> _midiOutHandle <span class="highlight-keyword">As</span> IntPtr
+...
+<span class="highlight-comment">' Open the Midi device #0</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIOUTPROC(<span class="highlight-keyword">AddressOf</span> MyMidiOutProc)
+<span class="highlight-keyword">Dim</span> ret <span class="highlight-keyword">As</span> MIDIError = Midi.MIDI_OutOpen(_midiOutHandle, <span class="highlight-number">0</span>, _midiProc, <span class="highlight-number">0</span>)
+<span class="highlight-keyword">If</span> ret = MIDIError.MIDI_OK <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' output ready</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> SendSysExBuffer(handle <span class="highlight-keyword">As</span> IntPtr, data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>)
+  <span class="highlight-keyword">Dim</span> msg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">False</span>, handle)
+  msg.CreateBuffer(data)
+  <span class="highlight-keyword">If</span> msg.Prepare() <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' if the message was perpared successfully</span>
+    <span class="highlight-comment">' send a system-exclusive message to the output device</span>
+    Midi.MIDI_OutLongMsg(handle, msg.MessageAsIntPtr)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiOutProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' handle all Midi messages here</span>
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MOM_DONE <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' process the message...</span>
+    <span class="highlight-comment">' param1 will contain the pointer to the MIDI_HEADER</span>
+    <span class="highlight-keyword">Dim</span> sysexMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">False</span>, handle, param1)
+    <span class="highlight-comment">' the internal header is already unprepared here</span>
+    <span class="highlight-comment">' so you can still use the data...</span>
+    Console.WriteLine(sysexMsg.ToString())
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Receiving system-exclusive messages at an input device:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIINPROC _midiProc;
+<span class="highlight-keyword">private</span> IntPtr _midiInHandle;
+...
+<span class="highlight-comment">// Open the Midi device #0</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIINPROC(MyMidiInProc);
+MIDIError ret = Midi.MIDI_InOpen(<span class="highlight-keyword">ref</span> _midiInHandle, <span class="highlight-number">0</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS);
+<span class="highlight-keyword">if</span> (ret == MIDIError.MIDI_OK)
+{
+  <span class="highlight-comment">// already supply the device with 2 buffers (each 1K)</span>
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>);
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>);
+  <span class="highlight-comment">// Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle);
+}
+...
+<span class="highlight-comment">// prepare receiving system-exclusive messages</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> AddSysExBuffer(IntPtr handle, <span class="highlight-keyword">int</span> size)
+{
+  MidiSysExMessage msg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">true</span>, handle);
+  msg.CreateBuffer(size);
+  <span class="highlight-keyword">if</span> (msg.Prepare())
+  {
+    <span class="highlight-comment">// Add the buffer to the InputDevice.</span>
+    Midi.MIDI_InAddBuffer(handle, msg.MessageAsIntPtr);
+  }
+}
+
+MidiSysExMessage _sysexMsg = <span class="highlight-keyword">null</span>;
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiInProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_LONGDATA || msg == MIDIMessage.MIM_LONGERROR)
+  {
+    <span class="highlight-comment">// process the sysex message...</span>
+    <span class="highlight-comment">// param1 will contain the pointer to the MIDI_HEADER</span>
+    _sysexMsg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">true</span>, handle, param1, _sysexMsg);
+    <span class="highlight-keyword">if</span> (_sysexMsg.IsDone)
+    {
+      <span class="highlight-comment">// use it...</span>
+      Console.WriteLine( sysexMsg.ToString() );
+    }
+    ...
+    <span class="highlight-comment">// add a new buffer</span>
+    <span class="highlight-comment">// since we should constantly provide new buffers until we finished recording</span>
+    AddSysExBuffer(handle, <span class="highlight-number">1024</span>);
+  }
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIINPROC
+<span class="highlight-keyword">Private</span> _midiInHandle <span class="highlight-keyword">As</span> IntPtr
+...
+<span class="highlight-comment">' Open the Midi device #0</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIINPROC(<span class="highlight-keyword">AddressOf</span> MyMidiInProc)
+<span class="highlight-keyword">Dim</span> ret <span class="highlight-keyword">As</span> MIDIError = Midi.MIDI_InOpen(_midiInHandle, <span class="highlight-number">0</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS)
+<span class="highlight-keyword">If</span> ret = MIDIError.MIDI_OK <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' already supply the device with 2 buffers (each 1K)</span>
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>)
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>)
+  <span class="highlight-comment">' Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' prepare receiving system-exclusive messages</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> AddSysExBuffer(handle <span class="highlight-keyword">As</span> IntPtr, size <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+  <span class="highlight-keyword">Dim</span> msg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">True</span>, handle)
+  msg.CreateBuffer(size)
+  <span class="highlight-keyword">If</span> msg.Prepare() <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' Add the buffer to the InputDevice.</span>
+    Midi.MIDI_InAddBuffer(handle, msg.MessageAsIntPtr)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-comment">' prepare sending system-exclusive messages</span>
+<span class="highlight-keyword">Dim</span> _sysexMsg <span class="highlight-keyword">As</span> MidiSysExMessage = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiInProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_LONGDATA <span class="highlight-keyword">OrElse</span> msg = MIDIMessage.MIM_LONGERROR <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' process the sysex message...</span>
+    <span class="highlight-comment">' param1 will contain the pointer to the MIDI_HEADER</span>
+    _sysexMsg = <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">True</span>, handle, param1, _sysexMsg)
+    <span class="highlight-keyword">If</span> _sysexMsg.IsDone <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' use it...</span>
+      Console.WriteLine(sysexMsg.ToString())
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    ...
+    <span class="highlight-comment">' add a new buffer</span>
+    <span class="highlight-comment">' since we should constantly provide new buffers until we finished recording</span>
+    AddSysExBuffer(handle, <span class="highlight-number">1024</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

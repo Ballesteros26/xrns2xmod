@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0305.xhtml">Bass</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0311.xhtml">BASS_Apply3D</a></td><td><div class="summary">
+            Applies changes made to the 3D system.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds</a></td><td><div class="summary">
+            Translates a byte position into time (seconds), based on a channel's format.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0313.xhtml">BASS_ChannelFlags</a></td><td><div class="summary">
+            Modifies and retrieves a channel's flags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0314.xhtml">BASS_ChannelFree</a></td><td><div class="summary">
+            Frees a sample stream's resources, including any sync/DSP/FX it has.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0316.xhtml">BASS_ChannelGet3DAttributes(Int32, Object, Object, Object, Object, Object, Object)</a></td><td><div class="summary">
+            Retrieves the 3D attributes of a sample, stream, or MOD music channel with 3D functionality.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0317.xhtml">BASS_ChannelGet3DAttributes(Int32, BASS3DMode<span id="LSTF7F58F14_0"></span>, Single<span id="LSTF7F58F14_1"></span>, Single<span id="LSTF7F58F14_2"></span>, Int32<span id="LSTF7F58F14_3"></span>, Int32<span id="LSTF7F58F14_4"></span>, Int32<span id="LSTF7F58F14_5"></span>)</a></td><td><div class="summary">
+            Retrieves the 3D attributes of a sample, stream, or MOD music channel with 3D functionality.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0318.xhtml">BASS_ChannelGet3DPosition</a></td><td><div class="summary">
+            Retrieves the 3D position of a sample, stream, or MOD music channel with 3D functionality.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0320.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, Single<span id="LSTF7F58F14_6"></span>)</a></td><td><div class="summary">
+            Retrieves the value of an attribute of a sample, stream or MOD music. Can also get the sample rate of a recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0321.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, IntPtr, Int32)</a></td><td><div class="summary">
+            Retrieves the value of a channel's attribute. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0323.xhtml">BASS_ChannelGetData(Int32, <span id="LSTF7F58F14_7"></span>Byte<span id="LSTF7F58F14_8">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a sample channel, stream, MOD music, or recording channel.
+            This overload uses a managed byte[] to reference the buffer data!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0324.xhtml">BASS_ChannelGetData(Int32, <span id="LSTF7F58F14_9"></span>Int16<span id="LSTF7F58F14_10">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a sample channel, stream, MOD music, or recording channel.
+            This overload uses a managed short[] to reference the buffer data as 16-bit values - each element will represent one channel in this case!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0325.xhtml">BASS_ChannelGetData(Int32, <span id="LSTF7F58F14_11"></span>Int32<span id="LSTF7F58F14_12">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a sample channel, stream, MOD music, or recording channel.
+            This overload uses a managed int[] to reference the buffer data (Note: an int is 32-bit meaning if we expect to receive 16-bit data stereo a single int value will contain 2 x 16-bit, so a full stereo pair of data)!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a sample channel, stream, MOD music, or recording channel.
+            This overload uses an IntPtr to reference the buffer data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0327.xhtml">BASS_ChannelGetData(Int32, <span id="LSTF7F58F14_13"></span>Single<span id="LSTF7F58F14_14">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a sample channel, stream, MOD music, or recording channel.
+            This overload uses a managed float[] to reference the buffer data as 32-bit!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_FLOAT!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0328.xhtml">BASS_ChannelGetDevice</a></td><td><div class="summary">
+            Retrieves the device that the channel is using.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0330.xhtml">BASS_ChannelGetInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a></td><td><div class="summary">
+            Retrieves information on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0333.xhtml">BASS_ChannelGetLength(Int32)</a></td><td><div class="summary">
+            Retrieves the playback length in bytes of a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a></td><td><div class="summary">
+            Retrieves the playback length of a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a sample, stream, MOD music or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0337.xhtml">BASS_ChannelGetLevel(Int32, <span id="LSTF7F58F14_15"></span>Single<span id="LSTF7F58F14_16">[]</span>, Single, BASSLevel)</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a sample, stream, MOD music or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0338.xhtml">BASS_ChannelGetLevels</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a sample, stream, MOD music or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0339.xhtml">BASS_ChannelGetMidiTrackText</a></td><td><div class="summary">
+            Retrieves a specific MIDI track text from a channel, if it is available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0340.xhtml">BASS_ChannelGetMusicInstrument</a></td><td><div class="summary">
+            Retrieves a specific MOD instrument name from a channel, if it is available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0341.xhtml">BASS_ChannelGetMusicMessage</a></td><td><div class="summary">
+            Retrieves the MOD message text from a channel, if it is available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0342.xhtml">BASS_ChannelGetMusicName</a></td><td><div class="summary">
+            Retrieves the MOD music title from a channel, if it is available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0343.xhtml">BASS_ChannelGetMusicSample</a></td><td><div class="summary">
+            Retrieves a specific MOD sample name from a channel, if it is available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0345.xhtml">BASS_ChannelGetPosition(Int32)</a></td><td><div class="summary">
+            Retrieves the playback position in bytes of a sample, stream, or MOD music. Can also be used with a recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a></td><td><div class="summary">
+            Retrieves the playback position of a sample, stream, or MOD music. Can also be used with a recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0347.xhtml">BASS_ChannelGetTagLyrics3v2</a></td><td><div class="summary">
+            Retrieves a Lyrics3v2 tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0348.xhtml">BASS_ChannelGetTags</a></td><td><div class="summary">
+            Retrieves the requested tags/headers from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0349.xhtml">BASS_ChannelGetTagsAPE</a></td><td><div class="summary">
+            Retrieves the APE (v1 or v2) header tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0350.xhtml">BASS_ChannelGetTagsAPEBinary</a></td><td><div class="summary">
+            Retrieves all APE binary tags from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0351.xhtml">BASS_ChannelGetTagsAPEPictures</a></td><td><div class="summary">
+            Retrieves all APEv2 picture tags from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0352.xhtml">BASS_ChannelGetTagsArrayNullTermAnsi</a></td><td><div class="summary">
+            Retrieves the header tags from a channel, if they are available.
+            <p>NOTE: This method evaluates the header as a series/array of null-terminated Ansi strings.</p><p>Might be used e.g. with: RIFF_INFO, ICY and HTTP.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0353.xhtml">BASS_ChannelGetTagsArrayNullTermUtf8</a></td><td><div class="summary">
+            Retrieves the header tags from a channel, if they are available.
+            <p>NOTE: This method evaluates the header as a series/array of null-terminated UTF-8 strings.</p><p>Might be used e.g. with: APE, MP4, OGG and WMA - if UTF-8!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0354.xhtml">BASS_ChannelGetTagsBWF</a></td><td><div class="summary">
+            Retrieves the Broadcast Audio Extension (BEXT) tags from a channel, if they are available.
+            <p>This special helper method already evaluates the BEXT data block.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0355.xhtml">BASS_ChannelGetTagsCA</a></td><td><div class="summary">
+            Retrieves the CoreAudio codec information structure from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0356.xhtml">BASS_ChannelGetTagsDSDArtist</a></td><td><div class="summary">
+            Gets a DSDIFF Artist tags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0357.xhtml">BASS_ChannelGetTagsDSDComments</a></td><td><div class="summary">
+            Gets all available DSDIFF comment tags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0358.xhtml">BASS_ChannelGetTagsDSDTitle</a></td><td><div class="summary">
+            Gets a DSDIFF Title tags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0359.xhtml">BASS_ChannelGetTagsFLACCuesheet</a></td><td><div class="summary">
+            Retrieves a FLAC cuesheet tags from a channel, if available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0360.xhtml">BASS_ChannelGetTagsFLACPictures</a></td><td><div class="summary">
+            Retrieves all FLAC picture tags from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0361.xhtml">BASS_ChannelGetTagsHTTP</a></td><td><div class="summary">
+            Retrieves the HTTP header tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using ANSI strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0362.xhtml">BASS_ChannelGetTagsICY</a></td><td><div class="summary">
+            Retrieves the ICY (Shoutcast) tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using ANSI strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0363.xhtml">BASS_ChannelGetTagsID3V1</a></td><td><div class="summary">
+            Retrieves the ID3v1 tags from a channel, if they are available.
+            <p>This special helper method already evaluates the 128-byte ID3v3 data block.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0364.xhtml">BASS_ChannelGetTagsID3V2</a></td><td><div class="summary">
+            Retrieves the ID3v2 header tags from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0365.xhtml">BASS_ChannelGetTagsID3V2_2</a></td><td><div class="summary">
+            Retrieves the 2nd ID3v2 header tags from a channel, if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0366.xhtml">BASS_ChannelGetTagsMETA</a></td><td><div class="summary">
+            Retrieves metadata tags from a channel (Shoutcast or Icecast), if they are available.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0367.xhtml">BASS_ChannelGetTagsMF</a></td><td><div class="summary">
+            Retrieves the Media Foundation tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0368.xhtml">BASS_ChannelGetTagsMP4</a></td><td><div class="summary">
+            Retrieves the MP4 header tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0369.xhtml">BASS_ChannelGetTagsOGG</a></td><td><div class="summary">
+            Retrieves the OGG tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0370.xhtml">BASS_ChannelGetTagsRIFF</a></td><td><div class="summary">
+            Retrieves the RIFF/WAVE Info tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using ANSI strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0371.xhtml">BASS_ChannelGetTagsRIFFCUE</a></td><td><div class="summary">
+            Gets an available RIFF "cue " tags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0372.xhtml">BASS_ChannelGetTagsWAVEFORMAT</a></td><td><div class="summary">
+            Retrieves the WAVE "fmt" chunk contents (<a href="chap_1306.xhtml">WAVEFORMATEXT</a> structure).
+            <p>As well as WAVE files, this is also provided by Media Foundation codecs.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0373.xhtml">BASS_ChannelGetTagsWMA</a></td><td><div class="summary">
+            Retrieves the WMA header tags or mid-stream tags from a channel, if they are available.
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0374.xhtml">BASS_ChannelIsActive</a></td><td><div class="summary">
+            Checks if a sample, stream, or MOD music is active (playing) or stalled. Can also check if a recording is in progress.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0375.xhtml">BASS_ChannelIsSliding</a></td><td><div class="summary">
+            Checks if an attribute (or any attribute) of a sample, stream, or MOD music is sliding.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0376.xhtml">BASS_ChannelLock</a></td><td><div class="summary">
+            Locks a stream, MOD music or recording channel to the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0377.xhtml">BASS_ChannelPause</a></td><td><div class="summary">
+            Pauses a sample, stream, MOD music, or recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0378.xhtml">BASS_ChannelPlay</a></td><td><div class="summary">
+            Starts (or resumes) playback of a sample, stream, MOD music, or recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0379.xhtml">BASS_ChannelRef</a></td><td><div class="summary">
+            Changes the reference count of a stream, MOD music or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0380.xhtml">BASS_ChannelRemoveDSP</a></td><td><div class="summary">
+            Removes a DSP function from a stream, MOD music, or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0381.xhtml">BASS_ChannelRemoveFX</a></td><td><div class="summary">
+            Removes an effect on a stream, MOD music, or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0382.xhtml">BASS_ChannelRemoveLink</a></td><td><div class="summary">
+            Removes a links between two MOD music or stream channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0383.xhtml">BASS_ChannelRemoveSync</a></td><td><div class="summary">
+            Removes a synchronizer from a MOD music or stream channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0384.xhtml">BASS_ChannelSeconds2Bytes</a></td><td><div class="summary">
+            Translates a time (seconds) position into bytes, based on a channel's format.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0385.xhtml">BASS_ChannelSet3DAttributes</a></td><td><div class="summary">
+            Sets the 3D attributes of a sample, stream, or MOD music channel with 3D functionality.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0386.xhtml">BASS_ChannelSet3DPosition</a></td><td><div class="summary">
+            Sets the 3D position of a sample, stream, or MOD music channel with 3D functionality.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a></td><td><div class="summary">
+            Sets the value of an attribute of a sample, stream or MOD music.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0389.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, IntPtr, Int32)</a></td><td><div class="summary">
+            Sets the value of a channel's attribute.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0390.xhtml">BASS_ChannelSetDevice</a></td><td><div class="summary">
+            Changes the device that a stream, MOD music or sample is using.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a></td><td><div class="summary">
+            Sets up a user DSP function on a stream, MOD music, or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0393.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32, BASSDSPType)</a></td><td><div class="summary">
+            Sets up a user DSP function on a stream, MOD music, or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0394.xhtml">BASS_ChannelSetFX</a></td><td><div class="summary">
+            Sets an effect on a stream, MOD music, or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0395.xhtml">BASS_ChannelSetLink</a></td><td><div class="summary">
+            Links two MOD music or stream channels together.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0397.xhtml">BASS_ChannelSetPosition(Int32, Double)</a></td><td><div class="summary">
+            Sets the playback position of a sample or stream to the given seconds value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0398.xhtml">BASS_ChannelSetPosition(Int32, Int64)</a></td><td><div class="summary">
+            Sets the playback position in bytes of a sample, MOD music, or stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0399.xhtml">BASS_ChannelSetPosition(Int32, Int32, Int32)</a></td><td><div class="summary">
+            Sets the playback position in order.row of a MOD music.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a></td><td><div class="summary">
+            Sets the playback position of a sample, MOD music, or stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0401.xhtml">BASS_ChannelSetSync</a></td><td><div class="summary">
+            Sets up a synchronizer on a MOD music, stream or recording channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0402.xhtml">BASS_ChannelSlideAttribute</a></td><td><div class="summary">
+            Slides a channel's attribute from its current value to a new value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0403.xhtml">BASS_ChannelStart</a></td><td><div class="summary">
+            Starts/resumes playback of a sample, stream, MOD music, or a recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0404.xhtml">BASS_ChannelStop</a></td><td><div class="summary">
+            Stops a sample, stream, MOD music, or recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0405.xhtml">BASS_ChannelUpdate</a></td><td><div class="summary">
+            Updates the playback buffer of a stream or MOD music.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0406.xhtml">BASS_ErrorGetCode</a></td><td><div class="summary">
+            Retrieves the error code for the most recent BASS function call in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0407.xhtml">BASS_Free</a></td><td><div class="summary">
+            Frees all resources used by the output device, including all it's samples, streams, and MOD musics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0408.xhtml">BASS_FXFree</a></td><td><div class="summary">
+            Frees an effect or DSP function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0411.xhtml">BASS_FXGetParameters(Int32, Object)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0412.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_AUTOWAH)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0413.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_BQF)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0414.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_CHORUS)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0415.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_COMPRESSOR2)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0416.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_DAMP)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0417.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_DISTORTION)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0418.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_ECHO4)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0419.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_FREEVERB)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0420.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_PEAKEQ)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0421.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_PHASER)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0422.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_PITCHSHIFT)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0423.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_ROTATE)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0424.xhtml">BASS_FXGetParameters(Int32, BASS_BFX_VOLUME)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0425.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_CHORUS)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0426.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_COMPRESSOR)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0427.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_DISTORTION)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0428.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_ECHO)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0429.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_FLANGER)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0430.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_GARGLE)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0431.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_I3DL2REVERB)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0432.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_PARAMEQ)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0433.xhtml">BASS_FXGetParameters(Int32, BASS_DX8_REVERB)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0434.xhtml">BASS_FXGetParameters(Int32, BASS_FX_VOLUME_PARAM)</a></td><td><div class="summary">
+            Retrieves the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0435.xhtml">BASS_FXReset</a></td><td><div class="summary">
+            Resets the state of an effect or all effects on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0436.xhtml">BASS_FXSetBypass</a></td><td><div class="summary">
+            Pauses or resumes an effect or DSP function. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0439.xhtml">BASS_FXSetParameters(Int32, Object)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0440.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_AUTOWAH)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0441.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_BQF)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0442.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_CHORUS)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0443.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_COMPRESSOR2)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0444.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_DAMP)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0445.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_DISTORTION)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0446.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_ECHO4)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0447.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_FREEVERB)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0448.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_PEAKEQ)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0449.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_PHASER)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0450.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_PITCHSHIFT)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0451.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_ROTATE)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0452.xhtml">BASS_FXSetParameters(Int32, BASS_BFX_VOLUME)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0453.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_CHORUS)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0454.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_COMPRESSOR)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0455.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_DISTORTION)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0456.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_ECHO)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0457.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_FLANGER)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0458.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_GARGLE)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0459.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_I3DL2REVERB)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0460.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_PARAMEQ)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0461.xhtml">BASS_FXSetParameters(Int32, BASS_DX8_REVERB)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0462.xhtml">BASS_FXSetParameters(Int32, BASS_FX_VOLUME_PARAM)</a></td><td><div class="summary">
+            Sets the parameters of an effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0463.xhtml">BASS_FXSetPriority</a></td><td><div class="summary">
+            Changes the priority of an DSP/FX effect.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0465.xhtml">BASS_Get3DFactors(Object, Object, Object)</a></td><td><div class="summary">
+            Retrieves the factors that affect the calculations of 3D sound.
+            <p>This overload uses objects (so you can pass <span class="keyword"><span id="LSTF7F58F14_17"></span></span> in order to NOT retrieve a value). However a requested return value needs to be casted back into a float after getting it.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0466.xhtml">BASS_Get3DFactors(Single<span id="LSTF7F58F14_18"></span>, Single<span id="LSTF7F58F14_19"></span>, Single<span id="LSTF7F58F14_20"></span>)</a></td><td><div class="summary">
+            Retrieves the factors that affect the calculations of 3D sound.
+            <p>This overload allows you to only get all three values at a time.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0467.xhtml">BASS_Get3DPosition</a></td><td><div class="summary">
+            Retrieves the position, velocity, and orientation of the listener.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0468.xhtml">BASS_GetConfig</a></td><td><div class="summary">
+            Retrieves the value of a config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0469.xhtml">BASS_GetConfigBool</a></td><td><div class="summary">
+            Retrieves the value of a config option as a bool.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0470.xhtml">BASS_GetConfigPtr</a></td><td><div class="summary">
+            Retrieves the value of a pointer config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0471.xhtml">BASS_GetConfigString</a></td><td><div class="summary">
+            Retrieves the value of a pointer config option as an Ansi string.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0472.xhtml">BASS_GetCPU</a></td><td><div class="summary">
+            Retrieves the current CPU usage of BASS.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0473.xhtml">BASS_GetDevice</a></td><td><div class="summary">
+            Retrieves the device setting in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0474.xhtml">BASS_GetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available output devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0476.xhtml">BASS_GetDeviceInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on an output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0477.xhtml">BASS_GetDeviceInfo(Int32, BASS_DEVICEINFO)</a></td><td><div class="summary">
+            Retrieves information on an output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0478.xhtml">BASS_GetDeviceInfos</a></td><td><div class="summary">
+            Returns all available output devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0480.xhtml">BASS_GetDSoundObject(Int32)</a></td><td><div class="summary">
+            Retrieves a pointer to a DirectSound object interface.
+            <p>Not recommended to be used by managed applications!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0481.xhtml">BASS_GetDSoundObject(BASSDirectSound)</a></td><td><div class="summary">
+            Retrieves a pointer to a DirectSound object interface.
+            <p>Not recommended to be used by managed applications!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0483.xhtml">BASS_GetInfo<span id="LSTF7F58F14_21">()</span></a></td><td><div class="summary">
+            Retrieves information on the device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a></td><td><div class="summary">
+            Retrieves information on the device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0486.xhtml">BASS_GetVersion<span id="LSTF7F58F14_22">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASS.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0487.xhtml">BASS_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASS.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0488.xhtml">BASS_GetVolume</a></td><td><div class="summary">
+            Retrieves the current master volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0489.xhtml">BASS_Init</a></td><td><div class="summary">
+            Initializes an output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0490.xhtml">BASS_IsStarted</a></td><td><div class="summary">
+            Checks if the output has been started and is active.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0491.xhtml">BASS_MusicFree</a></td><td><div class="summary">
+            Frees a MOD music's resources, including any sync/DSP/FX it has.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0493.xhtml">BASS_MusicLoad(<span id="LSTF7F58F14_23"></span>Byte<span id="LSTF7F58F14_24">[]</span>, Int64, Int32, BASSFlag, Int32)</a></td><td><div class="summary">
+            Loads a MOD music file - MO3 / IT / XM / S3M / MTM / MOD / UMX formats.
+            <p>This overload implements loading from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0494.xhtml">BASS_MusicLoad(IntPtr, Int64, Int32, BASSFlag, Int32)</a></td><td><div class="summary">
+            Loads a MOD music file - MO3 / IT / XM / S3M / MTM / MOD / UMX formats.
+            <p>This overload implements loading from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0495.xhtml">BASS_MusicLoad(String, Int64, Int32, BASSFlag, Int32)</a></td><td><div class="summary">
+            Loads a MOD music file - MO3 / IT / XM / S3M / MTM / MOD / UMX formats.
+            <p>This overload implements Unicode filenames. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a></td><td><div class="summary">
+            Only used internal! See the file overload of <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a> for details!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0497.xhtml">BASS_Pause</a></td><td><div class="summary">
+            Stops the output, pausing all musics/samples/streams.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0498.xhtml">BASS_PluginEnable</a></td><td><div class="summary">
+            Enables or disables an add-on.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0499.xhtml">BASS_PluginFree</a></td><td><div class="summary">
+            Unplugs an add-on.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0500.xhtml">BASS_PluginGetInfo</a></td><td><div class="summary">
+            Retrieves information on a plugin.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0501.xhtml">BASS_PluginLoad</a></td><td><div class="summary">
+            Plugs on "add-on" into the standard stream and sample creation functions.
+            <p>This overload implements the Unicode version for the file name.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0503.xhtml">BASS_PluginLoadDirectory(String)</a></td><td><div class="summary">
+            Tries to loads all BASS add-ons (bass*.dll) contained in the specified directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0504.xhtml">BASS_PluginLoadDirectory(String, List<span id="LSTF7F58F14_25">&amp;lt;</span>String<span id="LSTF7F58F14_26">&amp;gt;</span>)</a></td><td><div class="summary">
+            Tries to loads all BASS add-ons (bass*.dll) contained in the specified directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0505.xhtml">BASS_RecordFree</a></td><td><div class="summary">
+            Frees all resources used by the recording device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0506.xhtml">BASS_RecordGetDevice</a></td><td><div class="summary">
+            Retrieves the recording device setting in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0507.xhtml">BASS_RecordGetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available recording devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0509.xhtml">BASS_RecordGetDeviceInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on a recording device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0510.xhtml">BASS_RecordGetDeviceInfo(Int32, BASS_DEVICEINFO)</a></td><td><div class="summary">
+            Retrieves information on a recording device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0511.xhtml">BASS_RecordGetDeviceInfos</a></td><td><div class="summary">
+            Returns all available recording devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0513.xhtml">BASS_RecordGetInfo<span id="LSTF7F58F14_27">()</span></a></td><td><div class="summary">
+            Retrieves information on the recording device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0514.xhtml">BASS_RecordGetInfo(BASS_RECORDINFO)</a></td><td><div class="summary">
+            Retrieves information on the recording device being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0516.xhtml">BASS_RecordGetInput(Int32)</a></td><td><div class="summary">
+            Retrieves the setting of a recording input source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0517.xhtml">BASS_RecordGetInput(Int32, Single<span id="LSTF7F58F14_28"></span>)</a></td><td><div class="summary">
+            Retrieves the settings of a recording input source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0518.xhtml">BASS_RecordGetInputName</a></td><td><div class="summary">
+            Retrieves the text description of a recording input source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0519.xhtml">BASS_RecordGetInputNames</a></td><td><div class="summary">
+            Returns all available recording input source names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0520.xhtml">BASS_RecordGetInputType</a></td><td><div class="summary">
+            Retrieves the type of input of a recording input source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0521.xhtml">BASS_RecordInit</a></td><td><div class="summary">
+            Initializes a recording device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0522.xhtml">BASS_RecordSetDevice</a></td><td><div class="summary">
+            Sets the recording device to use for subsequent calls in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0523.xhtml">BASS_RecordSetInput</a></td><td><div class="summary">
+            Adjusts the settings of a recording input source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0525.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, BASSRecordProc, IntPtr)</a></td><td><div class="summary">
+            Starts recording with a predefined <a href="chap_1134.xhtml">BASSRecordProc</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a></td><td><div class="summary">
+            Starts recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0527.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, Int32, RECORDPROC, IntPtr)</a></td><td><div class="summary">
+            Starts recording.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0528.xhtml">BASS_SampleCreate</a></td><td><div class="summary">
+            Initiates the creation of a user generated sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0529.xhtml">BASS_SampleFree</a></td><td><div class="summary">
+            Frees a sample's resources.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0530.xhtml">BASS_SampleGetChannel</a></td><td><div class="summary">
+            Creates/initializes a playback channel for a sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0531.xhtml">BASS_SampleGetChannelCount</a></td><td><div class="summary">
+            Retrieves the number of existing sample's channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0533.xhtml">BASS_SampleGetChannels(Int32)</a></td><td><div class="summary">
+            Retrieves all a sample's existing channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0534.xhtml">BASS_SampleGetChannels(Int32, <span id="LSTF7F58F14_29"></span>Int32<span id="LSTF7F58F14_30">[]</span>)</a></td><td><div class="summary">
+            Retrieves all a sample's existing channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0536.xhtml">BASS_SampleGetData(Int32, <span id="LSTF7F58F14_31"></span>Byte<span id="LSTF7F58F14_32">[]</span>)</a></td><td><div class="summary">
+            Retrieves a copy of a sample's data.
+            <p>This overload uses a managed byte[] to reference the buffer data as 8-bit!
+            SHOULD ONLY BE USED, if the sample was created with or BASS_SAMPLE_8BITS!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0537.xhtml">BASS_SampleGetData(Int32, <span id="LSTF7F58F14_33"></span>Int16<span id="LSTF7F58F14_34">[]</span>)</a></td><td><div class="summary">
+            Retrieves a copy of a sample's data.
+            <p>This overload uses a managed short[] to reference the buffer data as 16-bit!
+            SHOULD ONLY BE USED, if the sample was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0538.xhtml">BASS_SampleGetData(Int32, <span id="LSTF7F58F14_35"></span>Int32<span id="LSTF7F58F14_36">[]</span>)</a></td><td><div class="summary">
+            Retrieves a copy of a sample's data.
+            <p>This overload uses a managed int[] to reference the buffer data (Note: if we expect to receive 16-bit data, a single Int32 value will contain 2 x 16-bit, left and right channel)!
+            SHOULD ONLY BE USED, if the sample was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0539.xhtml">BASS_SampleGetData(Int32, IntPtr)</a></td><td><div class="summary">
+            Retrieves a copy of a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0540.xhtml">BASS_SampleGetData(Int32, <span id="LSTF7F58F14_37"></span>Single<span id="LSTF7F58F14_38">[]</span>)</a></td><td><div class="summary">
+            Retrieves a copy of a sample's data.
+            <p>This overload uses a managed float[] to reference the buffer data as 32-bit!
+            SHOULD ONLY BE USED, if the sample was created with BASS_SAMPLE_FLOAT!</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0542.xhtml">BASS_SampleGetInfo(Int32)</a></td><td><div class="summary">
+            Retrieves a sample's default attributes and other information.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0543.xhtml">BASS_SampleGetInfo(Int32, BASS_SAMPLE)</a></td><td><div class="summary">
+            Retrieves a sample's default attributes and other information.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0545.xhtml">BASS_SampleLoad(<span id="LSTF7F58F14_39"></span>Byte<span id="LSTF7F58F14_40">[]</span>, Int64, Int32, Int32, BASSFlag)</a></td><td><div class="summary">
+            Loads a WAV, AIFF, MP3, MP2, MP1, OGG or plugin supported sample.
+            <p>This overload uses an unmanaged IntPtr and implements loading a sample from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0546.xhtml">BASS_SampleLoad(IntPtr, Int64, Int32, Int32, BASSFlag)</a></td><td><div class="summary">
+            Loads a WAV, AIFF, MP3, MP2, MP1, OGG or plugin supported sample.
+            <p>This overload uses an unmanaged IntPtr and implements loading a sample from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0547.xhtml">BASS_SampleLoad(String, Int64, Int32, Int32, BASSFlag)</a></td><td><div class="summary">
+            Loads a WAV, AIFF, MP3, MP2, MP1, OGG or plugin supported sample.
+            <p>This overload uses Unicode file names! A BASS_UNICODE flag will automatically be added.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a></td><td><div class="summary">
+            Only used internal! See the file overload of <a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a> for details!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0550.xhtml">BASS_SampleSetData(Int32, <span id="LSTF7F58F14_41"></span>Byte<span id="LSTF7F58F14_42">[]</span>)</a></td><td><div class="summary">
+            Sets a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0551.xhtml">BASS_SampleSetData(Int32, <span id="LSTF7F58F14_43"></span>Int16<span id="LSTF7F58F14_44">[]</span>)</a></td><td><div class="summary">
+            Sets a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0552.xhtml">BASS_SampleSetData(Int32, <span id="LSTF7F58F14_45"></span>Int32<span id="LSTF7F58F14_46">[]</span>)</a></td><td><div class="summary">
+            Sets a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0553.xhtml">BASS_SampleSetData(Int32, IntPtr)</a></td><td><div class="summary">
+            Sets a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0554.xhtml">BASS_SampleSetData(Int32, <span id="LSTF7F58F14_47"></span>Single<span id="LSTF7F58F14_48">[]</span>)</a></td><td><div class="summary">
+            Sets a sample's data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0555.xhtml">BASS_SampleSetInfo</a></td><td><div class="summary">
+            Sets a sample's default attributes.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0556.xhtml">BASS_SampleStop</a></td><td><div class="summary">
+            Stops all instances of a sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0557.xhtml">BASS_Set3DFactors</a></td><td><div class="summary">
+            Sets the factors that affect the calculations of 3D sound.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0558.xhtml">BASS_Set3DPosition</a></td><td><div class="summary">
+            Retrieves the position, velocity, and orientation of the listener.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0560.xhtml">BASS_SetConfig(BASSConfig, Boolean)</a></td><td><div class="summary">
+            Sets the value of a config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a></td><td><div class="summary">
+            Sets the value of a config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0562.xhtml">BASS_SetConfigPtr</a></td><td><div class="summary">
+            Sets the value of a pointer config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0563.xhtml">BASS_SetConfigString</a></td><td><div class="summary">
+            Sets the value of a string config option.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0564.xhtml">BASS_SetDevice</a></td><td><div class="summary">
+            Sets the device to use for subsequent calls in the current thread.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0565.xhtml">BASS_SetVolume</a></td><td><div class="summary">
+            Sets the output master volume.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0566.xhtml">BASS_Start</a></td><td><div class="summary">
+            Starts (or resumes) the output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0567.xhtml">BASS_Stop</a></td><td><div class="summary">
+            Stops the output, stopping all musics/samples/streams.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0568.xhtml">BASS_StreamCancel</a></td><td><div class="summary">
+            Cancels a pending internet stream request.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0570.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, BASSStreamProc)</a></td><td><div class="summary">
+            Creates a "dummy" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a></td><td><div class="summary">
+            Creates a user sample stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0572.xhtml">BASS_StreamCreateDevice</a></td><td><div class="summary">
+            Create a "dummy" stream for the device's final output mix (using the STREAMPROC_DEVICE option).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0573.xhtml">BASS_StreamCreateDevice3D</a></td><td><div class="summary">
+            Create a "dummy" stream for the device's final output mix (using the STREAMPROC_DEVICE_3D option).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0574.xhtml">BASS_StreamCreateDummy</a></td><td><div class="summary">
+            Creates a "dummy" stream (using the STREAMPROC_DUMMY option).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0576.xhtml">BASS_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from an MP3, MP2, MP1, OGG, WAV, AIFF or plugin supported memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0577.xhtml">BASS_StreamCreateFile(String, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from an MP3, MP2, MP1, OGG, WAV, AIFF or plugin supported file.
+            <p>This overload implements Unicode filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Only used internal! See the file overload of <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> for details!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0579.xhtml">BASS_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from an MP3, MP2, MP1, OGG, WAV, AIFF or plugin supported file via user callback functions.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0580.xhtml">BASS_StreamCreatePush</a></td><td><div class="summary">
+            Creates a "push" stream (using the STREAMPROC_PUSH option).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0581.xhtml">BASS_StreamCreateURL</a></td><td><div class="summary">
+            Creates a sample stream from an MP3, MP2, MP1, OGG, WAV, AIFF or plugin supported file on the internet, optionally receiving the downloaded data in a callback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0582.xhtml">BASS_StreamFree</a></td><td><div class="summary">
+            Frees a sample stream's resources, including any SYNC/DSP/FX it has.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0583.xhtml">BASS_StreamGetFilePosition</a></td><td><div class="summary">
+            Retrieves the decoding/download/end position of a file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0585.xhtml">BASS_StreamPutData(Int32, <span id="LSTF7F58F14_49"></span>Byte<span id="LSTF7F58F14_50">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0586.xhtml">BASS_StreamPutData(Int32, <span id="LSTF7F58F14_51"></span>Int16<span id="LSTF7F58F14_52">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0587.xhtml">BASS_StreamPutData(Int32, <span id="LSTF7F58F14_53"></span>Int32<span id="LSTF7F58F14_54">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0588.xhtml">BASS_StreamPutData(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0589.xhtml">BASS_StreamPutData(Int32, <span id="LSTF7F58F14_55"></span>Single<span id="LSTF7F58F14_56">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0590.xhtml">BASS_StreamPutData(Int32, <span id="LSTF7F58F14_57"></span>Byte<span id="LSTF7F58F14_58">[]</span>, Int32, Int32)</a></td><td><div class="summary">
+            Adds sample data to a "push" stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0592.xhtml">BASS_StreamPutFileData(Int32, <span id="LSTF7F58F14_59"></span>Byte<span id="LSTF7F58F14_60">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds data to a "push buffered" user file stream's buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0593.xhtml">BASS_StreamPutFileData(Int32, <span id="LSTF7F58F14_61"></span>Int16<span id="LSTF7F58F14_62">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds data to a "push buffered" user file stream's buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0594.xhtml">BASS_StreamPutFileData(Int32, <span id="LSTF7F58F14_63"></span>Int32<span id="LSTF7F58F14_64">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds data to a "push buffered" user file stream's buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0595.xhtml">BASS_StreamPutFileData(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Adds data to a "push buffered" user file stream's buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0596.xhtml">BASS_StreamPutFileData(Int32, <span id="LSTF7F58F14_65"></span>Single<span id="LSTF7F58F14_66">[]</span>, Int32)</a></td><td><div class="summary">
+            Adds data to a "push buffered" user file stream's buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0597.xhtml">BASS_Update</a></td><td><div class="summary">
+            "Manually" updates the HSTREAM and HMUSIC channel buffers.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0598.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_0600.xhtml">LoadMe<span id="LSTF7F58F14_67">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0600.xhtml">LoadMe<span id="LSTF7F58F14_68">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0601.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

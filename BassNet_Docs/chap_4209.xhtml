@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.WaveBuffer.marker Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.WaveBuffer.marker Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            List of optional markers within the WaveForm (or <span class="keyword"><span id="LST97FA6E5F_2"></span></span>, if no markers are defined).
+            <p>Key (string) = Name of the marker, Value (long) = Position of the marker (in bytes of the rendering resolution).</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">Dictionary</span>&lt;<span class="identifier">string</span>, <span class="identifier">long</span>&gt; <span class="identifier">marker</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">marker</span> <span class="keyword">As</span> <span class="identifier">Dictionary</span>(<span class="keyword">Of</span> <span class="identifier">String</span>, <span class="identifier">Long</span>)</pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/xfhwa508">Dictionary</a><span id="LST97FA6E5F_3">&amp;lt;</span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a>, <a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><span id="LST97FA6E5F_4">&amp;gt;</span><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Markers might be used to highlight certain positions within a WaveForm, e.g. Cue-, Ramp-, Fade- or Mix-Points.
+            <p>Use the <a href="chap_4067.xhtml">DrawMarker</a> property to define if and how markers should be drawn within the WaveForm. The <a href="chap_4055.xhtml">ColorMarker</a> property will be used as the the drawing color.</p><p>Markers can be get, set or removed by using the <a href="chap_4124.xhtml">GetMarker(String)</a>, <a href="chap_4091.xhtml">AddMarker(String, Int64)</a>, <a href="chap_4148.xhtml">RemoveMarker(String)</a> or <a href="chap_4095.xhtml">ClearAllMarker<span id="LST97FA6E5F_5">()</span></a> methods.</p><p>Note: When using the <a href="chap_4091.xhtml">AddMarker(String, Int64)</a> method the position (in byte) will be converted to the original rendering resolution.
+            And when using the <a href="chap_4124.xhtml">GetMarker(String)</a> method the position will automatically be converted according to the <a href="chap_4176.xhtml">SyncPlayback(Int32)</a> stream.
+            However, if you try to access this member directly keep in mind, that marker positions should be according to it's original rendering resolution!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4200.xhtml">WaveForm<span id="LST97FA6E5F_6">.</span>WaveBuffer Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

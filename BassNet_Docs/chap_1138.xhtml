@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSSync Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSSync Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sync types to be used with <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> (param flag) and <a href="chap_1166.xhtml">SYNCPROC</a> (data flag).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSSync</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSSync</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_POS"><span class="selflink">BASS_SYNC_POS</span></td><td>0</td><td>
+            Sync when a channel reaches a position.
+            <p>param : position in bytes</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MUSICINST"><span class="selflink">BASS_SYNC_MUSICINST</span></td><td>1</td><td>
+            Sync when an instrument (sample for the non-instrument based formats) is played in a MOD music (not including retrigs).
+            <p>param : LOWORD=instrument (1=first) HIWORD=note (0=c0...119=b9, -1=all)</p><p>data : LOWORD=note HIWORD=volume (0-64)</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_END"><span class="selflink">BASS_SYNC_END</span></td><td>2</td><td>
+            Sync when a channel reaches the end.
+            <p>param : not used</p><p>data : 1 = the sync is triggered by a backward jump in a MOD music, otherwise not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MUSICFX"><span class="selflink">BASS_SYNC_MUSICFX</span></td><td>3</td><td>
+            Sync when the "sync" effect (XM/MTM/MOD: E8x/Wxx, IT/S3M: S2x) is used.
+            <p>param : 0:data=pos, 1:data="x" value</p><p>data : param=0: LOWORD=order HIWORD=row, param=1: "x" value</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_META"><span class="selflink">BASS_SYNC_META</span></td><td>4</td><td>
+            Sync when metadata is received in a stream.
+            <p>param : not used</p><p>data : not used - the updated metadata is available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (BASS_TAG_META)</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_SLIDE"><span class="selflink">BASS_SYNC_SLIDE</span></td><td>5</td><td>
+            Sync when an attribute slide is completed.
+            <p>param : not used</p><p>data : the type of slide completed (one of the BASS_SLIDE_xxx values)</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_STALL"><span class="selflink">BASS_SYNC_STALL</span></td><td>6</td><td>
+            Sync when playback has stalled.
+            <p>param : not used</p><p>data : 0=stalled, 1=resumed</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_DOWNLOAD"><span class="selflink">BASS_SYNC_DOWNLOAD</span></td><td>7</td><td>
+            Sync when downloading of an internet (or "buffered" user file) stream has ended.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_FREE"><span class="selflink">BASS_SYNC_FREE</span></td><td>8</td><td>
+            Sync when a channel is freed.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MUSICPOS"><span class="selflink">BASS_SYNC_MUSICPOS</span></td><td>10</td><td>
+            Sync when a MOD music reaches an order:row position.
+            <p>param : LOWORD=order (0=first, -1=all) HIWORD=row (0=first, -1=all)</p><p>data : LOWORD=order HIWORD=row</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_SETPOS"><span class="selflink">BASS_SYNC_SETPOS</span></td><td>11</td><td>
+            Sync when seeking (inc. looping and restarting). So it could be used to reset DSP/etc.
+            <p>param : position in bytes</p><p>data : 0=playback is unbroken, 1=if is it broken (eg. buffer flushed). The latter would be the time to reset DSP/etc.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_OGG_CHANGE"><span class="selflink">BASS_SYNC_OGG_CHANGE</span></td><td>12</td><td>
+            Sync when a new logical bitstream begins in a chained OGG stream. Updated tags are available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_DEV_FAIL"><span class="selflink">BASS_SYNC_DEV_FAIL</span></td><td>14</td><td>
+            Sync when the channel's device stops unexpectedly (eg. if it is disconnected/disabled). When this happens, it will not be possible to resume a recording but it may be possible to resume playback via <a href="chap_0566.xhtml">BASS_Start<span id="LSTA2D102DF_0">()</span></a> once the device becomes available again.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_DEV_FORMAT"><span class="selflink">BASS_SYNC_DEV_FORMAT</span></td><td>15</td><td>
+            Sync when the sample format (sample rate and/or channel count) of the channel's device changes. The new format is available from <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a>.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_POS_RAW"><span class="selflink">BASS_SYNC_POS_RAW</span></td><td>16</td><td>
+            Represents a synchronization type that triggers when a specific playback position is reached, using raw
+            byte offsets.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_THREAD"><span class="selflink">BASS_SYNC_THREAD</span></td><td>536870912</td><td>
+            FLAG: call sync in other thread
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIXTIME"><span class="selflink">BASS_SYNC_MIXTIME</span></td><td>1073741824</td><td>
+            FLAG: sync at mixtime, else at playtime
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_ONETIME"><span class="selflink">BASS_SYNC_ONETIME</span></td><td>-2147483648</td><td>
+            FLAG: sync only once, else continuously
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIXER_ENVELOPE"><span class="selflink">BASS_SYNC_MIXER_ENVELOPE</span></td><td>66048</td><td>
+            MIX add-on: Sync when an envelope reaches the end.
+            <p>param : not used</p><p>data : envelope type</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIXER_ENVELOPE_NODE"><span class="selflink">BASS_SYNC_MIXER_ENVELOPE_NODE</span></td><td>66049</td><td>
+            MIX add-on: Sync when an envelope node is reached.
+            <p>param : Optional limit the sync to a certain envelope type (one of the <a href="chap_2340.xhtml">BASSMIXEnvelope</a> values).</p><p>data : Will contain the envelope type in the LOWORD and the current node number in the HIWORD.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIXER_QUEUE"><span class="selflink">BASS_SYNC_MIXER_QUEUE</span></td><td>66050</td><td>
+            MIX add-on: Sync when a source is dequeued. This only applies to queued mixers (BASS_MIXER_QUEUE).
+            <p>param : not used</p><p>data : dequeued channel handle</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_WMA_CHANGE"><span class="selflink">BASS_SYNC_WMA_CHANGE</span></td><td>65792</td><td>
+            WMA add-on: Sync on a track change in a server-side playlist. Updated tags are available via <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            <p>param : not used</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_WMA_META"><span class="selflink">BASS_SYNC_WMA_META</span></td><td>65793</td><td>
+            WMA add-on: Sync on a mid-stream tag change in a server-side playlist. Updated tags are available via <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            <p>param : not used</p><p>data : not used - the updated metadata is available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (BASS_TAG_WMA_META)</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_CD_ERROR"><span class="selflink">BASS_SYNC_CD_ERROR</span></td><td>1000</td><td>
+            CD add-on: Sync when playback is stopped due to an error. For example, the drive door being opened.
+            <p>param : not used</p><p>data : the position that was being read from the CD track at the time.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_CD_SPEED"><span class="selflink">BASS_SYNC_CD_SPEED</span></td><td>1002</td><td>
+            CD add-on: Sync when the read speed is automatically changed due to the BASS_CONFIG_CD_AUTOSPEED setting.
+            <p>param : not used</p><p>data : the new read speed.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_WINAMP_SYNC_BITRATE"><span class="selflink">BASS_WINAMP_SYNC_BITRATE</span></td><td>100</td><td>
+            WINAMP add-on: Sync when bitrate is changed or retrieved from a winamp input plug-in.
+            <p>param : not used</p><p>data : the bitrate retrieved from the winamp input plug-in - called when it is retrieved or changed (VBR MP3s, OGGs, etc).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_MARKER"><span class="selflink">BASS_SYNC_MIDI_MARKER</span></td><td>65536</td><td>
+            MIDI add-on: Sync when a marker is encountered.
+            <p>param : not used</p><p>data : the marker index, which can be used in a <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a> call.</p><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAAAKCDA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  BASS_MIDI_MARK mark = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_MARKER, data);
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAAAAKCDA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MidiSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">Dim</span> mark <span class="highlight-keyword">As</span> BASS_MIDI_MARK = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_MARKER, data)
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_CUE"><span class="selflink">BASS_SYNC_MIDI_CUE</span></td><td>65537</td><td>
+            MIDI add-on: Sync when a cue is encountered.
+            <p>param : not used</p><p>data : the marker index, which can be used in a <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a> call.</p><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAAAJCDA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  BASS_MIDI_MARK mark = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_CUE, data);
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAAAAJCDA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MidiSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">Dim</span> mark <span class="highlight-keyword">As</span> BASS_MIDI_MARK = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_CUE, data)
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_LYRIC"><span class="selflink">BASS_SYNC_MIDI_LYRIC</span></td><td>65538</td><td>
+            MIDI add-on: Sync when a lyric event is encountered.
+            <p>param : not used</p><p>data : the marker index, which can be used in a <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a> call.
+            If the text begins with a '/' (slash) character, a new line should be started. If it begins with a '\' (backslash) character, the display should be cleared.</p><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAAAICDA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  BASS_MIDI_MARK mark = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_LYRIC, data);
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAAAAICDA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MidiSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">Dim</span> mark <span class="highlight-keyword">As</span> BASS_MIDI_MARK = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_LYRIC, data)
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_TEXT"><span class="selflink">BASS_SYNC_MIDI_TEXT</span></td><td>65539</td><td>
+            MIDI add-on: Sync when a text event is encountered.
+            <p>param : not used</p><p>data : the marker index, which can be used in a <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a> call.
+            Lyrics can sometimes be found in BASS_MIDI_MARK_TEXT instead of BASS_MIDI_MARK_LYRIC markers.</p><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAAAAHCDA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MidiSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  BASS_MIDI_MARK mark = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_SYNC_MIDI_TEXT, data);
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAAAAHCDA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MidiSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">Dim</span> mark <span class="highlight-keyword">As</span> BASS_MIDI_MARK = BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_SYNC_MIDI_TEXT, data)
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_EVENT"><span class="selflink">BASS_SYNC_MIDI_EVENT</span></td><td>65540</td><td>
+            MIDI add-on: Sync when a type of event is processed, in either a MIDI file or <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a>.
+            <p>param : event type (0 = all types).</p><p>data : LOWORD = event parameter, HIWORD = channel  (high 8 bits contain the event type when syncing on all types). See <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a> for a list of event types and their parameters.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_TICK"><span class="selflink">BASS_SYNC_MIDI_TICK</span></td><td>65541</td><td>
+            MIDI add-on: Sync when reaching a tick position.
+            <p>param : tick position.</p><p>data : not used</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_TIMESIG"><span class="selflink">BASS_SYNC_MIDI_TIMESIG</span></td><td>65542</td><td>
+            MIDI add-on: Sync when a time signature event is processed.
+            <p>param : event type.</p><p>data : The time signature events are given (by <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>) in the form of "numerator/denominator metronome-pulse 32nd-notes-per-MIDI-quarter-note", eg. "4/4 24 8".</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_MIDI_KEYSIG"><span class="selflink">BASS_SYNC_MIDI_KEYSIG</span></td><td>65543</td><td>
+            MIDI add-on: Sync when a key signature event is processed.
+            <p>param : event type.</p><p>data : The key signature events are given (by <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>) in the form of "a b", where a is the number of sharps (if positive) or flats (if negative), and b signifies major (if 0) or minor (if 1).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_HLS_SEGMENT"><span class="selflink">BASS_SYNC_HLS_SEGMENT</span></td><td>66304</td><td>
+            BASShls add-on: Sync when a new segment begins downloading.
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_HLS_SDT"><span class="selflink">BASS_SYNC_HLS_SDT</span></td><td>66305</td><td>
+            BASShls add-on: Sync when a new MPEG-TS/DVB Service Description Table (SDT) has been received. The updated SDT is available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (type BASS_TAG_HLS_SDT).
+            <p>param : not used.</p><p>data : not used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSSync.BASS_SYNC_HLS_EMSG"><span class="selflink">BASS_SYNC_HLS_EMSG</span></td><td>66306</td><td>
+            BASShls add-on: Sync when a new EMSG has been received. The updated EMSG is available from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (type BASS_TAG_HLS_EMSG).
+            <p>param : not used.</p><p>data : not used.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

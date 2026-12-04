@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_GetDeviceInfo Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_GetDeviceInfo Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on a Wasapi device (endpoint).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASS_WASAPI_DEVICEINFO</span> <span class="identifier">BASS_WASAPI_GetDeviceInfo</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_GetDeviceInfo</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASS_WASAPI_DEVICEINFO</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTBF31895D_1">.</span>Int32</a><br />The device to get the information of... 0 = first.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_4454.xhtml">BASS_WASAPI_DEVICEINFO</a><br />If successful, then an instance of the <a href="chap_4454.xhtml">BASS_WASAPI_DEVICEINFO</a> class is returned, else <span class="keyword"><span id="LSTBF31895D_2"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTBF31895D_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function can be used to enumerate the available Wasapi devices (endpoints) for a setup dialog. 
+            <p>Note: Input (capture) devices can be determined by evaluating the <a href="chap_4469.xhtml">flags</a> member (which must be either BASS_DEVICE_INPUT or BASS_DEVICE_LOOPBACK).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WASAPI</td><td>WASAPI is not available.</td></tr><tr><td>BASS_ERROR_DEVICE</td><td>The device number specified is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_WASAPI_DEVICEINFO info;
+<span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> n = <span class="highlight-number">0</span>; (info = BassWasapi.BASS_WASAPI_GetDeviceInfo(n)) != <span class="highlight-keyword">null</span>; n++)
+{
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> n <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_WASAPI_DEVICEINFO()
+<span class="highlight-keyword">While</span> <span class="highlight-keyword">Not</span> (info <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>)
+  info = BassWasapi.BASS_WASAPI_GetDeviceDescription(n)
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (info <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    ...
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  n += <span class="highlight-number">1</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span></pre></div></div>
+            Or use the <a href="chap_4504.xhtml">BASS_WASAPI_GetDeviceInfos<span id="LSTBF31895D_4">()</span></a> method for more convenience.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4501.xhtml">BASS_WASAPI_GetDeviceInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

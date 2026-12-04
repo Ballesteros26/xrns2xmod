@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class provides ready-made members for direct and more simple ASIO usage together with BASS channels.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST81DFAAA0_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.BassAsio<span id="LST81DFAAA0_1">.</span>BassAsioHandler</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BassAsioHandler</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BassAsioHandler</span></pre></div></div><p>The <span class="selflink">BassAsioHandler</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4392.xhtml">BassAsioHandler<span id="LST81DFAAA0_2">()</span></a></td><td><div class="summary">
+            Default constructor - leaving all defaults and not assigning any ASIO channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4393.xhtml">BassAsioHandler(Int32, Int32, Int32, BASSASIOFormat)</a></td><td><div class="summary">
+            Creates an instance of the ASIO handler for output - initializing and enabling the given ASIO device and channel according to the Bass stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4394.xhtml">BassAsioHandler(Boolean, Int32, Int32, Int32, BASSASIOFormat, Double)</a></td><td><div class="summary">
+            Creates an instance of the ASIO handler - initializing and enabling the given ASIO device and channel.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4396.xhtml">BypassFullDuplex</a></td><td><div class="summary">
+            Gets or Sets the bypass flag for full-duplex ASIO output processing (default is <span class="keyword"><span id="LST81DFAAA0_3"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4397.xhtml">Channel</a></td><td><div class="summary">
+            Returns the first ASIO channel being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4398.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            Gets the total number of ASIO channel which are joined together, starting with <a href="chap_4397.xhtml">Channel</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4399.xhtml">Device</a></td><td><div class="summary">
+            Returns the ASIO device being used by the Asio handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4400.xhtml">DeviceVolume</a></td><td><div class="summary">
+            Gets or Sets the master volume of the <a href="chap_4399.xhtml">Device</a> between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4401.xhtml">Format</a></td><td><div class="summary">
+            Gets or Sets the actual ASIO channel format (default is BASS_ASIO_FORMAT_FLOAT).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4402.xhtml">FullDuplexChannel</a></td><td><div class="summary">
+            Returns the first full-duplex ASIO output channel being used (or -1, if not used).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4403.xhtml">FullDuplexDevice</a></td><td><div class="summary">
+            Returns the full-duplex ASIO output device being used (or -1, if not used).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4404.xhtml">InputChannel</a></td><td><div class="summary">
+            Returns an input channel which allows you to retrieve the recorded sample data and/or apply any DSP/FX on Asio input.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4405.xhtml">InternalAsioProc</a></td><td><div class="summary">
+            Gets the <a href="chap_4289.xhtml">ASIOPROC</a> currently being used by the Asio handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4406.xhtml">IsInput</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST81DFAAA0_4"></span></span>, if the ASIO handler is used with an ASIO input device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4407.xhtml">IsInputFullDuplex</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST81DFAAA0_5"></span></span>, if the ASIO handler is used with an ASIO input device and the full-duplex option was set via <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4408.xhtml">IsMirrored</a></td><td><div class="summary">
+            Returns if the ASIO <a href="chap_4397.xhtml">Channel</a> is being mirrored to another output channel.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4409.xhtml">IsResampling</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST81DFAAA0_6"></span></span>, if resampling takes place on the used <a href="chap_4397.xhtml">Channel</a> and <a href="chap_4399.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4410.xhtml">MirrorChannel</a></td><td><div class="summary">
+            Gets the first ASIO mirror channel (or -1 if not mirrored).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4411.xhtml">OutputChannel</a></td><td><div class="summary">
+            Gets or Sets the BASS output channel handle which is used with this ASIO handler.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4412.xhtml">Pan</a></td><td><div class="summary">
+            Gets or Sets the panning of the <a href="chap_4397.xhtml">Channel</a> (and all joined <a href="chap_4398.xhtml">ChannelNumChans</a>) between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4413.xhtml">PanMirror</a></td><td><div class="summary">
+            Gets or Sets the panning of the <a href="chap_4410.xhtml">MirrorChannel</a> (and all attached <a href="chap_4398.xhtml">ChannelNumChans</a>) between -1 (left) to +1 (right), 0=centered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4414.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets or Sets the actual ASIO channel sample rate in Hz (default is 48000).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4415.xhtml">UseInput</a></td><td><div class="summary">
+            Enables the use of the <a href="chap_4404.xhtml">InputChannel</a> channel with ASIO input (which is the default for Asio input).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4416.xhtml">Volume</a></td><td><div class="summary">
+            Gets or Sets the volume of the <a href="chap_4397.xhtml">Channel</a> (and all joined <a href="chap_4398.xhtml">ChannelNumChans</a>) between 0 (silent) and 1 (full).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4417.xhtml">VolumeMirror</a></td><td><div class="summary">
+            Gets or Sets the volume of the <a href="chap_4410.xhtml">MirrorChannel</a> (and all attached <a href="chap_4398.xhtml">ChannelNumChans</a>) between 0 (silent) and 1 (full).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4419.xhtml">AsioInputCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4289.xhtml">ASIOPROC</a> callback procedure which might be used for ASIO input.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4420.xhtml">AsioOutputCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4289.xhtml">ASIOPROC</a> callback procedure which might be used for ASIO output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4421.xhtml">AsioToAsioFullDuplexCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4289.xhtml">ASIOPROC</a> callback procedure which might be used for full-duplex ASIO input to Asio output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4422.xhtml">AsioToBassFullDuplexCallback</a></td><td><div class="summary">
+            Provides a ready made <a href="chap_4289.xhtml">ASIOPROC</a> callback procedure which might be used for full-duplex ASIO input to Bass output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4423.xhtml">AssignOutputChannel</a></td><td><div class="summary">
+            Assigns a (new) BASS channel handle for ASIO output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4424.xhtml">Dispose</a></td><td><div class="summary">
+            Disposes an instance of this class also unjoining and disabling all used ASIO channels.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_4425.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST81DFAAA0_7">.</span>Finalize<span id="LST81DFAAA0_8">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4426.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or Unpauses the ASIO <a href="chap_4397.xhtml">Channel</a>(s) being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4427.xhtml">PauseMirror</a></td><td><div class="summary">
+            Pauses or Unpauses the <a href="chap_4410.xhtml">MirrorChannel</a>(s) being used.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4428.xhtml">RemoveFullDuplex</a></td><td><div class="summary">
+            Removes the full-duplex option from ASIO input.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4429.xhtml">RemoveMirror</a></td><td><div class="summary">
+            Removes a mirror set on the current ASIO <a href="chap_4397.xhtml">Channel</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a></td><td><div class="summary">
+            Sets the full-duplex option for ASIO input using the given ASIO output device and channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4432.xhtml">SetFullDuplex(Int32, BASSFlag, Boolean)</a></td><td><div class="summary">
+            Sets the full-duplex option for ASIO input using the given BASS output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4433.xhtml">SetMirror</a></td><td><div class="summary">
+            Mirrors the current ASIO <a href="chap_4397.xhtml">Channel</a> to the given output channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4434.xhtml">Start</a></td><td><div class="summary">
+            Starts the Asio <a href="chap_4399.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4435.xhtml">StartFullDuplex</a></td><td><div class="summary">
+            Starts the Asio <a href="chap_4403.xhtml">FullDuplexDevice</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4436.xhtml">Stop</a></td><td><div class="summary">
+            Stops the Asio <a href="chap_4399.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4437.xhtml">StopFullDuplex</a></td><td><div class="summary">
+            Stops the Asio <a href="chap_4403.xhtml">FullDuplexDevice</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_4439.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that an asio handler notification event (sync) has occurred.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_4441.xhtml">UseDedicatedThreads</a></td><td><div class="summary">
+            Gets or Sets, if the driver should be hosted in a dedicated thread.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            You might use this class for almost all use cases in terms of Asio handling, e.g.:
+            <div class="tableSection"><table><tbody><tr><th>Scenario:</th><th>How-To:</th></tr><tr><td>Asio output</td><td>A Bass decoding channel or a recording channel feeding Asio output.
+            <p>Simply use the corresponding output constructor to specify the Asio <a href="chap_4399.xhtml">Device</a> and <a href="chap_4397.xhtml">Channel</a> as well the <a href="chap_4411.xhtml">OutputChannel</a> to use and you are done.
+            The <a href="chap_4414.xhtml">SampleRate</a>, <a href="chap_4398.xhtml">ChannelNumChans</a> and <a href="chap_4401.xhtml">Format</a> will automatically be aligned. Use the <a href="chap_4423.xhtml">AssignOutputChannel(Int32)</a> method to change the underlying bass channel on the fly.</p></td></tr><tr><td>Asio input</td><td>Directly record from Asio input.
+            <p>Simply use the corresponding input constructor to specify the Asio <a href="chap_4399.xhtml">Device</a>, <a href="chap_4397.xhtml">Channel</a>, <a href="chap_4414.xhtml">SampleRate</a>, <a href="chap_4398.xhtml">ChannelNumChans</a> and <a href="chap_4401.xhtml">Format</a> you want to record at.
+            To retrieve the input sample data use the <a href="chap_4404.xhtml">InputChannel</a> channel (e.g. setup an <a href="chap_0392.xhtml">own DSP</a>, use it with the <a href="chap_4218.xhtml">WaveWriter</a> or <a href="chap_2911.xhtml">Encoder Framework</a>).</p></td></tr><tr><td>Asio input, full-duplex to Asio</td><td>Monitor your Asio input on any Asio output.
+            <p>To enable full-duplex just call the Asio overload of the <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a> method (when done call <a href="chap_4428.xhtml">RemoveFullDuplex(Boolean)</a>).</p></td></tr><tr><td>Asio input, full-duplex to BASS</td><td>Monitor your Asio input on any BASS device.
+            <p>To enable full-duplex just call the bass overload of the <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a> method (when done call <a href="chap_4428.xhtml">RemoveFullDuplex(Boolean)</a>).</p></td></tr><tr><td>DSP/FX</td><td>You can set any DSP/FX on either the input and/or the output (full-duplex).
+            <p>See <a href="chap_4404.xhtml">InputChannel</a> and <a href="chap_4411.xhtml">OutputChannel</a> for more details.</p></td></tr></tbody></table></div><p>You might use the <a href="chap_4416.xhtml">Volume</a> and <a href="chap_4412.xhtml">Pan</a> properties to easily control your Asio input/output settings.
+            Asio mirrors are also supported via the <a href="chap_4433.xhtml">SetMirror(Int32)</a> and <a href="chap_4429.xhtml">RemoveMirror<span id="LST81DFAAA0_9">()</span></a> methods. Mirrors have independent <a href="chap_4417.xhtml">VolumeMirror</a> and <a href="chap_4413.xhtml">PanMirror</a> settings.</p><p>Asio channels can be paused and resumed at any time by using the <a href="chap_4426.xhtml">Pause(Boolean)</a> method.
+            To physically start the used Asio device the <a href="chap_4434.xhtml">Start(Int32, Int32)</a> method might be used. <a href="chap_4436.xhtml">Stop<span id="LST81DFAAA0_10">()</span></a> will unjoin, disable and stop the Asio device (if really needed).</p><p>Caution: Once you created an instance of this class, the respective ASIO channels are joined and enabled.
+            The used ASIO channels will NOT be unjoined or disabled automatically when an instance of this class is being disposed by the .Net Garbage Collector!
+            Call the <a href="chap_4424.xhtml">Dispose<span id="LST81DFAAA0_11">()</span></a> method manually to completely free all assigned ASIO channels, including any full-duplex and the mirror options.
+            However, calling <a href="chap_4424.xhtml">Dispose<span id="LST81DFAAA0_12">()</span></a> will not stop the Asio device - this has to be done manually in any case (e.g. by calling <a href="chap_4436.xhtml">Stop<span id="LST81DFAAA0_13">()</span></a>)!</p><p>Note: This class internally uses <a href="chap_0304.xhtml">Un4seen.Bass</a>, so you need to provide the native BASS.dll as well when using this class.</p><p>The <a href="chap_4420.xhtml">AsioOutputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a>, <a href="chap_4419.xhtml">AsioInputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a>, <a href="chap_4421.xhtml">AsioToAsioFullDuplexCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> and <a href="chap_4422.xhtml">AsioToBassFullDuplexCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> callbacks are virtual methods 
+            which might be overloaded if you want to derive your own ASIO handler with any special callback handling.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (a Bass channel is feeding Asio output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+    <span class="highlight-comment">// assign ASIO output to the first device and channel</span>
+    <span class="highlight-comment">// and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+    _asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream);
+    <span class="highlight-comment">// start ASIO</span>
+    _asio.Start(<span class="highlight-number">0</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' assign ASIO output to the first device and channel</span>
+  <span class="highlight-comment">' and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+  _asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream)
+  <span class="highlight-comment">' start ASIO</span>
+  _asio.Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Automatic use of the BassAsioHandler (Asio recording input, Asio full-duplex output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">// the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// when you want to disbale all associated channels, call:</span>
+_asio.Dispose();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">' the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' when you want to disbale all associated channels, call:</span>
+_asio.Dispose()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

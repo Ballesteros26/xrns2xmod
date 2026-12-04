@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.RenderRecording Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.RenderRecording Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Renders live recorded data and generates the WaveForm data for it.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">RenderRecording</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">RenderRecording</span></pre></div></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Call this method subsequently and often enough to get the actual recording data and perform the rendering of that data.
+            <p>You must have started live rendering recording with <a href="chap_4166.xhtml">RenderStartRecording(Int32, Int32, Int32)</a> before calling this method.</p><p>You might use the method either within a <a href="chap_1164.xhtml">RECORDPROC</a> or via your own timer callback at any time when new sample data is available.
+            This overload actually calls <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> internally, so it is not recommended to use this with a stream channel (but only with buffered recording channels), since it will steal sample from the stream.</p><p>This overload only exists for backwards compatibility it is advised to use this overload only when needed, since the 'other' overload of this method might be faster and more accurate.</p><p>Calling this method after you have stopped live recording rendering with <a href="chap_4169.xhtml">RenderStopRecording<span id="LSTF3CBBFDC_1">()</span></a> has no effect anymore.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> WaveForm WF = <span class="highlight-keyword">null</span>;
+<span class="highlight-keyword">private</span> RECORDPROC _myRecProc; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _recHandle = <span class="highlight-number">0</span>;
+...
+_myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, _myRecProc, IntPtr.Zero);
+<span class="highlight-comment">// create a live recording WaveForm</span>
+WF = <span class="highlight-keyword">new</span> WaveForm();
+WF.FrameResolution = <span class="highlight-number">0.01</span>f; <span class="highlight-comment">// 10ms are nice</span>
+<span class="highlight-comment">// start a live recording waveform with 10sec. init size and 5sec. next size</span>
+WF.RenderStartRecording(_recHandle, <span class="highlight-number">10</span>, <span class="highlight-number">5</span>);
+<span class="highlight-comment">// really start recording</span>
+Bass.BASS_ChannelPlay(_recHandle, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// stops recording</span>
+Bass.BASS_ChannelStop(_recHandle);
+<span class="highlight-comment">// stop the live recording waveform</span>
+<span class="highlight-keyword">if</span> (WF != <span class="highlight-keyword">null</span>)
+{
+  WF.RenderStopRecording();
+  DrawWave();
+}
+...
+<span class="highlight-comment">// the recording callback in which we will render the WaveForm</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (length &gt; <span class="highlight-number">0</span> &amp;&amp; buffer != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// get and draw our live recording waveform</span>
+    WF.RenderRecording(buffer, length);
+    DrawWave();
+  }
+  <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>; <span class="highlight-comment">// always continue recording</span>
+}
+...
+<span class="highlight-comment">// draws a rendered WaveForm to a PictureBox</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> DrawWave()
+{
+  <span class="highlight-keyword">if</span> (WF != <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">this</span>.pictureBoxLiveWave.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">this</span>.pictureBoxLiveWave.Width, 
+                                                              <span class="highlight-keyword">this</span>.pictureBoxLiveWave.Height, 
+                                                              <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">false</span>);
+  <span class="highlight-keyword">else</span>
+    <span class="highlight-keyword">this</span>.pictureBoxLiveWave.BackgroundImage = <span class="highlight-keyword">null</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> WF <span class="highlight-keyword">As</span> WaveForm = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+...
+_myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecording)
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, _myRecProc, IntPtr.Zero)
+<span class="highlight-comment">' create a live recording WaveForm</span>
+WF = <span class="highlight-keyword">New</span> WaveForm()
+WF.FrameResolution = <span class="highlight-number">0.01</span>F <span class="highlight-comment">' 10ms are nice</span>
+<span class="highlight-comment">' start a live recording waveform with 10sec. init size and 5sec. next size</span>
+WF.RenderStartRecording(_recHandle, <span class="highlight-number">10</span>, <span class="highlight-number">5</span>)
+<span class="highlight-comment">' really start recording</span>
+Bass.BASS_ChannelPlay(_recHandle, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' stops recording</span>
+Bass.BASS_ChannelStop(_recHandle)
+<span class="highlight-comment">' stop the live recording waveform</span>
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (WF <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  WF.RenderStopRecording()
+  DrawWave()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' the recording callback in which we will render the WaveForm</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">If</span> length &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> buffer &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' get and draw our live recording waveform</span>
+    WF.RenderRecording(buffer, length)
+    DrawWave()
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span> <span class="highlight-comment">' always continue recording</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-comment">' draws a rendered WaveForm to a PictureBox</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> DrawWave()
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (WF <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Me</span>.pictureBoxLiveWave.BackgroundImage = WF.CreateBitmap(<span class="highlight-keyword">Me</span>.pictureBoxLiveWave.Width, 
+                                                            <span class="highlight-keyword">Me</span>.pictureBoxLiveWave.Height, 
+                                                            <span class="highlight-number">-1</span>, <span class="highlight-number">-1</span>, <span class="highlight-keyword">False</span>)
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">Me</span>.pictureBoxLiveWave.BackgroundImage = <span class="highlight-keyword">Nothing</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4155.xhtml">RenderRecording Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

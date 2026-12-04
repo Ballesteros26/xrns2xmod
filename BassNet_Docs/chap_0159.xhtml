@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiOutputDevice Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiOutputDevice Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class handles all communication with a Midi output device.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST4B8E374D_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">radio42.Multimedia.Midi<span id="LST4B8E374D_1">.</span>MidiOutputDevice</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">MidiOutputDevice</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">MidiOutputDevice</span></pre></div></div><p>The <span class="selflink">MidiOutputDevice</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0160.xhtml">MidiOutputDevice</a></td><td><div class="summary">
+            Creates a new instance of a MidiOutputDevice.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0162.xhtml">Device</a></td><td><div class="summary">
+            Returns the device handle for this output device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0163.xhtml">DeviceID</a></td><td><div class="summary">
+            Returns the device id (number) which was used to create this instance.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0164.xhtml">IsDisposed</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST4B8E374D_2"></span></span>, if this class is being disposed.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0165.xhtml">IsOpened</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST4B8E374D_3"></span></span> if the Midi output device is opened - else <span class="keyword"><span id="LST4B8E374D_4"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0166.xhtml">LastErrorCode</a></td><td><div class="summary">
+            Returns the last Midi error code (see <a href="chap_0099.xhtml">MIDIError</a> for possible values).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0167.xhtml">User</a></td><td><div class="summary">
+            User instance data to be used when sending system-exclusive messages.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0169.xhtml">Close</a></td><td><div class="summary">
+            Closes the Midi output device using the <a href="chap_0163.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0170.xhtml">Connect</a></td><td><div class="summary">
+            Connects this output device (must actually be a MIDI thru device) to a MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0171.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects this output device (must actually be a MIDI thru device) from a MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0172.xhtml">Dispose</a></td><td><div class="summary">
+            Releases all managed and unmanaged resources used by this class.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_0173.xhtml">Finalize</a></td><td><div class="summary">
+            Destructor of the MidiOutputDevice for finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST4B8E374D_5">.</span>Finalize<span id="LST4B8E374D_6">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0174.xhtml">GetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available Midi output devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0175.xhtml">GetDeviceDescription</a></td><td><div class="summary">
+            Returns the name of the given output device ID.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0176.xhtml">GetDeviceDescriptions</a></td><td><div class="summary">
+            Returns all available Midi output device names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0177.xhtml">GetInfo</a></td><td><div class="summary">
+            Determines the capabilities of a specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0178.xhtml">GetMidiPorts</a></td><td><div class="summary">
+            Returns all available Midi output port IDs.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0179.xhtml">Open</a></td><td><div class="summary">
+            Opens the Midi output device using the <a href="chap_0163.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0181.xhtml">Send(<span id="LST4B8E374D_7"></span>Byte<span id="LST4B8E374D_8">[]</span>)</a></td><td><div class="summary">
+            Sends a system-exclusive message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0182.xhtml">Send(Int32)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0183.xhtml">Send(MidiShortMessage)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0184.xhtml">Send(MidiSysExMessage)</a></td><td><div class="summary">
+            Sends a system-exclusive message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0185.xhtml">Send(Byte, Byte, Byte)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0186.xhtml">Send(MIDIStatus, Byte, Byte, Byte)</a></td><td><div class="summary">
+            Sends a short message to the output <a href="chap_0162.xhtml">Device</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_0188.xhtml">MessageReceived</a></td><td><div class="summary">
+            Event handler used to notify that the output device has processed a message or the status has changed.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Create an instance of this class and specify a <a href="chap_0163.xhtml">DeviceID</a> to be used. You might use the <a href="chap_0174.xhtml">GetDeviceCount<span id="LST4B8E374D_9">()</span></a> and the <a href="chap_0176.xhtml">GetDeviceDescriptions<span id="LST4B8E374D_10">()</span></a> to enumerate all available Midi output devices (use the <a href="chap_0177.xhtml">GetInfo(Int32)</a> method to retrieve the device capabilities).
+            <p>After you have called the <a href="chap_0179.xhtml">Open<span id="LST4B8E374D_11">()</span></a> method the <a href="chap_0162.xhtml">Device</a> is being used.</p><p>It is a good idea to subscribe to the <a href="chap_0188.xhtml">MessageReceived</a> event handler before calling <a href="chap_0179.xhtml">Open<span id="LST4B8E374D_12">()</span></a>. However, this is generally not needed, since a for an output device there not many events being received (beside that the device is opened and closed and that the Midi output device has finished with a system-exclusive message).
+            The <a href="chap_0142.xhtml">MidiMessageEventArgs</a> contains a <a href="chap_0154.xhtml">MidiMessageEventType</a> which allows you to react to all possible scenarios and to process all Midi messages and events.</p><p>To send any short or system-exclusive message use one of the <a href="chap_0183.xhtml">Send(MidiShortMessage)</a> overloads. You might use the <a href="chap_0189.xhtml">MidiShortMessage</a> resp. the <a href="chap_0249.xhtml">MidiSysExMessage</a> class in order to construct any message to be send.</p><p>Once you're done with the device call <a href="chap_0169.xhtml">Close<span id="LST4B8E374D_13">()</span></a> to close the device and release it.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> radio42.Multimedia.Midi;
+...
+<span class="highlight-keyword">private</span> MidiOutputDevice _outDevice;
+...
+<span class="highlight-comment">// open a certain Midi output device</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OpenDevice(<span class="highlight-keyword">int</span> device)
+{
+  _outDevice = <span class="highlight-keyword">new</span> MidiOutputDevice(device);
+  <span class="highlight-keyword">if</span> (!_outDevice.Open())
+    MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _outDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+  }
+}
+
+<span class="highlight-comment">// close the Midi output device</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> StopAndCloseDevice()
+{
+  <span class="highlight-keyword">if</span> (_outDevice != <span class="highlight-keyword">null</span> &amp;&amp; _outDevice.IsOpened)
+  {
+    _outDevice.Close();
+  }
+}
+...
+<span class="highlight-comment">// create and send a new short message to the output device</span>
+MidiShortMessage msg = <span class="highlight-keyword">new</span> MidiShortMessage(MIDIStatus.NoteOn, <span class="highlight-number">0</span>, <span class="highlight-number">64</span>, <span class="highlight-number">65</span>, <span class="highlight-number">0</span>);
+<span class="highlight-keyword">if</span> ( _outDevice.Send(msg) )
+  Console.WriteLine(<span class="highlight-literal">"Error sending short message!"</span>);
+...
+<span class="highlight-comment">// create a new system-exclusive message for the output device</span>
+MidiSysExMessage sysex = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">false</span>, _outDevice.Device);
+sysex.CreateBuffer( <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[<span class="highlight-number">7</span>] {<span class="highlight-number">0xF0</span>, <span class="highlight-number">0x43</span>, <span class="highlight-number">0x75</span>, <span class="highlight-number">0x73</span>, <span class="highlight-number">0x12</span>, <span class="highlight-number">0x00</span>, <span class="highlight-number">0xF7</span>} );
+<span class="highlight-comment">// send it</span>
+<span class="highlight-keyword">if</span> ( _outDevice.Send(sysex) )
+  Console.WriteLine(<span class="highlight-literal">"Error sending system-exclusive message!"</span>);
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> radio42.Multimedia.Midi
+...
+<span class="highlight-keyword">Private</span> _outDevice <span class="highlight-keyword">As</span> MidiOutputDevice
+...
+<span class="highlight-comment">' open a certain Midi output device</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OpenDevice(device <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+  _outDevice = <span class="highlight-keyword">New</span> MidiOutputDevice(device)
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _outDevice.Open() <span class="highlight-keyword">Then</span>
+    MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _outDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-comment">' close the Midi output device</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> StopAndCloseDevice()
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_outDevice <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> _outDevice.IsOpened <span class="highlight-keyword">Then</span>
+    _outDevice.Close()
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+...
+<span class="highlight-comment">' create and send a new short message to the output device</span>
+<span class="highlight-keyword">Dim</span> msg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiShortMessage(MIDIStatus.NoteOn, <span class="highlight-number">0</span>, <span class="highlight-number">64</span>, <span class="highlight-number">65</span>, <span class="highlight-number">0</span>)
+  <span class="highlight-keyword">If</span> _outDevice.Send(msg) <span class="highlight-keyword">Then</span>
+    Console.WriteLine(<span class="highlight-literal">"Error sending short message!"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+...
+<span class="highlight-comment">' create a new system-exclusive message for the output device</span>
+<span class="highlight-keyword">Dim</span> sysex <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">False</span>, _outDevice.Device)
+sysex.CreateBuffer(<span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(<span class="highlight-number">7</span>) {<span class="highlight-number">&amp;HF0</span>, <span class="highlight-number">&amp;H43</span>, <span class="highlight-number">&amp;H75</span>, <span class="highlight-number">&amp;H73</span>, <span class="highlight-number">&amp;H12</span>, <span class="highlight-number">&amp;H0</span>, <span class="highlight-number">&amp;HF7</span>})
+<span class="highlight-comment">' send it</span>
+<span class="highlight-keyword">If</span> _outDevice.Send(sysex) <span class="highlight-keyword">Then</span>
+  Console.WriteLine(<span class="highlight-literal">"Error sending system-exclusive message!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

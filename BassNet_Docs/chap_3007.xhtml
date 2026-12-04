@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_BufferStream Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_BufferStream Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Stream Buffer DSP (to clone a BASS stream's current sample data to a decoding stream).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST3BACEAFD_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2880.xhtml">Un4seen.Bass.Misc<span id="LST3BACEAFD_1">.</span>BaseDSP</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST3BACEAFD_2">.</span>DSP_BufferStream</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">DSP_BufferStream</span> : <span class="identifier">BaseDSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">DSP_BufferStream</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseDSP</span></pre></div></div><p>The <span class="selflink">DSP_BufferStream</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3009.xhtml">DSP_BufferStream<span id="LST3BACEAFD_3">()</span></a></td><td><div class="summary">
+            Creates a new instance of the Stream Buffer DSP, not assigning the DSP yet.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3010.xhtml">DSP_BufferStream(Int32, Int32)</a></td><td><div class="summary">
+            Creates a new instance of the Stream Buffer DSP, which already assigns the DSP (<a href="chap_2906.xhtml">Start<span id="LST3BACEAFD_4">()</span></a> will be called automatically).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3012.xhtml">BufferPosition</a></td><td><div class="summary">
+            Gets or Sets the current buffer position in bytes.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3013.xhtml">BufferStream</a></td><td><div class="summary">
+            Gets the buffered BASS stream (the created custom stream).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3014.xhtml">BufferStreamFlags</a></td><td><div class="summary">
+            Gets the channel flags of the  being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3015.xhtml">ConfigBuffer</a></td><td><div class="summary">
+            Gets or Sets the buffer length in milliseconds to be used (between 1 and 5000).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3016.xhtml">ConfigBufferLength</a></td><td><div class="summary">
+            Gets the buffer length in bytes which is being used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LST3BACEAFD_5"></span></span>=assigned, <span class="keyword"><span id="LST3BACEAFD_6"></span></span>=not assigned).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LST3BACEAFD_7"></span></span>=bypass).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3017.xhtml">IsOutputBuffered</a></td><td><div class="summary">
+            Gets or Sets, if the <a href="chap_3013.xhtml">BufferStream</a> should be buffered or not (default is <span class="keyword"><span id="LST3BACEAFD_8"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3018.xhtml">OutputHandle</a></td><td><div class="summary">
+            Gets or Sets a buffered output BASS stream to synchronize the position with (0 = use a non-synchronized direct buffer).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3020.xhtml">ClearBuffer</a></td><td><div class="summary">
+            Clears the internal buffer (zeros all elements) and resets the buffer pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3021.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which does the stream copy operation. Not for direct use in your application!
+            </div> (Overrides <a href="chap_2898.xhtml">BaseDSP<span id="LST3BACEAFD_9">.</span>DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3022.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method was called.
+            Actually clears the internal copy buffer.
+            </div> (Overrides <a href="chap_2900.xhtml">BaseDSP<span id="LST3BACEAFD_10">.</span>OnBypassChanged<span id="LST3BACEAFD_11">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3023.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2886.xhtml">ChannelHandle</a> has been changed. 
+            </div> (Overrides <a href="chap_2901.xhtml">BaseDSP<span id="LST3BACEAFD_12">.</span>OnChannelChanged<span id="LST3BACEAFD_13">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3024.xhtml">OnStarted</a></td><td><div class="summary">
+            Occures when the <a href="chap_2906.xhtml">Start<span id="LST3BACEAFD_14">()</span></a> method was called.
+            Actually creates the <a href="chap_3013.xhtml">BufferStream</a> custom stream here.
+            </div> (Overrides <a href="chap_2902.xhtml">BaseDSP<span id="LST3BACEAFD_15">.</span>OnStarted<span id="LST3BACEAFD_16">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3025.xhtml">OnStopped</a></td><td><div class="summary">
+            Occures when the <a href="chap_2907.xhtml">Stop<span id="LST3BACEAFD_17">()</span></a> method was called.
+            Actually frees the <a href="chap_3013.xhtml">BufferStream</a> custom stream here.
+            </div> (Overrides <a href="chap_2903.xhtml">BaseDSP<span id="LST3BACEAFD_18">.</span>OnStopped<span id="LST3BACEAFD_19">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3026.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP.
+            </div> (Overrides <a href="chap_2908.xhtml">BaseDSP<span id="LST3BACEAFD_20">.</span>ToString<span id="LST3BACEAFD_21">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2910.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the DSP has processed some data.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A Stream Buffer DSP actually provides a synchronized clone of the <a href="chap_2886.xhtml">ChannelHandle</a>'s sample data in a new decoding channel which can for example be used to get FFT or level data. 
+            Use the <a href="chap_3013.xhtml">BufferStream</a> decoding channel with the <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> or <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a> methods to do retrieve the cloned sample data.
+            This DSP will always provide a decoding channel (<a href="chap_3013.xhtml">BufferStream</a>).
+            <p>The DSP automatically handles 8-, 16- or 32-bit sample data accordingly. 8- and 16-bit sample data will be clipped if needed, 32-bit floating-point values will not be clipped.
+            Note: The channel flags of the  being used are actually the same as from the original <a href="chap_2886.xhtml">ChannelHandle</a>, but if you have FLOATDSP enabled the FLOAT flag will be added automatically.</p><p>Use <a href="chap_2906.xhtml">Start<span id="LST3BACEAFD_22">()</span></a> to assign the DSP to the channel. Use <a href="chap_2907.xhtml">Stop<span id="LST3BACEAFD_23">()</span></a> to remove the DSP (you can (re)assign the DSP at any time again by calling <a href="chap_2906.xhtml">Start<span id="LST3BACEAFD_24">()</span></a>).
+            Changing the <a href="chap_2891.xhtml">DSPPriority</a> when the DSP is already assigned will automatically reassign the DSP.</p><p>Use the <a href="chap_2886.xhtml">ChannelHandle</a> property to change the channel assignment at any time. If the DSP has already been assigned, the DSP will immediately be reassigned to the new channel.</p><p>Use the <a href="chap_3013.xhtml">BufferStream</a> property (which represents a custom decoding stream) to get the level or FFT data from it. 
+            If the <a href="chap_2886.xhtml">ChannelHandle</a> is attached to a buffered output stream (e.g. via BASSmix to a mixer stream) there will be a delay due to the additional output buffer. 
+            Use the <a href="chap_3018.xhtml">OutputHandle</a> property in order to compensate for that (or leave to it's default 0 value in order to simply use a non-synchronized direct buffer - in such case the internal buffer will return the data as being heard).</p><p>In addition you might use the <a href="chap_3017.xhtml">IsOutputBuffered</a> property to specify, if the created <a href="chap_3013.xhtml">BufferStream</a> will be used with a buffered output stream. 
+            In such case the decoding <a href="chap_3013.xhtml">BufferStream</a> position will be aligned to the output buffer (default is <span class="keyword"><span id="LST3BACEAFD_25"></span></span>).</p><p>By default the internal buffer size is determined from the current BASS_CONFIG_BUFFER setting. 
+            However, that might not always be correct, since the buffer size must also be equal to the one used with the <a href="chap_2886.xhtml">ChannelHandle</a>.
+            So you might change that using the <a href="chap_3015.xhtml">ConfigBuffer</a> property.</p><p>NOTE: This DSP does NOT support the <a href="chap_2910.xhtml">Notification</a> event!</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create an exact shadow copy of a decoding stream:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_BufferStream _bufferStream;
+...
+<span class="highlight-comment">// create a mixer outout stream</span>
+_mixer1 = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(_mixer1, <span class="highlight-keyword">false</span>);
+_mixer2 = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(_mixer2, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// create a source stream and add it to the mixer1</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT | 
+                                                      BASSFlag.BASS_STREAM_DECODE);
+BassMix.BASS_Mixer_StreamAddChannel(_mixer1, _stream, BASSFlag.BASS_DEFAULT);
+...
+<span class="highlight-comment">// create a clone of the source stream to add it to mixer2</span>
+_bufferStream = <span class="highlight-keyword">new</span> DSP_BufferStream();
+_bufferStream.ChannelHandle = _stream; <span class="highlight-comment">// the stream to copy</span>
+_bufferStream.DSPPriority = <span class="highlight-number">-4000</span>;
+_bufferStream.Start();
+BassMix.BASS_Mixer_StreamAddChannel(_mixer1, _bufferStream.BufferStream, BASSFlag.BASS_DEFAULT);</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _bufferStream <span class="highlight-keyword">As</span> DSP_BufferStream
+...
+<span class="highlight-comment">' create a mixer outout stream</span>
+_mixer1 = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(_mixer1, <span class="highlight-keyword">False</span>)
+_mixer2 = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(_mixer2, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' create a source stream and add it to the mixer1</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT <span class="highlight-keyword">Or</span> 
+                                                      BASSFlag.BASS_STREAM_DECODE)
+BassMix.BASS_Mixer_StreamAddChannel(_mixer1, _stream, BASSFlag.BASS_DEFAULT)
+...
+<span class="highlight-comment">' create a clone of the source stream to add it to mixer2</span>
+_bufferStream = <span class="highlight-keyword">New</span> DSP_BufferStream()
+_bufferStream.ChannelHandle = _stream <span class="highlight-comment">' the stream to copy</span>
+_bufferStream.DSPPriority = - <span class="highlight-number">4000</span>
+_bufferStream.Start()
+BassMix.BASS_Mixer_StreamAddChannel(_mixer1, _bufferStream.BufferStream, BASSFlag.BASS_DEFAULT)</pre></div></div>
+            Create a buffered stream copy to sync a FFT or GetLevel call:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_BufferStream _bufferStream;
+...
+<span class="highlight-comment">// create a mixer outout stream</span>
+_mixer = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT);
+Bass.BASS_ChannelPlay(BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// create a source stream and add it to the mixer</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT | 
+                                                      BASSFlag.BASS_STREAM_DECODE);
+BassMix.BASS_Mixer_StreamAddChannel(_mixer, _stream, BASSFlag.BASS_DEFAULT);
+...
+<span class="highlight-comment">// create a buffer of the source stream for level and/or FFT data retrival in sync with the mixer output</span>
+_bufferStream = <span class="highlight-keyword">new</span> DSP_BufferStream();
+_bufferStream.ChannelHandle = _stream; <span class="highlight-comment">// the stream to copy</span>
+_bufferStream.OutputHandle = _mixer; <span class="highlight-comment">// the stream to sync with (what's being heard)</span>
+_bufferStream.DSPPriority = <span class="highlight-number">-4000</span>;
+_bufferStream.Start();
+...
+<span class="highlight-keyword">float</span>[] fft = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[<span class="highlight-number">2048</span>];
+Bass.BASS_ChannelGetData(_bufferStream.BufferStream, fft, (<span class="highlight-keyword">int</span>)BASSData.BASS_DATA_FFT4096);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _bufferStream <span class="highlight-keyword">As</span> DSP_BufferStream
+...
+<span class="highlight-comment">' create a mixer outout stream</span>
+_mixer = BassMix.BASS_MIXER_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT)
+Bass.BASS_ChannelPlay(BASSFlag.BASS_DEFAULT, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' create a source stream and add it to the mixer</span>
+_stream = Bass.BASS_StreamCreateFile(_fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT <span class="highlight-keyword">Or</span> 
+                                                      BASSFlag.BASS_STREAM_DECODE)
+BassMix.BASS_Mixer_StreamAddChannel(_mixer, _stream, BASSFlag.BASS_DEFAULT)
+...
+<span class="highlight-comment">' create a buffer of the source stream for level and/or FFT data retrival in sync with the mixer output</span>
+_bufferStream = <span class="highlight-keyword">New</span> DSP_BufferStream()
+_bufferStream.ChannelHandle = _stream <span class="highlight-comment">' the stream to copy</span>
+_bufferStream.OutputHandle = _mixer <span class="highlight-comment">' the stream to sync with (what's being heard)</span>
+_bufferStream.DSPPriority = - <span class="highlight-number">4000</span>
+_bufferStream.Start()
+...
+<span class="highlight-keyword">Dim</span> fft(<span class="highlight-number">2048</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+Bass.BASS_ChannelGetData(_bufferStream.BufferStream, fft, <span class="highlight-keyword">CInt</span>(BASSData.BASS_DATA_FFT4096))</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div><div class="seeAlsoStyle"><a href="chap_3013.xhtml">DSP_BufferStream<span id="LST3BACEAFD_26">.</span>BufferStream</a></div>
+  </div>
+</body>
+</html>

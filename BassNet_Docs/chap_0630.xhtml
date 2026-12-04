@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_CHANNELINFO.ctype Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_CHANNELINFO.ctype Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            The type of channel it is, which can be one of the following (see <a href="chap_1103.xhtml">BASSChannelType</a>), or another value if it's an add-on format (see the add-on's API).
+            <div class="tableSection"><table><tbody><tr><td>BASS_CTYPE_SAMPLE</td><td>Sample channel. (HCHANNEL)</td></tr><tr><td>BASS_CTYPE_STREAM</td><td>User sample stream. This can also be used as a flag to test if the channel is any kind of HSTREAM.</td></tr><tr><td>BASS_CTYPE_STREAM_OGG</td><td>OGG VORBIS format file stream.</td></tr><tr><td>BASS_CTYPE_STREAM_MP1</td><td>MP1 format file stream.</td></tr><tr><td>BASS_CTYPE_STREAM_MP2</td><td>MP2 format file stream.</td></tr><tr><td>BASS_CTYPE_STREAM_MP3</td><td>MP3 format file stream.</td></tr><tr><td>BASS_CTYPE_STREAM_AIFF</td><td>Audio IFF format stream.</td></tr><tr><td>BASS_CTYPE_STREAM_CA</td><td>CoreAudio codec stream. Additional information is avaliable via the <a href="chap_0921.xhtml">BASS_TAG_CACODEC</a> tag.</td></tr><tr><td>BASS_CTYPE_STREAM_MF</td><td>Media Foundation codec stream. Additional format information is avaliable from <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> (BASS_TAG_WAVEFORMAT).</td></tr><tr><td>BASS_CTYPE_STREAM_WAV</td><td>WAVE format flag. This can be used to test if the channel is any kind of WAVE format (LOWORD contains the codec number).</td></tr><tr><td>BASS_CTYPE_STREAM_WAV_PCM</td><td>WAV format file stream, PCM.</td></tr><tr><td>BASS_CTYPE_STREAM_WAV_FLOAT</td><td>WAV format file stream, Floating-Point.</td></tr><tr><td>BASS_CTYPE_MUSIC_MOD</td><td>MOD format music. This can also be used as a flag to test if the channel is any kind of HMUSIC.</td></tr><tr><td>BASS_CTYPE_MUSIC_MTM</td><td>MTM format music.</td></tr><tr><td>BASS_CTYPE_MUSIC_S3M</td><td>S3M format music.</td></tr><tr><td>BASS_CTYPE_MUSIC_XM</td><td>XM format music.</td></tr><tr><td>BASS_CTYPE_MUSIC_IT</td><td>IT format music.</td></tr><tr><td>BASS_CTYPE_MUSIC_MO3</td><td>MO3 format flag, used in combination with one of the BASS_CTYPE_MUSIC types.</td></tr><tr><td>BASS_CTYPE_RECORD</td><td>Recording channel. (HRECORD)</td></tr></tbody></table></div><i>Other channel types may be supported by add-ons, see the documentation.</i></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BASSChannelType</span> <span class="identifier">ctype</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">ctype</span> <span class="keyword">As</span> <span class="identifier">BASSChannelType</span></pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<a href="chap_1103.xhtml">BASSChannelType</a><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0620.xhtml">BASS_CHANNELINFO Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

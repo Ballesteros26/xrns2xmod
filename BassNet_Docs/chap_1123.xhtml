@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassNet Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassNet Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Bass.Net class.
+            <p>Contains a few optional and global settings.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTF3D45A63_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LSTF3D45A63_1">.</span>BassNet</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassNet</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassNet</span></pre></div></div><p>The <span class="selflink">BassNet</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1125.xhtml">InternalName</a></td><td><div class="summary">
+            Gets the internal name, which the productname and version.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1126.xhtml">UseBrokenLatin1Behavior</a></td><td><div class="summary">
+            Gets or Sets whether or not to use a broken behavior for Latin-1 strings (e.g. common to ID3v1 and ID3v2 tags).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1127.xhtml">UseRiffInfoUTF8</a></td><td><div class="summary">
+            Gets or Sets whether or not to use UTF-8 strings when reading RIFF INFO (LIST INFO) chunks.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1129.xhtml">Registration</a></td><td><div class="summary">
+            Registers your BASS.NET version and suppresses the freeware splash screen.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1131.xhtml">OmitCheckVersion</a></td><td><div class="summary">
+            Gets or Sets, if the version check should be omitted when initializing Bass, BassWaspi or BassAsio.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>When you purchased a valid license for BASS.NET you will obtain a 'Registration-Key' together with your 'eMail'.
+            Call the <a href="chap_1129.xhtml">Registration(String, String)</a> method prior to any other BASS method with these 2 parameters in order to register your product.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Register BASS.NET:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BassNet.Registration(<span class="highlight-literal">"your emai"</span>, <span class="highlight-literal">"your registration code"</span>);
+...
+Bass.Init(...);</pre></div></div>
+            Register BASS.NET, but show splash anyhow (for 30sec., center parent, 5% transparent):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BassNet.Registration(<span class="highlight-literal">"your email"</span>, <span class="highlight-literal">"your registration code"</span>);
+BassNet.ShowSplash(<span class="highlight-keyword">this</span>, <span class="highlight-number">30000</span>, <span class="highlight-number">0.95</span>, <span class="highlight-number">2</span>);
+...
+Bass.Init(...);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BassNet.Registration(<span class="highlight-literal">"your email"</span>, <span class="highlight-literal">"your registration code"</span>) 
+BassNet.ShowSplash(<span class="highlight-keyword">Me</span>, <span class="highlight-number">30000</span>, <span class="highlight-number">0.95</span>, <span class="highlight-number">2</span>) 
+...
+Bass.Init(...)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

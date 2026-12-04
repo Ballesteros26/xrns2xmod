@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.SetMirror Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.SetMirror Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Mirrors the current ASIO <a href="chap_4397.xhtml">Channel</a> to the given output channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SetMirror</span>(
+	<span class="identifier">int</span> <span class="parameter">asioChannel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SetMirror</span> ( 
+	<span class="parameter">asioChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">asioChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE26DC3DA_1">.</span>Int32</a><br />The output channel number... 0 = first.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LSTE26DC3DA_2"></span></span> is returned, else <span class="keyword"><span id="LSTE26DC3DA_3"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTE26DC3DA_4">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function allows the input or output <a href="chap_4397.xhtml">Channel</a> to be duplicated in other output channel. Mirroring is only available on the same ASIO <a href="chap_4399.xhtml">Device</a>!</p><p>If you need to monitor an input channel on a different ASIO device, you might use the <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a> method instead.</p><p>The following will be done internally:</p><p>1. The ASIO <a href="chap_4399.xhtml">Device</a> will only be stopped, if already started - it will automatically be started again if needed.</p><p>2. The ASIO output <span class="parameter">asioChannel</span> will be enabled and mirrored (only if not already enabled). All according to the given <a href="chap_4398.xhtml">ChannelNumChans</a>, meaning starting with the <span class="parameter">asioChannel</span> this one and the next channels will be used as the mirror channels.</p><p>To disable and remove the mirror option call <a href="chap_4429.xhtml">RemoveMirror<span id="LSTE26DC3DA_5">()</span></a>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (recording input, mirrored):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the mirror option to the first ASIO output device and channel</span>
+_asio.SetMirror(<span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// remove the mirror when not needed</span>
+_asio.RemoveMirror();
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the mirror option to the first ASIO output device and channel</span>
+_asio.SetMirror(<span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' remove the mirror when not needed</span>
+_asio.RemoveMirror()
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

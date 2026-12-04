@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_Get3DFactors Method (Object, Object, Object)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_Get3DFactors Method (Object, Object, Object)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the factors that affect the calculations of 3D sound.
+            <p>This overload uses objects (so you can pass <span class="keyword"><span id="LST32FBFBB_1"></span></span> in order to NOT retrieve a value). However a requested return value needs to be casted back into a float after getting it.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Get3DFactors</span>(
+	<span class="identifier">Object</span> <span class="parameter">distf</span>,
+	<span class="identifier">Object</span> <span class="parameter">rollf</span>,
+	<span class="identifier">Object</span> <span class="parameter">doppf</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Get3DFactors</span> ( 
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">distf</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">rollf</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">doppf</span> <span class="keyword">As</span> <span class="identifier">Object</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">distf</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST32FBFBB_2">.</span>Object</a><br />The distance factor... <span class="keyword"><span id="LST32FBFBB_3"></span></span> = don't retrieve it.</dd><dt><span class="parameter">rollf</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST32FBFBB_4">.</span>Object</a><br />The rolloff factor... <span class="keyword"><span id="LST32FBFBB_5"></span></span> = don't retrieve it.</dd><dt><span class="parameter">doppf</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST32FBFBB_6">.</span>Object</a><br />The doppler factor... <span class="keyword"><span id="LST32FBFBB_7"></span></span> = don't retrieve it.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST32FBFBB_8"></span></span> is returned, else <span class="keyword"><span id="LST32FBFBB_9"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST32FBFBB_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            When using multiple devices, the current thread's device setting (as set with <a href="chap_0564.xhtml">BASS_SetDevice(Int32)</a>) determines which device this function call applies to.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>The device was not initialized with 3D support.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Only get the distance factor:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">object</span> distf = <span class="highlight-number">0</span>f;
+Bass.BASS_Get3DFactors(distf, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>);
+<span class="highlight-keyword">float</span> distanceFactor = (<span class="highlight-keyword">float</span>)distf;</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> distf <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span> = <span class="highlight-number">0</span>F
+Bass.BASS_Get3DFactors(distf, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>)
+<span class="highlight-keyword">Dim</span> distanceFactor <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-keyword">CSng</span>(distf)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0464.xhtml">BASS_Get3DFactors Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

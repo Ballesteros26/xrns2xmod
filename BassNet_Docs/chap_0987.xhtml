@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_DSD_COMMENT Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_DSD_COMMENT Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            DSDIFF comment tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_DSD_COMMENT</a> flag.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST85CC3411_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST85CC3411_1">.</span>BASS_TAG_DSD_COMMENT</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">BASS_TAG_DSD_COMMENT</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack := 1, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">BASS_TAG_DSD_COMMENT</span></pre></div></div><p>The <span class="selflink">BASS_TAG_DSD_COMMENT</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0989.xhtml">CommentText</a></td><td><div class="summary">
+            The description of the comment.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0991.xhtml">FromIntPtr</a></td><td><div class="summary">
+            Creates an instance of the <span class="selflink">BASS_TAG_DSD_COMMENT</span> class from a pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0992.xhtml">GetTag</a></td><td><div class="summary">
+            Gets a BASS_TAG_DSD_COMMENT tag from a given channel handle.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0993.xhtml">ToString</a></td><td><div class="summary">
+            Returns the CommentText.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST85CC3411_2">.</span>ToString<span id="LST85CC3411_3">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0995.xhtml">CommentRef</a></td><td><div class="summary">
+            The comment reference. Together with CommentType this indicates to what the comment refers. 
+            If CommentType=0 then this should be 0. 
+            If CommentType=1 then 0 = all channels, 1 = 1st channel, 2 = 2nd channel, etc. 
+            If CommentType=2 then 0 = DSD recording, 1 = analogue recording, 2 = PCM recording. 
+            If CommentType=3 then 0 = general remark, 1 = name of the operator, 2 = name or type of the creating machine, 3 = time zone information, 4 = revision of the file.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0996.xhtml">CommentType</a></td><td><div class="summary">
+            The comment type... 0 = general comment, 1 = channel comment, 2 = sound source, 3 = file history.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0997.xhtml">TimeStampDay</a></td><td><div class="summary">
+            The day of the comment creation.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0998.xhtml">TimeStampHour</a></td><td><div class="summary">
+            The hour of the comment creation.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0999.xhtml">TimeStampMinutes</a></td><td><div class="summary">
+            The minutes of the comment creation.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1000.xhtml">TimeStampMonth</a></td><td><div class="summary">
+            The month of the comment creation.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1001.xhtml">TimeStampYear</a></td><td><div class="summary">
+            The year of the comment creation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            When calling <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> with the <a href="chap_1139.xhtml">BASS_TAG_DSD_COMMENT</a> flag make sure to add the index number of the comment tag to get.
+            E.g. call: </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Bass.BASS_ChannelGetTags( stream, (BASSTag)(BASSTag.BASS_TAG_DSD_COMMENT + <span class="highlight-number">1</span>) )</pre></div></div> to get the 2nd comment tag.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

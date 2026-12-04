@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage.Prepare Method (IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage.Prepare Method (IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Prepares the <a href="chap_0264.xhtml">MessageAsIntPtr</a> out of the <a href="chap_0263.xhtml">Message</a> data buffer ready to be used with a device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Prepare</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Prepare</span> ( 
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTC096B13E_1">.</span>IntPtr</a><br />User instance data to pass to the system-exclusive message (might be later retrieved via the <a href="chap_0273.xhtml">User</a> property).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTC096B13E_2"></span></span> on success, else <span class="keyword"><span id="LSTC096B13E_3"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>After you have called this method the <a href="chap_0263.xhtml">Message</a> should NOT be changed!
+            <p>Use the <a href="chap_0264.xhtml">MessageAsIntPtr</a> property to retrieve the prepared pointer to the <a href="chap_0035.xhtml">MIDI_HEADER</a> which must be used to handle any system-exclusive message.</p><p>Use this property with the <a href="chap_0013.xhtml">MIDI_InAddBuffer(IntPtr, IntPtr)</a> method to provide a data buffer to an input device in order to receive a system-exclusive message.</p><p>Use this property with the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> method to send a system-exclusive message to an output device.</p><p>Note: There is no 'Unprepare' method present in this class, since this will be handled automatically once you received a message back from the device and (re)create an instance of this class with the param1 IntPtr.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0297.xhtml">Prepare Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

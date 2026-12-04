@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_GetLatency Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_GetLatency Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the latency of input or output channels of the current Asio device
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ASIO_GetLatency</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_GetLatency</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTFF16F22E_1">.</span>Boolean</a><br />Get the input latency? <span class="keyword"><span id="LSTFF16F22E_2"></span></span>=the output latency.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the latency in samples is returned, else -1 is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTFF16F22E_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The latency is the delay between the sound being recorded and reaching an <a href="chap_4289.xhtml">ASIOPROC</a>, in the case of input channels. And the delay between the sample data being fed to an <a href="chap_4289.xhtml">ASIOPROC</a> and actually being heard, in the case of output channels. 
+            The latency is dependant on the buffer size, as specified in the <a href="chap_4378.xhtml">BASS_ASIO_Start(Int32)</a> call. So the latency should be checked after making that call, not before.</p><p>The latency time can by calculated be dividing the sample latency by the device sample rate. When a channel is being resampled, the sample latency will change, but the effective latency time remains constant.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Display the input and output latency, in milliseconds:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// get the sample rate</span>
+<span class="highlight-keyword">double</span> rate = BassAsio.BASS_ASIO_GetRate();
+Console.WriteLine(<span class="highlight-literal">"Input Latency = {0} ms"</span>, BassAsio.BASS_ASIO_GetLatency(<span class="highlight-keyword">true</span>) * <span class="highlight-number">1000.0</span> / rate);
+Console.WriteLine(<span class="highlight-literal">"Output Latency = {0} ms"</span>, BassAsio.BASS_ASIO_GetLatency(<span class="highlight-keyword">false</span>) * <span class="highlight-number">1000.0</span> / rate);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> rate <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = BassAsio.BASS_ASIO_GetRate()
+Console.WriteLine(<span class="highlight-literal">"Input Latency = {0} ms"</span>, BassAsio.BASS_ASIO_GetLatency(<span class="highlight-keyword">True</span>) * <span class="highlight-number">1000.0</span> / rate)
+Console.WriteLine(<span class="highlight-literal">"Output Latency = {0} ms"</span>, BassAsio.BASS_ASIO_GetLatency(<span class="highlight-keyword">False</span>) * <span class="highlight-number">1000.0</span> / rate)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_StreamSetTrack Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_StreamSetTrack Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Changes the track of a CD stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basscd")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_CD_StreamSetTrack</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">track</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basscd"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_StreamSetTrack</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">track</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST5A850D27_1">.</span>Int32</a><br />The CD stream handle.</dd><dt><span class="parameter">track</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST5A850D27_2">.</span>Int32</a><br />The new track... 0 = the first track, BASS_CD_TRACK_PREGAP = 1st track pregap (not all drives support reading of the 1st track pregap).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST5A850D27_3"></span></span> is returned, else <span class="keyword"><span id="LST5A850D27_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST5A850D27_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The stream's current position is set to the start of the new track.
+            <p>This function is identical to using the BASS_POS_CD_TRACK 'mode' with <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a>.
+            Either can be used with a BASS_SYNC_END sync (set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>) to play one track after another.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOCD</td><td>There's no CD in the drive.</td></tr><tr><td>BASS_ERROR_CDTRACK</td><td><span class="parameter">track</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAUDIO</td><td>The track is not an audio track.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Play an entire CD without any gap between tracks:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;  <span class="highlight-comment">// make it global, so that the GC can not collect it</span>
+...
+<span class="highlight-comment">// create CD stream</span>
+<span class="highlight-keyword">int</span> stream = BassCd.BASS_CD_StreamCreate(<span class="highlight-number">0</span>, track, BASSFlag.BASS_DEFAULT | BASS_STREAM_AUTOFREE);
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(EndSync);
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_END | BASSSync.BASS_SYNC_MIXTIME, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+<span class="highlight-comment">// start playing</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> EndSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  <span class="highlight-comment">// get current track</span>
+  <span class="highlight-keyword">int</span> track = Utils.LowWord32(BassCd.BASS_CD_StreamGetTrack(channel));
+  <span class="highlight-comment">// jump to next track</span>
+  BassCd.BASS_CD_StreamSetTrack(channel, track + <span class="highlight-number">1</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC <span class="highlight-comment">' make it global, so that the GC can not collect it</span>
+...
+<span class="highlight-comment">' create CD stream</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassCd.BASS_CD_StreamCreate(<span class="highlight-number">0</span>, track, BASSFlag.BASS_DEFAULT <span class="highlight-keyword">Or</span> BASS_STREAM_AUTOFREE)
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> EndSync)
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_END <span class="highlight-keyword">Or</span> BASSSync.BASS_SYNC_MIXTIME, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+<span class="highlight-comment">' start playing</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> EndSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' get current track</span>
+  <span class="highlight-keyword">Dim</span> track <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Utils.LowWord32(BassCd.BASS_CD_StreamGetTrack(channel))
+  <span class="highlight-comment">' jump to next track</span>
+  BassCd.BASS_CD_StreamSetTrack(channel, track + <span class="highlight-number">1</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

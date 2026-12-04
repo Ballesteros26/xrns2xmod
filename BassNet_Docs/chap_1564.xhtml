@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassEnc.BASS_Encode_CastGetStats Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassEnc.BASS_Encode_CastGetStats Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves stats from the Shoutcast or Icecast server.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span> <span class="identifier">BASS_Encode_CastGetStats</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSEncodeStats</span> <span class="parameter">type</span>,
+	<span class="identifier">string</span> <span class="parameter">pass</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Encode_CastGetStats</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSEncodeStats</span>,
+	<span class="parameter">pass</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">String</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1BD00333_1">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_1626.xhtml">Un4seen.Bass.AddOn.Enc<span id="LST1BD00333_2">.</span>BASSEncodeStats</a><br />The type of stats to retrieve. One of the following (see <a href="chap_1626.xhtml">BASSEncodeStats</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ENCODE_STATS_SHOUT</td><td>Shoutcast stats, including listener information and additional server information.</td></tr><tr><td>BASS_ENCODE_STATS_ICE</td><td>Icecast mount-point listener information.</td></tr><tr><td>BASS_ENCODE_STATS_ICESERV</td><td>Icecast server stats, including information on all mount points on the server.</td></tr></tbody></table></div></dd><dt><span class="parameter">pass</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST1BD00333_3">.</span>String</a><br />Password when retrieving Icecast server stats... <span class="keyword"><span id="LST1BD00333_4"></span></span> = use the password provided in the <a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> call.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><br />If successful, <span class="keyword"><span id="LST1BD00333_5"></span></span> is returned, else <span class="keyword"><span id="LST1BD00333_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST1BD00333_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The stats are returned in XML format.
+            <p>Each encoder has a single stats buffer, which is reused by each call of this function for the encoder. 
+            So if the data needs to be retained across multiple calls, it should be copied to another buffer.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td><span class="parameter">type</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There isn't a cast of the requested type set on the encoder.</td></tr><tr><td>BASS_ERROR_TIMEOUT</td><td>The server did not respond to the request within the timeout period, as set with the BASS_CONFIG_NET_TIMEOUT config option.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Get the number of listeners for SHOUTcast:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">string</span> stats = BassEnc.BASS_Encode_CastGetStats(encoder, 
+                       BASSEncodeStats.BASS_ENCODE_STATS_SHOUT, password);
+<span class="highlight-keyword">if</span> (stats != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-keyword">int</span> start = stats.IndexOf( <span class="highlight-literal">"&lt;CURRENTLISTENERS&gt;"</span> );
+  <span class="highlight-keyword">int</span> end = stats.IndexOf( <span class="highlight-literal">"&lt;/CURRENTLISTENERS&gt;"</span> );
+  <span class="highlight-keyword">if</span> (start &gt; <span class="highlight-number">0</span> &amp;&amp; end &gt; <span class="highlight-number">0</span>)
+  {
+    start += <span class="highlight-number">18</span>;
+    count = <span class="highlight-keyword">int</span>.Parse( stats.Substring(start, end-start) );
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stats <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = BassEnc.BASS_Encode_CastGetStats(encoder, 
+                              BASSEncodeStats.BASS_ENCODE_STATS_SHOUT, password)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (stats <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> start <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = stats.IndexOf(<span class="highlight-literal">"&lt;CURRENTLISTENERS&gt;"</span>)
+  <span class="highlight-keyword">Dim</span> [<span class="highlight-keyword">end</span>] <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = stats.IndexOf(<span class="highlight-literal">"&lt;/CURRENTLISTENERS&gt;"</span>)
+  <span class="highlight-keyword">If</span> start &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> <span class="highlight-keyword">end</span> &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+    start += <span class="highlight-number">18</span>
+    count = <span class="highlight-keyword">Integer</span>.Parse(stats.Substring(start, <span class="highlight-keyword">end</span> - start))
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1559.xhtml">BassEnc Class</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

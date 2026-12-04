@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_CheckFormat Method (Int32, Int32, Int32, BASSWASAPIFormat)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_CheckFormat Method (Int32, Int32, Int32, BASSWASAPIFormat)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Checks if a particular sample format is supported by a device (endpoint) in exclusive mode.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSWASAPIFormat</span> <span class="identifier">BASS_WASAPI_CheckFormat</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSWASAPIFormat</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_CheckFormat</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">BASSWASAPIFormat</span>
+) <span class="keyword">As</span> <span class="identifier">BASSWASAPIFormat</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2A01C995_1">.</span>Int32</a><br />The device to use... 0 = first device, -1 = default device, -2 = default input device. <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a> can be used to enumerate the available devices.</dd><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2A01C995_2">.</span>Int32</a><br />The sample rate to check.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2A01C995_3">.</span>Int32</a><br />The number of channels to check... 1 = mono, 2 = stereo, etc.</dd><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="chap_4540.xhtml">Un4seen.BassWasapi<span id="LST2A01C995_4">.</span>BASSWASAPIFormat</a><br />Limit the sample format that is used in exclusive mode. The default is to try 32-bit floating-point, 32-bit integer, 24-bit integer, 16-bit integer, 8-bit integer, in that order. A BASS_WASAPI_FORMAT value (see <a href="chap_4476.xhtml">BASS_WASAPI_INFO</a>) can be used to bypass the formats that precede it in that list.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_4540.xhtml">BASSWASAPIFormat</a><br />If the sample format is supported, the maximum supported resolution (a <a href="chap_4540.xhtml">BASSWASAPIFormat</a> value) is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST2A01C995_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This overload always uses the BASS_WASAPI_EXCLUSIVE flag which will be applied automatically!
+            The <span class="parameter">format</span> parameter can be used to limit the sample format that is used in exclusive mode.</p><p>Call this method prior to <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a> in order to make sure the requested format is supported by the Wasapi output device/driver (endpoint).</p><p>Shared and exclusive modes may have different sample formats available.
+            Only the "mix format" (available from <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>) is generally supported in shared mode.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WASAPI</td><td>WASAPI is not available.</td></tr><tr><td>BASS_ERROR_DEVICE</td><td>The <span class="parameter">device</span> number specified is invalid.</td></tr><tr><td>BASS_ERROR_DRIVER</td><td>The driver could not be initialized.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>Unsupported sample format or number of channels.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4491.xhtml">BASS_WASAPI_CheckFormat Overload</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

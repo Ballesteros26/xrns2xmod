@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ACMFORMAT.SaveToFile Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ACMFORMAT.SaveToFile Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Saves <a href="chap_1544.xhtml">ACMFORMAT</a> codec format data to a file name.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">SaveToFile</span>(
+	<span class="identifier">ACMFORMAT</span> <span class="parameter">form</span>,
+	<span class="identifier">string</span> <span class="parameter">fileName</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">SaveToFile</span> ( 
+	<span class="parameter">form</span> <span class="keyword">As</span> <span class="identifier">ACMFORMAT</span>,
+	<span class="parameter">fileName</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">form</span></dt><dd>Type:&#160;<a href="chap_1544.xhtml">Un4seen.Bass.AddOn.Enc<span id="LSTA97E63DC_1">.</span>ACMFORMAT</a><br />The <a href="chap_1544.xhtml">ACMFORMAT</a> as returned by <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a>.</dd><dt><span class="parameter">fileName</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTA97E63DC_2">.</span>String</a><br />The file name to save the ACM codec format data to.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTA97E63DC_3"></span></span> on success, else <span class="keyword"><span id="LSTA97E63DC_4"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Use <a href="chap_1552.xhtml">LoadFromFile(String)</a> to (re)create an instance of an <a href="chap_1544.xhtml">ACMFORMAT</a> codec format.
+            <p>This method might be usefull together with <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a>, <a href="chap_1594.xhtml">BASS_Encode_StartACM(Int32, ACMFORMAT, BASSEncode, ENCODEPROC, IntPtr)</a> or <a href="chap_1596.xhtml">BASS_Encode_StartACMFile(Int32, IntPtr, BASSEncode, String)</a>
+            in order to load and save predefined codec'.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1544.xhtml">ACMFORMAT Class</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

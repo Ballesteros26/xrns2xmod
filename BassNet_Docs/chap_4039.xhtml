@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Visuals.GetAmplitudeFromPosY Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Visuals.GetAmplitudeFromPosY Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the amplitude (power) as a float value which is represented by the given Y coordinate position of a visual control.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">float</span> <span class="identifier">GetAmplitudeFromPosY</span>(
+	<span class="identifier">int</span> <span class="parameter">y</span>,
+	<span class="identifier">int</span> <span class="parameter">height</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">GetAmplitudeFromPosY</span> ( 
+	<span class="parameter">y</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">height</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">y</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3357CDE4_1">.</span>Int32</a><br />The Y coordinate from which to get the amplitude (between 0 and control.Height-1).</dd><dt><span class="parameter">height</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3357CDE4_2">.</span>Int32</a><br />The maximum height of the visual control which was used to display the visual (e.g. pictureBox.Height).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />The amplitude or power as a float value (between 0.0 and 1.0) which is represented by the Y coordinate of the visual.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The Y coordinate position represents the zero based pixel number of the visual control being rendered.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            In the following example a pictureBox control is assumed being used:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> pictureBoxSpectrum_MouseMove(<span class="highlight-keyword">object</span> sender, System.Windows.Forms.MouseEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (_vis == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-keyword">int</span> freq = _vis.GetFrequencyFromPosX(e.X, <span class="highlight-number">44100</span>);
+  <span class="highlight-keyword">float</span> amp = _vis.GetAmplitudeFromPosY(e.Y, <span class="highlight-keyword">this</span>.pictureBoxSpectrum.Height);
+  <span class="highlight-keyword">this</span>.labelVis.Text = String.Format( <span class="highlight-literal">"Freq={0}Hz, Amp={1}"</span>, freq, amp );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> pictureBoxSpectrum_MouseMove(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> System.Windows.Forms.MouseEventArgs)
+  <span class="highlight-keyword">If</span> _vis <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Dim</span> freq <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = _vis.GetFrequencyFromPosX(e.X, <span class="highlight-number">44100</span>)
+  <span class="highlight-keyword">Dim</span> amp <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = _vis.GetAmplitudeFromPosY(e.Y, <span class="highlight-keyword">Me</span>.pictureBoxSpectrum.Height)
+  <span class="highlight-keyword">Me</span>.labelVis.Text = [<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"Freq={0}Hz, Amp={1}"</span>, freq, amp)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3995.xhtml">Visuals Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

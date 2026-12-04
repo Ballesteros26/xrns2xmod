@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordGetInfo Method (BASS_RECORDINFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordGetInfo Method (BASS_RECORDINFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on the recording device being used.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_RecordGetInfo</span>(
+	<span class="identifier">BASS_RECORDINFO</span> <span class="parameter">info</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordGetInfo</span> ( 
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">info</span> <span class="keyword">As</span> <span class="identifier">BASS_RECORDINFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">info</span></dt><dd>Type:&#160;<a href="chap_0850.xhtml">Un4seen.Bass<span id="LST1E5C81_1">.</span>BASS_RECORDINFO</a><br />An instance of the <a href="chap_0850.xhtml">BASS_RECORDINFO</a> class to store the information at.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST1E5C81_2"></span></span> is returned, else <span class="keyword"><span id="LST1E5C81_3"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST1E5C81_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>There is no need to initialize any size member of the <a href="chap_0850.xhtml">BASS_RECORDINFO</a> structure as described in the C/C++ interface, since all marchalling is already handled by the API here.
+            <p><b>Platform-specific</b></p><p>The flags member is only used on Windows, and only prior to Vista. The formats member is unused on Linux. freq is also unused on Linux, and on Windows prior to Vista. On Android, formats and freq are unavailable prior to Android 8.1.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_RECORDINFO info = <span class="highlight-keyword">new</span> BASS_RECORDINFO();
+<span class="highlight-keyword">bool</span> ok = Bass.BASS_RecordGetInfo(info);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_RECORDINFO()
+<span class="highlight-keyword">Dim</span> ok <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = Bass.BASS_RecordGetInfo(info)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0512.xhtml">BASS_RecordGetInfo Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

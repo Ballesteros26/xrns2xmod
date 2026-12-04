@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.StopFullDuplex Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.StopFullDuplex Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Stops the Asio <a href="chap_4403.xhtml">FullDuplexDevice</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">StopFullDuplex</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">StopFullDuplex</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, then <span class="keyword"><span id="LST359B0E0E_1"></span></span> is returned, else <span class="keyword"><span id="LST359B0E0E_2"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST359B0E0E_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Calls <a href="chap_4380.xhtml">BASS_ASIO_Stop<span id="LST359B0E0E_4">()</span></a> internally on the <a href="chap_4403.xhtml">FullDuplexDevice</a> being used by the Asio handler (if not already stopped and if used).
+            <p>If you need to start the full-duplex Asio device you might call <a href="chap_4435.xhtml">StartFullDuplex(Int32)</a>.</p><p>Caution: If you are using multiple instances of the <a href="chap_4390.xhtml">BassAsioHandler</a> which use the same Asio <a href="chap_4403.xhtml">FullDuplexDevice</a> calling this method impacts the other instances as well, 
+            as the Asio <a href="chap_4403.xhtml">FullDuplexDevice</a> itself is being stopped. In such case you might call <a href="chap_4424.xhtml">Dispose<span id="LST359B0E0E_5">()</span></a> to stop the full-duplex channels used by this instance
+            or consider calling <a href="chap_4428.xhtml">RemoveFullDuplex(Boolean)</a> to disable and remove the full-duplex option.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

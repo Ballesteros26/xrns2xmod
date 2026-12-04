@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_StreamCopy Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_StreamCopy Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Stream Copy DSP (to clone any BASS stream).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTFBDD766A_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2880.xhtml">Un4seen.Bass.Misc<span id="LSTFBDD766A_1">.</span>BaseDSP</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTFBDD766A_2">.</span>DSP_StreamCopy</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">DSP_StreamCopy</span> : <span class="identifier">BaseDSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">DSP_StreamCopy</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseDSP</span></pre></div></div><p>The <span class="selflink">DSP_StreamCopy</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3139.xhtml">DSP_StreamCopy<span id="LSTFBDD766A_3">()</span></a></td><td><div class="summary">
+            Creates a new instance of the Stream Copy DSP, not assigning the DSP yet.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3140.xhtml">DSP_StreamCopy(Int32, Int32)</a></td><td><div class="summary">
+            Creates a new instance of the Stream Copy DSP, which already assigns the DSP (<a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_4">()</span></a> will be called automatically).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LSTFBDD766A_5"></span></span>=assigned, <span class="keyword"><span id="LSTFBDD766A_6"></span></span>=not assigned).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LSTFBDD766A_7"></span></span>=bypass).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3142.xhtml">IsOutputBuffered</a></td><td><div class="summary">
+            Gets or Sets, if the <a href="chap_3145.xhtml">StreamCopy</a> should be buffered or not (default is <span class="keyword"><span id="LSTFBDD766A_8"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3143.xhtml">OutputLatency</a></td><td><div class="summary">
+            Gets or Sets the output latency in milliseconds (default = 0).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3144.xhtml">SourceMixerStream</a></td><td><div class="summary">
+            Gets or Sets the mixer handle of the mixer from which you are cloning (see <a href="chap_2274.xhtml">BASSmix</a> addon).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3145.xhtml">StreamCopy</a></td><td><div class="summary">
+            Gets the copied BASS stream (the created custom push stream).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3146.xhtml">StreamCopyDevice</a></td><td><div class="summary">
+            Gets or Sets the BASS device, which should be used for the stream copy.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3147.xhtml">StreamCopyFlags</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_1112.xhtml">BASSFlag</a> flags which should be used to create the <a href="chap_3145.xhtml">StreamCopy</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3148.xhtml">TargetMixerStream</a></td><td><div class="summary">
+            Gets or Sets the mixer handle of the mixer to which the <a href="chap_3145.xhtml">StreamCopy</a> handle should be added (see <a href="chap_2274.xhtml">BASSmix</a> addon).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3150.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which does the stream copy operation. Not for direct use in your application!
+            </div> (Overrides <a href="chap_2898.xhtml">BaseDSP<span id="LSTFBDD766A_9">.</span>DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3151.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method was called.
+            </div> (Overrides <a href="chap_2900.xhtml">BaseDSP<span id="LSTFBDD766A_10">.</span>OnBypassChanged<span id="LSTFBDD766A_11">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3152.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2886.xhtml">ChannelHandle</a> has been changed. 
+            </div> (Overrides <a href="chap_2901.xhtml">BaseDSP<span id="LSTFBDD766A_12">.</span>OnChannelChanged<span id="LSTFBDD766A_13">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3153.xhtml">OnStarted</a></td><td><div class="summary">
+            Occures when the <a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_14">()</span></a> method was called.
+            Actually creates the <a href="chap_3145.xhtml">StreamCopy</a> custom push stream here.
+            </div> (Overrides <a href="chap_2902.xhtml">BaseDSP<span id="LSTFBDD766A_15">.</span>OnStarted<span id="LSTFBDD766A_16">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3154.xhtml">OnStopped</a></td><td><div class="summary">
+            Occures when the <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_17">()</span></a> method was called.
+            Actually frees the <a href="chap_3145.xhtml">StreamCopy</a> custom stream here.
+            </div> (Overrides <a href="chap_2903.xhtml">BaseDSP<span id="LSTFBDD766A_18">.</span>OnStopped<span id="LSTFBDD766A_19">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3155.xhtml">ReSync</a></td><td><div class="summary">
+            Re-Synchronizes the <a href="chap_3145.xhtml">StreamCopy</a> with the <a href="chap_2886.xhtml">ChannelHandle</a> when using BASSmix mixer channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3156.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP.
+            </div> (Overrides <a href="chap_2908.xhtml">BaseDSP<span id="LSTFBDD766A_20">.</span>ToString<span id="LSTFBDD766A_21">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2910.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the DSP has processed some data.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A Stream Copy DSP actually provides a synchronized clone of the <a href="chap_2886.xhtml">ChannelHandle</a> which can for example be used to playout the <a href="chap_3145.xhtml">StreamCopy</a> to another device or spreakers.
+            Use the <a href="chap_3146.xhtml">StreamCopyDevice</a> property to specify the BASS device which should be used for the stream copy.
+            Use the <a href="chap_3147.xhtml">StreamCopyFlags</a> property to specify additional flags which should be used create the stream copy.
+            <p>The <a href="chap_2886.xhtml">ChannelHandle</a> and the <a href="chap_3145.xhtml">StreamCopy</a> handles will be linked.
+            So the <a href="chap_3145.xhtml">StreamCopy</a> channel will be started/stopped/paused/resumed together with the original <a href="chap_2886.xhtml">ChannelHandle</a>.</p><p>When using with a mixer stream (see <a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a>) you need to set the <a href="chap_3144.xhtml">SourceMixerStream</a> and <a href="chap_3148.xhtml">TargetMixerStream</a> properties accordingly.
+            It is possible to copy either a mixer source stream or the mixer stream itself (in both cases the <a href="chap_3144.xhtml">SourceMixerStream</a> handle must be set - so the <a href="chap_2886.xhtml">ChannelHandle</a> might be equal to the <a href="chap_2886.xhtml">ChannelHandle</a>).
+            If you specify a <a href="chap_3148.xhtml">TargetMixerStream</a> the <a href="chap_3145.xhtml">StreamCopy</a> handle will automatically be add as a new source channel to that mixer (in such case make sure to use BASS_STREAM_DECODE as a <a href="chap_3147.xhtml">StreamCopyFlags</a>).
+            The <a href="chap_3142.xhtml">IsOutputBuffered</a> property will define, if the final output is a buffered stream or not (so if using with a <a href="chap_3148.xhtml">TargetMixerStream</a> you might still need to set this to <span class="keyword"><span id="LSTFBDD766A_22"></span></span>).
+            </p><p>The DSP automatically handles 8-, 16- or 32-bit sample data accordingly. 8- and 16-bit sample data will be clipped if needed, 32-bit floating-point values will not be clipped.</p><p>Use <a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_23">()</span></a> to assign the DSP to the channel. Use <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_24">()</span></a> to remove the DSP (you can (re)assign the DSP at any time again by calling <a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_25">()</span></a>).
+            Changing the <a href="chap_2891.xhtml">DSPPriority</a> when the DSP is already assigned will automatically reassign the DSP.</p><p>Use the <a href="chap_2886.xhtml">ChannelHandle</a> property to change the original channel assignment at any time. If the DSP has already been assigned, the DSP will immediately be reassigned to the new channel.</p><p>NOTE: This DSP does NOT support the <a href="chap_2910.xhtml">Notification</a> event!</p><p>Internally the <span class="selflink">DSP_StreamCopy</span> implementation uses <a href="chap_0588.xhtml">BASS_StreamPutData(Int32, IntPtr, Int32)</a> to keep the sample data of the original stream in sync with the custom created push stream (the 'StreamCopy' is created via <a href="chap_0580.xhtml">BASS_StreamCreatePush(Int32, Int32, BASSFlag, IntPtr)</a> 
+            and linked to the source stream via <a href="chap_0395.xhtml">BASS_ChannelSetLink(Int32, Int32)</a>). 
+            It is not recommended to use this DSP with ASIO sources (use the <a href="chap_3007.xhtml">DSP_BufferStream</a> DSP instead).</p><p>So when you now call the <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_26">()</span></a> method on the DSP_StreamCopy instance the copied-stream will be freed (but not the source stream).
+            The same is true, if the GarbageCollector disposes your DSP_StreamCopy instance, since within the dispose implementation the <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_27">()</span></a> method will be called.</p><p>However, stopping the source stream will not reset the copied-stream! Also the copied-stream will not be freed automatically, if you simply free the original stream (only the DSP will be removed from it).</p><p>So when you free your source stream (or the playback ends) it is advised to call the <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_28">()</span></a> method on your DSP_StreamCopy method as well. So that the DSP is removed and the copied-stream will be removed/freed!
+            When you need to start the original stream again, simply call <a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_29">()</span></a> again.</p><p>Here is a full overview of all possible scenarios:</p><p>A) Stopping/Releasing the source stream:
+            -&gt; call <a href="chap_2907.xhtml">Stop<span id="LSTFBDD766A_30">()</span></a> to also free the <a href="chap_3145.xhtml">StreamCopy</a> (and internal DSP).</p><p>A.1) Restarting the same source stream:
+            -&gt; call <a href="chap_2906.xhtml">Start<span id="LSTFBDD766A_31">()</span></a> if you need to start the source stream again.</p><p>A.2) Assigning a new source stream:
+            -&gt; set the <a href="chap_2886.xhtml">ChannelHandle</a> to the new source stream (see B).</p><p>B) Changing the <a href="chap_2886.xhtml">ChannelHandle</a> of the DSP_StreamCopy instance:
+            -&gt; the current <a href="chap_3145.xhtml">StreamCopy</a> (if existing) will be freed automatically (and internal DSP).
+            A new <a href="chap_3145.xhtml">StreamCopy</a> is created automatically for the new source stream.</p><p>C) Changing the <a href="chap_3146.xhtml">StreamCopyDevice</a> of the DSP_StreamCopy instance:
+            -&gt; the current <a href="chap_3145.xhtml">StreamCopy</a> (if existing) will be freed automatically.
+            A new <a href="chap_3145.xhtml">StreamCopy</a> is created automatically on the new device.</p><p>D) Disposing of the DSP_StreamCopy instance (e.g. via GC):
+            -&gt; the current <a href="chap_3145.xhtml">StreamCopy</a> (if existing) will be freed automatically (and internal DSP).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create a copy of a regular BASS stream and play it on another BASS device:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBEABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_StreamCopy _streamCopy;
+...
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+...
+<span class="highlight-comment">// create the original stream (on device 1)</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-comment">// start playing it...</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+_streamCopy = <span class="highlight-keyword">new</span> DSP_StreamCopy();
+BASS_INFO info = Bass.BASS_GetInfo();
+_streamCopy.OutputLatency = info.latency;
+<span class="highlight-comment">// the stream to copy</span>
+_streamCopy.ChannelHandle = stream;
+_streamCopy.DSPPriority = <span class="highlight-number">-1000</span>;
+<span class="highlight-comment">// use device 2 to create the copy on</span>
+_streamCopy.StreamCopyDevice = <span class="highlight-number">2</span>;
+<span class="highlight-comment">// use the exact same stream flags for the stream copy</span>
+_streamCopy.StreamCopyFlags = _streamCopy.ChannelInfo.flags;
+_streamCopy.Start();</pre></div><div class="codeLang">VB</div><div id="ID0EBEABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _streamCopy <span class="highlight-keyword">As</span> DSP_StreamCopy
+...
+Bass.BASS_Init(<span class="highlight-number">2</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+Bass.BASS_Init(<span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+...
+<span class="highlight-comment">' create the original stream (on device 1)</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-comment">' start playing it...</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+_streamCopy = <span class="highlight-keyword">New</span> DSP_StreamCopy()
+BASS_INFO info = Bass.BASS_GetInfo()
+_streamCopy.OutputLatency = info.latency
+<span class="highlight-comment">' the stream to copy</span>
+_streamCopy.ChannelHandle = stream
+_streamCopy.DSPPriority = <span class="highlight-number">-1000</span>
+<span class="highlight-comment">' use device 2 to create the copy on</span>
+_streamCopy.StreamCopyDevice = <span class="highlight-number">2</span>
+<span class="highlight-comment">' use the exact same stream flags for the stream copy</span>
+_streamCopy.StreamCopyFlags = _streamCopy.ChannelInfo.flags
+_streamCopy.Start()</pre></div></div>
+            Create a copy of a regular BASS stream and play it on other speakers:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_StreamCopy _streamCopy;
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_SPEAKERS, IntPtr.Zero);
+...
+<span class="highlight-comment">// create the original stream (using front speakers)</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_SAMPLE_FLOAT | BASSFlag.BASS_SPEAKER_FRONT);
+<span class="highlight-comment">// start playing it...</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+_streamCopy = <span class="highlight-keyword">new</span> DSP_StreamCopy();
+BASS_INFO info = Bass.BASS_GetInfo();
+_streamCopy.OutputLatency = info.latency;
+<span class="highlight-comment">// the stream to copy</span>
+_streamCopy.ChannelHandle = stream;
+_streamCopy.DSPPriority = <span class="highlight-number">-1000</span>;
+<span class="highlight-comment">// use different speaker flags for the stream copy</span>
+_streamCopy.StreamCopyFlags = BASSFlag.BASS_SAMPLE_FLOAT | BASSFlag.BASS_SPEAKER_REAR;
+_streamCopy.Start();</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _streamCopy <span class="highlight-keyword">As</span> DSP_StreamCopy
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_SPEAKERS, IntPtr.Zero)
+...
+<span class="highlight-comment">' create the original stream (using front speakers)</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_SAMPLE_FLOAT <span class="highlight-keyword">Or</span> BASSFlag.BASS_SPEAKER_FRONT)
+<span class="highlight-comment">' start playing it...</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+_streamCopy = <span class="highlight-keyword">New</span> DSP_StreamCopy()
+BASS_INFO info = Bass.BASS_GetInfo();
+_streamCopy.OutputLatency = info.latency;
+<span class="highlight-comment">' the stream to copy</span>
+_streamCopy.ChannelHandle = stream
+_streamCopy.DSPPriority = <span class="highlight-number">-1000</span>
+<span class="highlight-comment">' use different speaker flags for the stream copy</span>
+_streamCopy.StreamCopyFlags = BASSFlag.BASS_SAMPLE_FLOAT <span class="highlight-keyword">Or</span> BASSFlag.BASS_SPEAKER_REAR
+_streamCopy.Start()</pre></div></div>
+            Create a copy of a BASSmix source mixer stream and copy it to another BASSmix mixer as a source:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_StreamCopy _streamCopy;
+...
+_streamCopy = <span class="highlight-keyword">new</span> DSP_StreamCopy();
+BASS_INFO info = Bass.BASS_GetInfo();
+_streamCopy.OutputLatency = info.latency;
+_streamCopy.DSPPriority = <span class="highlight-number">-9000</span>;
+...
+<span class="highlight-comment">// assign the copy</span>
+_streamCopy.ChannelHandle = _mixerSourceStream; <span class="highlight-comment">// the stream to copy</span>
+_streamCopy.StreamCopyDevice = <span class="highlight-number">0</span>;
+_streamCopy.StreamCopyFlags = BASSFlag.BASS_STREAM_DECODE;
+_streamCopy.SourceMixerStream = MixerStreamA;
+_streamCopy.TargetMixerStream = MixerStreamB;
+_streamCopy.IsOutputBuffered = <span class="highlight-keyword">true</span>;
+_streamCopy.Start();
+...
+<span class="highlight-comment">// start playing the original source</span>
+BassMix.BASS_Mixer_ChannelPlay(_mixerSourceStream);
+<span class="highlight-keyword">if</span> (_streamCopy.IsAssigned)
+  _streamCopy.ReSync();
+...
+<span class="highlight-comment">// pausing the original source</span>
+BassMix.BASS_Mixer_ChannelPause(_mixerSourceStream);
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _streamCopy <span class="highlight-keyword">As</span> DSP_StreamCopy
+...
+_streamCopy = <span class="highlight-keyword">New</span> DSP_StreamCopy()
+BASS_INFO info = Bass.BASS_GetInfo();
+_streamCopy.OutputLatency = info.latency;
+_streamCopy.DSPPriority = <span class="highlight-number">-9000</span>
+...
+<span class="highlight-comment">' assign the copy</span>
+_streamCopy.ChannelHandle = _mixerSourceStream <span class="highlight-comment">' the stream to copy</span>
+_streamCopy.StreamCopyDevice = <span class="highlight-number">0</span>
+_streamCopy.StreamCopyFlags = BASSFlag.BASS_STREAM_DECODE
+_streamCopy.SourceMixerStream = MixerStreamA
+_streamCopy.TargetMixerStream = MixerStreamB
+_streamCopy.IsOutputBuffered = <span class="highlight-keyword">true</span>
+_streamCopy.Start()
+...
+<span class="highlight-comment">' start playing the original source</span>
+BassMix.BASS_Mixer_ChannelPlay(_mixerSourceStream)
+<span class="highlight-keyword">If</span> _streamCopy.IsAssigned <span class="highlight-keyword">Then</span>
+  _streamCopy.ReSync();
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' pausing the original source</span>
+BassMix.BASS_Mixer_ChannelPause(_mixerSourceStream)
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

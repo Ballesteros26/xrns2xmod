@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSBuffer Constructor (Single, Int32, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSBuffer Constructor (Single, Int32, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance of the ring buffer with a size acconding to the given parameters.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BASSBuffer</span>(
+	<span class="identifier">float</span> <span class="parameter">seconds</span>,
+	<span class="identifier">int</span> <span class="parameter">samplerate</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">int</span> <span class="parameter">bps</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">seconds</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">samplerate</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">bps</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">seconds</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST27794FDF_0">.</span>Single</a><br />The length of the buffer in seconds (e.g. 2.0 for 2 seconds or 0.2 for 200ms).</dd><dt><span class="parameter">samplerate</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST27794FDF_1">.</span>Int32</a><br />The samplerate in Hz to use.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST27794FDF_2">.</span>Int32</a><br />The number of channels to use.</dd><dt><span class="parameter">bps</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST27794FDF_3">.</span>Int32</a><br />Bytes per Sample (1 = 8-bit, 2 = 16-bit or 4 = 32-bit sample data, but you might also use 8, 16 or 32 here directly).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The internal buffer size is calculated accordingly to the above parameters, rounded to the next sample mathich the given bytes per sample.
+            <p>The buffer size is calculated as: seconds * samplerate * chans * bps</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1080.xhtml">BASSBuffer Class</a></div><div class="seeAlsoStyle"><a href="chap_1081.xhtml">BASSBuffer Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

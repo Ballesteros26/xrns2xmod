@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiOutputDevice.Close Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiOutputDevice.Close Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Closes the Midi output device using the <a href="chap_0163.xhtml">DeviceID</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Close</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Close</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST5E6D4F48_1"></span></span> on success, else <span class="keyword"><span id="LST5E6D4F48_2"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>After you have called this method the <a href="chap_0162.xhtml">Device</a> is no longer valid and released.
+            <p>When you have subscribed to the <a href="chap_0188.xhtml">MessageReceived</a> event you'll get notified when the device is opened (<a href="chap_0154.xhtml">Opened</a>) and closed (<a href="chap_0154.xhtml">Closed</a>).</p><p>After you have closed the Midi output device you might open it again using the <a href="chap_0179.xhtml">Open<span id="LST5E6D4F48_3">()</span></a> method.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiOutputDevice _outDevice;
+...
+_outDevice = <span class="highlight-keyword">new</span> MidiOutputDevice(<span class="highlight-number">0</span>);
+_outDevice.MessageReceived += <span class="highlight-keyword">new</span> MidiMessageEventHandler(OutDevice_MessageReceived);
+<span class="highlight-keyword">if</span> (!_outDevice.Open())
+{
+  MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _outDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+}
+...
+<span class="highlight-comment">// when done</span>
+<span class="highlight-keyword">if</span> (_outDevice.IsOpened)
+  _outDevice.Close();
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OutDevice_MessageReceived(<span class="highlight-keyword">object</span> sender, MidiMessageEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Opened)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} opened."</span>, e.DeviceID);
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Closed)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} closed."</span>, e.DeviceID);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _outDevice <span class="highlight-keyword">As</span> MidiOutputDevice
+...
+_outDevice = <span class="highlight-keyword">New</span> MidiOutputDevice(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">AddHandler</span> _outDevice.MessageReceived, <span class="highlight-keyword">AddressOf</span> OutDevice_MessageReceived
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _outDevice.Open() <span class="highlight-keyword">Then</span>
+  MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _outDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' when done</span>
+<span class="highlight-keyword">If</span> _outDevice.IsOpened <span class="highlight-keyword">Then</span>
+  _outDevice.Close()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OutDevice_MessageReceived(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> MidiMessageEventArgs)
+  <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Opened <span class="highlight-keyword">Then</span>
+   Console.WriteLine(<span class="highlight-literal">"Midi device {0} opened."</span>, e.DeviceID)
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Closed <span class="highlight-keyword">Then</span>
+      Console.WriteLine(<span class="highlight-literal">"Midi device {0} closed."</span>, e.DeviceID)
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0159.xhtml">MidiOutputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

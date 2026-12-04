@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_EncodeOpenNetwork Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_EncodeOpenNetwork Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Initializes WMA encoding to the network.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswma")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_WMA_EncodeOpenNetwork</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSWMAEncode</span> <span class="parameter">flags</span>,
+	<span class="identifier">int</span> <span class="parameter">bitrate</span>,
+	<span class="identifier">int</span> <span class="parameter">port</span>,
+	<span class="identifier">int</span> <span class="parameter">clients</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswma"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_EncodeOpenNetwork</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSWMAEncode</span>,
+	<span class="parameter">bitrate</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">port</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">clients</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST96747827_1">.</span>Int32</a><br />The sample rate in Hz, or a BASS channel handle if the BASS_WMA_ENCODE_SOURCE flag is specified.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST96747827_2">.</span>Int32</a><br />The number of channels (1=mono, 2=stereo, etc.).</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2859.xhtml">Un4seen.Bass.AddOn.Wma<span id="LST96747827_3">.</span>BASSWMAEncode</a><br />Any combination of these flags (see <a href="chap_2859.xhtml">BASSWMAEncode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>8-bit sample data. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then 16-bit data is expected.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>32-bit floating-point sample data.</td></tr><tr><td>BASS_WMA_ENCODE_STANDARD</td><td>Use standard WMA encoding. If neither this or the BASS_WMA_ENCODE_PRO flag is specified, then either codec could be used (whichever supports the requested sample format and bitrate).</td></tr><tr><td>BASS_WMA_ENCODE_PRO</td><td>Use WMA Professional encoding.</td></tr><tr><td>BASS_WMA_ENCODE_VOICE</td><td>Use WMA voice encoding.</td></tr><tr><td>BASS_WMA_ENCODE_VOICE_MIXED</td><td>UUse WMA voice encoding in mixed mode.</td></tr><tr><td>BASS_WMA_ENCODE_PCM</td><td>Write uncompressed PCM data in an ASF container. bitrate is ignored except that it should be non-0.</td></tr><tr><td>BASS_WMA_ENCODE_24BIT</td><td>Encode in 24-bit, else 16-bit. 24-bit encoding requires WMA Pro.</td></tr><tr><td>BASS_WMA_ENCODE_SCRIPT</td><td>Enable the specification of tags mid-stream (after encoding has begun).</td></tr><tr><td>BASS_WMA_ENCODE_SOURCE</td><td>Use the BASS channel with the handle in <span class="parameter">freq</span> as the encoder's source. The <span class="parameter">chans</span>parameter is ignored, as are the BASS_SAMPLE_8BITS and BASS_SAMPLE_FLOAT flags. 
+            If the BASSenc add-on is loaded, then the <a href="chap_1104.xhtml">BASS_CONFIG_ENCODE_PRIORITY</a> setting is used to determine where in the channel's DSP chain the encoding is performed, otherwise priority -1000 is used.</td></tr></tbody></table></div></dd><dt><span class="parameter">bitrate</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST96747827_4">.</span>Int32</a><br />The encoding bitrate (in bits per second, e.g. 128000), or VBR quality (100 or less).</dd><dt><span class="parameter">port</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST96747827_5">.</span>Int32</a><br />The port number for clients to conenct to... 0 = let the system choose a port.</dd><dt><span class="parameter">clients</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST96747827_6">.</span>Int32</a><br />The maximum number of clients (up to 50) that can be connected.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If succesful, the new encoder's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST96747827_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>If you chose to let the system select a port, you can retrieve the port number using <a href="chap_2819.xhtml">BASS_WMA_EncodeGetPort(Int32)</a>.</p><p>The WMA codec expects 16-bit or 24-bit sample data depending on the BASS_WMA_ENCODE_24BIT flag, but BASSWMA will accept 8-bit, 16-bit or floating-point data, and convert it to the appropriate format. Use <a href="chap_2820.xhtml">BASS_WMA_EncodeGetRates(Int32, Int32, BASSWMAEncode)</a> to retrieve a list of the encoding bitrates available for a specific sample format.
+            VBR encoding is not recommended for network encoding.</p><p>Use <a href="chap_2830.xhtml">BASS_WMA_EncodeSetTag(Int32, IntPtr, IntPtr, BASSWMATag)</a> for each tag you wish to set.</p><p>Use <a href="chap_2837.xhtml">BASS_WMA_EncodeWrite(Int32, IntPtr, Int32)</a> to encode sample data, and <a href="chap_2817.xhtml">BASS_WMA_EncodeClose(Int32)</a> to finish encoding and close the network port.</p><p>The BASS_WMA_ENCODE_QUEUE flag is not necessary with this function as the data is always queued and fed to the encoder asynchronously.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_WMA</td><td>The Windows Media modules (v9 or above) are not installed.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">clients</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>No codec could be found to support the specified sample format and bitrate.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Stream what you are recording using a system-chosen port, and allowing up to 5 clients:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> RECORDPROC _myRecProc;
+...
+<span class="highlight-keyword">if</span> ( Bass.BASS_RecordInit(<span class="highlight-number">-1</span>) )
+{
+  <span class="highlight-keyword">int</span> enc = BassWma.BASS_WMA_EncodeOpenNetwork(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                    <span class="highlight-number">128000</span>, <span class="highlight-number">0</span>, <span class="highlight-number">5</span>);
+  _myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+  <span class="highlight-keyword">int</span> recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, _myRecProc, <span class="highlight-keyword">new</span> IntPtr(enc));
+}
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (length &gt; <span class="highlight-number">0</span> &amp;&amp; buffer != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// write the recorded data to the encoder</span>
+    BassWma.BASS_WMA_EncodeWrite(user.ToInt32(), buffer, length);
+  }
+  <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC
+...
+<span class="highlight-keyword">If</span> Bass.BASS_RecordInit(<span class="highlight-number">-1</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> enc <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassWma.BASS_WMA_EncodeOpenNetwork(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                               <span class="highlight-number">128000</span>, <span class="highlight-number">0</span>, <span class="highlight-number">5</span>)
+  _myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecording)
+  <span class="highlight-keyword">Dim</span> recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, _myRecProc, <span class="highlight-keyword">New</span> IntPtr(enc))
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">If</span> length &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">AndAlso</span> buffer &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' write the recorded data to the encoder</span>
+    BassWma.BASS_WMA_EncodeWrite(user.ToInt32(), buffer, length)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

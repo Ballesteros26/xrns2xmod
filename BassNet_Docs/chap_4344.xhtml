@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelSetFormat Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelSetFormat Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets a channel's sample format.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelSetFormat</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">BASSASIOFormat</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelSetFormat</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">BASSASIOFormat</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST843DBC78_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LST843DBC78_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST843DBC78_3">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="chap_4388.xhtml">Un4seen.BassAsio<span id="LST843DBC78_4">.</span>BASSASIOFormat</a><br />The sample format. One of the following (see <a href="chap_4388.xhtml">BASSASIOFormat</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_ASIO_FORMAT_16BIT</td><td>16-bit integer.</td></tr><tr><td>BASS_ASIO_FORMAT_24BIT</td><td>24-bit integer.</td></tr><tr><td>BASS_ASIO_FORMAT_32BIT</td><td>32-bit integer.</td></tr><tr><td>BASS_ASIO_FORMAT_FLOAT</td><td>32-bit floating-point.</td></tr><tr><td>BASS_ASIO_FORMAT_DSD_LSB</td><td>DSD with LSB first.</td></tr><tr><td>BASS_ASIO_FORMAT_DSD_MSB</td><td>DSD with MSB first.</td></tr><tr><td>BASS_ASIO_FORMAT_DITHER</td><td>flag: apply dither (TDPF) to the output.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST843DBC78_5"></span></span> is returned, else <span class="keyword"><span id="LST843DBC78_6"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST843DBC78_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The sample format can vary between ASIO devices/drivers, which could mean a lot of extra/duplicate code being required. To avoid that extra work, BASSASIO can automatically convert the sample data, whenever necessary, to/from a format of your choice. 
+            The native format of a channel can be retrieved via <a href="chap_4336.xhtml">BASS_ASIO_ChannelGetInfo(Boolean, Int32, BASS_ASIO_CHANNELINFO)</a>.</p><p>The PCM format options are only available when the device's format is PCM, and the DSD format options are only available when the device's format is DSD. 
+            If a device supports both, it can be switched between DSD and PCM via <a href="chap_4374.xhtml">BASS_ASIO_SetDSD(Boolean)</a>.</p><p>For performance reasons, it's best not to use 24-bit sample data whenever possible, as 24-bit data requires a bit more processing than the other formats.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid, or <span class="parameter">format</span> is.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>Format conversion is not available for the channel's native sample format (please report).</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Set output channel 0 to use floating-point sample data:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

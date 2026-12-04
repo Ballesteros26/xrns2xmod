@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BaseEncoder.EncodeFile Method (String, String, BaseEncoder, BaseEncoder.ENCODEFILEPROC, Boolean, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BaseEncoder.EncodeFile Method (String, String, BaseEncoder, BaseEncoder.ENCODEFILEPROC, Boolean, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encodes a given input file to a given output file using the specified encoder.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">EncodeFile</span>(
+	<span class="identifier">string</span> <span class="parameter">inputFile</span>,
+	<span class="identifier">string</span> <span class="parameter">outputFile</span>,
+	<span class="identifier">BaseEncoder</span> <span class="parameter">encoder</span>,
+	<span class="identifier">BaseEncoder<span id="LST77F83EBE_2">.</span>ENCODEFILEPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">bool</span> <span class="parameter">overwriteOutput</span>,
+	<span class="identifier">bool</span> <span class="parameter">deleteInput</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">EncodeFile</span> ( 
+	<span class="parameter">inputFile</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">outputFile</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">encoder</span> <span class="keyword">As</span> <span class="identifier">BaseEncoder</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">BaseEncoder<span id="LST77F83EBE_3">.</span>ENCODEFILEPROC</span>,
+	<span class="parameter">overwriteOutput</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">deleteInput</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">inputFile</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST77F83EBE_4">.</span>String</a><br />The input filename to encode (must exist).</dd><dt><span class="parameter">outputFile</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST77F83EBE_5">.</span>String</a><br />The target output filename (if <span class="keyword"><span id="LST77F83EBE_6"></span></span>, the filename will be composed by changing the file extension to the <a href="chap_2919.xhtml">DefaultOutputExtension</a>).</dd><dt><span class="parameter">encoder</span></dt><dd>Type:&#160;<a href="chap_2911.xhtml">Un4seen.Bass.Misc<span id="LST77F83EBE_7">.</span>BaseEncoder</a><br />The encoder to be used (make sure you set all the parameter members of the encoder before).</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2955.xhtml">Un4seen.Bass.Misc<span id="LST77F83EBE_8">.</span>BaseEncoder<span id="LST77F83EBE_9">.</span>ENCODEFILEPROC</a><br />An optional callback procedure which should be called during the encoding process in order to inform you about the encoding progress (<span class="keyword"><span id="LST77F83EBE_10"></span></span> = no notifcation).</dd><dt><span class="parameter">overwriteOutput</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST77F83EBE_11">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LST77F83EBE_12"></span></span>, if you want to force to overwrite any already existing output file (will delete the existing file). If set to <span class="keyword"><span id="LST77F83EBE_13"></span></span> and the output file already exists the method will fail, but the existing file will not be deleted.</dd><dt><span class="parameter">deleteInput</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST77F83EBE_14">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LST77F83EBE_15"></span></span>, if you want to delete the input file after the encoding has been successfully completed.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Returns <span class="keyword"><span id="LST77F83EBE_16"></span></span>, if the input file was successfully encoded. Returns <span class="keyword"><span id="LST77F83EBE_17"></span></span> if any error occured.<div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/hccy4eyd">IOException</a></td><td>The output file already exists (only raised when the <span class="parameter">overwriteOutput</span> is not used).</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The method will use <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> in order to open the input file for encoding. 16-bit will always be used here to read the inputFile.
+            So any file format supported by BASS or the BASS plugin system might be used.
+            <div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Encodes a file using the EncoderWMA (CBR at 128 kbps):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderWMA wma = <span class="highlight-keyword">new</span> EncoderWMA(<span class="highlight-number">0</span>);
+wma.WMA_Bitrate = <span class="highlight-number">128</span>;
+BaseEncoder.EncodeFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-keyword">null</span>, wma, 
+                       <span class="highlight-keyword">new</span> BaseEncoder.ENCODEFILEPROC(FileEncodingNotification), <span class="highlight-keyword">true</span>, <span class="highlight-keyword">false</span>);
+
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> FileEncodingNotification(<span class="highlight-keyword">long</span> bytesTotal, <span class="highlight-keyword">long</span> bytesDone)
+{
+  Console.Write(<span class="highlight-literal">"Encoding: {0:P}\r"</span>, Math.Round((<span class="highlight-keyword">double</span>)bytesDone/(<span class="highlight-keyword">double</span>)bytesTotal, <span class="highlight-number">2</span>));
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> wma <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderWMA(<span class="highlight-number">0</span>)
+wma.WMA_Bitrate = <span class="highlight-number">128</span>
+BaseEncoder.EncodeFile(<span class="highlight-literal">"test.wav"</span>, <span class="highlight-keyword">Nothing</span>, wma, 
+                       <span class="highlight-keyword">New</span> BaseEncoder.ENCODEFILEPROC(FileEncodingNotification), <span class="highlight-keyword">True</span>, <span class="highlight-keyword">False</span>)
+
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> FileEncodingNotification(bytesTotal <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span>, bytesDone <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span>)
+  Console.Write(<span class="highlight-literal">"Encoding: {0:P}\r"</span>, Math.Round(<span class="highlight-keyword">CDbl</span>(bytesDone) / <span class="highlight-keyword">CDbl</span>(bytesTotal), <span class="highlight-number">2</span>))
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Encodes OGG input to an MP3 output using EncoderLAME (with the 'standard' preset):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">EncoderLAME enc = <span class="highlight-keyword">new</span> EncoderLAME(<span class="highlight-number">0</span>);
+enc.LAME_PresetName = <span class="highlight-literal">"standard"</span>;
+BaseEncoder.EncodeFile(<span class="highlight-literal">"test.ogg"</span>, <span class="highlight-keyword">null</span>, enc, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">true</span>, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> enc <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderLAME(<span class="highlight-number">0</span>)
+enc.LAME_PresetName = <span class="highlight-literal">"standard"</span>
+BaseEncoder.EncodeFile(<span class="highlight-literal">"test.ogg"</span>, <span class="highlight-keyword">Nothing</span>, enc, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">True</span>, <span class="highlight-keyword">False</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2911.xhtml">BaseEncoder Class</a></div><div class="seeAlsoStyle"><a href="chap_2938.xhtml">EncodeFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

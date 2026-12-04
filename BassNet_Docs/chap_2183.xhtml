@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS .NET API wrapper for BASSMIDI.
+            <p>Requires: bassmidi.dll - BASSMIDI Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST92539812_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Midi<span id="LST92539812_1">.</span>BassMidi</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassMidi</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassMidi</span></pre></div></div><p>The <span class="selflink">BassMidi</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2186.xhtml">BASS_MIDI_ConvertEvents(<span id="LST92539812_2"></span>Byte<span id="LST92539812_3">[]</span>, BASSMIDIEventMode)</a></td><td><div class="summary">
+            Converts raw MIDI data to <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structures.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2187.xhtml">BASS_MIDI_ConvertEvents(<span id="LST92539812_4"></span>Byte<span id="LST92539812_5">[]</span>, <span id="LST92539812_6"></span>BASS_MIDI_EVENT<span id="LST92539812_7">[]</span>, Int32, BASSMIDIEventMode)</a></td><td><div class="summary">
+            Converts raw MIDI data to <a href="chap_2118.xhtml">BASS_MIDI_EVENT</a> structures.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2188.xhtml">BASS_MIDI_FontCompact</a></td><td><div class="summary">
+            Compact a soundfont's memory usage.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2189.xhtml">BASS_MIDI_FontFlags</a></td><td><div class="summary">
+            Modifies and retrieves a soundfont's flags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2190.xhtml">BASS_MIDI_FontFree</a></td><td><div class="summary">
+            Frees a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2192.xhtml">BASS_MIDI_FontGetInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2193.xhtml">BASS_MIDI_FontGetInfo(Int32, BASS_MIDI_FONTINFO)</a></td><td><div class="summary">
+            Retrieves information on a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2194.xhtml">BASS_MIDI_FontGetPreset</a></td><td><div class="summary"></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2195.xhtml">BASS_MIDI_FontGetPresetFonts</a></td><td><div class="summary">
+            Retrieves the presets in a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2196.xhtml">BASS_MIDI_FontGetPresets</a></td><td><div class="summary">
+            Retrieves the presets in a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2197.xhtml">BASS_MIDI_FontGetVolume</a></td><td><div class="summary">
+            Retrieves a soundfont's volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2199.xhtml">BASS_MIDI_FontInit(String)</a></td><td><div class="summary">
+            Initializes a soundfont from a file (unicode).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2200.xhtml">BASS_MIDI_FontInit(String, BASSFlag)</a></td><td><div class="summary">
+            Initializes a soundfont from a file (unicode).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2201.xhtml">BASS_MIDI_FontInitUser</a></td><td><div class="summary">
+            Initializes a soundfont via user callback functions.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2203.xhtml">BASS_MIDI_FontLoad(Int32, Int32, Int32)</a></td><td><div class="summary">
+            Preloads presets from a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2204.xhtml">BASS_MIDI_FontLoad(Int32, Int32, Int32, Int32, BASSMIDIFont)</a></td><td><div class="summary">
+            Preloads and/or unloads presets from a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2205.xhtml">BASS_MIDI_FontPack</a></td><td><div class="summary">
+            Produces a compressed version of a soundfont.
+            <p>Unicode version only here (BASS_UNICODE will be used automatically).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2206.xhtml">BASS_MIDI_FontSetVolume</a></td><td><div class="summary">
+            Sets a soundfont's volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2207.xhtml">BASS_MIDI_FontUnload</a></td><td><div class="summary">
+            Unloads presets from a soundfont.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2208.xhtml">BASS_MIDI_FontUnpack</a></td><td><div class="summary">
+            Produces a decompressed version of a packed soundfont.
+            <p>Unicode version only here (BASS_UNICODE will be used automatically).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2209.xhtml">BASS_MIDI_InFree</a></td><td><div class="summary">
+            Frees a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2211.xhtml">BASS_MIDI_InGetDeviceInfo<span id="LST92539812_8">()</span></a></td><td><div class="summary">
+            Returns all available MIDI input devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2212.xhtml">BASS_MIDI_InGetDeviceInfo(Int32)</a></td><td><div class="summary">
+            Retrieves information on a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2213.xhtml">BASS_MIDI_InGetDeviceInfo(Int32, BASS_MIDI_DEVICEINFO)</a></td><td><div class="summary">
+            Retrieves information on a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2214.xhtml">BASS_MIDI_InGetDeviceInfos</a></td><td><div class="summary">
+            Returns the total number of available MIDI input devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2215.xhtml">BASS_MIDI_InInit</a></td><td><div class="summary">
+            Initializes a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2216.xhtml">BASS_MIDI_InStart</a></td><td><div class="summary">
+            Starts a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2217.xhtml">BASS_MIDI_InStop</a></td><td><div class="summary">
+            Stops a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2218.xhtml">BASS_MIDI_StreamCreate</a></td><td><div class="summary">
+            Creates a sample stream to render real-time MIDI events.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents</a></td><td><div class="summary">
+            Creates a sample stream from a sequence of MIDI events.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2221.xhtml">BASS_MIDI_StreamCreateFile(<span id="LST92539812_9"></span>Byte<span id="LST92539812_10">[]</span>, Int64, Int64, BASSFlag, Int32)</a></td><td><div class="summary">
+            Creates a sample stream from a MIDI memory byte[].
+            <p>This overload implements Unicode filenames. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2222.xhtml">BASS_MIDI_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag, Int32)</a></td><td><div class="summary">
+            Creates a sample stream from a MIDI memory IntPtr.
+            <p>This overload implements Unicode filenames. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2223.xhtml">BASS_MIDI_StreamCreateFile(String, Int64, Int64, BASSFlag, Int32)</a></td><td><div class="summary">
+            Creates a sample stream from a MIDI sound file.
+            <p>This overload implements Unicode filenames. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2224.xhtml">BASS_MIDI_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from a MIDI file via a user callback function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2225.xhtml">BASS_MIDI_StreamCreateURL</a></td><td><div class="summary">
+            Creates a sample stream from an MIDI file on the internet, optionally receiving the downloaded data in a callback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a></td><td><div class="summary">
+            Applies an event to a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2228.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Byte, Byte)</a></td><td><div class="summary">
+            Applies an event to a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2230.xhtml">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST92539812_11"></span>BASS_MIDI_EVENT<span id="LST92539812_12">[]</span>)</a></td><td><div class="summary">
+            Applies any number of events to a MIDI stream (BASS_MIDI_EVENTS_STRUCT).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2231.xhtml">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, Int32, <span id="LST92539812_13"></span>Byte<span id="LST92539812_14">[]</span>)</a></td><td><div class="summary">
+            Applies any number of events to a MIDI stream (BASS_MIDI_EVENTS_RAW).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2232.xhtml">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Applies any number of events to a MIDI stream (BASS_MIDI_EVENTS_RAW).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2233.xhtml">BASS_MIDI_StreamGetChannel</a></td><td><div class="summary">
+            Gets a HSTREAM handle for a MIDI channel (e.g. to set DSP/FX on individual MIDI channels).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2234.xhtml">BASS_MIDI_StreamGetEvent</a></td><td><div class="summary">
+            Retrieves the current value of an event in a MIDI stream channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2236.xhtml">BASS_MIDI_StreamGetEvents(Int32, Int32, BASSMIDIEvent)</a></td><td><div class="summary">
+            Retrieves the events in a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2237.xhtml">BASS_MIDI_StreamGetEvents(Int32, Int32, BASSMIDIEvent, <span id="LST92539812_15"></span>BASS_MIDI_EVENT<span id="LST92539812_16">[]</span>)</a></td><td><div class="summary">
+            Retrieves the events in a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2238.xhtml">BASS_MIDI_StreamGetEvents(Int32, Int32, BASSMIDIEvent, <span id="LST92539812_17"></span>BASS_MIDI_EVENT<span id="LST92539812_18">[]</span>, Int32, Int32)</a></td><td><div class="summary">
+            Retrieves a portion of the events in a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2239.xhtml">BASS_MIDI_StreamGetEventsCount</a></td><td><div class="summary">
+            Retrieves the number of events in a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2241.xhtml">BASS_MIDI_StreamGetFonts(Int32)</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2242.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST92539812_19"></span>BASS_MIDI_FONT<span id="LST92539812_20">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2243.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST92539812_21"></span>BASS_MIDI_FONTEX<span id="LST92539812_22">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2244.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST92539812_23"></span>BASS_MIDI_FONTEX2<span id="LST92539812_24">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2245.xhtml">BASS_MIDI_StreamGetFontsCount</a></td><td><div class="summary">
+            Retrieves the number of elements in the soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2246.xhtml">BASS_MIDI_StreamGetFontsEx</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2247.xhtml">BASS_MIDI_StreamGetFontsEx2</a></td><td><div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2249.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32)</a></td><td><div class="summary">
+            Retrieves a marker from a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a></td><td><div class="summary">
+            Retrieves a marker from a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2251.xhtml">BASS_MIDI_StreamGetMarks</a></td><td><div class="summary">
+            Retrieves the markers in a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2252.xhtml">BASS_MIDI_StreamGetMarksCount</a></td><td><div class="summary">
+            Retrieves the number of markers in a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2253.xhtml">BASS_MIDI_StreamGetPreset</a></td><td><div class="summary">
+            Retrieves the preset currently in use on a channel of a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2254.xhtml">BASS_MIDI_StreamGetTrackCount</a></td><td><div class="summary">
+            Returns the total number of tracks contained in the MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2255.xhtml">BASS_MIDI_StreamLoadSamples</a></td><td><div class="summary">
+            Preloads the samples required by a MIDI file stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2256.xhtml">BASS_MIDI_StreamSetFilter</a></td><td><div class="summary">
+            Sets an event filtering function on a MIDI stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2258.xhtml">BASS_MIDI_StreamSetFonts(Int32, <span id="LST92539812_25"></span>BASS_MIDI_FONT<span id="LST92539812_26">[]</span>, Int32)</a></td><td><div class="summary">
+            Applies a soundfont configuration to a MIDI stream, or sets the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2259.xhtml">BASS_MIDI_StreamSetFonts(Int32, <span id="LST92539812_27"></span>BASS_MIDI_FONTEX<span id="LST92539812_28">[]</span>, Int32)</a></td><td><div class="summary">
+            Applies a soundfont configuration to a MIDI stream, or sets the default soundfont configuration.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2260.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2262.xhtml">LoadMe<span id="LST92539812_29">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2262.xhtml">LoadMe<span id="LST92539812_30">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2263.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2265.xhtml">SupportedStreamExtensions</a></td><td><div class="summary">
+            Supported file extensions of the bassmidi.dll
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2266.xhtml">SupportedStreamName</a></td><td><div class="summary">
+            Supported file format name of the bassmidi.dll
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSMIDI is an extension to the BASS audio library, enabling the playing of MIDI files (Musical Instrument Digital Interface), using SF2 soundfonts to provide the sounds.</p><p>The MIDI format is used in very much the same way as any of the built-in BASS	stream formats - simply call the MIDI stream creation function instead of the BASS built-in functions. 
+            The BASS plugin system (see BASS_PluginLoad) is also supported.</p><p>SF2 soundfonts are used to provide the sounds. There are several soundfonts available on the internet. 
+            One example (Chorium) is available from the BASS webpage. On Win32, the Creative 4MB/2MB soundfont (CT4MGM.SF2/CT2MGM.SF2) will be used by default when it's present (in the Windows system directory).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

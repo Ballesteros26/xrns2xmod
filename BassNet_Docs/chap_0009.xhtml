@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Midi Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Midi Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0008.xhtml">Midi</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0010.xhtml">MIDI_Connect</a></td><td><div class="summary">
+            Connects a MIDI input device to a MIDI thru or output device, or connects a MIDI thru device to a MIDI output device. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0011.xhtml">MIDI_Disconnect</a></td><td><div class="summary">
+            Disconnects a MIDI input device from a MIDI thru or output device, or disconnects a MIDI thru device from a MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0012.xhtml">MIDI_GetErrorText</a></td><td><div class="summary">
+            Returns the error message for a given error code.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0013.xhtml">MIDI_InAddBuffer</a></td><td><div class="summary">
+            Sends an input buffer to a specified opened MIDI input device. This function is used for system-exclusive messages.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0014.xhtml">MIDI_InClose</a></td><td><div class="summary">
+            Closes the specified MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0015.xhtml">MIDI_InGetDevCaps</a></td><td><div class="summary">
+            Determines the capabilities of a specified MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0016.xhtml">MIDI_InGetNumDevs</a></td><td><div class="summary">
+            Retrieves the number of MIDI input devices in the system.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0017.xhtml">MIDI_InMessage</a></td><td><div class="summary">
+            Sends a message to the MIDI device driver (input).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0018.xhtml">MIDI_InOpen</a></td><td><div class="summary">
+            Opens a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0019.xhtml">MIDI_InPrepareHeader</a></td><td><div class="summary">
+            Prepares a buffer for MIDI input.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0020.xhtml">MIDI_InReset</a></td><td><div class="summary">
+            Stops input on a given MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0021.xhtml">MIDI_InStart</a></td><td><div class="summary">
+            Starts MIDI input on the specified MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0022.xhtml">MIDI_InStop</a></td><td><div class="summary">
+            Stops MIDI input on the specified MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0023.xhtml">MIDI_InUnprepareHeader</a></td><td><div class="summary">
+            Cleans up the preparation performed by the <a href="chap_0019.xhtml">MIDI_InPrepareHeader(IntPtr, IntPtr)</a> function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0024.xhtml">MIDI_Note2Frequency</a></td><td><div class="summary">
+            Converts a MIDI note number to its corresponding frequency.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0025.xhtml">MIDI_OutClose</a></td><td><div class="summary">
+            Closes the specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0026.xhtml">MIDI_OutGetDevCaps</a></td><td><div class="summary">
+            Queries a specified MIDI output device to determine its capabilities.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0027.xhtml">MIDI_OutGetNumDevs</a></td><td><div class="summary">
+            Retrieves the number of MIDI output devices present in the system.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0028.xhtml">MIDI_OutLongMsg</a></td><td><div class="summary">
+            Sends a system-exclusive MIDI message to the specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0029.xhtml">MIDI_OutMessage</a></td><td><div class="summary">
+            Sends a message to the MIDI device driver (output).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0030.xhtml">MIDI_OutOpen</a></td><td><div class="summary">
+            Opens a MIDI output device for playback.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0031.xhtml">MIDI_OutPrepareHeader</a></td><td><div class="summary">
+            Prepares a MIDI system-exclusive or stream buffer for output.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0032.xhtml">MIDI_OutReset</a></td><td><div class="summary">
+            Turns off all notes on all MIDI channels for the specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0033.xhtml">MIDI_OutShortMsg</a></td><td><div class="summary">
+            Sends a short MIDI message to the specified MIDI output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0034.xhtml">MIDI_OutUnprepareHeader</a></td><td><div class="summary">
+            Cleans up the preparation performed by the midiOutPrepareHeader function.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0008.xhtml">Midi Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_StreamCopy Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_StreamCopy Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3137.xhtml">DSP_StreamCopy</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3150.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which does the stream copy operation. Not for direct use in your application!
+            </div> (Overrides <a href="chap_2898.xhtml">BaseDSP<span id="LST5732E23E_0">.</span>DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3151.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method was called.
+            </div> (Overrides <a href="chap_2900.xhtml">BaseDSP<span id="LST5732E23E_1">.</span>OnBypassChanged<span id="LST5732E23E_2">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3152.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            Occures when the <a href="chap_2886.xhtml">ChannelHandle</a> has been changed. 
+            </div> (Overrides <a href="chap_2901.xhtml">BaseDSP<span id="LST5732E23E_3">.</span>OnChannelChanged<span id="LST5732E23E_4">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3153.xhtml">OnStarted</a></td><td><div class="summary">
+            Occures when the <a href="chap_2906.xhtml">Start<span id="LST5732E23E_5">()</span></a> method was called.
+            Actually creates the <a href="chap_3145.xhtml">StreamCopy</a> custom push stream here.
+            </div> (Overrides <a href="chap_2902.xhtml">BaseDSP<span id="LST5732E23E_6">.</span>OnStarted<span id="LST5732E23E_7">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3154.xhtml">OnStopped</a></td><td><div class="summary">
+            Occures when the <a href="chap_2907.xhtml">Stop<span id="LST5732E23E_8">()</span></a> method was called.
+            Actually frees the <a href="chap_3145.xhtml">StreamCopy</a> custom stream here.
+            </div> (Overrides <a href="chap_2903.xhtml">BaseDSP<span id="LST5732E23E_9">.</span>OnStopped<span id="LST5732E23E_10">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3155.xhtml">ReSync</a></td><td><div class="summary">
+            Re-Synchronizes the <a href="chap_3145.xhtml">StreamCopy</a> with the <a href="chap_2886.xhtml">ChannelHandle</a> when using BASSmix mixer channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3156.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP.
+            </div> (Overrides <a href="chap_2908.xhtml">BaseDSP<span id="LST5732E23E_11">.</span>ToString<span id="LST5732E23E_12">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3137.xhtml">DSP_StreamCopy Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

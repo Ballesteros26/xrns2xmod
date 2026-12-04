@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_StreamCreatePush Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_StreamCreatePush Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a "push" stream (using the STREAMPROC_PUSH option).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_StreamCreatePush</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_StreamCreatePush</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4E01195C_1">.</span>Int32</a><br />The default sample rate. The sample rate can be changed using <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4E01195C_2">.</span>Int32</a><br />The number of channels... 1 = mono, 2 = stereo, 4 = quadraphonic, 6 = 5.1, 8 = 7.1. More than stereo requires WDM drivers, and the SPEAKER flags are ignored.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST4E01195C_3">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>Use 8-bit resolution. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then the stream is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data. WDM drivers or the BASS_STREAM_DECODE flag are required to use this flag. See <a>Floating-point channels</a> for more info.</td></tr><tr><td>BASS_SAMPLE_3D</td><td>Use 3D functionality. This is ignored if BASS_DEVICE_3D wasn't specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 3D streams must be mono (chans=1). The SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the stream's resources when it has reached the end, or when <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> (or <a href="chap_0567.xhtml">BASS_Stop<span id="LST4E01195C_4">()</span></a>) is called.</td></tr><tr><td>BASS_STREAM_DECODE</td><td>Decode the sample data, without outputting it. Use <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> to retrieve decoded sample data. The BASS_SAMPLE_SOFTWARE, BASS_SAMPLE_3D, BASS_SAMPLE_FX, BASS_STREAM_AUTOFREE and SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_SPEAKER_xxx</td><td><a>Speaker assignment flags</a>.</td></tr></tbody></table></div></dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST4E01195C_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST4E01195C_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Instead of BASS pulling data from a <a href="chap_1165.xhtml">STREAMPROC</a> function, data is pushed to BASS via <a href="chap_0588.xhtml">BASS_StreamPutData(Int32, IntPtr, Int32)</a>.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Only decoding channels (BASS_STREAM_DECODE) are allowed when using the "no sound" device. The BASS_STREAM_AUTOFREE flag is also unavailable to decoding channels.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The sample format is not supported by the device/drivers. If the stream is more than stereo or the BASS_SAMPLE_FLOAT flag is used, it could be that they are not supported.</td></tr><tr><td>BASS_ERROR_SPEAKER</td><td>The specified SPEAKER flags are invalid. The device/drivers do not support them, they are attempting to assign a stereo stream to a mono speaker or 3D functionality is enabled.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>Could not initialize 3D support.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>Away from Windows, all mixing is done in software (by BASS), so the BASS_SAMPLE_SOFTWARE flag is unnecessary. The BASS_SAMPLE_FX flag is also ignored.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Creating a stream duplicate:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSPPROC _dupCallback;
+...
+<span class="highlight-comment">// create stream on device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>);
+<span class="highlight-keyword">int</span> orig = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_LOOP);
+Bass.BASS_ChannelPlay(orig, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// create a clone on device 2</span>
+BASS_CHANNELINFO info = Bass.BASS_ChannelGetInfo(stream);
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>);
+<span class="highlight-keyword">int</span> clone = Bass.BASS_StreamCreatePush(info.freq, info.chans, info.flags, IntPtr.Zero);
+<span class="highlight-comment">// pause source stream to synchonise buffer contents</span>
+Bass.BASS_ChannelPause(stream);
+<span class="highlight-keyword">int</span> c = Bass.BASS_ChannelGetData(stream, IntPtr.Zero, (<span class="highlight-keyword">int</span>)BASSData.BASS_DATA_AVAILABLE);
+<span class="highlight-keyword">byte</span>[] buf = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[c];
+Bass.BASS_ChannelGetData(stream, buf, c);
+Bass.BASS_StreamPutData(clone, buf, c);
+<span class="highlight-comment">// set DSP to copy new data from source stream</span>
+_dupCallback = <span class="highlight-keyword">new</span> DSPPROC(DupDSP);
+Bass.BASS_ChannelSetDSP(orig, _dupCallback, <span class="highlight-keyword">new</span> IntPtr(clone), <span class="highlight-number">0</span>);
+Bass.BASS_ChannelPlay(orig, <span class="highlight-keyword">false</span>); <span class="highlight-comment">// resume source</span>
+Bass.BASS_ChannelPlay(clone, <span class="highlight-keyword">false</span>); <span class="highlight-comment">// play clone</span>
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> DupDSP(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  Bass.BASS_StreamPutData(user.ToInt32(), buffer, length);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _dupCallback <span class="highlight-keyword">As</span> DSPPROC
+...
+<span class="highlight-comment">' create stream on device 1</span>
+Bass.BASS_SetDevice(<span class="highlight-number">1</span>)
+<span class="highlight-keyword">Dim</span> orig <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_SAMPLE_LOOP)
+Bass.BASS_ChannelPlay(orig, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' create a clone on device 2</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> BASS_CHANNELINFO = Bass.BASS_ChannelGetInfo(stream)
+Bass.BASS_SetDevice(<span class="highlight-number">2</span>)
+<span class="highlight-keyword">Dim</span> clone <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreatePush(info.freq, info.chans, info.flags, IntPtr.Zero)
+<span class="highlight-comment">' pause source stream to synchonise buffer contents</span>
+Bass.BASS_ChannelPause(stream)
+<span class="highlight-keyword">Dim</span> c <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetData(stream, IntPtr.Zero, <span class="highlight-keyword">CInt</span>(BASSData.BASS_DATA_AVAILABLE))
+<span class="highlight-keyword">Dim</span> buf(c) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+Bass.BASS_ChannelGetData(stream, buf, c)
+Bass.BASS_StreamPutData(clone, buf, c)
+<span class="highlight-comment">' set DSP to copy new data from source stream</span>
+_dupCallback = <span class="highlight-keyword">New</span> DSPPROC(DupDSP)
+Bass.BASS_ChannelSetDSP(orig, _dupCallback, <span class="highlight-keyword">New</span> IntPtr(clone), <span class="highlight-number">0</span>)
+Bass.BASS_ChannelPlay(orig, <span class="highlight-keyword">False</span>) <span class="highlight-comment">' resume source</span>
+Bass.BASS_ChannelPlay(clone, <span class="highlight-keyword">False</span>) <span class="highlight-comment">' play clone</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> DupDSP(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                   buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  Bass.BASS_StreamPutData(user.ToInt32(), buffer, length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

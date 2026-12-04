@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelSetEnvelope Method (Int32, BASSMIXEnvelope, BASS_MIXER_NODE[])</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelSetEnvelope Method (Int32, BASSMIXEnvelope, BASS_MIXER_NODE[])</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets an envelope to modify the sample rate, volume or pan of a channel over a period of time.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Mixer_ChannelSetEnvelope</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSMIXEnvelope</span> <span class="parameter">type</span>,
+	<span class="identifier">BASS_MIXER_NODE</span>[] <span class="parameter">nodes</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelSetEnvelope</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSMIXEnvelope</span>,
+	<span class="parameter">nodes</span> <span class="keyword">As</span> <span class="identifier">BASS_MIXER_NODE</span>()
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST551A32EB_3">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_2340.xhtml">Un4seen.Bass.AddOn.Mix<span id="LST551A32EB_4">.</span>BASSMIXEnvelope</a><br />The envelope to get the position/value of. One of the following (see <a href="chap_2340.xhtml">BASSMIXEnvelope</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIXER_ENV_FREQ</td><td>Sample rate.</td></tr><tr><td>BASS_MIXER_ENV_VOL</td><td>Volume.</td></tr><tr><td>BASS_MIXER_ENV_PAN</td><td>Panning/balance.</td></tr><tr><td>BASS_MIXER_ENV_LOOP</td><td>Loop the envelope. This is a flag and can be used in combination with any of the above.</td></tr><tr><td>BASS_MIXER_ENV_REMOVE</td><td>Remove the source from the mixer at the end of the envelope. This is a flag and can be used in combination with any of the above.</td></tr></tbody></table></div></dd><dt><span class="parameter">nodes</span></dt><dd>Type:&#160;<span id="LST551A32EB_5"></span><a href="chap_2275.xhtml">Un4seen.Bass.AddOn.Mix<span id="LST551A32EB_6">.</span>BASS_MIXER_NODE</a><span id="LST551A32EB_7"></span><br />The array of envelope nodes, which should have sequential positions (<span class="keyword"><span id="LST551A32EB_8"></span></span> = no envelope).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST551A32EB_9"></span></span> is returned, else <span class="keyword"><span id="LST551A32EB_10"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST551A32EB_11">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Envelopes are applied on top of the channel's attributes, as set via <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            In the case of <a href="chap_2340.xhtml">BASS_MIXER_ENV_FREQ</a> and <a href="chap_2340.xhtml">BASS_MIXER_ENV_VOL</a>, 
+            the final sample rate and volume is a product of the channel attribute and the envelope. 
+            While in the <a href="chap_2340.xhtml">BASS_MIXER_ENV_PAN</a> case, the final panning is a sum of the channel attribute and envelope.</p><p><a href="chap_2293.xhtml">BASS_Mixer_ChannelGetEnvelopePos(Int32, BASSMIXEnvelope, Single<span id="LST551A32EB_12"></span>)</a> can be used to get the current envelope position, 
+            and a <a href="chap_1138.xhtml">BASS_SYNC_MIXER_ENVELOPE</a> sync can be set via <a href="chap_2318.xhtml">BASS_Mixer_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> to be informed of when an envelope ends. 
+            The function can be called again from such a sync, in order to set a new envelope to follow the old one.</p><p>Any previous envelope of the same type is replaced by the new envelope. A copy is made of the nodes array, so it does not need to persist beyond this function call.</p><p>Note: Envelopes deal in mixer positions, not sources!
+            You might use <a href="chap_2312.xhtml">BASS_Mixer_ChannelSetEnvelopePos(Int32, BASSMIXEnvelope, Int64)</a> to adjust the envelope to a source channel position.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td><span class="parameter">type</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The BASS_MIXER_ENV_PAN envelope is not available when matrix mixing is enabled.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Volume curve envelope starting after 3 seconds, ending after 9 seconds:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_MIXER_NODE[] nodes = 
+  {
+    <span class="highlight-keyword">new</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">3</span>d), <span class="highlight-number">1</span>f),
+    <span class="highlight-keyword">new</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">5</span>d), <span class="highlight-number">0.3</span>f),
+    <span class="highlight-keyword">new</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">7</span>d), <span class="highlight-number">0.5</span>f),
+    <span class="highlight-keyword">new</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">9</span>d), <span class="highlight-number">1</span>f)
+  };
+BassMix.BASS_Mixer_ChannelSetEnvelope(_channel, BASSMIXEnvelope.BASS_MIXER_ENV_VOL, nodes);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> nodes <span class="highlight-keyword">As</span> BASS_MIXER_NODE() =  
+  {
+    <span class="highlight-keyword">New</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">3.0</span>), <span class="highlight-number">1</span>F), 
+    <span class="highlight-keyword">New</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">5.0</span>), <span class="highlight-number">0.3</span>F), 
+    <span class="highlight-keyword">New</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">7.0</span>), <span class="highlight-number">0.5</span>F), 
+    <span class="highlight-keyword">New</span> BASS_MIXER_NODE(Bass.BASS_ChannelSeconds2Bytes(_mixer, <span class="highlight-number">9.0</span>), <span class="highlight-number">1</span>F)
+  }
+BassMix.BASS_Mixer_ChannelSetEnvelope(_channel, BASSMIXEnvelope.BASS_MIXER_ENV_VOL, nodes)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2309.xhtml">BASS_Mixer_ChannelSetEnvelope Overload</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

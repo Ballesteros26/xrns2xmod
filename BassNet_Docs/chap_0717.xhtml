@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_DX8_FLANGER Constructor (Single, Single, Single, Single, Int32, Single, BASSFXPhase)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_DX8_FLANGER Constructor (Single, Single, Single, Single, Int32, Single, BASSFXPhase)</h1>
+<span class="introStyle"></span> <div class="summary">
+            constructor already setting the members
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BASS_DX8_FLANGER</span>(
+	<span class="identifier">float</span> <span class="parameter">WetDryMix</span>,
+	<span class="identifier">float</span> <span class="parameter">Depth</span>,
+	<span class="identifier">float</span> <span class="parameter">Feedback</span>,
+	<span class="identifier">float</span> <span class="parameter">Frequency</span>,
+	<span class="identifier">int</span> <span class="parameter">Waveform</span>,
+	<span class="identifier">float</span> <span class="parameter">Delay</span>,
+	<span class="identifier">BASSFXPhase</span> <span class="parameter">Phase</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">WetDryMix</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Depth</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Feedback</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Frequency</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Waveform</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">Delay</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">Phase</span> <span class="keyword">As</span> <span class="identifier">BASSFXPhase</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">WetDryMix</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST4EF8B615_0">.</span>Single</a><br />Ratio of wet (processed) signal to dry (unprocessed) signal. Must be in the range from 0 through 100 (all wet).</dd><dt><span class="parameter">Depth</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST4EF8B615_1">.</span>Single</a><br />Percentage by which the delay time is modulated by the low-frequency oscillator (LFO), in hundredths of a percentage point. Must be in the range from 0 through 100.</dd><dt><span class="parameter">Feedback</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST4EF8B615_2">.</span>Single</a><br />Percentage of output signal to feed back into the effect's input, in the range from -99 to 99.</dd><dt><span class="parameter">Frequency</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST4EF8B615_3">.</span>Single</a><br />Frequency of the LFO, in the range from 0 to 10.</dd><dt><span class="parameter">Waveform</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4EF8B615_4">.</span>Int32</a><br />Waveform of the LFO... 0 = triangle, 1 = sine.</dd><dt><span class="parameter">Delay</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST4EF8B615_5">.</span>Single</a><br />Number of milliseconds the input is delayed before it is played back, in the range from 0 to 4.</dd><dt><span class="parameter">Phase</span></dt><dd>Type:&#160;<a href="chap_1113.xhtml">Un4seen.Bass<span id="LST4EF8B615_6">.</span>BASSFXPhase</a><br />Phase differential between left and right LFOs, one of <a href="chap_1113.xhtml">BASSFXPhase</a>.</dd></dl><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0714.xhtml">BASS_DX8_FLANGER Class</a></div><div class="seeAlsoStyle"><a href="chap_0715.xhtml">BASS_DX8_FLANGER Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

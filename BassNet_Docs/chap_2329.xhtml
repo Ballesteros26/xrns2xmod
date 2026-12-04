@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Split_StreamGetAvailable Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Split_StreamGetAvailable Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the amount of buffered data available to a splitter stream, or the amount of data in a splitter source buffer.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Split_StreamGetAvailable</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Split_StreamGetAvailable</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD91450A9_1">.</span>Int32</a><br />The splitter (as obtained by <a href="chap_2328.xhtml">BASS_Split_StreamCreate(Int32, BASSFlag, <span id="LSTD91450A9_2"></span>Int32<span id="LSTD91450A9_3">[]</span>)</a>) or the source channel handle.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, then the amount of buffered data (in bytes) is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTD91450A9_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            With a splitter source, this function reports how much data is in the buffer that is shared by all of its splitter streams. With a splitter stream, this function reports how much data is ahead of it in the buffer, before it will receive any new data from the source.
+            A splitter stream can be repositioned within the buffer via the <a href="chap_2333.xhtml">BASS_Split_StreamResetEx(Int32, Int32)</a> function.
+            <p>The amount of data that can be buffered is limited by the buffer size, which is determined by the <a href="chap_1104.xhtml">BASS_CONFIG_SPLIT_BUFFER</a> config option.</p><p>The returned buffered byte count is always based on the source's sample format, even with splitter streams that were created with a different channel count.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td>The <span class="parameter">handle</span> is neither a splitter stream or source.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Create two 1:1 clones:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a new splitter</span>
+<span class="highlight-keyword">int</span> newsplit = BassMix.BASS_Split_StreamCreate(source, ...);
+<span class="highlight-comment">// get the amount of data an existing splitter has buffered</span>
+<span class="highlight-keyword">int</span> offset = BassMix.BASS_Split_StreamGetAvailable(oldsplit);
+<span class="highlight-comment">// add the amount in its playback buffer</span>
+offset += BASS_ChannelGetData(oldsplit, <span class="highlight-keyword">null</span>, BASSData.BASS_DATA_AVAILABLE);
+<span class="highlight-comment">// reset the new splitter to that far back in the source buffer</span>
+BassMix.BASS_Split_StreamResetEx(newsplit, offset);
+<span class="highlight-comment">// start playing it</span>
+Bass.BASS_ChannelPlay(newsplit, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a new splitter</span>
+<span class="highlight-keyword">Dim</span> newsplit <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMix.BASS_Split_StreamCreate(source, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' get the amount of data an existing splitter has buffered</span>
+<span class="highlight-keyword">Dim</span> offset <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMix.BASS_Split_StreamGetAvailable(oldsplit)
+<span class="highlight-comment">' add the amount in its playback buffer</span>
+offset += BASS_ChannelGetData(oldsplit, <span class="highlight-keyword">Nothing</span>, BASSData.BASS_DATA_AVAILABLE)
+<span class="highlight-comment">' reset the new splitter to that far back in the source buffer</span>
+BassMix.BASS_Split_StreamResetEx(newsplit, offset)
+<span class="highlight-comment">' start playing it</span>
+Bass.BASS_ChannelPlay(newsplit, <span class="highlight-keyword">False</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

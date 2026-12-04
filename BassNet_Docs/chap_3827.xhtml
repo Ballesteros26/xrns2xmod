@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWMA.WMA_MultiBitrate Field</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWMA.WMA_MultiBitrate Field</h1>
+<span class="introStyle"></span> <div class="summary">
+            Here you can specify an array of encoding bitrates (in bits per second!) to use in case you selected <a href="chap_3834.xhtml">WMA_UseNetwork</a> or <a href="chap_3836.xhtml">WMA_UsePublish</a> - default is <span class="keyword"><span id="LSTA4092D56_1"></span></span>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span>[] <span class="identifier">WMA_MultiBitrate</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="identifier">WMA_MultiBitrate</span> <span class="keyword">As</span> <span class="identifier">Integer</span>()</pre></div></div><h4 class="subHeading">Field Value</h4>Type:&#160;<span id="LSTA4092D56_2"></span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><span id="LSTA4092D56_3"></span><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>If set to <span class="keyword"><span id="LSTA4092D56_4"></span></span> the multi bitrate option for network encoding or encoding to a publishing point on a Windows Media server is not used, but only the <a href="chap_3825.xhtml">WMA_Bitrate</a> is evaluated.
+            <p>If you assign an array of bitrates (in bits per second!) here (e.g. = new int[2] {64000, 128000}) these bitrates will be used instead on the <a href="chap_3825.xhtml">WMA_Bitrate</a> property!</p><p>This property will only be evaluated in case you set <a href="chap_3834.xhtml">WMA_UseNetwork</a> or <a href="chap_3836.xhtml">WMA_UsePublish</a> to <span class="keyword"><span id="LSTA4092D56_5"></span></span>.</p><p>If you are using this encoder in the <a href="chap_4239.xhtml">WMAcast</a> class, there will be no need to set this member, since it will automatically be done by the <a href="chap_4239.xhtml">WMAcast</a> class implementation!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3803.xhtml">EncoderWMA Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

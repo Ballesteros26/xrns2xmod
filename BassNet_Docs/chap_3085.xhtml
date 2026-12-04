@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DSP_PeakLevelMeter Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DSP_PeakLevelMeter Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Peak Level Meter DSP.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTBDDE0AA7_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2880.xhtml">Un4seen.Bass.Misc<span id="LSTBDDE0AA7_1">.</span>BaseDSP</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTBDDE0AA7_2">.</span>DSP_PeakLevelMeter</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">DSP_PeakLevelMeter</span> : <span class="identifier">BaseDSP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">DSP_PeakLevelMeter</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseDSP</span></pre></div></div><p>The <span class="selflink">DSP_PeakLevelMeter</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3087.xhtml">DSP_PeakLevelMeter<span id="LSTBDDE0AA7_3">()</span></a></td><td><div class="summary">
+            Creates a new instance of the PeakMeterLevel DSP, not assigning the DSP yet.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3088.xhtml">DSP_PeakLevelMeter(Int32, Int32)</a></td><td><div class="summary">
+            Creates a new instance of the PeakMeterLevel DSP, which already assigns the DSP (<a href="chap_2906.xhtml">Start<span id="LSTBDDE0AA7_4">()</span></a> will be called automatically).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3090.xhtml">AVG</a></td><td><div class="summary">
+            Returns the current AVG value (average, in linear voltage steps, between 0...32768...N) of the signal.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3091.xhtml">AVG_dBV</a></td><td><div class="summary">
+            Returns the current AVG value (average, in dBV) of the signal.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3092.xhtml">CalcRMS</a></td><td><div class="summary">
+            Gets or Sets if the AVG and RMS values should be calculated.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2885.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2886.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel that the DSP is being applied to.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2887.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Gets the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> of the assigned <a href="chap_2886.xhtml">ChannelHandle</a>.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2888.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2889.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2890.xhtml">DSPHandle</a></td><td><div class="summary">
+            Returns the actual DSP handle (or 0, if the DSP has not been assigned to the channel).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2891.xhtml">DSPPriority</a></td><td><div class="summary">
+            Sets or reassigns the priority of the DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2892.xhtml">DSPProc</a></td><td><div class="summary">
+            Returns the actual <a href="chap_1157.xhtml">DSPPROC</a> (callback delegate) which is used by the DSP.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2893.xhtml">IsAssigned</a></td><td><div class="summary">
+            Is the DSP assigned to an active channel? (<span class="keyword"><span id="LSTBDDE0AA7_5"></span></span>=assigned, <span class="keyword"><span id="LSTBDDE0AA7_6"></span></span>=not assigned).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2894.xhtml">IsBypassed</a></td><td><div class="summary">
+            Returns if the DSP is currently bypassed (<span class="keyword"><span id="LSTBDDE0AA7_7"></span></span>=bypass).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3093.xhtml">LevelL</a></td><td><div class="summary">
+            Returns the current level signal (in linear voltage steps) of the left-channel as an integer value (between 0 and 32768, or above, if a floating-point channel was selected).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3094.xhtml">LevelL_dBV</a></td><td><div class="summary">
+            Returns the current level signal of the left-channel as a dBV value (between -Infinity and 0.0 - or above, if a floating-point channel was selected).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3095.xhtml">LevelR</a></td><td><div class="summary">
+            Returns the current level signal (in linear voltage steps) of the right-channel as an integer value (between 0 and 32768, or above, if a floating-point channel was selected).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3096.xhtml">LevelR_dBV</a></td><td><div class="summary">
+            Returns the current level signal of the right-channel as a dBV value (between -Infinity and 0.0 - or above, if a floating-point channel was selected).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3097.xhtml">PeakHoldLevelL</a></td><td><div class="summary">
+            Returns the peak level signal (in linear voltage steps) of the left-channel since the last channel change or <a href="chap_3107.xhtml">ResetPeakHold<span id="LSTBDDE0AA7_8">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3098.xhtml">PeakHoldLevelL_dBV</a></td><td><div class="summary">
+            Returns the peak level signal of the left-channel as a dBV value (between -Infinity and 0.0 - or above, if a floating-point channel was selected) since the last channel change or <a href="chap_3107.xhtml">ResetPeakHold<span id="LSTBDDE0AA7_9">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3099.xhtml">PeakHoldLevelR</a></td><td><div class="summary">
+            Returns the peak level signal (in linear voltage steps) of the right-channel since the last channel change or <a href="chap_3107.xhtml">ResetPeakHold<span id="LSTBDDE0AA7_10">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3100.xhtml">PeakHoldLevelR_dBV</a></td><td><div class="summary">
+            Returns the peak level signal of the right-channel as a dBV value (between -Infinity and 0.0 - or above, if a floating-point channel was selected) since the last channel change or <a href="chap_3107.xhtml">ResetPeakHold<span id="LSTBDDE0AA7_11">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3101.xhtml">RMS</a></td><td><div class="summary">
+            Returns the current RMS value (root mean square, in voltage steps, between 0...32768...N) of the signal.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3102.xhtml">RMS_dBV</a></td><td><div class="summary">
+            Returns the current RMS value (root mean square, in dBV) of the signal.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3103.xhtml">UpdateTime</a></td><td><div class="summary">
+            Gets or Sets the update time in seconds (default is 0.1 = 100ms, max. is 60 seconds) which is the timespan being used to measure RMS and PeakLevels and is also used for Notification trigges.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2895.xhtml">User</a></td><td><div class="summary">
+            Gets or Sets the value of the user instance data to pass to the callback function (see <a href="chap_2898.xhtml">DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2897.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3105.xhtml">DSPCallback</a></td><td><div class="summary">
+            User defined DSP callback function which does the peak level calculation. Not for direct use in your application!
+            </div> (Overrides <a href="chap_2898.xhtml">BaseDSP<span id="LSTBDDE0AA7_12">.</span>DSPCallback(Int32, Int32, IntPtr, Int32, IntPtr)</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2899.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2900.xhtml">OnBypassChanged</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2905.xhtml">SetBypass(Boolean)</a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3106.xhtml">OnChannelChanged</a></td><td><div class="summary">
+            Resets the <a href="chap_3097.xhtml">PeakHoldLevelL</a> and <a href="chap_3099.xhtml">PeakHoldLevelR</a> values when a channel change occurred.
+            </div> (Overrides <a href="chap_2901.xhtml">BaseDSP<span id="LSTBDDE0AA7_13">.</span>OnChannelChanged<span id="LSTBDDE0AA7_14">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2902.xhtml">OnStarted</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2906.xhtml">Start<span id="LSTBDDE0AA7_15">()</span></a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2903.xhtml">OnStopped</a></td><td><div class="summary">
+            This method will be called every time the <a href="chap_2907.xhtml">Stop<span id="LSTBDDE0AA7_16">()</span></a> method had been called.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2904.xhtml">RaiseNotification</a></td><td><div class="summary">
+            Fires the <a href="chap_2910.xhtml">Notification</a> event.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3107.xhtml">ResetPeakHold</a></td><td><div class="summary">
+            Resets the <a href="chap_3097.xhtml">PeakHoldLevelL</a> and <a href="chap_3099.xhtml">PeakHoldLevelR</a> values when a channel change occurred.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2905.xhtml">SetBypass</a></td><td><div class="summary">
+            Sets the Bypass mode.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2906.xhtml">Start</a></td><td><div class="summary">
+            Assigns the DSP to the channel (actually starts using the DSP).
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2907.xhtml">Stop</a></td><td><div class="summary">
+            Stops (removes) the DSP from the channel.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3108.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the DSP.
+            </div> (Overrides <a href="chap_2908.xhtml">BaseDSP<span id="LSTBDDE0AA7_17">.</span>ToString<span id="LSTBDDE0AA7_18">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_2910.xhtml">Notification</a></td><td><div class="summary">
+            Event handler used to notify that the DSP has processed some data.
+            </div> (Inherited from <a href="chap_2880.xhtml">BaseDSP</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Calculates the volume (amplitude) of the channel signal in volts or dB.
+            <p>The DSP automatically converts 8-, 16- or 32-bit sample data accordingly.</p><p>Use <a href="chap_2906.xhtml">Start<span id="LSTBDDE0AA7_19">()</span></a> to assign the DSP to the channel. Use <a href="chap_2907.xhtml">Stop<span id="LSTBDDE0AA7_20">()</span></a> to remove the DSP (you can (re)assign the DSP at any time again by calling <a href="chap_2906.xhtml">Start<span id="LSTBDDE0AA7_21">()</span></a>).
+            Changing the <a href="chap_2891.xhtml">DSPPriority</a> when the DSP is already assigned will automatically reassign the DSP.</p><p>Use the <a href="chap_2886.xhtml">ChannelHandle</a> property to change the channel assignment at any time. If the DSP has already been assigned, the DSP will immediately be reassigned to the new channel.</p><p>The peak levels (Left channel=<a href="chap_3093.xhtml">LevelL</a> and Right channel=<a href="chap_3095.xhtml">LevelR</a>) are integer values between 0 (-inf.dB) and 32768 (0dB) - or higher, if the channel is floating-point.
+            Use the <a href="chap_3094.xhtml">LevelL_dBV</a> and <a href="chap_3096.xhtml">LevelR_dBV</a> properties, if you want these integer peak values already converted into dBV values (to a reference voltage of 1.0).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Set up a PeakLevelMeter DSP on a recording channel:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> DSP_PeakLevelMeter _plm;
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">delegate</span> <span class="highlight-keyword">void</span> UpdatePeakMeterCallback();
+...
+Bass.BASS_RecordInit(<span class="highlight-number">-1</span>);
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, _recProc, <span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// set up a ready-made DSP (here the PeakLevelMeter)</span>
+_plm = <span class="highlight-keyword">new</span> DSP_PeakLevelMeter(_recHandle, <span class="highlight-number">1</span>);
+_plm.CalcRMS = <span class="highlight-keyword">true</span>;
+_plm.Notification += <span class="highlight-keyword">new</span> EventHandler(UpdatePeakMeterDisplay);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> UpdatePeakMeterDisplay(<span class="highlight-keyword">object</span> sender, EventArgs e)
+{
+    <span class="highlight-keyword">this</span>.progressBarRecL.Value = _plm.LevelL;
+    <span class="highlight-keyword">this</span>.progressBarRecR.Value = _plm.LevelR;
+    <span class="highlight-keyword">this</span>.labelRMS.Text = String.Format( <span class="highlight-literal">"RMS: {0:#00.0} dB - AVG: {1:#00.0} dB - Peak: {2:#00.0} dB"</span>, 
+                _plm.RMS_dBV, 
+                _plm.AVG_dBV, 
+                Math.Max(_plm.PeakHoldLevelL_dBV, _plm.PeakHoldLevelR_dBV) );
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

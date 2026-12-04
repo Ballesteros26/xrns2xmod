@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.BASSAddOnIsFileSupported Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.BASSAddOnIsFileSupported Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Checks if a certain file is supported by the currently loaded add-ons.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASSAddOnIsFileSupported</span>(
+	<span class="identifier">Dictionary</span>&lt;<span class="identifier">int</span>, <span class="identifier">string</span>&gt; <span class="parameter">plugins</span>,
+	<span class="identifier">string</span> <span class="parameter">filename</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASSAddOnIsFileSupported</span> ( 
+	<span class="parameter">plugins</span> <span class="keyword">As</span> <span class="identifier">Dictionary</span>(<span class="keyword">Of</span> <span class="identifier">Integer</span>, <span class="identifier">String</span>),
+	<span class="parameter">filename</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugins</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/xfhwa508">System.Collections.Generic<span id="LST1DB7CB7_1">.</span>Dictionary</a><span id="LST1DB7CB7_2">&amp;lt;</span><a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a>, <a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LST1DB7CB7_3">&amp;gt;</span><br />The hash table as returned by the <a href="chap_0503.xhtml">BASS_PluginLoadDirectory(String)</a> method or <span class="keyword"><span id="LST1DB7CB7_4"></span></span> to only check BASS extensions.</dd><dt><span class="parameter">filename</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST1DB7CB7_5">.</span>String</a><br />The audio filename to check,</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST1DB7CB7_6"></span></span>, if the audio file is supported by any of the loaded plugins.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method uses <a href="chap_1178.xhtml">BASSAddOnGetSupportedFileExtensions(String)</a> internally.
+            <p>Note: There is no guarantee that the check is complete or might contain formats not being supported on your particular OS/machine (due to additional or missing audio codecs).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WMENCODEPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WMENCODEPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encoded data processing callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">WMENCODEPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSWMAEncodeCallback</span> <span class="parameter">type</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">WMENCODEPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSWMAEncodeCallback</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST269DAFF6_0">.</span>Int32</a><br />The encoder handle (as returned by <a href="chap_2821.xhtml">BASS_WMA_EncodeOpen(Int32, Int32, BASSWMAEncode, Int32, WMENCODEPROC, IntPtr)</a>).</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_2860.xhtml">Un4seen.Bass.AddOn.Wma<span id="LST269DAFF6_1">.</span>BASSWMAEncodeCallback</a><br />The type of data to process, one of the following (see <a href="chap_2860.xhtml">BASSWMAEncodeCallback</a>):
+            <p>BASS_WMA_ENCODE_HEAD : The data in the buffer is the header.</p><p>BASS_WMA_ENCODE_DATA : The data in the buffer is encoded sample data.</p><p>BASS_WMA_ENCODE_DONE : The encoding has finished... buffer and length will both be intPtr.Zero resp. 0.</p></dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST269DAFF6_2">.</span>IntPtr</a><br />The pointer to the data to process. The buffer can contain the sample data or the header (see above). The sample data is in standard Windows PCM format - 8-bit samples are unsigned, 16-bit samples are signed.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST269DAFF6_3">.</span>Int32</a><br />The number of bytes in the buffer.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST269DAFF6_4">.</span>IntPtr</a><br />The user instance data given when <a href="chap_2821.xhtml">BASS_WMA_EncodeOpen(Int32, Int32, BASSWMAEncode, Int32, WMENCODEPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            When encoding begins, an initial header is given. When encoding is completed, an updated header is given (with the duration info, etc.). 
+            When encoding to a file (whether that's on disk or not), the initial header should be replaced by the updated one.
+            </p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// the encoding callback</span>
+<span class="highlight-keyword">private</span> WMENCODEPROC _myEndoderProc;
+<span class="highlight-keyword">private</span> FileStream _fs;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _encbuffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[<span class="highlight-number">1048510</span>]; <span class="highlight-comment">// 1MB buffer, should be enough</span>
+...
+<span class="highlight-comment">// open a wma file</span>
+_fs = File.OpenRead(<span class="highlight-literal">"test.wma"</span>);
+<span class="highlight-comment">// create the encoder (44kHz, stereo at 64kbps, no tags)</span>
+_myEndoderProc = <span class="highlight-keyword">new</span> WMENCODEPROC(MyEncodingWriter);
+<span class="highlight-keyword">int</span> encoder = BassWma.BASS_WMA_EncodeOpen(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                      <span class="highlight-number">64000</span>, _myEndoderProc, IntPtr.Zero); 
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyEncodingWriter(<span class="highlight-keyword">int</span> handle, BASSWMAEncodeCallback type, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (type == BASSWMAEncodeCallback.BASS_WMA_ENCODE_HEAD)
+  {
+    <span class="highlight-comment">// rewind to start of file to write the header    </span>
+    _fs.Position = <span class="highlight-number">0</span>L;
+  }
+
+  <span class="highlight-keyword">if</span> (type == BASSWMAEncodeCallback.BASS_WMA_ENCODE_DONE)
+  {
+    <span class="highlight-comment">// done encoding - close the file</span>
+    _fs.Flush();
+    _fs.Close();
+  }
+  <span class="highlight-keyword">else</span>
+  {
+    <span class="highlight-comment">// copy the unmanaged buffer content to out managed buffer</span>
+    Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length);
+    <span class="highlight-comment">// process the data in _encbuffer</span>
+    _fs.Write(_encbuffer, <span class="highlight-number">0</span>, length);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myEndoderProc <span class="highlight-keyword">As</span> WMENCODEPROC
+<span class="highlight-keyword">Private</span> _fs <span class="highlight-keyword">As</span> FileStream
+<span class="highlight-keyword">Private</span> _encbuffer(<span class="highlight-number">1048510</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' 1MB buffer, should be enough</span>
+...
+<span class="highlight-comment">' open a wma file</span>
+_fs = File.OpenRead(<span class="highlight-literal">"test.wma"</span>)
+<span class="highlight-comment">' create the encoder (44kHz, stereo at 64kbps, no tags)</span>
+_myEndoderProc = <span class="highlight-keyword">New</span> WMENCODEPROC(<span class="highlight-keyword">AddressOf</span> MyEncodingWriter)
+<span class="highlight-keyword">Dim</span> encoder <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassWma.BASS_WMA_EncodeOpen(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                                 <span class="highlight-number">64000</span>, _myEndoderProc, IntPtr.Zero)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyEncodingWriter(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, type <span class="highlight-keyword">As</span> BASSWMAEncodeCallback, 
+                                  buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">If</span> type = BASSWMAEncodeCallback.BASS_WMA_ENCODE_HEAD <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' rewind to start of file to write the header    </span>
+    _fs.Position = <span class="highlight-number">0</span>L.ToUInt32()
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+
+  <span class="highlight-keyword">If</span> type = BASSWMAEncodeCallback.BASS_WMA_ENCODE_DONE <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' done encoding - close the file</span>
+    _fs.Flush()
+    _fs.Close()
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-comment">' copy the unmanaged buffer content to out managed buffer</span>
+    Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length)
+    <span class="highlight-comment">' process the data in _encbuffer</span>
+    _fs.Write(_encbuffer, <span class="highlight-number">0</span>, length)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+            NOTE: This is just an example. It's obviously simpler to use <a href="chap_2822.xhtml">BASS_WMA_EncodeOpenFile(Int32, Int32, BASSWMAEncode, Int32, String)</a> to encode to a file.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

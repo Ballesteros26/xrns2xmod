@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_AddDevice Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_AddDevice Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Adds a driver to the device list.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ASIO_AddDevice</span>(
+	<span class="identifier">Guid</span> <span class="parameter">clsid</span>,
+	<span class="identifier">string</span> <span class="parameter">driver</span>,
+	<span class="identifier">string</span> <span class="parameter">name</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_AddDevice</span> ( 
+	<span class="parameter">clsid</span> <span class="keyword">As</span> <span class="identifier">Guid</span>,
+	<span class="parameter">driver</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">name</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">clsid</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/cey1zx63">System<span id="LST73EF82A_1">.</span>Guid</a><br />The driver's class ID.</dd><dt><span class="parameter">driver</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST73EF82A_2">.</span>String</a><br />The filename of the driver.</dd><dt><span class="parameter">name</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST73EF82A_3">.</span>String</a><br />An optional description of the driver.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new device number is returned (which might be used in a subsequent <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> call), else -1 is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST73EF82A_4">()</span></a>to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>A list of installed ASIO drivers is kept in the Windows registry, which is where BASSASIO gets its device list from, 
+            but it is also possible to add unregistered drivers (eg. private drivers) to the list via this function. 
+            If successful, the returned device number can be used in a <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> call to use the driver.</p><p>The driver and name strings are expected to be in ANSI form unless Unicode device information has been enabled via BASS_ASIO_SetUnicode, in which case they are expected to be in UTF-16 form</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>The <span class="parameter">driver</span> file does not exist.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

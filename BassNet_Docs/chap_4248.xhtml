@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WMAcast.UsePublish Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WMAcast.UsePublish Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enables WMA encoding to a publishing point on a Windows Media server (default is <span class="keyword"><span id="LST9DE44AB_1"></span></span>, meaning direct network).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">UsePublish</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">UsePublish</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The default mode is active network streaming, meaning this server can directly be used by clients to connect.
+            <p>Also note, that if streaming to a Windows Media server you must set the properties: <a href="chap_4246.xhtml">PublishUrl</a>, <a href="chap_4247.xhtml">PublishUsername</a> and <a href="chap_4245.xhtml">PublishPassword</a>.</p><p>If you set the <span class="selflink">UsePublish</span> property to <span class="keyword"><span id="LST9DE44AB_2"></span></span> (default), encoding will directly be done to the network (pull mode): <a href="chap_4243.xhtml">NetworkClients</a> users might connect directly to the specified <a href="chap_4244.xhtml">NetworkPort</a>.</p><p>Set the <span class="selflink">UsePublish</span> property to <span class="keyword"><span id="LST9DE44AB_3"></span></span>, in order to enable encoding to a publishing point on a Windows Media server (push mode).</p><p>Note: Directly changes the underlying <a href="chap_3836.xhtml">WMA_UsePublish</a> member.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4239.xhtml">WMAcast Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

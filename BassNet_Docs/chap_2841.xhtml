@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_GetWMObject Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_GetWMObject Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves a pointer to the IWMReader interface of a WMA stream, or IWMWriter interface of a WMA encoder.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswma")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">IntPtr</span> <span class="identifier">BASS_WMA_GetWMObject</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswma"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_GetWMObject</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">IntPtr</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3C6A81C2_1">.</span>Int32</a><br />The WMA stream or encoder handle.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a><br />If succesful, then a pointer to the requested object is returned, otherwise <span class="keyword"><span id="LST3C6A81C2_2"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST3C6A81C2_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function allows those that are familiar with the Windows Media Format SDK to access the internal object interface, for extra functionality. 
+            If you create any objects through a retrieved interface, make sure you release the objects before calling <a href="chap_0582.xhtml">BASS_StreamFree(Int32)</a>.</p><p>See the Windows Media Format SDK for information on the IWMReader and associated interfaces.</p><p>When streaming local (not internet) files, this function may actually return an IWMSyncReader interface instead of an IWMReader interface. 
+            The type of interface can be determined by querying other interfaces from it, e.g. IWMReaderAdvanced.</p><p>See the Windows Media Format SDK for information on the IWMReader, IWMWriter and associated interfaces.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Example using the WMFSDK function wrapper and casting it to the IWMHeaderInfo3:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">IntPtr pUnk = Un4seen.Bass.AddOn.Wma.BassWma.BASS_WMA_GetWMObject(stream);
+IWMHeaderInfo3 headerInfo3 = (IWMHeaderInfo3)Marshal.GetObjectForIUnknown( pUnk );
+<span class="highlight-keyword">if</span> (headerInfo3 != <span class="highlight-keyword">null</span>)
+{
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> pUnk <span class="highlight-keyword">As</span> IntPtr = Un4seen.Bass.AddOn.Wma.BassWma.BASS_WMA_GetWMObject(stream)
+<span class="highlight-keyword">Dim</span> headerInfo3 <span class="highlight-keyword">As</span> IWMHeaderInfo3 = <span class="highlight-keyword">CType</span>(Marshal.GetObjectForIUnknown(pUnk), IWMHeaderInfo3)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (headerInfo3 <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CDDATAPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>CDDATAPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined CD data callback delegate (to be used with <a href="chap_1494.xhtml">BASS_CD_StreamCreateEx(Int32, Int32, BASSFlag, CDDATAPROC, IntPtr)</a> or <a href="chap_1496.xhtml">BASS_CD_StreamCreateFileEx(String, BASSFlag, CDDATAPROC, IntPtr)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">CDDATAPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">pos</span>,
+	<span class="identifier">BASSCDDATAType</span> <span class="parameter">type</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">CDDATAPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">pos</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSCDDATAType</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST83E1DD11_0">.</span>Int32</a><br />The CD stream that provided the data.</dd><dt><span class="parameter">pos</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST83E1DD11_1">.</span>Int32</a><br />The stream position (in bytes) that the data is from.</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_1506.xhtml">Un4seen.Bass.AddOn.Cd<span id="LST83E1DD11_2">.</span>BASSCDDATAType</a><br />The type of data, which can be one of the following (see <a href="chap_1506.xhtml">BASSCDDATAType</a>):
+            <p>BASS_CD_DATA_SUBCHANNEL : Sub-channel data.</p><p>BASS_CD_DATA_C2 : C2 error info.</p></dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST83E1DD11_3">.</span>IntPtr</a><br />The pointer to the buffer data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST83E1DD11_4">.</span>Int32</a><br />The amount of data in bytes.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST83E1DD11_5">.</span>IntPtr</a><br />The user instance data given when <a href="chap_1494.xhtml">BASS_CD_StreamCreateEx(Int32, Int32, BASSFlag, CDDATAPROC, IntPtr)</a> or <a href="chap_1496.xhtml">BASS_CD_StreamCreateFileEx(String, BASSFlag, CDDATAPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Sub-channel data or C2 error info is delivered to this function as soon as it is read from the CD, before the associated audio data is played, or delivered by <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> in the case of a decoding channel.
+            The pos value can be used to synchronize the delivered data with the stream's audio data.</p><p>CDs are read from in units of a frame, and so this function will always receive a whole number of frames' worth of data; there are 96 bytes of sub-channel data per-frame, and 296 bytes of C2 error info.
+            When <a href="chap_1489.xhtml">BASS_CD_SetOffset(Int32, Int32)</a> has been used to set a read offset, playback may begin mid-frame, and as a result of that, <span class="parameter">pos</span> may start out negative because the delivered data is from the start of the 1st frame, before where playback will begin from.</p><p>Neither sub-channel data or C2 error info will be delivered in the case of a silenced frame resulting from the <a href="chap_1104.xhtml">BASS_CONFIG_CD_SKIPERROR</a> config option being enabled.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

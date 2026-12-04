@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Upgrading from Previous Versions</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Upgrading from Previous Versions</h1>
+<span class="introStyle"></span> <div class="introduction"><p>Content:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#v24170">From Version 2.4.8.x to 2.4.17.x</a></li><li class="outlineSectionEntry"><a href="#v2481">From Version 2.4.8.0 to 2.4.8.1</a></li><li class="outlineSectionEntry"><a href="#v23v24">From Version 2.3 to 2.4</a></li><li class="outlineSectionEntry"><a href="#seeAlsoSection">See Also</a></li></ul><p>As with every release, all classes, methods, members, delegates, enumerations etc. affected by a change are listed in the 
+        <a href="chap_0005.xhtml">Version History</a> section.
+      Make sure to study these changes as well.
+      To make upgrading existing code simple, some brief guidelines are listed below:</p></div><div class="OH_CollapsibleAreaRegion" id="v24170"><h2>From Version 2.4.8.x to 2.4.17.x</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The used .Net Frameworks are now only the Full and the Core versions.</p><p>iOS now uses dynamic linking, just like any other platform, so make sure to always also update to all latest native BASS, plug-in and add-on versions!</p><div class="OH_CollapsibleAreaRegion" id="v2481"><h2>From Version 2.4.8.0 to 2.4.8.1</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>As the folder structure for the Bass.Net assemblies has been changed with this release, 
+		make sure to correct this within your project settings to ensure that you are 
+		referencing the correct target platform!</p><p>Note, that there are four Bass.Net assemblies available (side-by-side): 
+  		one targeting the .Net v2.0 Framework and one targeting the .Net v4.0 Framework,
+  		plus a special CE and iPhone/iPad version.
+  		These versions are installed underneath the selected 'install-directory' within the following sub-folders:
+		</p><div class="tableSection"><table><tbody><tr><th><p>Sub-Folder</p></th><th><p>.Net Target Version</p></th></tr><tr><td><p>.\v2.0</p></td><td><p>Bass.Net for .Net 2.0  (<em>Bass.Net.dll</em>)</p><p>Targeting x86 and x64, Windows, Linux or Apple OSX development.</p></td></tr><tr><td><p>.\v4.0</p></td><td><p>Bass.Net for .Net 4.0  (<em>Bass.Net.dll</em>)</p><p>Targeting x86 and x64, Windows, Linux or Apple OSX development.</p></td></tr><tr><td><p>.\compact</p></td><td><p>Bass.Net CE for .Net CompactFramework 3.5  (<em>Bass.Net.compact.dll</em>)</p><p>Targeting Windows CE development.</p></td></tr><tr><td><p>.\iphone</p></td><td><p>Bass.Net iPhone for .Net CompactFramework 3.5  (<em>Bass.Net.iphone.dll</em>)</p><p>Targeting Apple iPhone/iPad development (static, __Internal linking).</p></td></tr></tbody></table></div>
+		The previous Bass.Net version just contained the Bass.Net for .Net 2.0 assembly version and was
+		installed directly to the root of the selected 'install-directory'.
+		As such, please delete any <em>Bass.Net.dll</em> and <em>Bass.Net.xml</em> file 
+		from within the root 'install-directory'.<p>
+		After that correct the reference link (<em>References</em>) in your project settings and make sure you are 
+		now using one of the new Bass.Net assembly versions from the above mentioned sub-folders.
+  		</p><div class="OH_CollapsibleAreaRegion" id="v23v24"><h2>From Version 2.3 to 2.4</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><ul><li><em>BASS_GetDeviceDescription, BASS_RecordGetDeviceDescription</em><p>
+            These functions have been superseded by the new <a href="chap_0475.xhtml">BASS_GetDeviceInfo</a> and <a href="chap_0508.xhtml">BASS_RecordGetDeviceInfo</a> functions, respectively.
+          </p></li><li><em><a href="chap_0806.xhtml">BASS_INFO</a>, <a href="chap_0850.xhtml">BASS_RECORDINFO</a></em><p>
+            The "driver" member has been moved to the new <a href="chap_0638.xhtml">BASS_DEVICEINFO</a> structure.
+          </p></li><li><em>BASS_ChannelGetAttributes, BASS_ChannelSetAttributes, BASS_ChannelSlideAttributes</em><p>
+            These functions have been replaced by <a href="chap_0319.xhtml">BASS_ChannelGetAttribute</a>, <a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a> and <a href="chap_0402.xhtml">BASS_ChannelSlideAttribute</a>, respectively.
+          </p></li><li><em>BASS_MusicGetAttribute, BASS_MusicSetAttribute</em><p>
+            These functions have been incorporated into <a href="chap_0319.xhtml">BASS_ChannelGetAttribute</a> and <a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a>.
+            The attribute names have also changed slightly - the "MUSIC" and "ATTRIB" parts are swapped around.
+          </p></li><li><em>BASSMusic, BASSStream, BASSSample, BASSRecord and BASSFXFlag</em><p>
+            These enummerations have been replaced by the new <a href="chap_1112.xhtml">BASSFlag</a> enummeration.
+          </p></li><li><em>BASSErrorCode</em><p>
+            This enummerations has been renamed to <a href="chap_1110.xhtml">BASSError</a>.
+          </p></li><li><a href="chap_0332.xhtml">BASS_ChannelGetLength</a>, <a href="chap_0344.xhtml">BASS_ChannelGetPosition</a>, <a href="chap_0396.xhtml">BASS_ChannelSetPosition</a><p>
+            A "mode" parameter has been added to these 3 functions. Set that to BASS_POS_BYTE to maintain previous functionality.
+		      </p></li><li><em>BASS_MusicGetOrders, BASS_MusicGetOrderPosition, MAKEMUSICPOS</em><p>
+			      These functions have been incorporated into <a href="chap_0332.xhtml">BASS_ChannelGetLength</a>, <a href="chap_0344.xhtml">BASS_ChannelGetPosition</a> and <a href="chap_0396.xhtml">BASS_ChannelSetPosition</a>, via the BASS_POS_MUSIC_ORDER "mode".
+		      </p></li><li><a href="chap_0492.xhtml">BASS_MusicLoad</a><p>
+            The "offset" parameter is now 64-bit (long).
+          </p></li><li><a href="chap_0544.xhtml">BASS_SampleLoad</a><p>
+            The "offset" parameter is now 64-bit (long).
+          </p></li><li><a href="chap_0528.xhtml">BASS_SampleCreate</a><p>
+            This function now returns a sample handle. The sample's data can be set using the new <a href="chap_0549.xhtml">BASS_SampleSetData</a> function.
+          </p></li><li><em>BASS_SampleCreateDone</em><p>
+            This function is no longer required following the change to <a href="chap_0528.xhtml">BASS_SampleCreate</a>.
+          </p></li><li><a href="chap_0575.xhtml">BASS_StreamCreateFile</a><p>
+            The "offset" and "length" parameters are now 64-bit (long).
+          </p></li><li><a href="chap_0583.xhtml">BASS_StreamGetFilePosition</a><p>
+            The return value is now 64-bit (long).
+          </p></li><li><a href="chap_0579.xhtml">BASS_StreamCreateFileUser</a><p>
+            This function now uses a <a href="chap_0790.xhtml">BASS_FILEPROCS</a> class instead of a <em>STREAMFILEPROC</em> callback.
+            This new <a href="chap_0790.xhtml">BASS_FILEPROCS</a> class lets you defines four different callbacks:
+            <a href="chap_1158.xhtml">FILECLOSEPROC</a>,
+            <a href="chap_1159.xhtml">FILELENPROC</a>,
+            <a href="chap_1161.xhtml">FILEREADPROC</a>,
+            <a href="chap_1162.xhtml">FILESEEKPROC</a>.
+          </p></li><li><a href="chap_0488.xhtml">BASS_GetVolume</a>, <a href="chap_0565.xhtml">BASS_SetVolume</a><p>
+            The volume is now a floating-point value, with a range of 0 to 1.
+          </p></li><li><em>BASS_CONFIG_MAXVOL</em><p>
+            This config option has been removed, as it is no longer needed following the advent of floating-point volume settings.
+          </p></li><li><a href="chap_1104.xhtml">BASSConfig</a><p>
+            The global volume settings now have a range of 0 to 10000.
+          </p></li><li><a href="chap_0515.xhtml">BASS_RecordGetInput</a>, <a href="chap_0523.xhtml">BASS_RecordSetInput</a><p>
+            The volume has been separated from the flags and made a floating-point value, with a range of 0 to 1.
+          </p></li><li><a href="chap_0597.xhtml">BASS_Update</a><p>
+            A "length" parameter has been added.
+          </p></li><li><em>BASS_ChannelPreBuf</em><p>
+            This function has been superseded by <a href="chap_0405.xhtml">BASS_ChannelUpdate</a> No parameter changes are required.
+          </p></li><li><em>BASS_ChannelSetFlags</em><p>
+            This function has been superseded by <a href="chap_0313.xhtml">BASS_ChannelFlags</a>. For the same functionality, set the "mask" parameter to -1.
+          </p></li><li><a href="chap_0401.xhtml">BASS_ChannelSetSync</a><p>
+            BASS_SYNC_META sync callbacks no longer receive the metadata via the "data" parameter.
+            It can now be retrieved via <a href="chap_0348.xhtml">BASS_ChannelGetTags</a> (BASS_TAG_META) instead.</p><p>
+            The BASS_SYNC_META sync is also no longer triggered by a new logical bitstream in a chained OGG stream.
+            A dedicated BASS_SYNC_OGG_CHANGE sync has been added for that purpose.
+          </p></li><li><a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds</a><p>
+            The return value is now 64-bit floating-point (double).</p><p>
+            This also effected: 
+            <a href="chap_2464.xhtml">TAG_INFO</a>, 
+            <a href="chap_1205.xhtml">FixTimespan</a>,
+            <a href="chap_1195.xhtml">DetectCuePoints</a>.
+          </p></li><li><a href="chap_0384.xhtml">BASS_ChannelSeconds2Bytes</a><p>
+            The "pos" parameter is now 64-bit floating-point (double).</p><p>
+            This also effected:
+            <a href="chap_0396.xhtml">BASS_ChannelSetPosition</a>,
+            <a href="chap_2938.xhtml">EncodeFile</a>.
+          </p></li><li><a href="chap_1104.xhtml">BASSConfig</a><p>
+            Config options that deal with pointers, like these 2, are now handled by the new <a href="chap_0562.xhtml">BASS_SetConfigPtr</a> and <a href="chap_0470.xhtml">BASS_GetConfigPtr</a> functions.
+          </p></li><li><a href="chap_0620.xhtml">BASS_CHANNELINFO</a><p>
+            "sample" and "file" members have been added.
+          </p></li><li><em>All BASS_FX* effect structure classes have been renamed to BASS_DX8_*</em><p>
+            E.g. the effect structure "BASS_FXCHORUS" has been renamed to <a href="chap_0653.xhtml">BASS_DX8_CHORUS</a>.
+            The <a href="chap_1114.xhtml">BASSFXType</a> enummeration members have been renamed accordingly.
+          </p></li><li><a href="chap_1157.xhtml">DSPPROC</a>, <a href="chap_1156.xhtml">DOWNLOADPROC</a>, <a href="chap_1164.xhtml">RECORDPROC</a>, <a href="chap_1165.xhtml">STREAMPROC</a>, <a href="chap_1166.xhtml">SYNCPROC</a>, <a href="chap_0790.xhtml">BASS_FILEPROCS</a><p>
+            All callback function "user" parameters are now pointers (<em>IntPtr</em>) - 
+            this also applies to all methods taking such delegate as a parameter.
+            If you still want to pass an Int32 value to the callbacks do the following:</p><p></p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAB3BAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> DSPPROC _myDSPProc;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> myValue = <span class="highlight-number">123</span>;
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">new</span> DSPPROC(MyDSP);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, <span class="highlight-keyword">new</span> IntPtr(myValue), <span class="highlight-number">0</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSP(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> userValue = user.ToInt32();
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// userValue now contains 123 again</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAA3BAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _myDSPProc <span class="highlight-keyword">As</span> DSPPROC
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> myValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  <span class="highlight-number">123</span> 
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyDSP)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, <span class="highlight-keyword">New</span> IntPtr(myValue), <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyDSP(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> buffer <span class="highlight-keyword">As</span> IntPtr, 
+<span class="highlight-spacerShort"></span>                  <span class="highlight-keyword">ByVal</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> userValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  user.ToInt32() 
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' userValue now contains 123 again</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div></li><li><em>BASS.NET:</em> Support for .Net Framework version 1.1 ended<p>
+            Current and future version of BASS.NET do now support .Net Framework 2.0, 3.0 and 3.5.
+          </p></li><li><em>BASS.NET:</em> Various method overloads removed<p>
+            For simplicity and consistency various method overloads have been removed.
+            This effects all those methods taking or returning an <em>enummeration</em> value as a parameter.
+          </p></li><li><em>BASS.NET:</em><a href="chap_0322.xhtml">BASS_ChannelGetData</a> signature changed<p>
+            For simplicity the method overloads now accept a normal array reference - so remove your existing reference to the first array element, if you used that so far.
+            Note to VB.Net users: If you have previously used the first array element to reference the array - DON'T SO ANYMORE, reference the full array now!!!
+          </p></li><li><em>BASS.NET:</em><a href="chap_0489.xhtml">BASS_Init</a> signature changed<p>
+            For simplicity and consistency some method overloads have been removed.
+          </p></li><li><em>BASS.NET:</em><a href="chap_0532.xhtml">BASS_SampleGetChannels</a> signature changed<p>
+            The method now expects a plain int array as a parameter for more ease of use.
+            Note to VB.Net users: If you have previously used the first array element to reference the array - DON'T SO ANYMORE, reference the full array now!!!
+          </p></li><li><em>BASS.NET:</em><a href="chap_0532.xhtml">BASS_SampleGetChannels</a> signature changed<p>
+            The method now expects a plain int array as a parameter for more ease of use.
+            Note to VB.Net users: If you have previously used the first array element to reference the array - DON'T SO ANYMORE, reference the full array now!!!
+          </p></li><li><em>BASS.NET:</em><a href="chap_2298.xhtml">BASS_Mixer_ChannelGetMatrix</a>/<a href="chap_2313.xhtml">BASS_Mixer_ChannelSetMatrix</a> signature changed<p>
+            Both methods now expect a plain float array as a parameter for more ease of use.
+            Note to VB.Net users: If you have previously used the first array element to reference the array - DON'T SO ANYMORE, reference the full array now!!!
+          </p></li><li><em>BASS.NET:</em><a href="chap_2950.xhtml">Start</a> signature changed<p>
+            The "Start" method signature of all Encoder Framework implementations was changed to allow any encoder to start paused.
+          </p></li><li><em>BASS.NET:</em><a href="chap_3803.xhtml">EncoderWMA</a> behaviour changed<p>
+            The EncoderWMA now always uses a DSP callback to automatically write sample data to the encoder.
+            The <em>Write</em> method was therefore removed.
+            The new <a href="chap_3815.xhtml">WMA_Notify</a> property might be used to get notified if an error occurred when writing sample data to the encoder.
+          </p></li><li><em>BASS.NET:</em><a href="chap_4239.xhtml">WMAcast</a> behaviour changed<p>
+            The WMAcast streaming server implementation now always sets the <a href="chap_3980.xhtml">UseBASS</a> property to TRUE.
+            In addition the <a href="chap_4255.xhtml">SendData</a> method should not be used anymore and will always return the given length.
+          </p></li><li><em>BASS.NET:</em><a href="chap_4390.xhtml">BassAsioHandler</a> reworked<p>
+            InputFX renamed to InputChannel, BassChannel renamed to OutputChannel</p><p>
+            The 'Default*' ASIOPROCs have been renamed and made virtual to support overloads</p><p>
+            AdditionalAsioProc property has been removed</p><p>
+            general performance and stability enhancements
+          </p></li><li><em>BASS.NET:</em><a href="chap_3137.xhtml">DSP_StreamCopy</a> reworked<p>
+            StreamFlags renamed to StreamCopyFlags, StreamDevice renamed to StreamCopyDevice.
+          </p></li><li><em>BASSenc:</em><a href="chap_1572.xhtml">BASS_Encode_GetACMFormat</a><p>
+            The method signature was changed for more ease of use.
+          </p></li><li><em>BASSCD: BASS_CD_GetDriveDescription and BASS_CD_GetDriveLetter removed</em><p>
+            Use <a href="chap_1468.xhtml">BASS_CD_GetInfo</a> to retrieve the drive letter and description.
+          </p></li><li><em>BASS_FX:</em> BASS_FX_CONFIG_DSP_RESET<p>
+            The config option has been removed as all FX functions are now integrated with BASS and the usage is the same as with BASS DX8/DMO effects.
+          </p></li><li><em>BASS_FX:</em> BASS_FX_DSP_xxx<p>
+            BASS_FX now uses the BASSFX plugin system (see <a href="chap_0394.xhtml">BASS_ChannelSetFX</a>, <a href="chap_0409.xhtml">BASS_FXGetParameters</a>, <a href="chap_0437.xhtml">BASS_FXSetParameters</a>, <a href="chap_0381.xhtml">BASS_ChannelRemoveFX</a>, <a href="chap_0435.xhtml">BASS_FXReset</a>).
+            The effect names, structure names, flags are changed e.g: BASS_FX_DSPFX_PHASER to BASS_FX_BFX_PHASER, BASS_BFX_PHASER to BASS_BFX_PHASER
+            (Exception BASS_FX_DSPFX_SWAP renamed to <a href="chap_1948.xhtml">BASS_BFX_MIX</a>; BASS_FX_DSPFX_S2M removed).
+            The <a href="chap_1948.xhtml">BASS_BFX_MIX</a> effect also has a new behavior!
+          </p></li><li><em>BASS_FX:</em><a href="chap_1957.xhtml">BASS_BFX_PEAKEQ</a><p>
+            lFreq param changed from "int" to "float" and named fFreq.
+          </p></li><li><em>BASS_FX:</em><a href="chap_1939.xhtml">BASS_BFX_LPF</a><p>
+            lFreq param changed from "int" to "float" and named fFreq.
+          </p></li><li><em>BASS_FX: BASS_FX_TempoSet, BASS_FX_TempoGet, BASS_FX_TempoSetOption, BASS_FX_TempoGetOption</em><p>
+            These methods have been removed. The funtions are now integrated with the BASS attribute system (see <a href="chap_0319.xhtml">BASS_ChannelGetAttribute</a>/<a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a>).
+          </p></li><li><em>BASS_FX: BASS_FX_ReverseSetDirection, BASS_FX_ReverseGetDirection</em><p>
+            These methods have been removed. The funtions are now integrated with the BASS attribute system (see <a href="chap_0319.xhtml">BASS_ChannelGetAttribute</a>/<a href="chap_0387.xhtml">BASS_ChannelSetAttribute</a>).
+          </p></li><li><em>BASS_FX:</em><span class="nolink">BASS_FX_BPM_DecodeGet</span>, <a href="chap_2049.xhtml">BASS_FX_BPM_CallbackSet</a>, <a href="chap_2042.xhtml">BASS_FX_BPM_BeatDecodeGet</a>, <a href="chap_2071.xhtml">BPMBEATPROC</a><p>
+            Seconds parameters changed from "float" to "double".
+          </p></li><li><em>BASS_FX:</em><a href="chap_2067.xhtml">BASSFXBpm</a>, <a href="chap_2068.xhtml">BASSFXBpmTrans</a><p>
+            Flags splitted into the above two enumerations.
+          </p></li><li><em>BASS_FX:</em><a href="chap_2067.xhtml">BASSFXBpm</a>, <a href="chap_2068.xhtml">BASSFXBpmTrans</a><p>
+            Flags splitted into the above two enumerations.
+          </p></li><li><em>BASS_FX:</em><a href="chap_2069.xhtml">BASSFXChan</a><p>
+            The enumeration member names have been renamed to BASS_BFX_xxx.
+          </p></li><li><em>BASS_FX:</em><a href="chap_2072.xhtml">BPMPROC</a>, <a href="chap_2071.xhtml">BPMBEATPROC</a>, <a href="chap_2071.xhtml">BPMBEATPROC</a><p>
+            All callback function "user" parameters are now pointers (<em>IntPtr</em>) - this also applies to all methods taking such delegate as a parameter.
+          </p></li><li><em>BASSmidi: BASS_MIDI_StreamGetMarks has been removed</em><p>
+            Use <a href="chap_2248.xhtml">BASS_MIDI_StreamGetMark</a> instead.
+          </p></li><li><em>BASSmidi: Marker index passed to marker sync callbacks</em><p>
+            Instead of passing the marker pointer to the callback now the index is passed, which is to be used with <a href="chap_2248.xhtml">BASS_MIDI_StreamGetMark</a>.
+          </p></li><li><a href="chap_2300.xhtml">BASS_Mixer_ChannelGetPosition</a>, <a href="chap_2315.xhtml">BASS_Mixer_ChannelSetPosition</a><p>
+			      A "mode" parameter has been added to these 2 functions. Set that to BASS_POS_BYTE to maintain previous functionality.
+	        </p></li></ul>
+        So as with every release a good idea to convert your existing project to this version
+        is to install the new version and recompile your project. This will give you already 
+        almost all errors which needs to be changed accordingly.
+      <p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Other Resources</h4><div class="seeAlsoStyle"><a href="chap_0002.xhtml">BASS.NET Overview</a></div><div class="seeAlsoStyle"><a href="chap_0003.xhtml">Interoperating with Unmanaged Code</a></div><div class="seeAlsoStyle"><a href="chap_0005.xhtml">Version History</a></div>
+  </div>
+</body>
+</html>

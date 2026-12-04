@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapi.BASS_WASAPI_GetVolume Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapi.BASS_WASAPI_GetVolume Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the current volume level.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswasapi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_WASAPI_GetVolume</span>(
+	<span class="identifier">BASSWASAPIVolume</span> <span class="parameter">curve</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswasapi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WASAPI_GetVolume</span> ( 
+	<span class="parameter">curve</span> <span class="keyword">As</span> <span class="identifier">BASSWASAPIVolume</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">curve</span></dt><dd>Type:&#160;<a href="chap_4590.xhtml">Un4seen.BassWasapi<span id="LSTA8521598_1">.</span>BASSWASAPIVolume</a><br />Volume curve to use, one of the following:
+            <div class="tableSection"><table><tbody><tr><td>BASS_WASAPI_CURVE_DB</td><td>Logarithmic curve.</td></tr><tr><td>BASS_WASAPI_CURVE_LINEAR</td><td>Linear curve.</td></tr><tr><td>BASS_WASAPI_CURVE_WINDOWS</td><td>Windows' hybrid curve.</td></tr><tr><td>BASS_WASAPI_VOL_SESSION</td><td>Get the session volume, else the device volume.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />If successful, the volume level is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTA8521598_2">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Session volume always uses the BASS_WASAPI_CURVE_WINDOWS curve.
+            <p>When using multiple devices, the current thread's device setting (as set with <a href="chap_4526.xhtml">BASS_WASAPI_SetDevice(Int32)</a>) determines which device this function call applies to.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There is no volume control available.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4489.xhtml">BassWasapi Class</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

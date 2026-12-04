@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO.UpdateFromMIDILyric Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO.UpdateFromMIDILyric Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Update the tags from a meta data pointer, when using in a <a href="chap_1166.xhtml">SYNCPROC</a> using BASS_SYNC_MIDI_LYRIC or BASS_MIDI_MARK_TEXT.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">UpdateFromMIDILyric</span>(
+	<span class="identifier">BASS_MIDI_MARK</span> <span class="parameter">midiMark</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">UpdateFromMIDILyric</span> ( 
+	<span class="parameter">midiMark</span> <span class="keyword">As</span> <span class="identifier">BASS_MIDI_MARK</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">midiMark</span></dt><dd>Type:&#160;<a href="chap_2173.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST4384E9D7_1">.</span>BASS_MIDI_MARK</a><br />The instance of the <a href="chap_2173.xhtml">BASS_MIDI_MARK</a> structure from which to update the lyric text, as retrieved form <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If any tag was updated <span class="keyword"><span id="LST4384E9D7_2"></span></span> is returned. If nothing was changed <span class="keyword"><span id="LST4384E9D7_3"></span></span> will be returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following members will be updated:
+            <div class="tableSection"><table><tbody><tr><td>comment</td><td>With the detected new lyric text, if found.
+            <p>If the lyric text begins with a '/' (slash) character, a new line ('\n')will be added to the comment. 
+            If it begins with a '\' (backslash) character, the comment will be cleared first - in all other cases the lyric text will be appended to the existing comment.</p></td></tr><tr><td>track</td><td>With the midi track number, if changed.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Update MIDI lyric text in the comment member:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+<span class="highlight-keyword">private</span> TAG_INFO _tags;
+...
+<span class="highlight-keyword">int</span> midi = BassMidi.BASS_MIDI_StreamCreateFile(<span class="highlight-literal">"test.mid"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_AUTOFREE, <span class="highlight-number">44100</span>);
+_tags = <span class="highlight-keyword">new</span> TAG_INFO(<span class="highlight-literal">"test.mid"</span>);
+<span class="highlight-comment">// set a sync to get the lyric text updates out of the MIDI data...</span>
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(LyricSync);
+Bass.BASS_ChannelSetSync(midi, BASSSync.BASS_SYNC_MIDI_LYRIC, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+<span class="highlight-comment">// get the initial tags</span>
+BassTags.BASS_TAG_GetFromFile(midi, _tags);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> LyricSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+    _tags.UpdateFromMIDILyric( BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_LYRIC, data) );
+    <span class="highlight-comment">// tags.comment now contains the updated lyric text</span>
+    Console.Write(<span class="highlight-literal">"{0}\r"</span>, _tags.comment)
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+<span class="highlight-keyword">Private</span> _tags <span class="highlight-keyword">As</span> TAG_INFO
+...
+<span class="highlight-keyword">Dim</span> midiStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  BassMidi.BASS_MIDI_StreamCreateFile(<span class="highlight-literal">"test.mid"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_AUTOFREE, <span class="highlight-number">44100</span>) 
+_tags = <span class="highlight-keyword">New</span> TAG_INFO(<span class="highlight-literal">"test.mid"</span>)
+<span class="highlight-comment">' set a sync to get the lyric text updates out of the MIDI data...</span>
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> LyricSync)
+Bass.BASS_ChannelSetSync(midi, BASSSync.BASS_SYNC_MIDI_LYRIC, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+<span class="highlight-comment">' get the initial tags...</span>
+BassTags.BASS_TAG_GetFromFile(midi, _tags)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> LyricSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+  tags.UpdateFromMIDILyric(BassMidi.BASS_MIDI_StreamGetMark(channel, BASSMIDIMarker.BASS_MIDI_MARK_LYRIC, data))
+  <span class="highlight-comment">' tags.comment now contains the updated lyric text</span>
+  Console.Write(<span class="highlight-literal">"{0}\r"</span>, _tags.comment)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2464.xhtml">TAG_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

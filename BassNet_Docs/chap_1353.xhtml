@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_ADX_TAG_LOOP Structure</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_ADX_TAG_LOOP Structure</h1>
+<span class="introStyle"></span> <div class="summary">
+            TAG structure of an ADX block to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1352.xhtml">Un4seen.Bass.AddOn.Adx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">struct</span> <span class="identifier">BASS_ADX_TAG_LOOP</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Structure</span> <span class="identifier">BASS_ADX_TAG_LOOP</span></pre></div></div><p>The <span class="selflink">BASS_ADX_TAG_LOOP</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1355.xhtml">ByteEnd</a></td><td><div class="summary">
+            The byte end position.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1356.xhtml">ByteStart</a></td><td><div class="summary">
+            The byte start position.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1357.xhtml">LoopEnabled</a></td><td><div class="summary"><span class="keyword"><span id="LST9F62F3C1_0"></span></span>, if looping is enabled - else <span class="keyword"><span id="LST9F62F3C1_1"></span></span>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1358.xhtml">SampleEnd</a></td><td><div class="summary">
+            The sample end position.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1359.xhtml">SampleStart</a></td><td><div class="summary">
+            The sample start position.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Use 'Marshal.PtrToStructure' to convert a tag pointer to this structure.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Getting the ADX tag info structure:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">IntPtr p = Bass.BASS_ChannelGetTags(stream, BASSTag.BASS_TAG_ADX_LOOP);
+<span class="highlight-keyword">if</span> (p != IntPtr.Zero)
+{
+  BASS_ADX_TAG_LOOP adxLoop = (BASS_ADX_TAG_LOOP)Marshal.PtrToStructure(p, <span class="highlight-keyword">typeof</span>(BASS_ADX_TAG_LOOP));
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> p <span class="highlight-keyword">As</span> IntPtr = Bass.BASS_ChannelGetTags(stream, BASSTag.BASS_TAG_ADX_LOOP) 
+<span class="highlight-keyword">If</span> p &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span> 
+    <span class="highlight-keyword">Dim</span> adxLoop <span class="highlight-keyword">As</span> BASS_ADX_TAG_LOOP = <span class="highlight-keyword">DirectCast</span>(Marshal.PtrToStructure(p, <span class="highlight-keyword">GetType</span>(BASS_ADX_TAG_LOOP)), BASS_ADX_TAG_LOOP) 
+    ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Setting a loop according to the ADX tag data (as given in adxLoop):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _loopSync = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> SYNCPROC _loopSyncCallback;
+...
+<span class="highlight-keyword">if</span> (adxLoop.LoopEnabled)
+{
+    _loopSyncCallback = <span class="highlight-keyword">new</span> SYNCPROC(LoopSync);
+    _loopSync = Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_POS | BASSSync.BASS_SYNC_MIXTIME, 
+                                         adxLoop.ByteEnd, _loopSyncCallback, <span class="highlight-keyword">new</span> IntPtr(adxLoop.ByteStart));
+}
+...
+<span class="highlight-comment">// to remove the loop call this</span>
+Bass.Bass.BASS_ChannelRemoveSync(stream, _loopSync);
+...
+<span class="highlight-comment">// the sync callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> LoopSync(<span class="highlight-keyword">int</span> syncHandle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user) 
+{
+    <span class="highlight-comment">// move the position to the start (which is given in the user data)</span>
+    Bass.BASS_ChannelSetPosition(channel, user.ToInt64());
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _loopSync <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span> 
+<span class="highlight-keyword">Private</span> _loopSyncCallback <span class="highlight-keyword">As</span> SYNCPROC 
+...
+<span class="highlight-keyword">If</span> adxLoop.LoopEnabled <span class="highlight-keyword">Then</span> 
+    _loopSyncCallback = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> LoopSync);
+    _loopSync = Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_POS <span class="highlight-keyword">Or</span> BASSSync.BASS_SYNC_MIXTIME, 
+                                         adxLoop.ByteEnd, _loopSyncCallback, <span class="highlight-keyword">New</span> IntPtr(adxLoop.ByteStart)) 
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' to remove the loop call this</span>
+Bass.Bass.BASS_ChannelRemoveSync(stream, _loopSync)
+...
+<span class="highlight-comment">' the sync callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> LoopSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+    <span class="highlight-comment">' move the position to the start (which is given in the user data)</span>
+    Bass.BASS_ChannelSetPosition(channel, user.ToInt64())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1352.xhtml">Un4seen.Bass.AddOn.Adx Namespace</a></div>
+  </div>
+</body>
+</html>

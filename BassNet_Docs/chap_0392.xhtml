@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelSetDSP Method (Int32, DSPPROC, IntPtr, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelSetDSP Method (Int32, DSPPROC, IntPtr, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets up a user DSP function on a stream, MOD music, or recording channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ChannelSetDSP</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">DSPPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">int</span> <span class="parameter">priority</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelSetDSP</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">DSPPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">priority</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST775F8002_1">.</span>Int32</a><br />The channel handle... a HSTREAM, HMUSIC, or HRECORD.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1157.xhtml">Un4seen.Bass<span id="LST775F8002_2">.</span>DSPPROC</a><br />The callback function (see <a href="chap_1157.xhtml">DSPPROC</a>).</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST775F8002_3">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd><dt><span class="parameter">priority</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST775F8002_4">.</span>Int32</a><br />The priority of the new DSP, which determines it's position in the DSP chain - DSPs with higher priority are called before those with lower.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If succesful, then the new DSP's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST775F8002_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The channel does not have to be playing to set a DSP function, they can be set before and while playing.</p><p>Equally, you can also remove them at any time. Use <a href="chap_0380.xhtml">BASS_ChannelRemoveDSP(Int32, Int32)</a> to remove a DSP function.</p><p>Multiple DSP functions may be used per channel, in which case the order that the functions are called is determined by their priorities. Any DSPs that have the same priority are called in the order that they were added.</p><p>DSP functions can be applied to MOD musics and streams, but not samples. If you want to apply a DSP function to a sample, then you should stream the sample.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">proc</span> proc cannot be NULL.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following example shows a little gain amplifier, assuming you are processing 32-bit BASS_SAMPLE_FLOAT!
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">float</span> _gainDB = <span class="highlight-number">0</span>f;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _stream = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> DSPPROC _myDSPProc; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+...
+_gainDB = <span class="highlight-number">6</span>f; <span class="highlight-comment">// amplify by +6dB</span>
+_stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+               BASSFlag.BASS_STREAM_AUTOFREE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-comment">// set a DSP user callback method</span>
+_myDSPProc = <span class="highlight-keyword">new</span> DSPPROC(MyDSPGain);
+<span class="highlight-comment">// set the user DSP callback</span>
+Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, IntPtr.Zero, <span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// this is the actual processing method</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSPGain(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// the global variable _gainDB contains the amplification value in dB!</span>
+  <span class="highlight-keyword">if</span> (_gainDB == <span class="highlight-number">0</span>f || length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+    <span class="highlight-keyword">return</span>;
+
+  <span class="highlight-comment">// convert the _gainDB value to a float</span>
+  <span class="highlight-keyword">float</span> _gainAmplification = (<span class="highlight-keyword">float</span>)Math.Pow(<span class="highlight-number">10</span>d, _gainDB / <span class="highlight-number">20</span>d);
+  <span class="highlight-comment">// number of bytes in 32-bit floats, since length is in bytes</span>
+  <span class="highlight-keyword">int</span> l4 = length/<span class="highlight-number">4</span>;
+  <span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[l4];
+  <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, data, <span class="highlight-number">0</span>, l4);
+  <span class="highlight-comment">// apply gain, assumeing using 32-bit floats (no clipping here ;-)</span>
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;l4; a++)
+    data[a] = data[a] * _gainAmplification;
+  <span class="highlight-comment">// copy back from unmanaged to managed memory</span>
+  Marshal.Copy(data, <span class="highlight-number">0</span>, buffer, l4);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _gainDB <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-number">0</span>F
+<span class="highlight-keyword">Private</span> _stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _myDSPProc <span class="highlight-keyword">As</span> DSPPROC <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+...
+_gainDB = <span class="highlight-number">6</span>f; // amplify by <span class="highlight-number">+6</span>dB
+_stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+               BASSFlag.BASS_STREAM_AUTOFREE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-comment">' set a DSP user callback method</span>
+_myDSPProc = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyDSPGain)
+<span class="highlight-comment">' set the user DSP callback</span>
+Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, IntPtr.Zero, <span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' this is the actual processing method</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyDSPGain(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                      buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' the global variable _gainDB contains the amplification value in dB!</span>
+  <span class="highlight-keyword">If</span> _gainDB = <span class="highlight-number">0</span>F <span class="highlight-keyword">OrElse</span> length = <span class="highlight-number">0</span> <span class="highlight-keyword">OrElse</span> buffer = IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  <span class="highlight-comment">' convert the _gainDB value to a float</span>
+  <span class="highlight-keyword">Dim</span> _gainAmplification <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-keyword">CSng</span>(Math.Pow(<span class="highlight-number">10.0</span>, _gainDB / <span class="highlight-number">20.0</span>))
+  <span class="highlight-comment">' number of bytes in 32-bit floats, since length is in bytes</span>
+  <span class="highlight-keyword">Dim</span> l4 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = length / <span class="highlight-number">4</span>
+  <span class="highlight-keyword">Dim</span> data(l4 - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+  <span class="highlight-comment">' copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, data, <span class="highlight-number">0</span>, l4)
+  <span class="highlight-comment">' apply gain, assumeing using 32-bit floats (no clipping here ;-)</span>
+  <span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">For</span> a = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> l4 - <span class="highlight-number">1</span>
+    data(a) = data(a) * _gainAmplification
+  <span class="highlight-keyword">Next</span> a
+  <span class="highlight-comment">' copy back from unmanaged to managed memory</span>
+  Marshal.Copy(data, <span class="highlight-number">0</span>, buffer, l4)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            This example is type safe but 'slow', since two copy operations are involved. 
+            One from unmanaged BASS to managed .NET and when processing has been done locally from .NET back to BASS.
+            However, for VB.Net users this is almost the only way to do it.
+            <p>C# user can be a little more lucky, since C# supports unsafe code blocks and native pointer access - 
+            which will be shown in the following example:</p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">void</span> MyDSPGain(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_gainDB == <span class="highlight-number">1</span>f || length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+    <span class="highlight-keyword">return</span>;
+
+  <span class="highlight-comment">// convert the _gainDB value to a float</span>
+  <span class="highlight-keyword">float</span> _gainAmplification = (<span class="highlight-keyword">float</span>)Math.Pow(<span class="highlight-number">10</span>d, _gainDB / <span class="highlight-number">20</span>d);
+  <span class="highlight-comment">// length is in bytes, so the number of floats to process is length/4 </span>
+  <span class="highlight-keyword">int</span> l4 = length / <span class="highlight-number">4</span>;
+  <span class="highlight-comment">// cast the given buffer IntPtr to a native pointer to float values</span>
+  <span class="highlight-keyword">float</span> *data = (<span class="highlight-keyword">float</span>*)buffer;
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;l4; a++)
+  {
+    data[a] = data[a] * _gainAmplification;
+    <span class="highlight-comment">// alternatively you can also use:</span>
+    <span class="highlight-comment">// *data = *data * _gainAmplification;</span>
+    <span class="highlight-comment">// data++;</span>
+  }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0391.xhtml">BASS_ChannelSetDSP Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

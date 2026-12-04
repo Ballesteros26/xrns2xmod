@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGet3DAttributes Method (Int32, Object, Object, Object, Object, Object, Object)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGet3DAttributes Method (Int32, Object, Object, Object, Object, Object, Object)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the 3D attributes of a sample, stream, or MOD music channel with 3D functionality.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelGet3DAttributes</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">Object</span> <span class="parameter">mode</span>,
+	<span class="identifier">Object</span> <span class="parameter">min</span>,
+	<span class="identifier">Object</span> <span class="parameter">max</span>,
+	<span class="identifier">Object</span> <span class="parameter">iangle</span>,
+	<span class="identifier">Object</span> <span class="parameter">oangle</span>,
+	<span class="identifier">Object</span> <span class="parameter">outvol</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGet3DAttributes</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">mode</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">min</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">max</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">iangle</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">oangle</span> <span class="keyword">As</span> <span class="identifier">Object</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">outvol</span> <span class="keyword">As</span> <span class="identifier">Object</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST911079A0_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM.</dd><dt><span class="parameter">mode</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_2">.</span>Object</a><br />The 3D processing mode (see <a href="chap_1076.xhtml">BASS3DMode</a>)... <span class="keyword"><span id="LST911079A0_3"></span></span> = don't retrieve it. (int)</dd><dt><span class="parameter">min</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_4">.</span>Object</a><br />The minimum distance... <span class="keyword"><span id="LST911079A0_5"></span></span> = don't retrieve it. (float)</dd><dt><span class="parameter">max</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_6">.</span>Object</a><br />The maximum distance... <span class="keyword"><span id="LST911079A0_7"></span></span> = don't retrieve it. (float)</dd><dt><span class="parameter">iangle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_8">.</span>Object</a><br />The angle of the inside projection cone... <span class="keyword"><span id="LST911079A0_9"></span></span> = don't retrieve it. (int)</dd><dt><span class="parameter">oangle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_10">.</span>Object</a><br />The angle of the outside projection cone... <span class="keyword"><span id="LST911079A0_11"></span></span> = don't retrieve it. (int)</dd><dt><span class="parameter">outvol</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST911079A0_12">.</span>Object</a><br />The delta-volume outside the outer projection cone... <span class="keyword"><span id="LST911079A0_13"></span></span> = don't retrieve it. (int)</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST911079A0_14"></span></span> is returned, else <span class="keyword"><span id="LST911079A0_15"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST911079A0_16">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The iangle and oangle parameters must both be retrieved in a single call to this function (ie. you can't retrieve one without the other). See <a href="chap_0385.xhtml">BASS_ChannelSet3DAttributes(Int32, BASS3DMode, Single, Single, Int32, Int32, Int32)</a> for an explanation of the parameters.
+            <p>This overload uses native object, so you can specify <span class="keyword"><span id="LST911079A0_17"></span></span> for some or all parameters in order to not retrieve them. However, the return values of these parameters must be casted back to it's original type.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>The channel does not have 3D functionality.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Only get the delta-volume outside the outer projection cone:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">object</span> outvol = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">bool</span> ok = Bass.BASS_ChannelGet3DAttributes(handle, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, outvol);
+<span class="highlight-comment">// cast the outvol back it it's normal value type (int)</span>
+<span class="highlight-keyword">int</span> deltaVol = (<span class="highlight-keyword">int</span>)outvol;</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> outvol <span class="highlight-keyword">As</span> BASobject = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Dim</span> ok <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span> = Bass.BASS_ChannelGet3DAttributes(handle, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, outvol)
+<span class="highlight-comment">' cast the outvol back it it's normal value type (int)</span>
+<span class="highlight-keyword">Dim</span> deltaVol <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(outvol)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0315.xhtml">BASS_ChannelGet3DAttributes Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

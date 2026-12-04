@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_INFO Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_INFO Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a> to retrieve information on the current device.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST7CB6C93D_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST7CB6C93D_1">.</span>BASS_INFO</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_INFO</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_INFO</span></pre></div></div><p>The <span class="selflink">BASS_INFO</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0807.xhtml">BASS_INFO</a></td><td><div class="summary">
+            Default constructor.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0809.xhtml">IsCertified</a></td><td><div class="summary">
+            The device driver has been certified by Microsoft. Always true for WDM drivers.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0810.xhtml">Supports16BitSamples</a></td><td><div class="summary">
+            16-bit samples are supported by hardware mixing.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0811.xhtml">Supports8BitSamples</a></td><td><div class="summary">
+            8-bit samples are supported by hardware mixing.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0812.xhtml">SupportsContinuousRate</a></td><td><div class="summary">
+            The device supports all sample rates between minrate and maxrate.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0813.xhtml">SupportsDirectSound</a></td><td><div class="summary">
+            The device's drivers has DirectSound support
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0814.xhtml">SupportsMonoSamples</a></td><td><div class="summary">
+            Mono samples are supported by hardware mixing.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0815.xhtml">SupportsStereoSamples</a></td><td><div class="summary">
+            Stereo samples are supported by hardware mixing.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0817.xhtml">ToString</a></td><td><div class="summary">
+            A description of the decive info object (speakers, rates, dx, eax).
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST7CB6C93D_2">.</span>ToString<span id="LST7CB6C93D_3">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0819.xhtml">dsver</a></td><td><div class="summary">
+            DirectSound version.
+            <p>9 = DX9/8/7/5 features are available, 8 = DX8/7/5 features are available, 7 = DX7/5 features are available, 5 = DX5 features are available. 0 = none of the DX9/8/7/5 features are available.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0820.xhtml">eax</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0821.xhtml">flags</a></td><td><div class="summary">
+            The device's capabilities. A combination of these flags (<a href="chap_1115.xhtml">BASSInfo</a>):
+            <div class="tableSection"><table><tbody><tr><td>DSCAPS_CONTINUOUSRATE</td><td>The device supports all sample rates between minrate and maxrate.</td></tr><tr><td>DSCAPS_EMULDRIVER</td><td>The device's drivers do NOT have DirectSound support, so it is being emulated. Updated drivers should be installed.</td></tr><tr><td>DSCAPS_CERTIFIED</td><td>The device driver has been certified by Microsoft. This flag is always set on WDM drivers.</td></tr><tr><td>DSCAPS_SECONDARYMONO</td><td>Mono samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARYSTEREO</td><td>Stereo samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARY8BIT</td><td>8-bit samples are supported by hardware mixing.</td></tr><tr><td>DSCAPS_SECONDARY16BIT</td><td>16-bit samples are supported by hardware mixing.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0822.xhtml">free3d</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0823.xhtml">freesam</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0824.xhtml">freq</a></td><td><div class="summary">
+            The device's current output sample rate. This is only available on Windows Vista and OSX.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0825.xhtml">hwfree</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0826.xhtml">hwsize</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0827.xhtml">initflags</a></td><td><div class="summary">
+            The flags parameter of the <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> call (<a href="chap_1116.xhtml">BASSInit</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0828.xhtml">latency</a></td><td><div class="summary">The delay (rounded up to the nearest millisecond) for playback of HSTREAM/HMUSIC channels to start and be heard.
+            <p>Requires that BASS_DEVICE_LATENCY was used when <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was called.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0829.xhtml">maxrate</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0830.xhtml">minbuf</a></td><td><div class="summary">The minimum buffer length (rounded up to the nearest millisecond) recommended for use with the BASS_CONFIG_BUFFER config option (see <a href="chap_0468.xhtml">BASS_GetConfig(BASSConfig)</a> and <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>).
+            <p>Requires that BASS_DEVICE_LATENCY was used when <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was called.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0831.xhtml">minrate</a></td><td><div class="summary">
+            Reserved (not used anymore).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0832.xhtml">speakers</a></td><td><div class="summary">The number of speakers the device/drivers supports... 2 means that there is no support for speaker assignment - this will always be the case with non-WDM drivers in Windows.
+            <p>It's also possible that it could mistakenly be 2 with some devices/drivers, when the device in fact supports more speakers.</p><p>In that case the BASS_DEVICE_SPEAKERS or BASS_DEVICE_CPSPEAKERS flag can be used in the <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> call to force the enabling of speaker assignment.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The DSCAPS_SECONDARY flags only indicate which sample formats are supported by hardware mixing.
+            <p><b>Platform-specific</b></p><p>On Windows, it is possible for speakers to mistakenly be 2 with some devices/drivers when the device in fact supports more speakers. In that case, the BASS_DEVICE_CPSPEAKERS flag can be used (with BASS_Init) to use the Windows control panel setting, or the BASS_DEVICE_SPEAKERS flag can be used to force the enabling of speaker assignment to up to 8 speakers, even though the device may not really support that many speakers. The result of assigning channels to nonexistent speakers is undefined; they may be heard on other speakers or not heard at all.</p><p>The flags, hwsize, hwfree, freesam, free3d, minrate, maxrate, eax, and dsver members are only used on Windows, as DirectSound and hardware mixing are only available there. The freq member is not available on Windows prior to Vista.</p><p>On Windows, the availability of the latency and minbuf values depends on the BASS_DEVICE_LATENCY flag being used when <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> was called.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

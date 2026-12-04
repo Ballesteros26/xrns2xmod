@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WAVEFORMATEX Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WAVEFORMATEX Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            The WAVEFORMATEX structure defines the format of waveform-audio data. 
+            Only format information common to all waveform-audio data formats is included in this structure. 
+            For formats that require additional information, this structure is included as the first member in another structure, along with the additional information.
+            See <a href="chap_1306.xhtml">WAVEFORMATEXT</a> for details.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTF98B2440_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LSTF98B2440_1">.</span>WAVEFORMATEX</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack = 2, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">WAVEFORMATEX</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, Pack := 2, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">WAVEFORMATEX</span></pre></div></div><p>The <span class="selflink">WAVEFORMATEX</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1294.xhtml">WAVEFORMATEX<span id="LSTF98B2440_2">()</span></a></td><td><div class="summary">
+            Default Constructor.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1295.xhtml">WAVEFORMATEX(WAVEFormatTag, Int16, Int32, Int16, Int16)</a></td><td><div class="summary">
+            Creates an instance setting the members to certain values.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1297.xhtml">ToString</a></td><td><div class="summary">
+            Returns a description string for the instance members.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTF98B2440_3">.</span>ToString<span id="LSTF98B2440_4">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1299.xhtml">cbSize</a></td><td><div class="summary">
+            Size, in bytes, of extra format information appended to the end of the WAVEFORMATEX structure. 
+            This information can be used by non-PCM formats to store extra attributes for the wFormatTag. 
+            If no extra information is required by the wFormatTag, this member must be set to zero. 
+            For WAVE_FORMAT_PCM formats (and only WAVE_FORMAT_PCM formats), this member is ignored.
+            <p>Default = 0</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1300.xhtml">nAvgBytesPerSec</a></td><td><div class="summary">
+            In most cases, this member contains the required average data-transfer rate, 
+            in bytes per second, for the format tag. If wFormatTag is WAVE_FORMAT_PCM, 
+            nAvgBytesPerSec should be equal to the product of nSamplesPerSec and nBlockAlign. 
+            For non-PCM formats, this member must be computed according to the manufacturer's 
+            specification of the format tag. 
+            When the Windows Media Audio 9 Codec is in quality-based variable-bit-rate mode, 
+            the high-order bytes of this member are set to 0x7fffff and the low-order byte is set to a value 
+            from one through 100 which indicates the quality level.
+            <p>Typical Calculation: nSamplesPerSec * nBlockAlign</p><p>Default = 176400</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1301.xhtml">nBlockAlign</a></td><td><div class="summary">
+            Block alignment, in bytes. The block alignment is the minimum atomic unit
+            of data for the wFormatTag format type. If wFormatTag is WAVE_FORMAT_PCM,
+            nBlockAlign should be equal to the product of nChannels and wBitsPerSample
+            divided by 8 (bits per byte). For non-PCM formats, this member must be
+            computed according to the manufacturer's specification of the format tag. 
+            Playback and record software must process a multiple of nBlockAlign bytes
+            of data at a time. Data written and read from a device must always start
+            at the beginning of a block. For example, it is illegal to start playback
+            of PCM data in the middle of a sample (that is, on a non-block-aligned boundary).
+            <p>Typical Calculation: nChannels * (wBitsPerSample / 8)</p><p>Default = 4</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1302.xhtml">nChannels</a></td><td><div class="summary">
+            Number of channels in the waveform-audio data. Monaural data uses one
+            channel and stereo data uses two channels.
+            <p>Default = 2</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1303.xhtml">nSamplesPerSec</a></td><td><div class="summary">
+            Sample rate, in samples per second (hertz), that each channel should
+            be played or recorded. If wFormatTag is WAVE_FORMAT_PCM, then common
+            values for nSamplesPerSec are 8.0 kHz, 11.025 kHz, 22.05 kHz, and
+            44.1 kHz. For non-PCM formats, this member must be computed according
+            to the manufacturer's specification of the format tag.
+            <p>Default = 44100</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1304.xhtml">wBitsPerSample</a></td><td><div class="summary">
+            Bits per sample for the wFormatTag format type. If wFormatTag is
+            WAVE_FORMAT_PCM, then wBitsPerSample should be equal to 8, 16 or 32. For
+            non-PCM formats, this member must be set according to the manufacturer's
+            specification of the format tag. Some compression schemes cannot define
+            a value for wBitsPerSample, so this member can be zero.
+            <p>Default = 16</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1305.xhtml">wFormatTag</a></td><td><div class="summary">
+            Waveform-audio format type (see <a href="chap_1317.xhtml">WAVEFormatTag</a>). Format tags are registered with Microsoft Corporation for many compression algorithms.
+            A complete list of format tags can be found in the Mmreg.h header file. 
+            For one- or two-channel PCM data, this value should be WAVE_FORMAT_PCM.
+            <p>Default = 1 (WAVE_FORMAT_PCM)</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

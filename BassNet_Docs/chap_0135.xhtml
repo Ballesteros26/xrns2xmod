@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiInputDevice.Open Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiInputDevice.Open Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Opens the Midi input device using the <a href="chap_0111.xhtml">DeviceID</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">Open</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">Open</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTF8757B2B_1"></span></span> on success, else <span class="keyword"><span id="LSTF8757B2B_2"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>After you have called this method the <a href="chap_0110.xhtml">Device</a> is being used. However, Midi messages are not yet recorded and received. To start recording call the <a href="chap_0136.xhtml">Start<span id="LSTF8757B2B_3">()</span></a> method.
+            <p>When you have subscribed to the <a href="chap_0139.xhtml">MessageReceived</a> event you'll get notified when the device is opened (<a href="chap_0154.xhtml">Opened</a>) and closed (<a href="chap_0154.xhtml">Closed</a>).</p><p>Once you're done with the device call <a href="chap_0124.xhtml">Close<span id="LSTF8757B2B_4">()</span></a> to close the device and release it.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Opens the Midi input device #0:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MidiInputDevice _inDevice;
+...
+_inDevice = <span class="highlight-keyword">new</span> MidiInputDevice(<span class="highlight-number">0</span>);
+_inDevice.MessageReceived += <span class="highlight-keyword">new</span> MidiMessageEventHandler(InDevice_MessageReceived);
+<span class="highlight-keyword">if</span> (_inDevice.Open())
+{
+  <span class="highlight-keyword">if</span> (!_inDevice.Start())
+    MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be started! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+}
+<span class="highlight-keyword">else</span>
+  MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+...
+<span class="highlight-comment">// when done</span>
+<span class="highlight-keyword">if</span> (_inDevice.IsStarted)
+  _inDevice.Stop();
+<span class="highlight-keyword">if</span> (_inDevice.IsOpened)
+  _inDevice.Close();
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> InDevice_MessageReceived(<span class="highlight-keyword">object</span> sender, MidiMessageEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (e.IsShortMessage)
+  {
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.ShortMessage.ID, e.ShortMessage.ToString());
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.IsSysExMessage)
+  {
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.SysExMessage.ID, e.SysExMessage.ToString());
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _inDevice <span class="highlight-keyword">As</span> MidiInputDevice
+...
+_inDevice = <span class="highlight-keyword">New</span> MidiInputDevice(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">AddHandler</span> _inDevice.MessageReceived, <span class="highlight-keyword">AddressOf</span> InDevice_MessageReceived
+<span class="highlight-keyword">If</span> _inDevice.Open() <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _inDevice.Start() <span class="highlight-keyword">Then</span>
+    MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be started! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">Else</span>
+  MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+...
+<span class="highlight-comment">' when done</span>
+<span class="highlight-keyword">If</span> _inDevice.IsStarted <span class="highlight-keyword">Then</span>
+  _inDevice.<span class="highlight-keyword">Stop</span>()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">If</span> _inDevice.IsOpened <span class="highlight-keyword">Then</span>
+  _inDevice.Close()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> InDevice_MessageReceived(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> MidiMessageEventArgs)
+  <span class="highlight-keyword">If</span> e.IsShortMessage <span class="highlight-keyword">Then</span>
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.ShortMessage.ID, e.ShortMessage.ToString())
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> e.IsSysExMessage <span class="highlight-keyword">Then</span>
+      Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.SysExMessage.ID, e.SysExMessage.ToString())
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0103.xhtml">MidiInputDevice Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

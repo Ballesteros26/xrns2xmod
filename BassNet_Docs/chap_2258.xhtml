@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamSetFonts Method (Int32, BASS_MIDI_FONT[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamSetFonts Method (Int32, BASS_MIDI_FONT[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Applies a soundfont configuration to a MIDI stream, or sets the default soundfont configuration.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmidi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_MIDI_StreamSetFonts</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASS_MIDI_FONT</span>[] <span class="parameter">fonts</span>,
+	<span class="identifier">int</span> <span class="parameter">count</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmidi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamSetFonts</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">fonts</span> <span class="keyword">As</span> <span class="identifier">BASS_MIDI_FONT</span>(),
+	<span class="parameter">count</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4D6E0FDD_3">.</span>Int32</a><br />The MIDI stream to apply the soundfonts to... 0 = set default soundfont configuration.</dd><dt><span class="parameter">fonts</span></dt><dd>Type:&#160;<span id="LST4D6E0FDD_4"></span><a href="chap_2129.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST4D6E0FDD_5">.</span>BASS_MIDI_FONT</a><span id="LST4D6E0FDD_6"></span><br />The pointer to an array of <a href="chap_2129.xhtml">BASS_MIDI_FONT</a> soundfonts to apply.</dd><dt><span class="parameter">count</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST4D6E0FDD_7">.</span>Int32</a><br />The number of elements in the fonts array.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST4D6E0FDD_8"></span></span> is returned, else <span class="keyword"><span id="LST4D6E0FDD_9"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST4D6E0FDD_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Multiple soundfonts can be stacked, each providing different presets, for example.
+            When a preset is present in multiple soundfonts, the earlier soundfont in the array has priority. When a soundfont matching the MIDI file is loaded, that remains loaded when calling this function, and has priority over all other soundfonts.
+            When a preset is not available on a non-0 bank in any soundfont, BASSMIDI will try to fall back to bank 0; first the LSB and then the MSB if still unsuccessful.
+            <p>Changing the default configuration only affects subsequently created MIDI streams. Existing streams that are using the previous default configuration will continue to use that previous configuration.</p><p>On Windows, the default default configuration will be to use the Creative 4MB (CT4MGM.SF2) or 2MB (CT2MGM.SF2) soundfont when present in the Windows system directory.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>Something in the <span class="parameter">fonts</span> array is invalid, check the soundfont handles.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// first initialize the fonts</span>
+<span class="highlight-keyword">int</span> font1 = BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"afont.sf2"</span>);
+<span class="highlight-keyword">int</span> font2 = BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"bfont.sf2"</span>);
+BASS_MIDI_FONT[] newfonts = { <span class="highlight-keyword">new</span> BASS_MIDI_FONT(font1, <span class="highlight-number">-1</span>, <span class="highlight-number">0</span>), <span class="highlight-keyword">new</span> BASS_MIDI_FONT(font2, <span class="highlight-number">-1</span>, <span class="highlight-number">0</span>) };
+<span class="highlight-comment">// now set them</span>
+BassMidi.BASS_MIDI_StreamSetFonts(_stream, newfonts, newfonts.Length);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' first initialize the fonts</span>
+<span class="highlight-keyword">Dim</span> font1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"afont.sf2"</span>) 
+<span class="highlight-keyword">Dim</span> font2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"bfont.sf2"</span>) 
+<span class="highlight-keyword">Dim</span> newFonts() <span class="highlight-keyword">As</span> BASS_MIDI_FONT = {<span class="highlight-keyword">New</span> BASS_MIDI_FONT(font1, <span class="highlight-number">-1</span>, <span class="highlight-number">0</span>), <span class="highlight-keyword">New</span> BASS_MIDI_FONT(font2, <span class="highlight-number">-1</span>, <span class="highlight-number">0</span>)}
+<span class="highlight-comment">' now set them</span>
+BassMidi.BASS_MIDI_StreamSetFonts(_stream, newFonts, newFonts.Length)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2257.xhtml">BASS_MIDI_StreamSetFonts Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

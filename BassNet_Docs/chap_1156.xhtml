@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>DOWNLOADPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>DOWNLOADPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            Internet stream download callback function (to be used with <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">DOWNLOADPROC</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">DOWNLOADPROC</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF773AC61_0">.</span>IntPtr</a><br />The pointer to the buffer containing the downloaded data... <a href="http://msdn2.microsoft.com/en-us/library/c61h0w61">Zero</a> = finished downloading.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF773AC61_1">.</span>Int32</a><br />The number of bytes in the buffer... 0 = HTTP or ICY tags.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF773AC61_2">.</span>IntPtr</a><br />The user instance data given when <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The callback will be called before the <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a> call returns (if it's successful), with the initial downloaded data. So any initialization (eg. creating the file if writing to disk) needs to be done either before the call, or in the callback function.</p><p>When the BASS_STREAM_STATUS flag is specified in the <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a> call, HTTP and ICY tags may be passed to the callback during connection, before any stream data is received. The tags are given exactly as would be returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>. You can destinguish between HTTP and ICY tags by checking what the first string starts with ("HTTP" or "ICY").</p><p>A download callback function could be used in conjunction with a BASS_SYNC_META sync set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a>, to save individual tracks to disk from a Shoutcast stream.</p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Stream an MP3 file, and save a local copy:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> FileStream _fs = <span class="highlight-keyword">null</span>;
+<span class="highlight-keyword">private</span> DOWNLOADPROC _myDownloadProc;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _data; <span class="highlight-comment">// local data buffer</span>
+...
+_myDownloadProc = <span class="highlight-keyword">new</span> DOWNLOADPROC(MyDownload);
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateURL(<span class="highlight-literal">"http://www.asite.com/afile.mp3"</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_DEFAULT, _myDownloadProc, IntPtr.Zero);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDownload(IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_fs == <span class="highlight-keyword">null</span>) 
+  {
+    <span class="highlight-comment">// create the file</span>
+    _fs = File.OpenWrite( <span class="highlight-literal">"output.mp3"</span> );
+  }
+  <span class="highlight-keyword">if</span> (buffer == IntPtr.Zero)
+  {
+    <span class="highlight-comment">// finished downloading</span>
+    _fs.Flush();
+    _fs.Close();
+  }
+  <span class="highlight-keyword">else</span>
+  {
+    <span class="highlight-comment">// increase the data buffer as needed</span>
+    <span class="highlight-keyword">if</span> (_data == <span class="highlight-keyword">null</span> || _data.Length &lt; length)
+      _data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+    <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+    Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, length);
+    <span class="highlight-comment">// write to file</span>
+    _fs.Write( _data, <span class="highlight-number">0</span>, length );
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _fs <span class="highlight-keyword">As</span> FileStream = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-keyword">Private</span> _myDownloadProc <span class="highlight-keyword">As</span> DOWNLOADPROC
+<span class="highlight-keyword">Private</span> _data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' local data buffer</span>
+...
+_myDownloadProc = <span class="highlight-keyword">New</span> DOWNLOADPROC(<span class="highlight-keyword">AddressOf</span> MyDownload)
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateURL(<span class="highlight-literal">"http://www.asite.com/afile.mp3"</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_DEFAULT, _myDownloadProc, IntPtr.Zero)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyDownload(buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> _fs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' create the file</span>
+    _fs = File.OpenWrite(<span class="highlight-literal">"output.mp3"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">If</span> buffer = IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' finished downloading</span>
+    _fs.Flush()
+    _fs.Close()
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-comment">' increase the data buffer as needed</span>
+    <span class="highlight-keyword">If</span> _data <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _data.Length &lt; length <span class="highlight-keyword">Then</span>
+      _data = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(length) {}
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-comment">' copy from managed to unmanaged memory</span>
+    Marshal.Copy(buffer, _data, <span class="highlight-number">0</span>, length)
+    <span class="highlight-comment">' write to file</span>
+    _fs.Write(_data, <span class="highlight-number">0</span>, length)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+            Note: If you are into C# the above example can also make use of usafe code blocks using native pointers to read the data from BASS and to write it to a file:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// within your download callback method...</span>
+<span class="highlight-comment">// assuming you have created a: BinaryWriter bw = new BinaryWriter(_fs);</span>
+<span class="highlight-keyword">unsafe</span>
+{
+  <span class="highlight-comment">// simply cast the given IntPtr to a native pointer to short values</span>
+  <span class="highlight-comment">// assuming you receive 16-bit sample data here</span>
+  <span class="highlight-keyword">short</span> *data = (<span class="highlight-keyword">short</span>*)buffer;
+  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a = <span class="highlight-number">0</span>; a &lt; length/<span class="highlight-number">2</span>; a++)
+  {
+    <span class="highlight-comment">// write the received sample data to a local file</span>
+    bw.Write( data[a] );
+  }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

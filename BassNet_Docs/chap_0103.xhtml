@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiInputDevice Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiInputDevice Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class handles all communication with a Midi input device.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTAF1C2E6A_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">radio42.Multimedia.Midi<span id="LSTAF1C2E6A_1">.</span>MidiInputDevice</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">MidiInputDevice</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">MidiInputDevice</span></pre></div></div><p>The <span class="selflink">MidiInputDevice</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0105.xhtml">MidiInputDevice(Int32)</a></td><td><div class="summary">
+            Creates a new instance of a MidiInputDevice.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0106.xhtml">MidiInputDevice(Int32, MIDIINPROC)</a></td><td><div class="summary">
+            Creates a new instance of a MidiInputDevice.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0108.xhtml">AutoPairController</a></td><td><div class="summary">
+            Gets or Sets if Channel Messages (a <a href="chap_0189.xhtml">MidiShortMessage</a>) with a <a href="chap_0248.xhtml">ControlChange</a> should automatically be paired (default is None).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0109.xhtml">ColtrollerPairMatrix</a></td><td><div class="summary">
+            Sets the controller pair matrix to automatic combine any <a href="chap_0118.xhtml">ShortMessage</a> with a <a href="chap_0224.xhtml">StatusType</a> of <a href="chap_0248.xhtml">ControlChange</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0110.xhtml">Device</a></td><td><div class="summary">
+            Returns the device handle for this input device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0111.xhtml">DeviceID</a></td><td><div class="summary">
+            Returns the device id (number) which was used to create this instance.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0112.xhtml">IsDisposed</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTAF1C2E6A_2"></span></span>, if this class is being disposed.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0113.xhtml">IsOpened</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTAF1C2E6A_3"></span></span> if the Midi input device is opened - else <span class="keyword"><span id="LSTAF1C2E6A_4"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0114.xhtml">IsStarted</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTAF1C2E6A_5"></span></span> if the Midi input device is started and recording messages - else <span class="keyword"><span id="LSTAF1C2E6A_6"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0115.xhtml">LastErrorCode</a></td><td><div class="summary">
+            Returns the last Midi error code (see <a href="chap_0099.xhtml">MIDIError</a> for possible values).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0116.xhtml">MessageFilter</a></td><td><div class="summary">
+            Gets or Sets the filter to be applied (messages types which should be suppressed).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0117.xhtml">ProcessErrorMessages</a></td><td><div class="summary">
+            Gets or Sets if erroneous Midi messages should also be processed.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0118.xhtml">ShortMessage</a></td><td><div class="summary">
+            Gets the current (last) <a href="chap_0189.xhtml">MidiShortMessage</a> which was received from the <a href="chap_0110.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0119.xhtml">SysExBufferSize</a></td><td><div class="summary">
+            Gets or Sets the maximum buffer size for system-exclusive messages (between 2 and 65536, default is 1024).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0120.xhtml">SysExMessage</a></td><td><div class="summary">
+            Gets the current (last) <a href="chap_0249.xhtml">MidiSysExMessage</a> which was received from the <a href="chap_0110.xhtml">Device</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0121.xhtml">User</a></td><td><div class="summary">
+            User instance data to be used when providing system-exclusive messages.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0123.xhtml">AddSysExBuffer</a></td><td><div class="summary">
+            Creates and adds a system exclusive buffer to the midi device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0124.xhtml">Close</a></td><td><div class="summary">
+            Closes the Midi input device using the <a href="chap_0111.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0125.xhtml">Connect</a></td><td><div class="summary">
+            Connects this input device to a MIDI thru or output device. 
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0126.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects this input device from a MIDI thru or output device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0127.xhtml">Dispose</a></td><td><div class="summary">
+            Releases all managed and unmanaged resources used by this class.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_0128.xhtml">Finalize</a></td><td><div class="summary">
+            Destructor of the MidiInputDevice for finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LSTAF1C2E6A_7">.</span>Finalize<span id="LSTAF1C2E6A_8">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0129.xhtml">GetDeviceCount</a></td><td><div class="summary">
+            Returns the total number of available Midi input devices.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0130.xhtml">GetDeviceDescription</a></td><td><div class="summary">
+            Returns the name of the given input device ID.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0131.xhtml">GetDeviceDescriptions</a></td><td><div class="summary">
+            Returns all available Midi input device names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0132.xhtml">GetInfo</a></td><td><div class="summary">
+            Determines the capabilities of a specified MIDI input device.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_0133.xhtml">GetMidiPorts</a></td><td><div class="summary">
+            Returns all available Midi input port IDs.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0134.xhtml">IsPairedControllerMessage</a></td><td><div class="summary">
+            Is the given <a href="chap_0189.xhtml">MidiShortMessage</a> a paired controller message?
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0135.xhtml">Open</a></td><td><div class="summary">
+            Opens the Midi input device using the <a href="chap_0111.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0136.xhtml">Start</a></td><td><div class="summary">
+            Starts recording messages from the Midi input device using the <a href="chap_0111.xhtml">DeviceID</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0137.xhtml">Stop</a></td><td><div class="summary">
+            Stops recording messages from the Midi input device using the <a href="chap_0111.xhtml">DeviceID</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Events</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="eventList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public event" title="Public event" src="images/a17.gif" /></td><td><a href="chap_0139.xhtml">MessageReceived</a></td><td><div class="summary">
+            Event handler used to notify that the input device has received a message or the status has changed.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Create an instance of this class and specify a <a href="chap_0111.xhtml">DeviceID</a> to be used. You might use the <a href="chap_0129.xhtml">GetDeviceCount<span id="LSTAF1C2E6A_9">()</span></a> and the <a href="chap_0131.xhtml">GetDeviceDescriptions<span id="LSTAF1C2E6A_10">()</span></a> to enumerate all available Midi input devices (use the <a href="chap_0132.xhtml">GetInfo(Int32)</a> method to retrieve the device capabilities).
+            <p>After you have called the <a href="chap_0135.xhtml">Open<span id="LSTAF1C2E6A_11">()</span></a> method the <a href="chap_0110.xhtml">Device</a> is being used. However, Midi messages are not yet recorded and received. 
+            To start recording Midi messages call the <a href="chap_0136.xhtml">Start<span id="LSTAF1C2E6A_12">()</span></a> method.</p><p>It is a good idea to subscribe to the <a href="chap_0139.xhtml">MessageReceived</a> event handler before calling <a href="chap_0135.xhtml">Open<span id="LSTAF1C2E6A_13">()</span></a> and <a href="chap_0136.xhtml">Start<span id="LSTAF1C2E6A_14">()</span></a>.
+            The property <a href="chap_0116.xhtml">MessageFilter</a> might be used to suppress sending certain events.
+            The <a href="chap_0142.xhtml">MidiMessageEventArgs</a> contains a <a href="chap_0154.xhtml">MidiMessageEventType</a> which allows you to react to all possible scenarios and to process all Midi messages and events.</p><p>Call the <a href="chap_0137.xhtml">Stop<span id="LSTAF1C2E6A_15">()</span></a> method to stop recording and receiving Midi message. 
+            Once you're done with the device call <a href="chap_0124.xhtml">Close<span id="LSTAF1C2E6A_16">()</span></a> to close the device and release it.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> radio42.Multimedia.Midi;
+...
+<span class="highlight-keyword">private</span> MidiInputDevice _inDevice;
+...
+<span class="highlight-comment">// open and start a certain Midi input device</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OpenAndStartDevice(<span class="highlight-keyword">int</span> device)
+{
+  _inDevice = <span class="highlight-keyword">new</span> MidiInputDevice(device);
+  _inDevice.AutoPairController = <span class="highlight-keyword">true</span>;
+  _inDevice.MessageFilter = MIDIMessageType.SystemRealtime | MIDIMessageType.SystemExclusive;
+  _inDevice.MessageReceived += <span class="highlight-keyword">new</span> MidiMessageEventHandler(InDevice_MessageReceived);
+  <span class="highlight-keyword">if</span> (_inDevice.Open())
+  {
+    <span class="highlight-keyword">if</span> (!_inDevice.Start())
+      MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be started! Error: "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+  }
+  <span class="highlight-keyword">else</span>
+    MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Midi device could not be opened! Error: "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>);
+}
+
+<span class="highlight-comment">// stop and close the Midi input device</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> StopAndCloseDevice()
+{
+  <span class="highlight-keyword">if</span> (_inDevice != <span class="highlight-keyword">null</span> &amp;&amp; _inDevice.IsStarted)
+  {
+    _inDevice.Stop();
+    _inDevice.Close();
+    _inDevice.MessageReceived -= <span class="highlight-keyword">new</span> MidiMessageEventHandler(InDevice_MessageReceived);
+  }
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> InDevice_MessageReceived(<span class="highlight-keyword">object</span> sender, MidiMessageEventArgs e)
+{
+  <span class="highlight-keyword">if</span> (e.IsShortMessage)
+  {
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.ShortMessage.ID, e.ShortMessage.ToString());
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.IsSysExMessage)
+  {
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.SysExMessage.ID, e.SysExMessage.ToString());
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Opened)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} opened."</span>, e.DeviceID);
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Closed)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} closed."</span>, e.DeviceID);
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Started)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} started."</span>, e.DeviceID);
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (e.EventType == MidiMessageEventType.Stopped)
+  {
+    Console.WriteLine(<span class="highlight-literal">"Midi device {0} stopped."</span>, e.DeviceID);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> radio42.Multimedia.Midi
+...
+<span class="highlight-keyword">Private</span> _inDevice <span class="highlight-keyword">As</span> MidiInputDevice
+...
+<span class="highlight-comment">' open and start a certain Midi input device</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OpenAndStartDevice(device <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+  _inDevice = <span class="highlight-keyword">New</span> MidiInputDevice(device)
+  _inDevice.AutoPairController = <span class="highlight-keyword">True</span>
+  _inDevice.MessageFilter = MIDIMessageType.SystemRealtime <span class="highlight-keyword">Or</span> MIDIMessageType.SystemExclusive
+  <span class="highlight-keyword">AddHandler</span> _inDevice.MessageReceived, <span class="highlight-keyword">AddressOf</span> InDevice_MessageReceived
+  <span class="highlight-keyword">If</span> _inDevice.Open() <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> _inDevice.Start() <span class="highlight-keyword">Then</span>
+      MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be started! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Else</span>
+    MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Midi device could not be opened! Error "</span> + _inDevice.LastErrorCode.ToString(), <span class="highlight-literal">"Midi Error"</span>)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-comment">' stop and close the Midi input device</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> StopAndCloseDevice()
+  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_inDevice <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">AndAlso</span> _inDevice.IsStarted <span class="highlight-keyword">Then</span>
+    _inDevice.<span class="highlight-keyword">Stop</span>()
+    _inDevice.Close()
+    _inDevice.MessageReceived -= <span class="highlight-keyword">New</span> MidiMessageEventHandler(InDevice_MessageReceived)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> InDevice_MessageReceived(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> MidiMessageEventArgs)
+  <span class="highlight-keyword">If</span> e.IsShortMessage <span class="highlight-keyword">Then</span>
+    Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.ShortMessage.ID, e.ShortMessage.ToString())
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> e.IsSysExMessage <span class="highlight-keyword">Then</span>
+      Console.WriteLine(<span class="highlight-literal">"{0} : {1}"</span>, e.SysExMessage.ID, e.SysExMessage.ToString())
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Opened <span class="highlight-keyword">Then</span>
+        Console.WriteLine(<span class="highlight-literal">"Midi device {0} opened."</span>, e.DeviceID)
+      <span class="highlight-keyword">Else</span>
+        <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Closed <span class="highlight-keyword">Then</span>
+          Console.WriteLine(<span class="highlight-literal">"Midi device {0} closed."</span>, e.DeviceID)
+        <span class="highlight-keyword">Else</span>
+          <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Started <span class="highlight-keyword">Then</span>
+            Console.WriteLine(<span class="highlight-literal">"Midi device {0} started."</span>, e.DeviceID)
+          <span class="highlight-keyword">Else</span>
+            <span class="highlight-keyword">If</span> e.EventType = MidiMessageEventType.Stopped <span class="highlight-keyword">Then</span>
+              Console.WriteLine(<span class="highlight-literal">"Midi device {0} stopped."</span>, e.DeviceID)
+            <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+          <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

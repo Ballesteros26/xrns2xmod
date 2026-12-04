@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.GetPairedData1 Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.GetPairedData1 Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns a combined paired <a href="chap_0206.xhtml">Data1</a> value from a MSB and a LSB <a href="chap_0189.xhtml">MidiShortMessage</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">short</span> <span class="identifier">GetPairedData1</span>(
+	<span class="identifier">MidiShortMessage</span> <span class="parameter">msgMSB</span>,
+	<span class="identifier">MidiShortMessage</span> <span class="parameter">msgLSB</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">GetPairedData1</span> ( 
+	<span class="parameter">msgMSB</span> <span class="keyword">As</span> <span class="identifier">MidiShortMessage</span>,
+	<span class="parameter">msgLSB</span> <span class="keyword">As</span> <span class="identifier">MidiShortMessage</span>
+) <span class="keyword">As</span> <span class="identifier">Short</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">msgMSB</span></dt><dd>Type:&#160;<a href="chap_0189.xhtml">radio42.Multimedia.Midi<span id="LSTA67C8765_1">.</span>MidiShortMessage</a><br />The <a href="chap_0189.xhtml">MidiShortMessage</a> containing the MSB (most significant) <a href="chap_0206.xhtml">Data1</a> byte value.</dd><dt><span class="parameter">msgLSB</span></dt><dd>Type:&#160;<a href="chap_0189.xhtml">radio42.Multimedia.Midi<span id="LSTA67C8765_2">.</span>MidiShortMessage</a><br />The <a href="chap_0189.xhtml">MidiShortMessage</a>containing the LSB (least significant) <a href="chap_0206.xhtml">Data1</a> byte value.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e07e6fds">Int16</a><br />The combined data value ranging from 0 to 16383 (128*128 values).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The <a href="chap_0206.xhtml">Data1</a> byte of the <span class="parameter">msgLSB</span> message will contain the lower 7-bit value (single steps) and the <a href="chap_0206.xhtml">Data1</a> byte of the <span class="parameter">msgMSB</span> message the upper 7-bit value (128th steps) both ranging from 0 to 128.</p><p>Some Midi data messages might actually use two sub-sequent short messages to construct a paired message representing a single value range (e.g. the <a href="chap_0248.xhtml">ControlChange</a> with a <a href="chap_0097.xhtml">BankSelect</a>).
+            This to support paired values with a higher resolution (16384 instead of 128 values). The same might apply the the controller value itself.
+            In such case two short messages will be send, where one contains the LSB value (single steps) in it's <a href="chap_0206.xhtml">Data1</a> byte and the other message contains the MSB value (128th steps) in it's <a href="chap_0206.xhtml">Data1</a> byte.
+            Typically the messages with a <a href="chap_0224.xhtml">StatusType</a> of <a href="chap_0248.xhtml">ControlChange</a> and with a <a href="chap_0202.xhtml">Controller</a> value between 0 and 31 (MSB) are paired with a message of a <a href="chap_0202.xhtml">Controller</a> value between 32 and 63 (LSB).
+            But also a <a href="chap_0202.xhtml">Controller</a> value of 98 (LSB) will be paired with a <a href="chap_0202.xhtml">Controller</a> value of 99 (MSB) as well as a <a href="chap_0202.xhtml">Controller</a> value of 100 (LSB) will be paired with a <a href="chap_0202.xhtml">Controller</a> value of 101 (MSB).
+            Other pairs might be hardware specific.</p><p>So it might be useful to keep in your <a href="chap_0102.xhtml">MIDIINPROC</a> handler always the current and the last message.</p><p>The resulting combined data value will be constructed like this: dataMSB=0xxxxxxx, dataLSB=0yyyyyyy = paired=00xxxxxxxyyyyyyy.</p><p>You might also use the <a href="chap_0242.xhtml">GetPairedData2(MidiShortMessage, MidiShortMessage)</a> resp. the <a href="chap_0240.xhtml">GetPairedData(Byte, Byte)</a> method to retrieve a combined value from two short messages resp. two data value.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

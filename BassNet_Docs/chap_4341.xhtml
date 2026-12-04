@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelJoin Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelJoin Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Join a channel to another.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelJoin</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">int</span> <span class="parameter">channel2</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelJoin</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel2</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST872D3C43_1">.</span>Boolean</a><br />Dealing with input channels? <span class="keyword"><span id="LST872D3C43_2"></span></span> = output channels.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST872D3C43_3">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">channel2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST872D3C43_4">.</span>Int32</a><br />The channel to join it to... -1 = remove current join.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST872D3C43_5"></span></span> is returned, else <span class="keyword"><span id="LST872D3C43_6"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST872D3C43_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>All ASIO channels are mono. By joining them, stereo (and above) channels can be formed, making it simpler to process stereo (and above) sample data.</p><p>By default, channels can only be joined to preceding channels. For example, channel 1 can be joined to channel 0, but not vice versa.
+            The BASS_ASIO_JOINORDER flag can be used in the <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> call to remove that restriction. When joining a group of channels, there should be one channel enabled via <a href="chap_4330.xhtml">BASS_ASIO_ChannelEnable(Boolean, Int32, ASIOPROC, IntPtr)</a> with the rest joined to it - 
+            do not join a channel to a channel that is itself joined to another channel. Mirror channels, setup using <a href="chap_4332.xhtml">BASS_ASIO_ChannelEnableMirror(Int32, Boolean, Int32)</a>, cannot be joined with.</p><p>If a channel has two or more other channels joined to it, then the joined channels will default to being in numerically ascending order in the <a href="chap_4289.xhtml">ASIOPROC</a> callback function's sample data unless the BASS_ASIO_JOINORDER flag was used in the <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> call, 
+            in which case they will be in the order in which they were joined via this function. In the latter case, if this function is called on an already joined channel, the channel will be moved to the end of the joined group.</p><p>While a channel is joined to another, it automatically takes on the attributes of the other channel - the other channel's settings determine the sample format, the sample rate and whether it is enabled.
+            The volume setting remains individual though, allowing balance control over the joined channels.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_START</td><td>The device has been started - it needs to be stopped before (dis)enabling channels.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>It is not possible to join channels that do not have the same sample format.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// enable processing of output channel 0</span>
+BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// join channel 1 to it</span>
+BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">false</span>, <span class="highlight-number">1</span>, <span class="highlight-number">0</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' enable processing of output channel 0</span>
+BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' join channel 1 to it</span>
+BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">False</span>, <span class="highlight-number">1</span>, <span class="highlight-number">0</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bass.dll.
+BASS is an audio library for use in Windows and Mac OSX software. Its purpose is to provide developers with powerful and efficient sample, stream (MP3, MP2, MP1, OGG, WAV, AIFF, custom generated, and more via add-ons), MOD music (XM, IT, S3M, MOD, MTM, UMX), MO3 music (MP3, OGG compressed MODs), and recording functions.
+<p>All BASS API calls are contained in the main class <a href="chap_0305.xhtml">Bass</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_0305.xhtml">Bass</a> class!</p><p>All BASS structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASS would expect. Those classes needs to be instantiated before their use.</p><p>The <a href="chap_1167.xhtml">Utils</a> class contains general miscellaneous helper and converter methods which are BASS.NET API related and does not relate to any native BASS functionality and also does not need to be instantiated, hence all methods are static as well.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0305.xhtml">Bass</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASS.DLL
+            <p>Requires: bass.dll - Bass Audio Library - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0610.xhtml">BASS_3DVECTOR</a></td><td><div class="summary">
+            Structure used by the 3D functions to describe positions, velocities, and orientations (e.g. <a href="chap_0386.xhtml">BASS_ChannelSet3DPosition(Int32, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a> or <a href="chap_0467.xhtml">BASS_Get3DPosition(BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a>).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0620.xhtml">BASS_CHANNELINFO</a></td><td><div class="summary">
+            Used with <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a> to retrieve information on a channel.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0638.xhtml">BASS_DEVICEINFO</a></td><td><div class="summary">
+            Used with <a href="chap_0477.xhtml">BASS_GetDeviceInfo(Int32, BASS_DEVICEINFO)</a> or <a href="chap_0510.xhtml">BASS_RecordGetDeviceInfo(Int32, BASS_DEVICEINFO)</a> to retrieve information on a device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0653.xhtml">BASS_DX8_CHORUS</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a chorus effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0669.xhtml">BASS_DX8_COMPRESSOR</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a compression effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0688.xhtml">BASS_DX8_DISTORTION</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a distortion effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0700.xhtml">BASS_DX8_ECHO</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a echo effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0714.xhtml">BASS_DX8_FLANGER</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a flanger effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0730.xhtml">BASS_DX8_GARGLE</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a gargle effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0739.xhtml">BASS_DX8_I3DL2REVERB</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of an I3DL2 (Interactive 3D Audio Level 2) reverberation effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0758.xhtml">BASS_DX8_PARAMEQ</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a parametric equalizer effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0771.xhtml">BASS_DX8_REVERB</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a reverb effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0782.xhtml">BASS_FILEOPENPROCS</a></td><td><div class="summary">
+            Table of callback functions used with <a href="chap_1104.xhtml">BASS_CONFIG_FILEOPENPROCS</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0790.xhtml">BASS_FILEPROCS</a></td><td><div class="summary">
+            Table of callback functions used with <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0797.xhtml">BASS_FX_VOLUME_PARAM</a></td><td><div class="summary">
+            Used with <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> and <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of a volume level effect.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0806.xhtml">BASS_INFO</a></td><td><div class="summary">
+            Used with <a href="chap_0484.xhtml">BASS_GetInfo(BASS_INFO)</a> to retrieve information on the current device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0833.xhtml">BASS_PLUGINFORM</a></td><td><div class="summary">
+            Used with <a href="chap_0500.xhtml">BASS_PluginGetInfo(Int32)</a> to retrieve information on the supported plugin formats.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0843.xhtml">BASS_PLUGININFO</a></td><td><div class="summary">
+            Used with <a href="chap_0500.xhtml">BASS_PluginGetInfo(Int32)</a> to retrieve information on a plugin.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0850.xhtml">BASS_RECORDINFO</a></td><td><div class="summary">
+            Used with <a href="chap_0514.xhtml">BASS_RecordGetInfo(BASS_RECORDINFO)</a> to retrieve information on the current recording device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0865.xhtml">BASS_SAMPLE</a></td><td><div class="summary">
+            Used with <a href="chap_0543.xhtml">BASS_SampleGetInfo(Int32, BASS_SAMPLE)</a> and <a href="chap_0555.xhtml">BASS_SampleSetInfo(Int32, BASS_SAMPLE)</a> to retrieve and set the default playback attributes of a sample.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0892.xhtml">BASS_TAG_APE_BINARY</a></td><td><div class="summary">
+            APE binary tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_APE_BINARY</a> flag.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0917.xhtml">BASS_TAG_BINARY</a></td><td><div class="summary">
+            Binary tag structure.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0921.xhtml">BASS_TAG_CACODEC</a></td><td><div class="summary">
+            TAG structure of the Apple CoreAudio codec information structure as returned by <a href="chap_0355.xhtml">BASS_ChannelGetTagsCA(Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0972.xhtml">BASS_TAG_CUE</a></td><td><div class="summary">
+            RIFF "cue " tag cue point structure to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> 
+            and the <a href="chap_1139.xhtml">BASS_TAG_RIFF_CUE</a> option.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0979.xhtml">BASS_TAG_CUE_POINT</a></td><td><div class="summary">
+            RIFF "cue " tag cue point structure.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_0987.xhtml">BASS_TAG_DSD_COMMENT</a></td><td><div class="summary">
+            DSDIFF comment tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_DSD_COMMENT</a> flag.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1002.xhtml">BASS_TAG_FLAC_CUE</a></td><td><div class="summary">
+            FLAC cuesheet tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_FLAC_CUE</a> flag.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1012.xhtml">BASS_TAG_FLAC_CUE_TRACK</a></td><td><div class="summary">
+            FLAC cuesheet tag track structure as returned by the <a href="chap_1008.xhtml">Tracks</a> member.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1021.xhtml">BASS_TAG_FLAC_CUE_TRACK_INDEX</a></td><td><div class="summary">
+            FLAC cuesheet tag track index structure as returned by the <a href="chap_1015.xhtml">Indexes</a> member.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1025.xhtml">BASS_TAG_FLAC_PICTURE</a></td><td><div class="summary">
+            FLAC picture tag structure as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> using the <a href="chap_1139.xhtml">BASS_TAG_FLAC_PICTURE</a> flag.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1052.xhtml">BASS_TAG_SMPL</a></td><td><div class="summary">
+            RIFF "smpl" tag cue point structure to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> 
+            and the <a href="chap_1139.xhtml">BASS_TAG_RIFF_SMPL</a> option.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1067.xhtml">BASS_TAG_SMPL_LOOP</a></td><td><div class="summary">
+            RIFF "smpl" tag loop structure.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1080.xhtml">BASSBuffer</a></td><td><div class="summary">
+            Implements a fast and generic circular ring buffer (FiFo).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1123.xhtml">BassNet</a></td><td><div class="summary">
+            Bass.Net class.
+            <p>Contains a few optional and global settings.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1140.xhtml">BASSTimer</a></td><td><div class="summary">
+            Implements a secure Timer, which raises an event in defined intervals.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1167.xhtml">Utils</a></td><td><div class="summary">
+            BASS.NET API helper and misc. class containing some general useful methods.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1292.xhtml">WAVEFORMATEX</a></td><td><div class="summary">
+            The WAVEFORMATEX structure defines the format of waveform-audio data. 
+            Only format information common to all waveform-audio data formats is included in this structure. 
+            For formats that require additional information, this structure is included as the first member in another structure, along with the additional information.
+            See <a href="chap_1306.xhtml">WAVEFORMATEXT</a> for details.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1306.xhtml">WAVEFORMATEXT</a></td><td><div class="summary">
+            The WAVEFORMATEXT is a specialized and generic format structure. It contains the WAVEFORMATEX structure and define the format of any Media Foundation audio data. 
+            Only format information common to all MF audio data formats are included in this structure. 
+            For formats that require additional information, this structure has an additional byte[] keeping the additional information.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Structures</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="structureList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Structure</th><th>Description</th></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_0901.xhtml">BASS_TAG_BEXT</a></td><td><div class="summary">
+            TAG structure of a BWF BEXT block to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_0931.xhtml">BASS_TAG_CART</a></td><td><div class="summary">
+            TAG structure of a BWF CART block to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_1041.xhtml">BASS_TAG_ID3</a></td><td><div class="summary">
+            TAG structure of an ID3v1 block to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1155.xhtml">DEVICENOTIFYPROC</a></td><td><div class="summary">
+            Device list notification callback function used with <a href="chap_1104.xhtml">BASS_CONFIG_DEV_NOTIFY</a>. 
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1156.xhtml">DOWNLOADPROC</a></td><td><div class="summary">
+            Internet stream download callback function (to be used with <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1157.xhtml">DSPPROC</a></td><td><div class="summary">
+            User defined DSP callback function (to be used with <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1158.xhtml">FILECLOSEPROC</a></td><td><div class="summary">
+            User file stream close callback function (to be used with <a href="chap_0790.xhtml">BASS_FILEPROCS</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1159.xhtml">FILELENPROC</a></td><td><div class="summary">
+            User file stream length callback function (to be used with <a href="chap_0790.xhtml">BASS_FILEPROCS</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1160.xhtml">FILEOPENPROC</a></td><td><div class="summary">
+            User file opening callback function.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1161.xhtml">FILEREADPROC</a></td><td><div class="summary">
+            User file stream read callback function (to be used with <a href="chap_0790.xhtml">BASS_FILEPROCS</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1162.xhtml">FILESEEKPROC</a></td><td><div class="summary">
+            User file stream seek callback function (to be used with <a href="chap_0790.xhtml">BASS_FILEPROCS</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1163.xhtml">IOSNOTIFYPROC</a></td><td><div class="summary">
+            iOS notification callback function.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1164.xhtml">RECORDPROC</a></td><td><div class="summary">
+            User defined callback function to process recorded sample data.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1165.xhtml">STREAMPROC</a></td><td><div class="summary">
+            User stream writing callback delegate (to be used with <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a>).
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1166.xhtml">SYNCPROC</a></td><td><div class="summary">
+            User defined synchronizer callback function (see <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> for details).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1020.xhtml">BASS_TAG_FLAC_CUE_TRACK<span id="LST61D36597_0">.</span>CUESHEETTrackType</a></td><td><div class="summary">
+            The possible cuesheet track type <a href="chap_1014.xhtml">Flags</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1075.xhtml">BASS3DAlgorithm</a></td><td><div class="summary">
+            Software 3D mixing algorithm modes to be used with <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a> using the BASS_CONFIG_3DALGORITHM.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1076.xhtml">BASS3DMode</a></td><td><div class="summary">
+            3D Channel Mode flags to be used with e.g. <a href="chap_0865.xhtml">BASS_SAMPLE</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1077.xhtml">BASSActive</a></td><td><div class="summary"><a href="chap_0374.xhtml">BASS_ChannelIsActive(Int32)</a> return values.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1078.xhtml">BASSAttribute</a></td><td><div class="summary">
+            Channel attribute options used by <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a> and <a href="chap_0320.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, Single<span id="LST61D36597_1"></span>)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1079.xhtml">BASSAttributeType</a></td><td><div class="summary">
+            Channel attribute type/size used by <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a> and <a href="chap_0320.xhtml">BASS_ChannelGetAttribute(Int32, BASSAttribute, Single<span id="LST61D36597_2"></span>)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1103.xhtml">BASSChannelType</a></td><td><div class="summary">
+            Channel Type flags to be used with <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> (see also <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a>)
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1104.xhtml">BASSConfig</a></td><td><div class="summary">
+            Configuration options to be used with <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>, <a href="chap_0562.xhtml">BASS_SetConfigPtr(BASSConfig, IntPtr)</a> and <a href="chap_0468.xhtml">BASS_GetConfig(BASSConfig)</a>, <a href="chap_0470.xhtml">BASS_GetConfigPtr(BASSConfig)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1105.xhtml">BASSData</a></td><td><div class="summary">
+            Flags to be used with <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1106.xhtml">BASSDeviceInfo</a></td><td><div class="summary">
+            BASS_DEVICEINFO flags to be used with <a href="chap_0638.xhtml">BASS_DEVICEINFO</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1107.xhtml">BASSDEVICENotify</a></td><td><div class="summary">
+            The notification status used with <a href="chap_1155.xhtml">DEVICENOTIFYPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1108.xhtml">BASSDirectSound</a></td><td><div class="summary">
+            Direct Sound interface flags for use with <a href="chap_0480.xhtml">BASS_GetDSoundObject(Int32)</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1109.xhtml">BASSDSPType</a></td><td><div class="summary">
+            DSP/FX flags, use with <a href="chap_0392.xhtml">BASS_ChannelSetDSP(Int32, DSPPROC, IntPtr, Int32)</a> or <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1110.xhtml">BASSError</a></td><td><div class="summary">
+            BASS error codes as returned e.g. by <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST61D36597_3">()</span></a> (int)
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1111.xhtml">BASSFiletype</a></td><td><div class="summary">
+            The filetype to be used with e.g. <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>, <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a> or <a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1112.xhtml">BASSFlag</a></td><td><div class="summary">
+            Stream/Sample/Music/Recording/BASS_FX create flags to be used with <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a>, <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>,
+            <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a>, <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>, <a href="chap_0528.xhtml">BASS_SampleCreate(Int32, Int32, Int32, Int32, BASSFlag)</a>, <a href="chap_0548.xhtml">BASS_SampleLoad(BASSFiletype, IntPtr, Int64, Int64, Int32, BASSFlag)</a>, <a href="chap_0530.xhtml">BASS_SampleGetChannel(Int32, BASSFlag)</a>, <a href="chap_0865.xhtml">BASS_SAMPLE</a>,
+            <a href="chap_0496.xhtml">BASS_MusicLoad(BASSFiletype, IntPtr, Int64, Int64, BASSFlag, Int32)</a>, <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a> and 
+            <a href="chap_2058.xhtml">BASS_FX_TempoCreate(Int32, BASSFlag)</a>, <a href="chap_2056.xhtml">BASS_FX_ReverseCreate(Int32, Single, BASSFlag)</a>, <a href="chap_2050.xhtml">BASS_FX_BPM_DecodeGet(Int32, Double, Double, Int32, BASSFXBpm, BPMPROGRESSPROC, IntPtr)</a>, <a href="chap_2049.xhtml">BASS_FX_BPM_CallbackSet(Int32, BPMPROC, Double, Int32, BASSFXBpm, IntPtr)</a> etc.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1113.xhtml">BASSFXPhase</a></td><td><div class="summary">
+            DX8 effect types, use with e.g. the <a href="chap_0653.xhtml">BASS_DX8_CHORUS</a> and <a href="chap_0714.xhtml">BASS_DX8_FLANGER</a> effect.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1114.xhtml">BASSFXType</a></td><td><div class="summary">
+            FX effect types, use with <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1115.xhtml">BASSInfo</a></td><td><div class="summary">
+            BASS_INFO flags to be used with <a href="chap_0806.xhtml">BASS_INFO</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1116.xhtml">BASSInit</a></td><td><div class="summary">
+            Initialization flags to be used with <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1117.xhtml">BASSInput</a></td><td><div class="summary"><a href="chap_0523.xhtml">BASS_RecordSetInput(Int32, BASSInput, Single)</a> flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1118.xhtml">BASSInputType</a></td><td><div class="summary"><a href="chap_0523.xhtml">BASS_RecordSetInput(Int32, BASSInput, Single)</a> flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1119.xhtml">BASSIOSNotify</a></td><td><div class="summary">
+            The notification status used with <a href="chap_1163.xhtml">IOSNOTIFYPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1120.xhtml">BASSiOSSession</a></td><td><div class="summary">
+            Audio session configuration on iOS (flags for the <a href="chap_1104.xhtml">BASS_CONFIG_IOS_SESSION</a> option).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1121.xhtml">BASSLevel</a></td><td><div class="summary">
+            Level retrieval flags (to be used with <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1122.xhtml">BASSMode</a></td><td><div class="summary">
+            Channel Position Mode flags to be used with e.g. <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a>, <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>, <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a> or <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1132.xhtml">BASSRecordFormat</a></td><td><div class="summary">
+            Formats flags of BASS_RECORDINFO.formats member to be used with <a href="chap_0850.xhtml">BASS_RECORDINFO</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1133.xhtml">BASSRecordInfo</a></td><td><div class="summary">
+            BASS_RECORDINFO flags to be used with <a href="chap_0850.xhtml">BASS_RECORDINFO</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1134.xhtml">BASSRecordProc</a></td><td><div class="summary">
+            RECORDPROC flag used with <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1135.xhtml">BASSStreamFilePosition</a></td><td><div class="summary">
+            Stream File Position modes to be used with <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1136.xhtml">BASSStreamProc</a></td><td><div class="summary">
+            STREAMPROC flag used with <a href="chap_0571.xhtml">BASS_StreamCreate(Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</a> resp. used with a user sample stream to be used with <a href="chap_1165.xhtml">STREAMPROC</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1137.xhtml">BASSStreamSystem</a></td><td><div class="summary">
+            User file system flag to be used with <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1138.xhtml">BASSSync</a></td><td><div class="summary">
+            Sync types to be used with <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> (param flag) and <a href="chap_1166.xhtml">SYNCPROC</a> (data flag).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1139.xhtml">BASSTag</a></td><td><div class="summary">
+            Types of what's returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1154.xhtml">BASSVam</a></td><td><div class="summary">
+            Voice allocation management flags.
+            These flags enable hardware resource stealing... if the hardware has no	available voices, a currently playing buffer will be stopped to make room for the new buffer. 
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1317.xhtml">WAVEFormatTag</a></td><td><div class="summary">
+            Defines possible wave formats to be used with the <a href="chap_1305.xhtml">wFormatTag</a> flag.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WASAPINOTIFYPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WASAPINOTIFYPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined notification callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">WASAPINOTIFYPROC</span>(
+	<span class="identifier">BASSWASAPINotify</span> <span class="parameter">notify</span>,
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">WASAPINOTIFYPROC</span> ( 
+	<span class="parameter">notify</span> <span class="keyword">As</span> <span class="identifier">BASSWASAPINotify</span>,
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">notify</span></dt><dd>Type:&#160;<a href="chap_4589.xhtml">Un4seen.BassWasapi<span id="LSTCECD9510_0">.</span>BASSWASAPINotify</a><br />The notification, one of the following:
+            <div class="tableSection"><table><tbody><tr><td>BASS_WASAPI_NOTIFY_CHANGE</td><td>The device's status has changed, eg. it has been enabled or disabled. The new status is available from <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>.</td></tr><tr><td>BASS_WASAPI_NOTIFY_DEFINPUT</td><td>The device is now the default input device.</td></tr><tr><td>BASS_WASAPI_NOTIFY_DEFOUTPUT</td><td>The device is now the default output device.</td></tr></tbody></table></div></dd><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTCECD9510_1">.</span>Int32</a><br />The device that the notification applies to.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTCECD9510_2">.</span>IntPtr</a><br />The user instance data given when <a href="chap_4528.xhtml">BASS_WASAPI_SetNotify(WASAPINOTIFYPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Visuals Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Visuals Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3995.xhtml">Visuals</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3998.xhtml">ChannelIsMixerSource</a></td><td><div class="summary">
+            Gets or Sets, if the channel being used in one of the Create methods (e.g. <a href="chap_4011.xhtml">CreateSpectrum(Int32, Int32, Int32, Color, Color, Color, Boolean, Boolean, Boolean)</a>) is a buffered mixer source channel. (Default=<span class="keyword"><span id="LST8A91AEBD_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3999.xhtml">MaxFFT</a></td><td><div class="summary">
+            Gets or Sets the number of FFT data to get (can be either <a href="chap_1105.xhtml">BASS_DATA_FFT512</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT1024</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT2048</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT4096</a> or <a href="chap_1105.xhtml">BASS_DATA_FFT8192</a> (Default is 4096).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4000.xhtml">MaxFFTData</a></td><td><div class="summary">
+            Gets the number of FFT data used (see <a href="chap_3999.xhtml">MaxFFT</a> (Defaut is 4096).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4001.xhtml">MaxFFTSampleIndex</a></td><td><div class="summary">
+            Gets the maximum FFT data index which can be used (according to <a href="chap_3999.xhtml">MaxFFT</a>, default is 2047).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4002.xhtml">MaxFrequencySpectrum</a></td><td><div class="summary">
+            Gets or Sets the maximum number of samples to use when the fullSpectrum option is used (Default=2047 - all).
+            <p>By default the full spectrum is drawn, which are 2047 samples. With this option you might limit this, since very high frequencies are often not much relevant for a visual display.
+            You might use the <a href="chap_1203.xhtml">FFTFrequency2Index(Int32, Int32, Int32)</a> method with a length value of <a href="chap_4000.xhtml">MaxFFTData</a> here to calculate an index for a desired upper limit frequency.
+            E.g. if you want to limit the full spectrum display to an upper limit of around 11843Hz with a stream having a sampling rate of 44100Hz you might set this value to 1100.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4003.xhtml">ScaleFactorLinear</a></td><td><div class="summary">
+            Gets or Sets the scaling factor to apply when linear spectrum drawing is selected. (Default=9).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4004.xhtml">ScaleFactorLinearBoost</a></td><td><div class="summary">
+            Gets or Sets the boost factor for higher frequencies to apply when linear spectrum drawing is selected. (Default=0.05).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4005.xhtml">ScaleFactorSqr</a></td><td><div class="summary">
+            Gets or Sets the scaling factor to apply when non-linear spectrum drawing is selected to make low values more visible. (Default=4).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4006.xhtml">ScaleFactorSqrBoost</a></td><td><div class="summary">
+            Gets or Sets the boost factor for higher frequencies to apply when non-linear spectrum drawing is selected. (Default=0.005).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3995.xhtml">Visuals Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

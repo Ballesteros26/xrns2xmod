@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelFlags Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelFlags Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Modifies and retrieves a channel's flags.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASSFlag</span> <span class="identifier">BASS_ChannelFlags</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">mask</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelFlags</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">mask</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">BASSFlag</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB20A2B_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTB20A2B_2">.</span>BASSFlag</a><br />A combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_LOOP</td><td>Loop the channel.</td></tr><tr><td>BASS_SAMPLE_MUTEMAX</td><td>Mute the channel when it is at (or beyond) its max distance.</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the channel when playback ends. Note that the BASS_MUSIC_AUTOFREE flag is identical to this flag. (HSTREAM/HMUSIC)</td></tr><tr><td>BASS_STREAM_RESTRATE</td><td>Restrict the download rate. (HSTREAM)</td></tr><tr><td>BASS_MUSIC_NONINTER</td><td>Use non-interpolated mixing. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_SINCINTER</td><td>Use sinc interpolated sample mixing. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_RAMP</td><td>Use "normal" ramping. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_RAMPS</td><td>Use "sensitive" ramping. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_SURROUND</td><td>Use surround sound. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_SURROUND2</td><td>Use surround sound mode 2. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_FT2MOD</td><td>Use FastTracker 2 .MOD playback. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_PT1MOD</td><td>Use ProTracker 1 .MOD playback. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_POSRESET</td><td>Stop all notes when seeking. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_POSRESETEX</td><td>Stop all notes and reset BPM/etc when seeking. (HMUSIC)</td></tr><tr><td>BASS_MUSIC_STOPBACK</td><td>Stop when a backward jump effect is played. (HMUSIC)</td></tr><tr><td>BASS_SPEAKER_xxx</td><td><a>Speaker assignment</a> flags. (HSTREAM/HMUSIC)</td></tr></tbody></table></div><i>Other attributes may be supported by add-ons, see the documentation</i></dd><dt><span class="parameter">mask</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTB20A2B_3">.</span>BASSFlag</a><br />The flags (as above) to modify. Flags that are not included in this are left as they are, so it can be set to 0 in order to just retrieve the current flags. To modify the speaker flags, any of the BASS_SPEAKER_xxx flags can be used in the mask (no need to include all of them).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1112.xhtml">BASSFlag</a><br />If successful, the channel's updated flags are returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTB20A2B_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Some flags may not be adjustable in some circumstances, so the return value should be checked to confirm any changes. 
+            The flags listed above are just the flags that can be modified, and there may be additional flags present in the return value. 
+            See the <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> documentation for a full list of flags.</p><p>Streams that are created by add-ons may have additional flags available. There is a limited number of possible flag values though, so some add-ons may use the same flag value for different things. 
+            This means that when using add-on specific flags with a stream created via the plugin system, it is a good idea to first confirm that the add-on is handling the stream, by checking its ctype via <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a>.</p><p>During playback, the effects of flag changes are not heard instantaneously, due to buffering. To reduce the delay, use the <a href="chap_1104.xhtml">BASS_CONFIG_BUFFER</a> config option to reduce the buffer length.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Toggle looping on a channel:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">if</span> ((Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_DEFAULT) &amp; BASSFlag.BASS_SAMPLE_LOOP) == BASSFlag.BASS_SAMPLE_LOOP)
+{
+  <span class="highlight-comment">// loop flag was set, so remove it</span>
+  Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_SAMPLE_LOOP);
+}
+<span class="highlight-keyword">else</span>
+{
+  <span class="highlight-comment">// loop flag was not set, so set it</span>
+  Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_SAMPLE_LOOP, BASSFlag.BASS_SAMPLE_LOOP);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">If</span> (Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_DEFAULT) <span class="highlight-keyword">And</span> BASSFlag.BASS_SAMPLE_LOOP) = BASSFlag.BASS_SAMPLE_LOOP <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' loop flag was set, so remove it</span>
+  Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_DEFAULT, BASSFlag.BASS_SAMPLE_LOOP)
+<span class="highlight-keyword">Else</span>
+  <span class="highlight-comment">' loop flag was not set, so set it</span>
+  Bass.BASS_ChannelFlags(channel, BASSFlag.BASS_SAMPLE_LOOP, BASSFlag.BASS_SAMPLE_LOOP)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

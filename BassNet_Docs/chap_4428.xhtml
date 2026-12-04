@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.RemoveFullDuplex Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.RemoveFullDuplex Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Removes the full-duplex option from ASIO input.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">RemoveFullDuplex</span>(
+	<span class="identifier">bool</span> <span class="parameter">disableOutput</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">RemoveFullDuplex</span> ( 
+	<span class="parameter">disableOutput</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">disableOutput</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTBF12A304_1">.</span>Boolean</a><br />Disable and unjoin the ASIO output channel? <span class="keyword"><span id="LSTBF12A304_2"></span></span>=leave them enabled and joined.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LSTBF12A304_3"></span></span> is returned, else <span class="keyword"><span id="LSTBF12A304_4"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTBF12A304_5">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The full-duplex option must have been set before via <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a>.
+            <p>The following will be done internally:</p><p>1. The ASIO output <a href="chap_4403.xhtml">FullDuplexDevice</a> will be stopped (if already started).</p><p>2. The ASIO output <a href="chap_4402.xhtml">FullDuplexChannel</a> will be disabled and unjoined.</p><p>3. The ASIO output device will be started again (only, if it has been started before).</p><p>4. The ASIO input <a href="chap_4399.xhtml">Device</a> will be stopped (if already started).</p><p>5. The ASIO input <a href="chap_4397.xhtml">Channel</a> will be disabled.</p><p>6. Any custom dummy decoding stream (see <a href="chap_4411.xhtml">OutputChannel</a>) will be freed and the <a href="chap_4419.xhtml">AsioInputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> will again be used as the internal <a href="chap_4289.xhtml">ASIOPROC</a>.</p><p>7. The ASIO input channel will be (re)enabled, the samplerate, format and number of channels will not be changed for ASIO input, since this will be used as already specified in the constructor.</p><p>8. The ASIO input device will be started again (only, if it has been started before).</p><p>Note: This method will only disable the <a href="chap_4402.xhtml">FullDuplexChannel</a> if specified in the <span class="parameter">disableOutput</span> parameter.</p><p>This method can not be used with ASIO output (see <a href="chap_4406.xhtml">IsInput</a>). It will immediately return with no effect.</p><p>To enable the full-duplex option again, call <a href="chap_4431.xhtml">SetFullDuplex(Int32, Int32)</a>.</p><p>Note, that this method also resets the <a href="chap_4396.xhtml">BypassFullDuplex</a> property to <span class="keyword"><span id="LSTBF12A304_6"></span></span>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (recording input, full-duplex):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">// the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>); <span class="highlight-comment">// first output device and channel</span>
+<span class="highlight-comment">// start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>);
+...
+<span class="highlight-comment">// remove the full-duplex option and leave the channel enabled</span>
+_asio.RemoveFullDuplex(<span class="highlight-keyword">false</span>);
+<span class="highlight-comment">// but pause the unused output channel</span>
+BassAsio.BASS_ASIO_ChannelPause(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>);
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">' the ASIO output format will aways be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>) <span class="highlight-comment">' first output device and channel</span>
+<span class="highlight-comment">' start ASIO</span>
+_asio.Start(<span class="highlight-number">0</span>)
+...
+<span class="highlight-comment">' remove the full-duplex option and leave the channel enabled</span>
+_asio.RemoveFullDuplex(<span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' but pause the unused output channel</span>
+BassAsio.BASS_ASIO_ChannelPause(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>)
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

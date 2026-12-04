@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_BPM_CallbackSet Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_BPM_CallbackSet Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enable getting BPM value by period of time in seconds.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_FX_BPM_CallbackSet</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BPMPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">double</span> <span class="parameter">period</span>,
+	<span class="identifier">int</span> <span class="parameter">minMaxBPM</span>,
+	<span class="identifier">BASSFXBpm</span> <span class="parameter">flags</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_BPM_CallbackSet</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">BPMPROC</span>,
+	<span class="parameter">period</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">minMaxBPM</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFXBpm</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1F1C18F_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2072.xhtml">Un4seen.Bass.AddOn.Fx<span id="LST1F1C18F_2">.</span>BPMPROC</a><br />User defined function to receive the bpm value (see <a href="chap_2072.xhtml">BPMPROC</a>).</dd><dt><span class="parameter">period</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LST1F1C18F_3">.</span>Double</a><br />Detection period in seconds.</dd><dt><span class="parameter">minMaxBPM</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1F1C18F_4">.</span>Int32</a><br />Set min &amp; max bpm, e.g: <a href="chap_1255.xhtml">MakeLong(Int16, Int16)</a>(LowWord, HighWord), LowWord=Min, HighWord=Max. 0 = defaults to 45/230.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_2067.xhtml">Un4seen.Bass.AddOn.Fx<span id="LST1F1C18F_5">.</span>BASSFXBpm</a><br />Use one of the following (see <a href="chap_2067.xhtml">BASSFXBpm</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_FX_BPM_MULT2</td><td>If in use, then the detected BPM will be automatically multiplied by 2 if (BPM &lt; minBPM*2) - recommended setting.</td></tr></tbody></table></div></dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST1F1C18F_6">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST1F1C18F_7"></span></span> is returned, else <span class="keyword"><span id="LST1F1C18F_8"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST1F1C18F_9">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal parameter was specified.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>BASS_FX_BPM_TRAN_X2 already used on this handle.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Getting BPM values in periods of 10 seconds:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BPMPROC _bpmProc;
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE);
+_bpmProc = <span class="highlight-keyword">new</span> BPMPROC(MyBPMProc);
+BassFx.BASS_FX_BPM_CallbackSet(stream, _bpmProc, <span class="highlight-number">10.0</span>, Utils.MakeLong(<span class="highlight-number">45</span>,<span class="highlight-number">240</span>), 
+                               BASSFXBpm.BASS_FX_BPM_MULT2, IntPtr.Zero);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyBPMProc(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">float</span> bpm, IntPtr user)
+{
+  Console.Write(<span class="highlight-literal">"BPM: {0}\r"</span>, bpm);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _bpmProc <span class="highlight-keyword">As</span> BPMPROC
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE)
+_bpmProc = <span class="highlight-keyword">New</span> BPMPROC(MyBPMProc)
+BassFx.BASS_FX_BPM_CallbackSet(stream, _bpmProc, <span class="highlight-number">10.0</span>, Utils.MakeLong(<span class="highlight-number">45</span>, <span class="highlight-number">240</span>), 
+                               BASSFXBpm.BASS_FX_BPM_MULT2, IntPtr.Zero)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyBPMProc(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, bpm <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  Console.Write(<span class="highlight-literal">"BPM: {0}"</span> + ControlChars.Cr, bpm)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

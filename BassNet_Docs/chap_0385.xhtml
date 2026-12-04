@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelSet3DAttributes Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelSet3DAttributes Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the 3D attributes of a sample, stream, or MOD music channel with 3D functionality.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelSet3DAttributes</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASS3DMode</span> <span class="parameter">mode</span>,
+	<span class="identifier">float</span> <span class="parameter">min</span>,
+	<span class="identifier">float</span> <span class="parameter">max</span>,
+	<span class="identifier">int</span> <span class="parameter">iangle</span>,
+	<span class="identifier">int</span> <span class="parameter">oangle</span>,
+	<span class="identifier">int</span> <span class="parameter">outvol</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelSet3DAttributes</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">mode</span> <span class="keyword">As</span> <span class="identifier">BASS3DMode</span>,
+	<span class="parameter">min</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">max</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">iangle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">oangle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">outvol</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEA2B9869_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM.</dd><dt><span class="parameter">mode</span></dt><dd>Type:&#160;<a href="chap_1076.xhtml">Un4seen.Bass<span id="LSTEA2B9869_2">.</span>BASS3DMode</a><br />The 3D processing mode... one of these flags, -1 = leave current (see <a href="chap_1076.xhtml">BASS3DMode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_3DMODE_NORMAL</td><td>Normal 3D processing.</td></tr><tr><td>BASS_3DMODE_RELATIVE</td><td>The channel's 3D position (position/velocity/orientation) is relative to the listener. When the listener's position/velocity/orientation is changed with <a href="chap_0558.xhtml">BASS_Set3DPosition(BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR, BASS_3DVECTOR)</a>, the channel's position relative to the listener does not change.</td></tr><tr><td>BASS_3DMODE_OFF</td><td>Turn off 3D processing on the channel, the sound will be played in the centre.</td></tr></tbody></table></div></dd><dt><span class="parameter">min</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTEA2B9869_3">.</span>Single</a><br />The minimum distance. The channel's volume is at maximum when the listener is within this distance... less than 0.0 = leave current.</dd><dt><span class="parameter">max</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTEA2B9869_4">.</span>Single</a><br />The maximum distance. The channel's volume stops decreasing when the listener is beyond this distance... less than 0.0 = leave current.</dd><dt><span class="parameter">iangle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEA2B9869_5">.</span>Int32</a><br />The angle of the inside projection cone in degrees... 0 (no cone) - 360 (sphere), -1 = leave current.</dd><dt><span class="parameter">oangle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEA2B9869_6">.</span>Int32</a><br />The angle of the outside projection cone in degrees... 0 (no cone) - 360 (sphere), -1 = leave current.</dd><dt><span class="parameter">outvol</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTEA2B9869_7">.</span>Int32</a><br />The delta-volume outside the outer projection cone... 0 (silent) - 100 (same as inside the cone), -1 = leave current.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LSTEA2B9869_8"></span></span> is returned, else <span class="keyword"><span id="LSTEA2B9869_9"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTEA2B9869_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The iangle and oangle parameters must both be set in a single call to this function (ie. you can't set one without the other). 
+            The iangle and oangle angles decide how wide the sound is projected around the orientation angle. Within the inside angle the volume level is the channel volume, as set with <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>. 
+            Outside the outer angle, the volume changes according to the outvol value. Between the inner and outer angles, the volume gradually changes between the inner and outer volume levels. 
+            If the inner and outer angles are 360 degrees, then the sound is transmitted equally in all directions.</p><p>As with all 3D functions, use <a href="chap_0311.xhtml">BASS_Apply3D<span id="LSTEA2B9869_11">()</span></a> to apply the changes made.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>The channel does not have 3D functionality.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>One or more of the attribute values is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

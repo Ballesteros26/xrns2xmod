@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassFx.BASS_FX_BPM_Translate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassFx.BASS_FX_BPM_Translate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Translate the given BPM to FREQ/PERCENT and vice versa or multiply BPM by 2.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_fx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span> <span class="identifier">BASS_FX_BPM_Translate</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span> <span class="parameter">val2tran</span>,
+	<span class="identifier">BASSFXBpmTrans</span> <span class="parameter">trans</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_fx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_FX_BPM_Translate</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">val2tran</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">trans</span> <span class="keyword">As</span> <span class="identifier">BASSFXBpmTrans</span>
+) <span class="keyword">As</span> <span class="identifier">Single</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST48DAAC24_1">.</span>Int32</a><br />Stream/music/wma/cd/any other supported add-on format.</dd><dt><span class="parameter">val2tran</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST48DAAC24_2">.</span>Single</a><br />Specify a value to translate to a given option (no matter if used X2).</dd><dt><span class="parameter">trans</span></dt><dd>Type:&#160;<a href="chap_2068.xhtml">Un4seen.Bass.AddOn.Fx<span id="LST48DAAC24_3">.</span>BASSFXBpmTrans</a><br />Any of the following translation options (see <a href="chap_2068.xhtml">BASSFXBpmTrans</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_FX_BPM_TRAN_X2</td><td>Multiply the original BPM value by 2. This may be used only once, and will change the original BPM as well.</td></tr><tr><td>BASS_FX_BPM_TRAN_2FREQ</td><td>BPM value to Frequency.</td></tr><tr><td>BASS_FX_BPM_TRAN_FREQ2</td><td>Frequency to BPM value.</td></tr><tr><td>BASS_FX_BPM_TRAN_2PERCENT</td><td>Percents to BPM value.</td></tr><tr><td>BASS_FX_BPM_TRAN_PERCENT2</td><td>BPM value to Percents.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><br />If successful, the newly calculated value is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST48DAAC24_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function will not detect the BPM, it will just translate the detected original BPM value of a given handle.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>An illegal parameter was specified.</td></tr><tr><td>BASS_ERROR_ALREADY</td><td>BASS_FX_BPM_TRAN_X2 already used on this handle.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following method does a simple translation assuming you have calculated the original BPM on a source channel:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">float</span> GetNewBPM(<span class="highlight-keyword">int</span> sourceChannel, <span class="highlight-keyword">int</span> tempoChannel)
+{
+  <span class="highlight-keyword">return</span> BassFx.BASS_FX_BPM_Translate(sourceChannel, 
+                                      BassFx.BASS_FX_TempoGetRateRatio(tempoChannel) * <span class="highlight-number">100</span>f, 
+                                      BASSFXBpmTrans.BASS_FX_BPM_PERCENT2);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> GetNewBPM(sourceChannel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, tempoChannel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+  <span class="highlight-keyword">Return</span> BassFx.BASS_FX_BPM_Translate(sourceChannel, 
+                                      BassFx.BASS_FX_TempoGetRateRatio(tempoChannel) * <span class="highlight-number">100</span>F, 
+                                      BASSFXBpmTrans.BASS_FX_BPM_PERCENT2)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2038.xhtml">BassFx Class</a></div><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

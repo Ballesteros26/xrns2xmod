@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO.UpdateFromMETA Method (IntPtr, Boolean, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO.UpdateFromMETA Method (IntPtr, Boolean, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Update the tags from a meta data pointer, e.g. when streaming from a URL as triggered by a <a href="chap_1166.xhtml">SYNCPROC</a> using BASS_SYNC_META and as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">UpdateFromMETA</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">data</span>,
+	<span class="identifier">bool</span> <span class="parameter">utf8</span>,
+	<span class="identifier">bool</span> <span class="parameter">multiple</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">UpdateFromMETA</span> ( 
+	<span class="parameter">data</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">utf8</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">multiple</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">data</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST53155CCF_1">.</span>IntPtr</a><br />The pointer to the memory block containing the meta data, e.g. as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.</dd><dt><span class="parameter">utf8</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST53155CCF_2">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LST53155CCF_3"></span></span>, if the tags are presented in UTF-8, else set to <span class="keyword"><span id="LST53155CCF_4"></span></span> to use Latin-1 encoding.</dd><dt><span class="parameter">multiple</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST53155CCF_5">.</span>Boolean</a><br />Set to <span class="keyword"><span id="LST53155CCF_6"></span></span>, if a single tag entry is further seperated by ';' (e.g. as for BASS_TAG_META) - in all other cases this should be set to <span class="keyword"><span id="LST53155CCF_7"></span></span>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If any tag was updated <span class="keyword"><span id="LST53155CCF_8"></span></span> is returned. If nothing was changed <span class="keyword"><span id="LST53155CCF_9"></span></span> will be returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following members will be updated:
+            <div class="tableSection"><table><tbody><tr><td>title</td><td>With the detected new stream title, if found.
+            <p>Note: For URL streams (Shoutcast, Oddcast) the 'streamtitle' might be composed within the meta data, e.g. Shoutcast combines the artist name and the real track name together. Shoutcast titles will be splitted at the first occurence of a '-' seperator.</p></td></tr><tr><td>artist</td><td>With the detected new artist, if found.
+            <p>Note: For URL streams (Shoutcast, Oddcast) the 'streamtitle' might be composed within the meta data, e.g. Shoutcast combines the artist name and the real track name together. Shoutcast titles will be splitted at the first occurence of a '-' seperator.</p></td></tr><tr><td>album</td><td>With the detected album name of the stream, if found (eg. icy-name).</td></tr><tr><td>genre</td><td>With the detected genre of the stream, if found (eg. icy-genre).</td></tr><tr><td>comment</td><td>With the detected new comment, if found (e.g. icy-url).</td></tr><tr><td>year</td><td>With the detected year, if found.</td></tr><tr><td>bitrate</td><td>With the detected bitrate, if found (e.g. icy-br).
+            <p>Note: For URL streams (Shoutcast, Oddcast), the new url location will be used.</p><p>Note: For MIDI lyric text syncs please use the <a href="chap_2498.xhtml">UpdateFromMIDILyric(BASS_MIDI_MARK)</a> method.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Update tags with a sync proc together with Bass.BASS_StreamCreateURL:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+<span class="highlight-keyword">private</span> TAG_INFO _tags;
+...
+<span class="highlight-keyword">string</span> url = <span class="highlight-literal">"http://someurl..."</span>;
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+_tags = <span class="highlight-keyword">new</span> TAG_INFO(url);
+<span class="highlight-comment">// set a sync to get the title updates out of the meta data...</span>
+_mySync = <span class="highlight-keyword">new</span> SYNCPROC(MetaSync);
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+{
+  <span class="highlight-comment">// BASS_SYNC_META is triggered on meta changes of SHOUTcast streams</span>
+  _tags.UpdateFromMETA( Bass.BASS_ChannelGetTags(channel, BASSTag.BASS_TAG_META), <span class="highlight-keyword">true</span>, <span class="highlight-keyword">false</span> );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+<span class="highlight-keyword">Private</span> _tags <span class="highlight-keyword">As</span> TAG_INFO
+...
+<span class="highlight-keyword">Dim</span> url <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">"http://someurl..."</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>)
+_tags = <span class="highlight-keyword">New</span> TAG_INFO(url)
+<span class="highlight-comment">' set a sync to get the title updates out of the meta data...</span>
+_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> MetaSync)
+Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MetaSync(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' BASS_SYNC_META is triggered on meta changes of SHOUTcast streams</span>
+  _tags.UpdateFromMETA(Bass.BASS_ChannelGetTags(channel, BASSTag.BASS_TAG_META), <span class="highlight-keyword">True</span>, <span class="highlight-keyword">False</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2464.xhtml">TAG_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2495.xhtml">UpdateFromMETA Overload</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TagPicture Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TagPicture Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            This class represents a picture tag.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTBDE7AF7A_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Tags<span id="LSTBDE7AF7A_1">.</span>TagPicture</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">TagPicture</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">TagPicture</span></pre></div></div><p>The <span class="selflink">TagPicture</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2532.xhtml">TagPicture(String)</a></td><td><div class="summary">
+            Creates a picture tag as an external link to a file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2533.xhtml">TagPicture(TagPicture, Int32)</a></td><td><div class="summary">
+            Creates a resized, internal, Jpeg clone of a given picture tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2534.xhtml">TagPicture(Image, TagPicture<span id="LSTBDE7AF7A_2">.</span>PICTURE_TYPE, String)</a></td><td><div class="summary">
+            Creates a picture tag from the given values.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2535.xhtml">TagPicture(String, TagPicture<span id="LSTBDE7AF7A_3">.</span>PICTURE_TYPE, String)</a></td><td><div class="summary">
+            Creates a picture tag as an external link to a file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2536.xhtml">TagPicture(Int32, String, TagPicture<span id="LSTBDE7AF7A_4">.</span>PICTURE_TYPE, String, <span id="LSTBDE7AF7A_5"></span>Byte<span id="LSTBDE7AF7A_6">[]</span>)</a></td><td><div class="summary">
+            Creates a picture tag from the given values.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2538.xhtml">PictureImage</a></td><td><div class="summary">
+            Returns the related image.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2540.xhtml">GetMimeTypeFromFile</a></td><td><div class="summary">
+            Returns the MIMEType of a given file by evaluating the file extension.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2541.xhtml">GetMimeTypeFromImage</a></td><td><div class="summary">
+            Returns the MIMEType of a given <a href="http://msdn2.microsoft.com/en-us/library/k7e7b2kd">Image</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2542.xhtml">LoadImageFromFile</a></td><td><div class="summary">
+            Creates an <a href="http://msdn2.microsoft.com/en-us/library/k7e7b2kd">Image</a> from the specified file (non locking).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2543.xhtml">SaveImageToFile</a></td><td><div class="summary">
+            Saves an <a href="http://msdn2.microsoft.com/en-us/library/k7e7b2kd">Image</a> to a given location in a given format (non-locking).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2544.xhtml">ToString</a></td><td><div class="summary">
+            Returns the description, picture type and MIMEType of the picture.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTBDE7AF7A_7">.</span>ToString<span id="LSTBDE7AF7A_8">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2546.xhtml">AttributeIndex</a></td><td><div class="summary">
+            The index or number of the related picture tag (-1 = undefined).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2547.xhtml">Data</a></td><td><div class="summary">
+            The raw image data of the picture or the UTF-8 encoded location of the picture.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2548.xhtml">Description</a></td><td><div class="summary">
+            The description of the picture.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2549.xhtml">MIMEType</a></td><td><div class="summary">
+            The MIMEType of the picture.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2550.xhtml">PictureStorage</a></td><td><div class="summary">
+            The storage type of the picture <a href="chap_2547.xhtml">Data</a>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2551.xhtml">PictureType</a></td><td><div class="summary">
+            The type of the picture - one of the <a href="chap_2553.xhtml">TagPicture<span id="LSTBDE7AF7A_9">.</span>PICTURE_TYPE</a> values.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

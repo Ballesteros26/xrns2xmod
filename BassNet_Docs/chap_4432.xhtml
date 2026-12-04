@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.SetFullDuplex Method (Int32, BASSFlag, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.SetFullDuplex Method (Int32, BASSFlag, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the full-duplex option for ASIO input using the given BASS output device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SetFullDuplex</span>(
+	<span class="identifier">int</span> <span class="parameter">bassDevice</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">bool</span> <span class="parameter">buffered</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SetFullDuplex</span> ( 
+	<span class="parameter">bassDevice</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">buffered</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">bassDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST36A29A27_1">.</span>Int32</a><br />The BASS output device which should be used for full-duplex monitoring.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST36A29A27_2">.</span>BASSFlag</a><br />The optional <a href="chap_1112.xhtml">BASSFlag</a> flags to be used to create the full-duplex monitoring <a href="chap_4411.xhtml">OutputChannel</a>.
+            Typically only the following flags should be used: BASS_STREAM_DECODE, BASS_SAMPLE_SOFTWARE or BASS_SPEAKER_xxx.</dd><dt><span class="parameter">buffered</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST36A29A27_3">.</span>Boolean</a><br /><span class="keyword"><span id="LST36A29A27_4"></span></span>, if the <a href="chap_4411.xhtml">OutputChannel</a> should be (pre)buffered - else <span class="keyword"><span id="LST36A29A27_5"></span></span>.
+            <p>Prebuffering of sample data is often requied for buffered output to enable a constant playback. So even if you are using a BASS_STREAM_DECODE flag you might need to prebuffer it's data.</p></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LST36A29A27_6"></span></span> is returned, else <span class="keyword"><span id="LST36A29A27_7"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST36A29A27_8">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The following will be done internally:</p><p>1. The ASIO input <a href="chap_4397.xhtml">Channel</a> will be used (and enabled and joined, only if not enabled yet).</p><p>2. The BASS output <span class="parameter">bassDevice</span> will be used.</p><p>3. A custom push stream (see <a href="chap_4411.xhtml">OutputChannel</a>) will be created (using the given <span class="parameter">flags</span>) with an internal ASIO callback feeding the stream with the sample data from the input.</p><p>4. The samplerate, format and number of channels will not be changed for ASIO input, since this will be used as already specified in the constructor.</p><p>5. The custom push stream will be started playing (via <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>) - unless the <a href="chap_1112.xhtml">BASS_STREAM_DECODE</a> flag has been specified.</p><p>This method can not be used with ASIO output (see <a href="chap_4406.xhtml">IsInput</a>). It will immediately return with no effect.</p><p>To disable and remove the full-duplex option call <a href="chap_4428.xhtml">RemoveFullDuplex(Boolean)</a>.</p><p>The full-duplex BASS output is provided by the internal custom push stream <a href="chap_4411.xhtml">OutputChannel</a>. You might use this stream to set up DSPs or FX on it so that these are applied on the BASS output.</p><p>You might bypass any full-duplex output procesing by setting the <a href="chap_4396.xhtml">BypassFullDuplex</a> property to <span class="keyword"><span id="LST36A29A27_9"></span></span>.</p><p>You might use the 0 (no-sound) bass device together with the BASS_STREAM_DECODE flag in order to create a custom decoding <a href="chap_4411.xhtml">OutputChannel</a> which might for example be used with an <a href="chap_2911.xhtml">BaseEncoder</a> or <a href="chap_4218.xhtml">WaveWriter</a> or 
+            as a source for a <a href="chap_2325.xhtml">mixer channel</a>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (Asio recording input, full-duplex to BASS):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the full-duplex option to the first BASS output device using the rear speakers</span>
+<span class="highlight-comment">// the BASS output format will always be the same as the ASIO input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">1</span>, BASSFlag.BASS_SPEAKER_REAR, <span class="highlight-keyword">true</span>);
+
+<span class="highlight-comment">// start ASIO</span>
+BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>);
+_asio.ResetFullDuplex();
+
+<span class="highlight-comment">// setup an FX on the full-duplex BASS output</span>
+BASS_FXECHO echo = <span class="highlight-keyword">new</span> BASS_FXECHO();
+<span class="highlight-keyword">int</span> fxHandle = Bass.BASS_ChannelSetFX(_asio.OutputChannel, BASSFXType.BASS_FX_ECHO, <span class="highlight-number">0</span>);
+echo.Preset_Long();
+<span class="highlight-comment">// apply the effect parameters</span>
+Bass.BASS_FXSetParameters(fxHandle, echo);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the full-duplex option to the first BASS output device using the rear speakers</span>
+<span class="highlight-comment">' the BASS output format will always be the same as the ASIO input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">1</span>, BASSFlag.BASS_SPEAKER_REAR, <span class="highlight-keyword">True</span>)
+
+<span class="highlight-comment">' start ASIO</span>
+BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>)
+_asio.ResetFullDuplex()
+
+<span class="highlight-comment">' setup an FX on the full-duplex BASS output</span>
+<span class="highlight-keyword">Dim</span> echo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_FXECHO()
+<span class="highlight-keyword">Dim</span> fxHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelSetFX(_asio.OutputChannel, BASSFXType.BASS_FX_ECHO, <span class="highlight-number">0</span>)
+echo.Preset_Long()
+<span class="highlight-comment">' apply the effect parameters</span>
+Bass.BASS_FXSetParameters(fxHandle, echo)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4430.xhtml">SetFullDuplex Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

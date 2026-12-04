@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSVSTAEffectFlags Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSVSTAEffectFlags Enumeration</h1>
+<span class="introStyle"></span> <div class="summary"><a href="chap_2569.xhtml">BASS_VST_AEFFECT</a> bit flags.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSVSTAEffectFlags</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSVSTAEffectFlags</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsHasEditor"><span class="selflink">effFlagsHasEditor</span></td><td>1</td><td>
+            If set, is expected to react to editor messages.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsHasClip"><span class="selflink">effFlagsHasClip</span></td><td>2</td><td>
+            Return &gt; 1. in getVu() if clipped.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsHasVu"><span class="selflink">effFlagsHasVu</span></td><td>4</td><td>
+            Return vu value in getVu(); &gt; 1. means clipped.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsCanMono"><span class="selflink">effFlagsCanMono</span></td><td>8</td><td>
+            If numInputs == 2, makes sense to be used for mono in.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsCanReplacing"><span class="selflink">effFlagsCanReplacing</span></td><td>16</td><td>
+            Supports in place output (processReplacing() exsists).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsProgramChunks"><span class="selflink">effFlagsProgramChunks</span></td><td>32</td><td>
+            Program data are handled in formatless chunks.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsIsSynth"><span class="selflink">effFlagsIsSynth</span></td><td>256</td><td>
+            Plug-in is a synth (VSTi), Host may assign mixer channels for its outputs.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsNoSoundInStop"><span class="selflink">effFlagsNoSoundInStop</span></td><td>512</td><td>
+            Plug-in does not produce sound when input is all silence.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsExtIsAsync"><span class="selflink">effFlagsExtIsAsync</span></td><td>1024</td><td>
+            Plug-in is asynchronious.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsExtHasBuffer"><span class="selflink">effFlagsExtHasBuffer</span></td><td>2048</td><td>
+            Plug-in has a buffer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Vst.BASSVSTAEffectFlags.effFlagsCanDoubleReplacing"><span class="selflink">effFlagsCanDoubleReplacing</span></td><td>4096</td><td>
+            Plug-in supports double precision processing.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

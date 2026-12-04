@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIOUTPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIOUTPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            Represents the general callback delegate for handling Midi Output messages.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">MIDIOUTPROC</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">handle</span>,
+	<span class="identifier">MIDIMessage</span> <span class="parameter">msg</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">instance</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">param1</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">param2</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">MIDIOUTPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">msg</span> <span class="keyword">As</span> <span class="identifier">MIDIMessage</span>,
+	<span class="parameter">instance</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">param1</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">param2</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTE38AD1E0_0">.</span>IntPtr</a><br />Handle to the MIDI output device.</dd><dt><span class="parameter">msg</span></dt><dd>Type:&#160;<a href="chap_0141.xhtml">radio42.Multimedia.Midi<span id="LSTE38AD1E0_1">.</span>MIDIMessage</a><br />MIDI output message (one of the <a href="chap_0141.xhtml">MIDIMessage</a>).</dd><dt><span class="parameter">instance</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTE38AD1E0_2">.</span>IntPtr</a><br />Instance data supplied with the <a href="chap_0030.xhtml">MIDI_OutOpen(IntPtr<span id="LSTE38AD1E0_3"></span>, Int32, MIDIOUTPROC, IntPtr)</a> method.</dd><dt><span class="parameter">param1</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTE38AD1E0_4">.</span>IntPtr</a><br />Message parameter 1.</dd><dt><span class="parameter">param2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTE38AD1E0_5">.</span>IntPtr</a><br />Message parameter 2.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>NOTE: <span class="parameter">instance</span>, <span class="parameter">param1</span> and <span class="parameter">param2</span> are implemented here as IntPtr values for maximum Win32 and Win64 compatibility.
+            If the parameters are actually numerial values you might use the ToInt32() resp. ToInt64() members to convert to these values.</p><p>The meaning of the <span class="parameter">param1</span> and <span class="parameter">param2</span> parameters is specific to the message type.
+            The <a href="chap_0141.xhtml">MOM_DONE</a> message might be used with the <a href="chap_0249.xhtml">MidiSysExMessage</a> class to construct and unpack the message into it's components.</p><p>If param1 contains a pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure you might use the <a href="chap_0035.xhtml">MIDI_HEADER</a> constructor overload taking a headerPtr in order to create an instance of a MIDI_HEADER in such case.</p><p>Applications should not call any system-defined functions from inside a callback function, except for <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a>, <a href="chap_0033.xhtml">MIDI_OutShortMsg(IntPtr, Int32)</a>. Calling other wave functions will cause deadlock.</p><p>Also note, that you should not make any GUI control changes within this procedure. If needed use an Invoke to make sure to execute GUI changes in the related GUI thread.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIOUTPROC _midiProc;
+<span class="highlight-keyword">private</span> IntPtr _midiOutHandle;
+...
+<span class="highlight-comment">// Open the Midi device #2</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIOUTPROC(MyMidiProc);
+MIDIError ret = Midi.MIDI_OutOpen(<span class="highlight-keyword">ref</span> _midiOutHandle, <span class="highlight-number">2</span>, _midiProc, <span class="highlight-number">0</span>);
+<span class="highlight-keyword">if</span> (ret == MIDIError.MIDI_OK)
+{
+  <span class="highlight-comment">// output ready</span>
+}
+...
+<span class="highlight-comment">// when not needed anymore...stop the device</span>
+Midi.MIDI_OutReset(_midiOutHandle);
+<span class="highlight-comment">// and close the device</span>
+Midi.MIDI_OutClose(_midiOutHandle);
+...
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> Send(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> message)
+{
+  <span class="highlight-keyword">int</span> result = MIDI_OutShortMsg(handle, message);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> SendSysExBuffer(IntPtr handle, <span class="highlight-keyword">byte</span>[] data)
+{
+  MIDI_HEADER header = <span class="highlight-keyword">new</span> MIDI_HEADER(data);
+  header.Prepare(<span class="highlight-keyword">false</span>, handle);
+  <span class="highlight-comment">// If the header was perpared successfully.</span>
+  <span class="highlight-keyword">if</span> (header.HeaderPtr != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// send a system-exclusive message to the output device</span>
+    Midi.MIDI_OutLongMsg(handle, header.HeaderPtr);
+  }
+}
+
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-comment">// handle all Midi messages here</span>
+  <span class="highlight-keyword">if</span>(msg == MIDIMessage.MOM_OPEN)
+  {
+    <span class="highlight-comment">// nothing to do</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MOM_CLOSE)
+  {
+    <span class="highlight-comment">// handle is from now on invalid</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MOM_DONE)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    <span class="highlight-comment">// param1 will contain the pointer to the MIDI_HEADER</span>
+    MIDI_HEADER header = <span class="highlight-keyword">new</span> MIDI_HEADER(param1);
+    <span class="highlight-keyword">byte</span>[] data = header.Data;
+    header.Unprepare(<span class="highlight-keyword">false</span>, handle);
+    ...
+    <span class="highlight-comment">// or</span>
+    MidiSysExMessage sysExMsg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">false</span>, handle, param1);
+    ...
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIOUTPROC
+<span class="highlight-keyword">Private</span> _midiOutHandle <span class="highlight-keyword">As</span> IntPtr
+...
+<span class="highlight-comment">' Open the Midi device #2</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIOUTPROC(<span class="highlight-keyword">AddressOf</span> MyMidiProc)
+<span class="highlight-keyword">Dim</span> ret <span class="highlight-keyword">As</span> MIDIError = Midi.MIDI_OutOpen(_midiOutHandle, <span class="highlight-number">2</span>, _midiProc, <span class="highlight-number">0</span>)
+<span class="highlight-keyword">If</span> ret = MIDIError.MIDI_OK <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' output ready</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' when not needed anymore...stop the device</span>
+Midi.MIDI_OutReset(_midiOutHandle)
+<span class="highlight-comment">' and close the device</span>
+Midi.MIDI_OutClose(_midiOutHandle)
+...
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> Send(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, message <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+  <span class="highlight-keyword">Dim</span> result <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = MIDI_OutShortMsg(handle, message)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> SendSysExBuffer(handle <span class="highlight-keyword">As</span> IntPtr, data() <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>)
+  <span class="highlight-keyword">Dim</span> header <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MIDI_HEADER(data)
+  header.Prepare(<span class="highlight-keyword">False</span>, handle)
+  <span class="highlight-comment">' If the header was perpared successfully.</span>
+  <span class="highlight-keyword">If</span> header.HeaderPtr &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' send a system-exclusive message to the output device</span>
+    Midi.MIDI_OutLongMsg(handle, header.HeaderPtr)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' handle all Midi messages here</span>
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MOM_OPEN <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' nothing to do</span>
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> msg = MIDIMessage.MOM_CLOSE <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' handle is from now on invalid</span>
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-keyword">If</span> msg = MIDIMessage.MOM_DONE <span class="highlight-keyword">Then</span>
+        <span class="highlight-comment">' process the message...</span>
+        <span class="highlight-comment">' param1 will contain the pointer to the MIDI_HEADER</span>
+        <span class="highlight-keyword">Dim</span> header <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MIDI_HEADER(param1)
+        <span class="highlight-keyword">Dim</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = header.Data
+        header.Unprepare(<span class="highlight-keyword">False</span>, handle)
+        ...
+        <span class="highlight-comment">' or</span>
+        <span class="highlight-keyword">Dim</span> sysExMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">False</span>, handle, param1)
+        ...
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelUpdate Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelUpdate Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Updates the playback buffer of a stream or MOD music.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ChannelUpdate</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelUpdate</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF5A35712_1">.</span>Int32</a><br />The channel handle... a HMUSIC or HSTREAM.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF5A35712_2">.</span>Int32</a><br />The amount to render, in milliseconds... 0 = default (2 x <a href="chap_1104.xhtml">BASS_CONFIG_UPDATEPERIOD</a>). This is capped at the space available in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTF5A35712_3"></span></span> is returned, else <span class="keyword"><span id="LSTF5A35712_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTF5A35712_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>When starting playback of a stream or MOD music, after creating it or changing its position, there will be a slight delay while the initial data is decoded for playback. 
+            Usually the delay is not noticeable or important, but if you need playback to start instantly when you call <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>, then use this function first. 
+            The length parameter should be at least equal to the <a href="chap_1104.xhtml">BASS_CONFIG_UPDATEPERIOD</a>.</p><p>It may not always be possible to render the requested amount of data, in which case this function will still succeed. 
+            <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (BASS_DATA_AVAILABLE) can be used to check how much data a channel has buffered for playback.</p><p>When automatic updating is disabled (<a href="chap_1104.xhtml">BASS_CONFIG_UPDATEPERIOD</a> = 0 or <a href="chap_1104.xhtml">BASS_CONFIG_UPDATETHREADS</a> = 0), this function could be used instead of <a href="chap_0597.xhtml">BASS_Update(Int32)</a> to implement different update periods for different channels, 
+            instead of a single update period for all. Unlike <a href="chap_0597.xhtml">BASS_Update(Int32)</a>, this function can also be used while automatic updating is enabled.</p><p>The CPU usage of this function is not included in the <a href="chap_0472.xhtml">BASS_GetCPU<span id="LSTF5A35712_6">()</span></a> reading.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Decoding channels do not have playback buffers.</td></tr><tr><td>BASS_ERROR_ENDED</td><td>The channel has ended.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Pre-buffer to enable instant playback:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_PRESCAN);
+<span class="highlight-comment">// pre-buffer</span>
+Bass.BASS_ChannelUpdate(stream, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// start playback</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"afile.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_PRESCAN)
+<span class="highlight-comment">' pre-buffer</span>
+Bass.BASS_ChannelUpdate(stream, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' start playback</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

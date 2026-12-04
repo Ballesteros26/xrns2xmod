@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>VST_AEFFECT_Process Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>VST_AEFFECT_Process Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            The VST plugin process callback delegate. Accumulating process mode is deprecated in VST 2.4, use <a href="chap_2701.xhtml">VST_AEFFECT_ProcessReplacing</a> instead.
+            <p>See Steinberg VST SDK documentaion for more information.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">VST_AEFFECT_Process</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">effect</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">inputs</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">outputs</span>,
+	<span class="identifier">int</span> <span class="parameter">sampleframes</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">VST_AEFFECT_Process</span> ( 
+	<span class="parameter">effect</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">inputs</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">outputs</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">sampleframes</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">effect</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF91CC8B8_0">.</span>IntPtr</a><br />The aeffect as retrieved via <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.</dd><dt><span class="parameter">inputs</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF91CC8B8_1">.</span>IntPtr</a><br />An array of pointers to the data (e.g. for stereo channels this will be an IntPtr to an array of 2 element containing the IntPtr to the float values).</dd><dt><span class="parameter">outputs</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF91CC8B8_2">.</span>IntPtr</a><br />An array of pointers to where the data can be written to (e.g. for stereo channels this will be an IntPtr to an array of 2 element containing the IntPtr to the float values).</dd><dt><span class="parameter">sampleframes</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF91CC8B8_3">.</span>Int32</a><br />Number of sample frames to process.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This delegate is only used internally within the <a href="chap_2569.xhtml">BASS_VST_AEFFECT</a> class and can not be used directly! It is also only supported in the .Net Framework version 2.0 or above!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

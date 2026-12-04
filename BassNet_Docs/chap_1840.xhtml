@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_BFX_DISTORTION Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_BFX_DISTORTION Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_0394.xhtml">BASS_ChannelSetFX(Int32, BASSFXType, Int32)</a>, <a href="chap_0438.xhtml">BASS_FXSetParameters(Int32, IntPtr)</a> and <a href="chap_0410.xhtml">BASS_FXGetParameters(Int32, IntPtr)</a> to retrieve and set the parameters of the DSP effect Distortion.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTF2F40845_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Fx<span id="LSTF2F40845_1">.</span>BASS_BFX_DISTORTION</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_BFX_DISTORTION</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_BFX_DISTORTION</span></pre></div></div><p>The <span class="selflink">BASS_BFX_DISTORTION</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1842.xhtml">BASS_BFX_DISTORTION<span id="LSTF2F40845_2">()</span></a></td><td><div class="summary">
+            Default constructor
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1843.xhtml">BASS_BFX_DISTORTION(Single, Single, Single, Single, Single)</a></td><td><div class="summary">
+            Constructor already setting the members
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1844.xhtml">BASS_BFX_DISTORTION(Single, Single, Single, Single, Single, BASSFXChan)</a></td><td><div class="summary">
+            Constructor already setting the members
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1846.xhtml">Preset_HardDistortion</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1847.xhtml">Preset_MediumDistortion</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1848.xhtml">Preset_VeryHardDistortion</a></td><td><div class="summary">
+            Sets the instance members to a preset.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1850.xhtml">fDrive</a></td><td><div class="summary">
+            Distortion drive (0...5). Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1851.xhtml">fDryMix</a></td><td><div class="summary">
+            Dry (unaffected) signal mix (-5...+5). Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1852.xhtml">fFeedback</a></td><td><div class="summary">
+            Feedback (-1...+1). Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1853.xhtml">fVolume</a></td><td><div class="summary">
+            Distortion volume (0...+2). Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1854.xhtml">fWetMix</a></td><td><div class="summary">
+            Wet (affected) signal mix (-5...+5). Default = 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_1855.xhtml">lChannel</a></td><td><div class="summary">
+            A <a href="chap_2069.xhtml">BASSFXChan</a> flag to define on which channels to apply the effect.
+            <p>Default: -1 (BASS_BFX_CHANALL) - all channels.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Similar to Pre/Post Gain and Drive controls on amps. 
+            They were first introduced as a trick to added color to a guitar's tone. 
+            Usually produced back then by turning the amp all the way up, or slightly pulling out a tube from its socket. 
+            These tones are now today referred to as Overdrives. 
+            Today, there are an almost infinite variety of these effects, and they range in 3 classes: Distortions, Fuzz, and Overdrive. 
+            One common feature to mostly all of these types of pedals is a volume and drive (also noted as distortion, fuzz, gain, ...etc.). 
+            Overdrives are usually a sustain and volume boosting pedal. Used by more traditional rock and country bands. 
+            Next are the Distortions, which range from punk style to death metal screams. They are similar to Overdrives, but have more buzzing quality to them. 
+            Finally, there are the Fuzzes which are more distorted than distortions, but are more mellow and compressed sounding. 
+            Many pedals can be confused within these names, and some may be named other than what they are. 
+            Towards the end of this era, the back-to-back diode pair became popular as a technique to provide soft clipping (with germanium diodes) and hard clipping (with silicon diodes). 
+            Today, overdrive effects usually means soft clipping, where gain is reduced beyond the clipping point, while distortion usually means hard clipping, where the level is fixed beyond the clipping point. 
+            Distortion is a little harder sound, good for rock, while overdrive gives a more natural sound.</p><p>The fDrive controls the amount of overdrive. 
+            The fVolume to balance the effect volume with the bypassed level. 
+            It can also be used to boost the signal for solos. 
+            The fDryMix is the volume of input signal and the fWetMix is the volume of distorted signal. 
+            The fFeedback sets feedback of distortion.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1720.xhtml">Un4seen.Bass.AddOn.Fx Namespace</a></div>
+  </div>
+</body>
+</html>

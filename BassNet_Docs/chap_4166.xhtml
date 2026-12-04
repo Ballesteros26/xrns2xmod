@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.RenderStartRecording Method (Int32, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.RenderStartRecording Method (Int32, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Start a live recording rendering process for the specified non-decoding handle (peak levels will not be scanned at this point).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">RenderStartRecording</span>(
+	<span class="identifier">int</span> <span class="parameter">recordingStream</span>,
+	<span class="identifier">int</span> <span class="parameter">initLength</span>,
+	<span class="identifier">int</span> <span class="parameter">nextLength</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">RenderStartRecording</span> ( 
+	<span class="parameter">recordingStream</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">initLength</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">nextLength</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">recordingStream</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST53BFE73E_1">.</span>Int32</a><br />The HRECORD or HSTREAM stream for which to render the WaveForm (e.g. as returned by <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>).</dd><dt><span class="parameter">initLength</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST53BFE73E_2">.</span>Int32</a><br />The initial rendering buffer length in seconds (e.g. 10sec. - minimum is 1sec.).</dd><dt><span class="parameter">nextLength</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST53BFE73E_3">.</span>Int32</a><br />The next block in seconds when the recording buffer length needs to be increased (e.g. 5sec. - minimum is 1sec. or specify 0 to define a cycle buffer).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST53BFE73E_4"></span></span>, if live recording rendering was started successfully, else <span class="keyword"><span id="LST53BFE73E_5"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The <span class="parameter">recordingStream</span> handle might be any stream channel. Just make sure, that you DO NOT use the <a href="chap_4156.xhtml">RenderRecording<span id="LST53BFE73E_6">()</span></a> method overload (which takes no parameters) with a decoding stream.
+            <p>When rendering a WaveForm for live recording the total length of the recording is unknown. 
+            Therefore a dynamic buffer is used internally which is initialized with a length of <span class="parameter">initLength</span> seconds. 
+            When the buffer needs to be extended (e.g. the recording exceeds the initial length) it is incremented <span class="parameter">nextLength</span> seconds.
+            When you finally stop the live rendering recording with <a href="chap_4169.xhtml">RenderStopRecording<span id="LST53BFE73E_7">()</span></a> the total buffer size is at least <span class="parameter">initLength</span> seconds big or a multiple of <span class="parameter">nextLength</span> seconds.</p><p>Make sure you started recording via <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a> before calling any live rendering recording method.</p><p>After live rendering recorded has been started you might call <a href="chap_4156.xhtml">RenderRecording<span id="LST53BFE73E_8">()</span></a> to actual render the recorded sample data.</p><p>When you specify 0 (zero) for the <span class="parameter">nextLength</span> parameter a cycle buffer is created. Meaning the rendered WaveForm buffer size will only be <span class="parameter">initLength</span> long.
+            When the buffer is filled, it starts at the beginning again (position 0)- overwriting the oldest rendered data.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_4165.xhtml">RenderStartRecording Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

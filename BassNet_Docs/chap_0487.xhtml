@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_GetVersion Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_GetVersion Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the version of the BASS.DLL that is loaded.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">Version</span> <span class="identifier">BASS_GetVersion</span>(
+	<span class="identifier">int</span> <span class="parameter">fieldcount</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_GetVersion</span> ( 
+	<span class="parameter">fieldcount</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Version</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">fieldcount</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7A8E0BDF_1">.</span>Int32</a><br />The number of components to use. The fieldCount ranges from 1 to 4 (major.minor.build.revision).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/hdxyt63s">Version</a><br />The BASS version (major.minor.build.revision).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>There is no guarantee that a previous or future version of BASS supports all the BASS functions that you are using, so you should always use this function to make sure the correct version is loaded.
+            It is safe to assume that future minor revisions (indicated in the LOWORD) will be fully compatible.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">Version expectedVersion = <span class="highlight-keyword">new</span> Version(<span class="highlight-number">2</span>, <span class="highlight-number">4</span>);
+<span class="highlight-keyword">if</span> (Bass.BASS_GetVersion(<span class="highlight-number">2</span>) &lt; expectedVersion)
+{
+  MessageBox.Show( <span class="highlight-keyword">this</span>, <span class="highlight-literal">"Wrong Bass Version!"</span> );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> expectedVersion <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> Version(<span class="highlight-number">2</span>, <span class="highlight-number">4</span>)
+<span class="highlight-keyword">If</span> Bass.BASS_GetVersion(<span class="highlight-number">2</span>) &lt; expectedVersion <span class="highlight-keyword">Then</span>
+  MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Wrong Bass Version!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0485.xhtml">BASS_GetVersion Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

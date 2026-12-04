@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordStart Method (Int32, Int32, BASSFlag, Int32, RECORDPROC, IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordStart Method (Int32, Int32, BASSFlag, Int32, RECORDPROC, IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts recording.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_RecordStart</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">int</span> <span class="parameter">period</span>,
+	<span class="identifier">RECORDPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordStart</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">period</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">RECORDPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST161A921C_1">.</span>Int32</a><br />The sample rate to record at.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST161A921C_2">.</span>Int32</a><br />The number of channels... 1 = mono, 2 = stereo.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST161A921C_3">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>)
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>Use 8-bit resolution. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then the recorded data is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data. WDM drivers are required to use this flag in Windows. See <a>Floating-point channels</a> for more information.</td></tr><tr><td>BASS_RECORD_PAUSE</td><td>Start the recording paused. Use <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a> together with the handle returned by this method to start it.</td></tr><tr><td>BASS_RECORD_OPENSLES</td><td>Use OpenSL ES instead of AAudio on Android. If AAudio is not available (pre-Android 8.1) then this will be applied automatically.</td></tr></tbody></table></div></dd><dt><span class="parameter">period</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST161A921C_4">.</span>Int32</a><br />Set the period (in milliseconds) between calls to the callback function (<a href="chap_1164.xhtml">RECORDPROC</a>). The minimum period is 1ms, the maximum the maximum is half the BASS_CONFIG_REC_BUFFER setting. If the period specified is outside this range, it is automatically capped. The default is 100ms.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1164.xhtml">Un4seen.Bass<span id="LST161A921C_5">.</span>RECORDPROC</a><br />The user defined function to receive the recorded sample data... can be <span class="keyword"><span id="LST161A921C_6"></span></span> if you do not wish to use a callback.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST161A921C_7">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new recording's handle is returned, else <span class="keyword"><span id="LST161A921C_8"></span></span> is returned. Use BASS_ErrorGetCode to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Use <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> to stop the recording. Recording can also be paused with <a href="chap_0377.xhtml">BASS_ChannelPause(Int32)</a>.
+            <p>The sample data will generally arrive from the recording device in blocks rather than in a continuous stream, so when specifying a very short period between callbacks, some calls may be skipped due to there being no new data available since the last call.</p><p>When specifying a very short period between RECORDPROC calls, some calls may be skipped due to there being no new data available from the recording device since the last call. This is more likely to happen with drivers that do not have hardware support.</p><p>Starting the recording paused (BASS_RECORD_PAUSE) allows DSP/FX to be set on the recording channel before any data reaches the RECORDPROC function.</p><p>Not using a callback (proc = <span class="keyword"><span id="LST161A921C_9"></span></span>) allows lower latency for full-duplex recording (ie. playing the data as it's being recorded), as you get the recorded data on demand via the <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> function. To keep latency at a minimum, the amount of data in the recording buffer should be monitored (also done via <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>, with the BASS_DATA_AVAILABLE flag) to check that there's not too much data;
+            freshly recorded data will only be retrieved after the older data in the buffer is.</p><p>When freq and/or chans is set to 0 for the device's current values, <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a> can be used afterwards to find out what values are being used by the recording.</p><p>A recording may end unexpectedly if the device fails, eg. if it is disconnected/disabled. A BASS_SYNC_DEV_FAIL sync can be set via <a href="chap_0401.xhtml">BASS_ChannelSetSync(Int32, BASSSync, Int64, SYNCPROC, IntPtr)</a> to be informed if that happens. It will not be possible to resume the recording channel then; a new recording channel will need to be created when the device becomes available again.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_BUSY</td><td>The device is busy. An existing recording must be stopped before starting another one. Multiple simultaneous recordings can be made from the same device on Windows XP and Vista, but generally not on older Windows.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The recording device is not available. Another application may already be recording with it, or it could be a half-duplex device and is currently being used for playback.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The specified format is not supported. If using the BASS_SAMPLE_FLOAT flag, it could be that floating-point recording is not supported.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>Multiple simultaneous recordings can be made from the same device on Windows XP and later, but generally not on older Windows. Multiple simultaneous recordings are possible on macOS and iOS, but may not always be on Linux.
+            Loopback recording is only available on Windows Vista and above. The option to use the device's current sample rate and/or channel count is only available on Windows/macOS/iOS.
+            On macOS and iOS, the device is instructed (when possible) to deliver data at the period set in the HIWORD of flags, even when a callback function is not used. On other platforms, it is up the the system when data arrives from the device.
+            On macOS and iOS, this function may succeed but only capture silence when recording permission has not been granted. The AVCaptureDevice authorizationStatusForMediaType method (or the AVAudioSession recordPermission method on iOS) can be used to check the permission status.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Start recording at 44100hz 16-bit stereo with a 50ms recording period:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> RECORDPROC _myRecProc; <span class="highlight-comment">// make it global, so that the Garbage Collector can not remove it</span>
+...
+Bass.BASS_RecordInit(<span class="highlight-number">-1</span>);
+_myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+<span class="highlight-comment">// start recording paused</span>
+<span class="highlight-keyword">int</span> recChannel = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, <span class="highlight-number">50</span>, _myRecProc, IntPtr.Zero);
+...
+<span class="highlight-comment">// really start recording</span>
+Bass.BASS_ChannelPlay(recChannel, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// the recording callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC
+...
+Bass.BASS_RecordInit(<span class="highlight-number">-1</span>)
+_myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecording)
+<span class="highlight-comment">' start recording paused</span>
+<span class="highlight-keyword">Dim</span> recChannel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_RECORD_PAUSE, <span class="highlight-number">50</span>, _myRecProc, IntPtr.Zero)
+...
+<span class="highlight-comment">' really start recording</span>
+Bass.BASS_ChannelPlay(recChannel, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' the recording callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+            See <a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> for a recording callback sample.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0524.xhtml">BASS_RecordStart Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

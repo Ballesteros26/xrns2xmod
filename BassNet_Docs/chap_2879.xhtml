@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.Misc Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.Misc Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace provides miscellaneous classes for various purposes. E.g. rendering and drawing of wave form graphics or spectrul visuals, broadcasting and streaming support, a DSP and an Encoder framework, as well as a wave writer class.
+The classes defined are BASS.NET API specific and does not relate to any native BASS functionality. Just for your benefit.
+</div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2880.xhtml">BaseDSP</a></td><td><div class="summary">
+            Base class for all user defined DSP classes (e.g. <a href="chap_3085.xhtml">DSP_PeakLevelMeter</a>, <a href="chap_3028.xhtml">DSP_Gain</a> or your own DSP implementations).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2911.xhtml">BaseEncoder</a></td><td><div class="summary">
+            Base class for all encoder implementation classes (e.g. <a href="chap_3432.xhtml">EncoderLAME</a>, <a href="chap_3803.xhtml">EncoderWMA</a> or <a href="chap_3568.xhtml">EncoderOGG</a>).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2957.xhtml">BPMCounter</a></td><td><div class="summary">
+            Provides general methods to detect beats live in an audio signal and to calculate the resulting Beats Per Minute (BPM).
+            <p>Requires: bass.dll - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2970.xhtml">BroadCast</a></td><td><div class="summary">
+            Enables streaming of audio content to the internet.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2999.xhtml">BroadCastEventArgs</a></td><td><div class="summary">
+            EventArgs class to be passed as the second parameter of a <a href="chap_2997.xhtml">Notification</a> event handler.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3007.xhtml">DSP_BufferStream</a></td><td><div class="summary">
+            Stream Buffer DSP (to clone a BASS stream's current sample data to a decoding stream).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3028.xhtml">DSP_Gain</a></td><td><div class="summary">
+            Gain DSP (amplification).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3041.xhtml">DSP_IIRDelay</a></td><td><div class="summary">
+            IIR Delay Filter DSP.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3061.xhtml">DSP_Mono</a></td><td><div class="summary">
+            Mono DSP (converts a stereo signal to a mono signal).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3073.xhtml">DSP_Pan</a></td><td><div class="summary">
+            Stereo Panning DSP (balance).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3085.xhtml">DSP_PeakLevelMeter</a></td><td><div class="summary">
+            Peak Level Meter DSP.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3110.xhtml">DSP_SoftSaturation</a></td><td><div class="summary">
+            Soft Saturation DSP (a waveshaper).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3124.xhtml">DSP_StereoEnhancer</a></td><td><div class="summary">
+            Stereo Enhancer DSP (actually also removes mono signals).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3137.xhtml">DSP_StreamCopy</a></td><td><div class="summary">
+            Stream Copy DSP (to clone any BASS stream).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3158.xhtml">EncoderACM</a></td><td><div class="summary">
+            Encoder class implementation for the Windows Audio Compression Manager using <a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3178.xhtml">EncoderAIFF</a></td><td><div class="summary">
+            Encoder class implementation for the Audio Interchange File Format (AIFF) using raw PCM sample data with no real encoder.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3196.xhtml">EncoderBassEnc_Aac</a></td><td><div class="summary">
+            Encoder class implementation for build-in BASSenc_AAC encoding.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3216.xhtml">EncoderBassEnc_Flac</a></td><td><div class="summary">
+            Encoder class implementation for build-in BASSenc_FLAC encoding.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3241.xhtml">EncoderBassEnc_Mp3</a></td><td><div class="summary">
+            Encoder class implementation for build-in BASSenc_MP3 encoding.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3274.xhtml">EncoderBassEnc_Ogg</a></td><td><div class="summary">
+            Encoder class implementation for build-in BASSenc_OGG encoding.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3300.xhtml">EncoderBassEnc_Opus</a></td><td><div class="summary">
+            Encoder class implementation for build-in BASSenc_OPUS encoding.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3327.xhtml">EncoderCMDLN</a></td><td><div class="summary">
+            Encoder class implementation for any generic Command-Line encoder tool using <a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3360.xhtml">EncoderFAAC</a></td><td><div class="summary">
+            Encoder class implementation for AAC encoding using faac.exe.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3388.xhtml">EncoderFHGAACplus</a></td><td><div class="summary">
+            Encoder class implementation for FHG Winamp AACplus encoding using "fhgaacenc.exe" (the command-line encoder using the following Winamp DLLs: "enc_fhgaac.dll", "nsutil.dll", "libsndfile-1.dll" and "libmp4v2.dll").
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3408.xhtml">EncoderFLAC</a></td><td><div class="summary">
+            Encoder class implementation for FLAC encoding using "flac.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3432.xhtml">EncoderLAME</a></td><td><div class="summary">
+            Encoder class implementation for MP3 encoding using lame.exe.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3487.xhtml">EncoderMP3</a></td><td><div class="summary">
+            Encoder class implementation for any generic MP3 command-line encoder tool using <a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3494.xhtml">EncoderMP3S</a></td><td><div class="summary">
+            Encoder class implementation for MP3 encoding using the Fraunhofer IIS mp3 Surround command line encoder mp3sEncoder.exe.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3517.xhtml">EncoderMPC</a></td><td><div class="summary">
+            Encoder class implementation for MusePack MPC encoding using "mppenc.exe" resp. "mpcenc.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3541.xhtml">EncoderNeroAAC</a></td><td><div class="summary">
+            Encoder class implementation for the Nero Digital AAC encoder using "neroAacEnc.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3568.xhtml">EncoderOGG</a></td><td><div class="summary">
+            Encoder class implementation for OGG-Vorbis encoding using "oggenc2.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3597.xhtml">EncoderOPUS</a></td><td><div class="summary">
+            Encoder class implementation for Opus Interactive Audio Codec encoding using "opusenc.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3624.xhtml">EncoderQTAAC</a></td><td><div class="summary">
+            Encoder class implementation for the QuickTime AAC encoder using "qtaacenc.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3649.xhtml">EncoderTooLAME</a></td><td><div class="summary">
+            Encoder class implementation for MPEG Audio Layer II (MP2) encoding using "tooLAME.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3683.xhtml">EncoderTwoLAME</a></td><td><div class="summary">
+            Encoder class implementation for MP2 TwoLAME encoding using "twolame.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3719.xhtml">EncoderWAV</a></td><td><div class="summary">
+            Encoder class implementation for the RIFF WAVE format using raw PCM sample data with no real encoder.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3742.xhtml">EncoderWavPack</a></td><td><div class="summary">
+            Encoder class implementation for WavPack encoding using "wavpack.exe".
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3774.xhtml">EncoderWinampAACplus</a></td><td><div class="summary">
+            Encoder class implementation for Winamp AACplus encoding using "enc_aacPlus.exe" (the command-line encoder using the following Winamp DLLs: "enc_aacplus.dll", "nscrt.dll" and "libmp4v2.dll").
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3803.xhtml">EncoderWMA</a></td><td><div class="summary">
+            Encoder class implementation for the Windows Media Audio codec using <a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a>.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3839.xhtml">HiPerfTimer</a></td><td><div class="summary">
+            Provides a Win32 high performance counter.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3872.xhtml">ICEcast</a></td><td><div class="summary">
+            ICEcast streaming parameter class.
+            To be used when creating an instance of the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3928.xhtml">SHOUTcast</a></td><td><div class="summary">
+            SHOUTcast streaming parameter class.
+            To be used when creating an instance of the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3967.xhtml">StreamingServer</a></td><td><div class="summary">
+            Base class for all streaming server classes (e.g. <a href="chap_3928.xhtml">SHOUTcast</a> or <a href="chap_3872.xhtml">ICEcast</a>).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_3995.xhtml">Visuals</a></td><td><div class="summary">
+            Provides general visualisation methods to generate spectrum analyzers etc.
+            <p>Requires: bass.dll - available @ www.un4seen.com</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4041.xhtml">WaveForm</a></td><td><div class="summary">
+            Provides general methods to generate a stereo or mono channel waveform graphic for an audio file or a decoding stream handle.
+            <p>The WaveForm will be drawn as two independent stereo envelopes, a combined dual mono envelope or a mono envelope.</p><p>Requires: bass.dll - available @ www.un4seen.com</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4192.xhtml">WaveForm<span id="LSTA3A6632D_0">.</span>VolumePoint</a></td><td><div class="summary">
+            The class represents a volume point to be used to draw a volume curve within the wave form.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4200.xhtml">WaveForm<span id="LSTA3A6632D_1">.</span>WaveBuffer</a></td><td><div class="summary">
+            The internal class containing the rended wave buffer data (in frames).
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4218.xhtml">WaveWriter</a></td><td><div class="summary">
+            Provides general methods to save an audio stream to a file in the WAVE file format.
+            <p>Supported bit resolutions are 8-bit, 16-bit, 24-bit and 32-bit.
+            Supported sample rates are 8000, 11025, 22050, 44100, 48000 or 96000 Hz.
+            Multi channel wave files are also supported. Use 1=mono, 2=stereo...</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4239.xhtml">WMAcast</a></td><td><div class="summary">
+            Windows Media Streaming (WMAcast) streaming parameter class.
+            To be used when creating an instance of the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Structures</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="structureList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Structure</th><th>Description</th></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_4211.xhtml">WaveForm<span id="LSTA3A6632D_2">.</span>WaveBuffer<span id="LSTA3A6632D_3">.</span>Level</a></td><td><div class="summary">
+            This structure represents one element of a <a href="chap_4207.xhtml">data</a> array.
+            It consists of a <a href="chap_4214.xhtml">left</a> and <a href="chap_4215.xhtml">right</a> value (both in the range of -32768 and +32767).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Interfaces</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="interfaceList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Interface</th><th>Description</th></tr><tr><td><img alt="Public interface" title="Public interface" src="images/a18.gif" /></td><td><a href="chap_3846.xhtml">IBaseEncoder</a></td><td><div class="summary">
+            Defines a generalized encoder class interface that a <a href="chap_2911.xhtml">BaseEncoder</a> class must implement.
+            </div></td></tr><tr><td><img alt="Public interface" title="Public interface" src="images/a18.gif" /></td><td><a href="chap_3907.xhtml">IStreamingServer</a></td><td><div class="summary">
+            Defines a generalized streaming server class interface that a <a href="chap_3967.xhtml">StreamingServer</a> class must implement.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2955.xhtml">BaseEncoder<span id="LSTA3A6632D_4">.</span>ENCODEFILEPROC</a></td><td><div class="summary">
+            This delegate might be used in the <a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTA3A6632D_5">.</span>ENCODEFILEPROC, Boolean, Boolean)</a> method.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_3005.xhtml">BroadCastEventHandler</a></td><td><div class="summary">
+            Definition of the <a href="chap_2997.xhtml">Notification</a> event handler.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4217.xhtml">WAVEFORMPROC</a></td><td><div class="summary">
+            Callback which will be invoked during <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a> to give feedback about the current rendering progress.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2954.xhtml">BaseEncoder<span id="LSTA3A6632D_6">.</span>BITRATE</a></td><td><div class="summary">
+            List of supported encoding bitrates (kbps).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2956.xhtml">BaseEncoder<span id="LSTA3A6632D_7">.</span>SAMPLERATE</a></td><td><div class="summary">
+            List of supported broadcast sample rates.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2998.xhtml">BroadCast<span id="LSTA3A6632D_8">.</span>BROADCASTSTATUS</a></td><td><div class="summary">
+            List of all possible broadcast status.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3006.xhtml">BroadCastEventType</a></td><td><div class="summary">
+            Types of event that has occurred with the <a href="chap_2970.xhtml">BroadCast</a> class.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3214.xhtml">EncoderBassEnc_Aac<span id="LSTA3A6632D_9">.</span>AACProfile</a></td><td><div class="summary">
+            The FDKAAC profile to use (Audio Object Type).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3215.xhtml">EncoderBassEnc_Aac<span id="LSTA3A6632D_10">.</span>AACVBR</a></td><td><div class="summary">
+            The FDKAAC profile to use (Audio Object Type).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3270.xhtml">EncoderBassEnc_Mp3<span id="LSTA3A6632D_11">.</span>LAMEMode</a></td><td><div class="summary">
+            The general LAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3271.xhtml">EncoderBassEnc_Mp3<span id="LSTA3A6632D_12">.</span>LAMEQuality</a></td><td><div class="summary">
+            Encoding quality (default is Quality).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3272.xhtml">EncoderBassEnc_Mp3<span id="LSTA3A6632D_13">.</span>LAMEReplayGain</a></td><td><div class="summary">
+            ReplayGain analysis.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3273.xhtml">EncoderBassEnc_Mp3<span id="LSTA3A6632D_14">.</span>LAMEVBRQuality</a></td><td><div class="summary">
+            -V: Quality setting for VBR (default is VBR_Q4).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3325.xhtml">EncoderBassEnc_Opus<span id="LSTA3A6632D_15">.</span>OPUSFramesize</a></td><td><div class="summary">
+            The OPUS framesize in milliseconds (2.5, 5, 10, 20, 40, or 60).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3326.xhtml">EncoderBassEnc_Opus<span id="LSTA3A6632D_16">.</span>OPUSMode</a></td><td><div class="summary">
+            The OPUS bitrate encoding mode (VBR, CVBR, CBR).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3407.xhtml">EncoderFHGAACplus<span id="LSTA3A6632D_17">.</span>FHGProfile</a></td><td><div class="summary">
+            The FHG AAC profile to use (only for CBR mode).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3481.xhtml">EncoderLAME<span id="LSTA3A6632D_18">.</span>LAMEATH</a></td><td><div class="summary">
+            LAME ATH control options.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3482.xhtml">EncoderLAME<span id="LSTA3A6632D_19">.</span>LAMEMode</a></td><td><div class="summary">
+            The general LAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3483.xhtml">EncoderLAME<span id="LSTA3A6632D_20">.</span>LAMENOASM</a></td><td><div class="summary">
+            --noasm: Assembly optimizations options.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3484.xhtml">EncoderLAME<span id="LSTA3A6632D_21">.</span>LAMEQuality</a></td><td><div class="summary">
+            Encoding quality (default is Quality).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3485.xhtml">EncoderLAME<span id="LSTA3A6632D_22">.</span>LAMEReplayGain</a></td><td><div class="summary">
+            ReplayGain analysis.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3486.xhtml">EncoderLAME<span id="LSTA3A6632D_23">.</span>LAMEVBRQuality</a></td><td><div class="summary">
+            -V: Quality setting for VBR (default is VBR_Q4).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3516.xhtml">EncoderMP3S<span id="LSTA3A6632D_24">.</span>MP3SVBRQuality</a></td><td><div class="summary">
+            -m: Quality setting for VBR.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3540.xhtml">EncoderMPC<span id="LSTA3A6632D_25">.</span>MPCPreset</a></td><td><div class="summary">
+            Profile options, Quality preset. To be used with <a href="chap_3534.xhtml">MPC_Preset</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3596.xhtml">EncoderOGG<span id="LSTA3A6632D_26">.</span>OGGConverter</a></td><td><div class="summary">
+            The OGG resampling engine mode (Best, Medium. Fast).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3621.xhtml">EncoderOPUS<span id="LSTA3A6632D_27">.</span>OPUSDownmix</a></td><td><div class="summary">
+            The OPUS downmix mode (None, Mono, Stereo).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3622.xhtml">EncoderOPUS<span id="LSTA3A6632D_28">.</span>OPUSFramesize</a></td><td><div class="summary">
+            The OPUS framesize in milliseconds (2.5, 5, 10, 20, 40, or 60).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3623.xhtml">EncoderOPUS<span id="LSTA3A6632D_29">.</span>OPUSMode</a></td><td><div class="summary">
+            The OPUS bitrate encoding mode (VBR, CVBR, CBR).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3647.xhtml">EncoderQTAAC<span id="LSTA3A6632D_30">.</span>QTMode</a></td><td><div class="summary">
+            The QuickTime encoding mode (CBR, ABR, CVBR, TVBR).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3648.xhtml">EncoderQTAAC<span id="LSTA3A6632D_31">.</span>QTQuality</a></td><td><div class="summary">
+            The QuickTime quality engine mode (Fast, Normal, High).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3680.xhtml">EncoderTooLAME<span id="LSTA3A6632D_32">.</span>TOODeEmphMode</a></td><td><div class="summary">
+            The general tooLAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3681.xhtml">EncoderTooLAME<span id="LSTA3A6632D_33">.</span>TOOMode</a></td><td><div class="summary">
+            The general tooLAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3682.xhtml">EncoderTooLAME<span id="LSTA3A6632D_34">.</span>TOOPsycModel</a></td><td><div class="summary">
+            The psychoacoustic model tooLAME should use (-1 to 4, default is 1).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3716.xhtml">EncoderTwoLAME<span id="LSTA3A6632D_35">.</span>TWODeEmphMode</a></td><td><div class="summary">
+            The general TwoLAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3717.xhtml">EncoderTwoLAME<span id="LSTA3A6632D_36">.</span>TWOMode</a></td><td><div class="summary">
+            The general TwoLAME encoding mode (stereo, joint stereo, mono etc.).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3718.xhtml">EncoderTwoLAME<span id="LSTA3A6632D_37">.</span>TWOPsycModel</a></td><td><div class="summary">
+            The psychoacoustic model TwoLAME should use (-1 to 4, default is 3).
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_3994.xhtml">StreamingServer<span id="LSTA3A6632D_38">.</span>STREAMINGERROR</a></td><td><div class="summary">
+            List of all possible streaming errors.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4189.xhtml">WaveForm<span id="LSTA3A6632D_39">.</span>BEATDRAWTYPE</a></td><td><div class="summary">
+            Beat Drawing Type: Defines how beat positions should be drawn with the WaveForm:
+            <div class="tableSection"><table><tbody><tr><td>None</td><td>No beat positions will be drawn at all.</td></tr><tr><td>Top</td><td>The beat position lines will be drawn at the top of the WaveForm.</td></tr><tr><td>Bottom</td><td>The beat position lines will be drawn at the bottom of the WaveForm.</td></tr><tr><td>Middle</td><td>The beat position lines will be drawn in the middle of the WaveForm.</td></tr><tr><td>TopBottom</td><td>The beat position lines will be drawn at the top and bottom of the WaveForm.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4190.xhtml">WaveForm<span id="LSTA3A6632D_40">.</span>MARKERDRAWTYPE</a></td><td><div class="summary">
+            Marker Drawing Type: Defines how markers should be drawn with the WaveForm - any combination of the following flags:
+            <div class="tableSection"><table><tbody><tr><td>None</td><td>No markers will be drawn at all.</td></tr><tr><td>Line</td><td>The markers lines will be drawn.</td></tr><tr><td>Name</td><td>The name of the markers will be drawn.</td></tr><tr><td>NamePositionAlternate</td><td>When marker names are drawn, they are drawn in an alternate way (top, bottom, top, bottom, ...) - default.</td></tr><tr><td>NamePositionTop</td><td>When marker names are drawn, they are drawn on top of the marker lines.</td></tr><tr><td>NamePositionBottom</td><td>When marker names are drawn, they are drawn on top of the marker lines.</td></tr><tr><td>NamePositionMiddle</td><td>When marker names are drawn, they are drawn in the middle of the marker lines.</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4191.xhtml">WaveForm<span id="LSTA3A6632D_41">.</span>VOLUMEDRAWTYPE</a></td><td><div class="summary">
+            Volume Curve Drawing Type: Defines how the volume curve should be drawn with the WaveForm:
+            <div class="tableSection"><table><tbody><tr><td>None</td><td>No volume curve will be drawn at all.</td></tr><tr><td>Solid</td><td>A solid volume curve will be drawn over the WaveForm.</td></tr><tr><td>Dotted</td><td>A dotted volume curve will be drawn over the WaveForm.</td></tr><tr><td>NoPoints</td><td>Add this flag to suppress drawing the volume point markers (eg. Solid | NoPoints).</td></tr></tbody></table></div></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4216.xhtml">WaveForm<span id="LSTA3A6632D_42">.</span>WAVEFORMDRAWTYPE</a></td><td><div class="summary">
+            WaveForm Drawing Type: Defines how the wave form should be drawn:
+            <div class="tableSection"><table><tbody><tr><td>Stereo</td><td>Two independent wave forms will be drawn (upper=left channel, lower=right channel).</td></tr><tr><td>Mono</td><td>One combined mono wave form will be drawn.</td></tr><tr><td>DualMono</td><td>Two overloaded mono wave forms (left, right both centered) will be drawn.</td></tr><tr><td>HalfMono</td><td>One combined mirrored half mono wave form will be drawn (using <a href="chap_4052.xhtml">ColorLeft</a>, 0db at bottom).</td></tr><tr><td>HalfMonoFlipped</td><td>One combined mirrored half mono wave form will be drawn (using <a href="chap_4052.xhtml">ColorLeft</a>, 0db at top).</td></tr></tbody></table></div></div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

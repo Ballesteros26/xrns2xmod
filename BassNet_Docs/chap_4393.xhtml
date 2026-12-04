@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler Constructor (Int32, Int32, Int32, BASSASIOFormat)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler Constructor (Int32, Int32, Int32, BASSASIOFormat)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance of the ASIO handler for output - initializing and enabling the given ASIO device and channel according to the Bass stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">BassAsioHandler</span>(
+	<span class="identifier">int</span> <span class="parameter">asioDevice</span>,
+	<span class="identifier">int</span> <span class="parameter">asioChannel</span>,
+	<span class="identifier">int</span> <span class="parameter">outputChannel</span>,
+	<span class="identifier">BASSASIOFormat</span> <span class="parameter">format</span> = <span class="identifier">BASSASIOFormat</span>.BASS_ASIO_FORMAT_UNKNOWN
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">asioDevice</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">asioChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">outputChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	Optional <span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">BASSASIOFormat</span> = <span class="identifier">BASSASIOFormat</span>.BASS_ASIO_FORMAT_UNKNOWN
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">asioDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST72DBF6E3_0">.</span>Int32</a><br />The ASIO device to use (0=first).</dd><dt><span class="parameter">asioChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST72DBF6E3_1">.</span>Int32</a><br />The ASIO output channel number (0=first).</dd><dt><span class="parameter">outputChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST72DBF6E3_2">.</span>Int32</a><br />The BASS channel handle which should be used with ASIO output (must be a decoding or recording channel and must be either 16-bit or 32-bit).</dd><dt><span class="parameter">format</span> (Optional)</dt><dd>Type:&#160;<a href="chap_4388.xhtml">Un4seen.BassAsio<span id="LST72DBF6E3_3">.</span>BASSASIOFormat</a><br />The ASIO sample format to use for the channel(s) - see <a href="chap_4388.xhtml">BASSASIOFormat</a> for details. Use -1 (UNKNOWN) to apply the format automatically.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/3w1b3114">ArgumentException</a></td><td>Invalid channel: must be a valid BASS channel (either decoding or recording).</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Use this constructor for automatic Asio output using either a decoding or recording <span class="parameter">outputChannel</span>.
+            <p>The following will be done internally:</p><p>1. The ASIO device will be initialized (if already done, the ASIO device will just be set).</p><p>2. The samplerate, format and number of channels will be determined from the given <span class="parameter">outputChannel</span>.</p><p>3. The ASIO device will be set to the determined samplerate. If this fails, the current ASIO samplerate will not be changed. In this case it might happen (if ASIO device samplerate and stream samplerate are different) that the ASIO output needs to be resampled.</p><p>4. Output: use the <a href="chap_4420.xhtml">AsioOutputCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> as the internal <a href="chap_4289.xhtml">ASIOPROC</a>.</p><p>4. Enable and join the given <span class="parameter">asioChannel</span> with the following channels according to the total number of chans of the <span class="parameter">outputChannel</span>.</p><p>5. Set the <span class="parameter">asioChannel</span> format and samplerate according to the given samplerate and format of the <span class="parameter">outputChannel</span>.</p><p>Note: If the given <span class="parameter">asioChannel</span> has already been enabled, it will be reused and not enabled and joined again!
+            This means, that the channel number of the already joined channel will not be changed as well and might not match to the channel number of the given <span class="parameter">outputChannel</span>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (Asio output from a Bass stream):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+...
+<span class="highlight-comment">// not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>);
+<span class="highlight-comment">// setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+  <span class="highlight-comment">// assign ASIO output to the first device and channel</span>
+  <span class="highlight-comment">// and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+  _asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream);
+  <span class="highlight-comment">// start ASIO</span>
+  _asio.Start(<span class="highlight-number">0</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+...
+<span class="highlight-comment">' not playing anything via BASS, so don't need an update thread</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">0</span>)
+<span class="highlight-comment">' setup BASS - "no sound" device but 48000 (default for ASIO)</span>
+Bass.BASS_Init(<span class="highlight-number">0</span>, <span class="highlight-number">48000</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' assign ASIO output to the first device and channel</span>
+  <span class="highlight-comment">' and assume the ASIO format, samplerate and number of channels from the BASS stream</span>
+  _asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>, stream)
+  <span class="highlight-comment">' start ASIO</span>
+  _asio.Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4391.xhtml">BassAsioHandler Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

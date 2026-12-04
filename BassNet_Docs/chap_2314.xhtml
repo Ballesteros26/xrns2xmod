@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelSetMatrixEx Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelSetMatrixEx Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Fades to a channel's mixing matrix, if it has one.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Mixer_ChannelSetMatrixEx</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span>[,] <span class="parameter">matrix</span>,
+	<span class="identifier">float</span> <span class="parameter">time</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelSetMatrixEx</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">matrix</span> <span class="keyword">As</span> <span class="identifier">Single</span>(,),
+	<span class="parameter">time</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST636E4F56_1">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">matrix</span></dt><dd>Type:&#160;<span id="LST636E4F56_2"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST636E4F56_3">.</span>Single</a><span id="LST636E4F56_4"></span><br />The 2-dimensional array (float[,]) of the new mixing matrix.</dd><dt><span class="parameter">time</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST636E4F56_5">.</span>Single</a><br />A period (in seconds) for the channel's current matrix to smoothly transition to the specified (new) matrix.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, a <span class="keyword"><span id="LST636E4F56_6"></span></span> is returned, else <span class="keyword"><span id="LST636E4F56_7"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST636E4F56_8">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The function is identical to <a href="chap_2313.xhtml">BASS_Mixer_ChannelSetMatrix(Int32, <span id="LST636E4F56_9"></span>Single<span id="LST636E4F56_10">[,]</span>)</a> but with the option of transitioning over time to the specified matrix.
+            If this function or <a href="chap_2313.xhtml">BASS_Mixer_ChannelSetMatrix(Int32, <span id="LST636E4F56_11"></span>Single<span id="LST636E4F56_12">[,]</span>)</a> is called while a previous matrix transition is still in progress, then that transition will be stopped.
+            If <a href="chap_2298.xhtml">BASS_Mixer_ChannelGetMatrix(Int32, <span id="LST636E4F56_13"></span>Single<span id="LST636E4F56_14">[,]</span>)</a> is called mid-transition, it will give the mid-transition matrix values.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The channel is not using matrix mixing.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Midi.MIDI_InOpen Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Midi.MIDI_InOpen Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Opens a MIDI input device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">MIDIError</span> <span class="identifier">MIDI_InOpen</span>(
+	<span class="keyword">ref</span> <span class="identifier">IntPtr</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">deviceID</span>,
+	<span class="identifier">MIDIINPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>,
+	<span class="identifier">MIDIFlags</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">MIDI_InOpen</span> ( 
+	<span class="keyword">ByRef</span> <span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">deviceID</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">MIDIINPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">MIDIFlags</span>
+) <span class="keyword">As</span> <span class="identifier">MIDIError</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST1B61FDD6_1">.</span>IntPtr</a><span id="LST1B61FDD6_2"></span><br />Returns the MIDI input handle. The handle is used to identify the device in calls to other MIDI input functions.</dd><dt><span class="parameter">deviceID</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST1B61FDD6_3">.</span>Int32</a><br />Identifier of the MIDI input device to be opened (see <a href="chap_0015.xhtml">MIDI_InGetDevCaps(Int32, MIDI_INCAPS)</a> for details).</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_0102.xhtml">radio42.Multimedia.Midi<span id="LST1B61FDD6_4">.</span>MIDIINPROC</a><br />The <a href="chap_0102.xhtml">MIDIINPROC</a> callback delegate to use (which will receive all messages). For more information on the callback function, see <a href="chap_0102.xhtml">MIDIINPROC</a>.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST1B61FDD6_5">.</span>IntPtr</a><br />User instance data passed to the callback function.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_0100.xhtml">radio42.Multimedia.Midi<span id="LST1B61FDD6_6">.</span>MIDIFlags</a><br />A combination of the following (see <a href="chap_0100.xhtml">MIDIFlags</a>):
+            <div class="tableSection"><table><tbody><tr><td>MIDI_IO_STATUS</td><td>When this parameter is also specified with MIDI_CALLBACK_FUNCTION, then MIM_MOREDATA messages are sent to the callback function as well as MIM_DATA messages.</td></tr><tr><td>MIDI_CALLBACK_FUNCTION</td><td>The proc parameter is a callback procedure address.</td></tr><tr><td>MIDI_CALLBACK_NULL</td><td>There is no callback mechanism (proc must be <span class="keyword"><span id="LST1B61FDD6_7"></span></span>).</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_0099.xhtml">MIDIError</a><br />Returns 0 if successful or an error code otherwise. For possible error values see <a href="chap_0099.xhtml">MIDIError</a>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>You only need to set the MIDI_IO_STATUS flag if needed, since the other flags are automatically set according to the given <span class="parameter">proc</span>.</p><p>To determine the number of MIDI input devices present in the system, use the <a href="chap_0016.xhtml">MIDI_InGetNumDevs<span id="LST1B61FDD6_8">()</span></a> function. The device identifier specified by <span class="parameter">deviceID</span> varies from zero to one less than the number of devices present.</p><p>If a function is chosen to receive callback information, the following messages are sent to the function to indicate the progress of MIDI input (see <a href="chap_0141.xhtml">MIDIMessage</a>): MIM_OPEN, MIM_CLOSE, MIM_DATA, MIM_LONGDATA, MIM_ERROR, MIM_LONGERROR, and MIM_MOREDATA.</p><p>If you use the MIDI_IO_STATUS flag with this method, the system uses the MIM_MOREDATA message to alert your application's callback function when it is not processing MIDI data fast enough to keep up with the input device driver.
+            If your application processes MIDI data in a separate thread, boosting the thread's priority can have a significant impact on the application's ability to keep up with the data flow.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIINPROC _midiProc;
+<span class="highlight-keyword">private</span> IntPtr _midiInHandle;
+...
+<span class="highlight-comment">// Open the Midi device #1</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIINPROC(MyMidiProc);
+MIDIError ret = Midi.MIDI_InOpen(<span class="highlight-keyword">ref</span> _midiInHandle, <span class="highlight-number">1</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS);
+<span class="highlight-keyword">if</span> (ret == MIDIError.MIDI_OK)
+{
+  <span class="highlight-comment">// Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle);
+}
+...
+<span class="highlight-comment">// when not needed anymore...stop the device</span>
+Midi.MIDI_InReset(_midiInHandle);
+<span class="highlight-comment">// and close the device</span>
+Midi.MIDI_InClose(_midiInHandle);
+...
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-comment">// handle all Midi messages here</span>
+  <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_OPEN)
+  {
+    <span class="highlight-comment">// nothing to do</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_CLOSE)
+  {
+    <span class="highlight-comment">// handle is from now on invalid</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_DATA)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    <span class="highlight-keyword">int</span> p1 = param1.ToInt32();
+    <span class="highlight-keyword">int</span> p2 = param2.ToInt32();
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_MOREDATA)
+  {
+    <span class="highlight-comment">// we are not fast enough in this callback to keep up...</span>
+    <span class="highlight-comment">// the input device is sending messages to fast</span>
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_LONGDATA)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_ERROR)
+  {
+    <span class="highlight-comment">// process the invalid message...</span>
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_LONGERROR)
+  {
+    <span class="highlight-comment">// process the invalid message...</span>
+    ...
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIINPROC
+<span class="highlight-keyword">Private</span> _midiInHandle <span class="highlight-keyword">As</span> IntPtr
+...
+<span class="highlight-comment">' Open the Midi device #1</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIINPROC(<span class="highlight-keyword">AddressOf</span> MyMidiProc)
+<span class="highlight-keyword">Dim</span> ret <span class="highlight-keyword">As</span> MIDIError = Midi.MIDI_InOpen(_midiInHandle, <span class="highlight-number">1</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS)
+<span class="highlight-keyword">If</span> ret = MIDIError.MIDI_OK <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' when not needed anymore...stop the device</span>
+Midi.MIDI_InReset(_midiInHandle)
+<span class="highlight-comment">' and close the device</span>
+Midi.MIDI_InClose(_midiInHandle)
+...
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' handle all Midi messages here</span>
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_OPEN <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' nothing to do</span>
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_CLOSE <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' handle is from now on invalid</span>
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_DATA <span class="highlight-keyword">Then</span>
+        <span class="highlight-comment">' process the message...</span>
+        <span class="highlight-keyword">Dim</span> p1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = param1.ToInt32()
+        <span class="highlight-keyword">Dim</span> p2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = param2.ToInt32()
+        ...
+      <span class="highlight-keyword">Else</span>
+        <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_MOREDATA <span class="highlight-keyword">Then</span>
+          <span class="highlight-comment">' we are not fast enough in this callback to keep up...</span>
+          <span class="highlight-comment">' the input device is sending messages to fast</span>
+          ...
+        <span class="highlight-keyword">Else</span>
+          <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_LONGDATA <span class="highlight-keyword">Then</span>
+            <span class="highlight-comment">' process the message...</span>
+            ...
+          <span class="highlight-keyword">Else</span>
+            <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_ERROR <span class="highlight-keyword">Then</span>
+              <span class="highlight-comment">' process the invalid message...</span>
+              ...
+            <span class="highlight-keyword">Else</span>
+              <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_LONGERROR <span class="highlight-keyword">Then</span>
+                <span class="highlight-comment">' process the invalid message...</span>
+                ...
+              <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+            <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+          <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0008.xhtml">Midi Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

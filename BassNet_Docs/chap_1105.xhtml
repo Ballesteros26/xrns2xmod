@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSData Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSData Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Flags to be used with <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSData</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSData</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_AVAILABLE"><span class="selflink">BASS_DATA_AVAILABLE</span></td><td>0</td><td>
+            Query how much data is buffered
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT_INDIVIDUAL"><span class="selflink">BASS_DATA_FFT_INDIVIDUAL</span></td><td>16</td><td>
+            FFT flag: FFT for each channel, else all combined
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT_NOWINDOW"><span class="selflink">BASS_DATA_FFT_NOWINDOW</span></td><td>32</td><td>
+            FFT flag: no Hanning window
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT_REMOVEDC"><span class="selflink">BASS_DATA_FFT_REMOVEDC</span></td><td>64</td><td>
+            FFT flag: pre-remove DC bias
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT_COMPLEX"><span class="selflink">BASS_DATA_FFT_COMPLEX</span></td><td>128</td><td>
+            FFT flag: return complex data
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT_NYQUIST"><span class="selflink">BASS_DATA_FFT_NYQUIST</span></td><td>256</td><td>
+            FFT flag: return extra Nyquist value
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_NOREMOVE"><span class="selflink">BASS_DATA_NOREMOVE</span></td><td>268435456</td><td>
+            flag: don't remove data from (recording) buffer
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FIXED"><span class="selflink">BASS_DATA_FIXED</span></td><td>536870912</td><td>
+            flag: return 8.24 fixed-point data
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FLOAT"><span class="selflink">BASS_DATA_FLOAT</span></td><td>1073741824</td><td>
+            flag: return floating-point sample data
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT256"><span class="selflink">BASS_DATA_FFT256</span></td><td>-2147483648</td><td>
+            256 sample FFT (returns 128 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT512"><span class="selflink">BASS_DATA_FFT512</span></td><td>-2147483647</td><td>
+            512 sample FFT (returns 256 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT1024"><span class="selflink">BASS_DATA_FFT1024</span></td><td>-2147483646</td><td>
+            1024 sample FFT (returns 512 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT2048"><span class="selflink">BASS_DATA_FFT2048</span></td><td>-2147483645</td><td>
+            2048 sample FFT (returns 1024 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT4096"><span class="selflink">BASS_DATA_FFT4096</span></td><td>-2147483644</td><td>
+            4096 sample FFT (returns 2048 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT8192"><span class="selflink">BASS_DATA_FFT8192</span></td><td>-2147483643</td><td>
+            8192 sample FFT (returns 4096 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT16384"><span class="selflink">BASS_DATA_FFT16384</span></td><td>-2147483642</td><td>
+            16384 sample FFT (returns 8192 floating-point values)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSData.BASS_DATA_FFT32768"><span class="selflink">BASS_DATA_FFT32768</span></td><td>-2147483641</td><td>
+            32768 sample FFT (returns 16384 floating-point values)
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

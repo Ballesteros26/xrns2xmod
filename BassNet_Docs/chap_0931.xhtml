@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_TAG_CART Structure</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_TAG_CART Structure</h1>
+<span class="introStyle"></span> <div class="summary">
+            TAG structure of a BWF CART block to be used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">struct</span> <span class="identifier">BASS_TAG_CART</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Structure</span> <span class="identifier">BASS_TAG_CART</span></pre></div></div><p>The <span class="selflink">BASS_TAG_CART</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0933.xhtml">Artist</a></td><td><div class="summary">
+            The artist of the cut (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0934.xhtml">Category</a></td><td><div class="summary">
+            The category identification (e.g. PSA, NEWS etc. - max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0935.xhtml">Classification</a></td><td><div class="summary">
+            The classification or auxiliary key (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0936.xhtml">ClientID</a></td><td><div class="summary">
+            The client identification (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0937.xhtml">CutID</a></td><td><div class="summary">
+            The cut number identification (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0938.xhtml">EndDate</a></td><td><div class="summary">
+            The end date of the cut (max. 10 characters, in format yyyy-mm-dd).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0939.xhtml">EndTime</a></td><td><div class="summary">
+            The end time of cut (max. 10 characters, in format hh:mm:ss).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0940.xhtml">LevelReference</a></td><td><div class="summary">
+            Sample value for 0 dB reference (signed Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0941.xhtml">OutCue</a></td><td><div class="summary">
+            The out cue text (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0942.xhtml">ProducerAppID</a></td><td><div class="summary">
+            The name of the vendor or application (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0943.xhtml">ProducerAppVersion</a></td><td><div class="summary">
+            The version of the producer application (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0944.xhtml">StartDate</a></td><td><div class="summary">
+            The start date of the cut (max. 10 characters, in format yyyy-mm-dd).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0945.xhtml">StartTime</a></td><td><div class="summary">
+            The start time of cut (max. 10 characters, in format hh:mm:ss).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0946.xhtml">Timer1Usage</a></td><td><div class="summary">
+            1st timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0947.xhtml">Timer1Value</a></td><td><div class="summary">
+            1st timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0948.xhtml">Timer2Usage</a></td><td><div class="summary">
+            2nd timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0949.xhtml">Timer2Value</a></td><td><div class="summary">
+            2nd timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0950.xhtml">Timer3Usage</a></td><td><div class="summary">
+            3rd timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0951.xhtml">Timer3Value</a></td><td><div class="summary">
+            3rd timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0952.xhtml">Timer4Usage</a></td><td><div class="summary">
+            4th timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0953.xhtml">Timer4Value</a></td><td><div class="summary">
+            4th timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0954.xhtml">Timer5Usage</a></td><td><div class="summary">
+            5th timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0955.xhtml">Timer5Value</a></td><td><div class="summary">
+            5th timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0956.xhtml">Timer6Usage</a></td><td><div class="summary">
+            6th timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0957.xhtml">Timer6Value</a></td><td><div class="summary">
+            6th timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0958.xhtml">Timer7Usage</a></td><td><div class="summary">
+            7th timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0959.xhtml">Timer7Value</a></td><td><div class="summary">
+            7th timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0960.xhtml">Timer8Usage</a></td><td><div class="summary">
+            8th timer usage ID (4 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0961.xhtml">Timer8Value</a></td><td><div class="summary">
+            8th timer value in samples from head (unsigned Int32).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0962.xhtml">Title</a></td><td><div class="summary">
+            The title of the cut (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0963.xhtml">URL</a></td><td><div class="summary">
+            Uniform resource locator (max. 1024 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0964.xhtml">UserDef</a></td><td><div class="summary">
+            A user defined text (max. 64 characters).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0965.xhtml">Version</a></td><td><div class="summary">
+            The version of the cart data structure (4 characters).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0967.xhtml">AsByteArray</a></td><td><div class="summary">
+            Returns a byte array containing the data of this instance plus the given <span class="parameter">tagText</span>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0968.xhtml">GetTagText</a></td><td><div class="summary">
+            Returns the free form text for scripts or tags for a given BASS_TAG_RIFF_CART tag pointer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0969.xhtml">ToString</a></td><td><div class="summary">
+            The description field of the TAG structure.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/wb77sz3h">ValueType<span id="LST81D39B2A_0">.</span>ToString<span id="LST81D39B2A_1">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0971.xhtml">Reserved</a></td><td><div class="summary">
+            Reserved for future use (276 bytes!).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Use 'Marshal.PtrToStructure' to convert a tag pointer to this structure.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">IntPtr p = Bass.BASS_ChannelGetTags(stream, BASSTag.BASS_TAG_RIFF_CART);
+<span class="highlight-keyword">if</span> (p != IntPtr.Zero)
+{
+  BASS_TAG_CART cart = (BASS_TAG_CART)Marshal.PtrToStructure(p, <span class="highlight-keyword">typeof</span>(BASS_TAG_CART));
+  <span class="highlight-keyword">string</span> tagText = cart.GetTagText(p);
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> p <span class="highlight-keyword">As</span> IntPtr = Bass.BASS_ChannelGetTags(stream, BASSTag.BASS_TAG_RIFF_CART) 
+<span class="highlight-keyword">If</span> p &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span> 
+    <span class="highlight-keyword">Dim</span> cart <span class="highlight-keyword">As</span> BASS_TAG_CART = <span class="highlight-keyword">DirectCast</span>(Marshal.PtrToStructure(p, <span class="highlight-keyword">GetType</span>(BASS_TAG_CART)), BASS_TAG_CART) 
+    <span class="highlight-keyword">Dim</span> tagText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = cart.GetTagText(p) 
+    ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

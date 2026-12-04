@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.ClearAllMarker Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.ClearAllMarker Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Removes all markers from the WaveForm.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">ClearAllMarker</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">ClearAllMarker</span> <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LSTF1DF939F_1"></span></span> on success, else <span class="keyword"><span id="LSTF1DF939F_2"></span></span>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Markers might be used to highlight certain positions within a WaveForm, e.g. Cue-, Ramp-, Fade- or Mix-Points.
+            <p>Use the <a href="chap_4067.xhtml">DrawMarker</a> property to define if and how markers should be drawn within the WaveForm. The <a href="chap_4055.xhtml">ColorMarker</a> property will be used as the the drawing color.</p><p>In order to remove all markers use the <span class="selflink">ClearAllMarker<span id="LSTF1DF939F_3">()</span></span> method. If you need to add new markers or replace an existing marker use the <a href="chap_4091.xhtml">AddMarker(String, Int64)</a> method.</p><p>Before removing markers the <a href="chap_4086.xhtml">Wave</a> buffer must have been created. So make sure this method is only called after <a href="chap_4178.xhtml">WaveFormLoadFromFile(String)</a>, <a href="chap_4166.xhtml">RenderStartRecording(Int32, Int32, Int32)</a> or <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.</p><p>To obtain a list of all markers you might use the <a href="chap_4209.xhtml">marker</a> dictionary member (Key=name, Value=position) of the <a href="chap_4086.xhtml">Wave</a> property.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetLevels Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetLevels Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the level (peak amplitude) of a sample, stream, MOD music or recording channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">float</span>[] <span class="identifier">BASS_ChannelGetLevels</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span> <span class="parameter">length</span> = 0,02f,
+	<span class="identifier">BASSLevel</span> <span class="parameter">flags</span> = <span class="identifier">BASSLevel</span>.BASS_LEVEL_ALL
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetLevels</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	Optional <span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Single</span> = 0,02F,
+	Optional <span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSLevel</span> = <span class="identifier">BASSLevel</span>.BASS_LEVEL_ALL
+) <span class="keyword">As</span> <span class="identifier">Single</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST73CEC82_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM, or HRECORD.</dd><dt><span class="parameter">length</span> (Optional)</dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST73CEC82_2">.</span>Single</a><br />How much data (in seconds) to look at to get the level.</dd><dt><span class="parameter">flags</span> (Optional)</dt><dd>Type:&#160;<a href="chap_1121.xhtml">Un4seen.Bass<span id="LST73CEC82_3">.</span>BASSLevel</a><br />What levels to retrieve. One of the following (see <a href="chap_1121.xhtml">BASSLevel</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_LEVEL_ALL</td><td>Retrieves a separate level for each channel.</td></tr><tr><td>BASS_LEVEL_MONO</td><td>Retrieve a single mono level.</td></tr><tr><td>BASS_LEVEL_STEREO</td><td>Get a stereo level. The left level will be from the even channels, and the right level will be from the odd channels. If there are an odd number of channels then the left and right levels will both include all channels.</td></tr><tr><td>BASS_LEVEL_RMS</td><td>Flag: Get the RMS level. Otherwise the peak level.</td></tr><tr><td>BASS_LEVEL_VOLPAN</td><td>Apply the current BASS_ATTRIB_VOL and BASS_ATTRIB_PAN values to the level reading.</td></tr><tr><td>BASS_LEVEL_NOREMOVE</td><td>Do not remove the inspected data from a (recording) channel's buffer. This is automatic if the recording channel is using a <a href="chap_1164.xhtml">RECORDPROC</a> callback function. This flag is ignored on other channel types.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LST73CEC82_4"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">Single</a><span id="LST73CEC82_5"></span><br />On success the array of levels is returned - else <span class="keyword"><span id="LST73CEC82_6"></span></span> is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST73CEC82_7">()</span></a> to get the error code.
+            <div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function operates in the same way as <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a> but has greater flexibility on how the level is measured. 
+            The levels are not clipped, so may exceed +/-1.0 on floating-point channels.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NOPLAY</td><td>The channel is not playing.</td></tr><tr><td>BASS_ERROR_ENDED</td><td>The decoding channel has reached the end.</td></tr><tr><td>BASS_ERROR_BUFLOST</td><td>Should not happen... check that a valid window handle was used with <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

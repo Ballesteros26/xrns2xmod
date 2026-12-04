@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ENCODEPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ENCODEPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback function to process (receive) encoded sample data.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">ENCODEPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">ENCODEPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF9D9D28B_0">.</span>Int32</a><br />The encoder that the data is from (as returned by <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>).</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF9D9D28B_1">.</span>Int32</a><br />The channel that the data is from.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF9D9D28B_2">.</span>IntPtr</a><br />The pointer to the buffer containing the encoded data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF9D9D28B_3">.</span>Int32</a><br />The number of bytes in the buffer.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTF9D9D28B_4">.</span>IntPtr</a><br />The user instance data given when <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>To have the encoded data received by this callback function, the encoder needs to be told to output to STDOUT (instead of a file).</p><p>
+            It is clever to NOT alloc any buffer data (e.g. a byte[]) everytime within the callback method, since ALL callbacks should be really fast!
+            And if you would do a 'byte[] data = new byte[]' every time here...the GarbageCollector would never really clean up that memory.
+            Sideeffects might occure, due to the fact, that BASS will call this callback too fast and too often...
+            </p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// the encoding callback</span>
+<span class="highlight-keyword">private</span> ENCODEPROC _myEndoderProc;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _encbuffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[<span class="highlight-number">1048510</span>]; <span class="highlight-comment">// 1MB buffer</span>
+...
+_myEndoderProc = <span class="highlight-keyword">new</span> ENCODEPROC(MyEncodingWriter);
+<span class="highlight-comment">// create the encoder (with default setting for lame)</span>
+BassEnc.BASS_Encode_Start(channel, <span class="highlight-literal">"lame --alt-preset standard"</span>, 
+        BASSEncode.BASS_ENCODE_DEFAULT, _myEndoderProc, IntPtr.Zero);
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">false</span>); <span class="highlight-comment">// start the channel playing &amp; encoding </span>
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyEncodingWriter(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-comment">// copy from managed to unmanaged memory</span>
+    Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length);
+    <span class="highlight-comment">// process the data in _encbuffer, e.g. write to disk or whatever</span>
+    ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myEndoderProc <span class="highlight-keyword">As</span> ENCODEPROC
+<span class="highlight-keyword">Private</span> _encbuffer(<span class="highlight-number">1048510</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' 1MB buffer</span>
+...
+_myEndoderProc = <span class="highlight-keyword">New</span> ENCODEPROC(<span class="highlight-keyword">AddressOf</span> MyEncodingWriter)
+<span class="highlight-comment">' create the encoder (with default setting for lame)</span>
+BassEnc.BASS_Encode_Start(channel, <span class="highlight-literal">"lame --alt-preset standard"</span>, 
+        BASSEncode.BASS_ENCODE_DEFAULT, _myEndoderProc, IntPtr.Zero)
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">False</span>)
+<span class="highlight-comment">' start the channel playing &amp; encoding </span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyEncodingWriter(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                                  buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-comment">' copy from managed to unmanaged memory</span>
+  Marshal.Copy(buffer, _encbuffer, <span class="highlight-number">0</span>, length)
+  <span class="highlight-comment">' process the data in _encbuffer, e.g. write to disk or whatever</span>
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+            If you are into C# you might also use native pointer access in an unsafe code block:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// assuming you have created a: BinaryWriter bw = new BinaryWriter(_fs);</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">bool</span> MyEncodingWriter(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-keyword">byte</span> *data = (<span class="highlight-keyword">byte</span>*)buffer;
+    <span class="highlight-comment">// process the data in 'data', e.g. write to disk or whatever</span>
+    <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;length; a++)
+    {
+      <span class="highlight-comment">// write the received sample data to a local file</span>
+      bw.Write( data[a] );
+    }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

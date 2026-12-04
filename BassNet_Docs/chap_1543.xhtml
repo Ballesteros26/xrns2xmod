@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Enc Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Enc Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bassenc.dll.
+BASSENC is an extension that allows BASS channels to be encoded using any command-line encoder with STDIN support (LAME, OGGENC, etc), or any ACM codec. Also includes Shoutcast and Icecast sourcing features, and PCM or WAV file writing.
+<p>All BASSENC API calls are contained in the main class <a href="chap_1559.xhtml">BassEnc</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_1559.xhtml">BassEnc</a> class!</p><p>All BASSENC structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSENC would expect. Those classes needs to be instantiated before their use.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1544.xhtml">ACMFORMAT</a></td><td><div class="summary">
+            The ACMFORMAT is a specialized and generic format structure. It contains the WAVEFORMATEX structure and define the format of any ACM audio data. 
+            Only format information common to all ACM audio data formats are included in this structure. 
+            For formats that require additional information, this structure has an additional byte[] keeping the additional information.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_1559.xhtml">BassEnc</a></td><td><div class="summary">
+            BASS.NET API wrapper for BASSENC.DLL
+            <p>Requires: bassenc.dll - Encoding support library - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1627.xhtml">ENCODECLIENTPROC</a></td><td><div class="summary">
+            User defined callback function to receive notification of client connections and disconnections, and optionally refuse connections.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1628.xhtml">ENCODENOTIFYPROC</a></td><td><div class="summary">
+            User defined callback function to receive notifications on an encoder's status.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1629.xhtml">ENCODEPROC</a></td><td><div class="summary">
+            User defined callback function to process (receive) encoded sample data.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1630.xhtml">ENCODEPROCEX</a></td><td><div class="summary">
+            User defined callback function to process (receive) encoded sample data.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_1631.xhtml">ENCODERPROC</a></td><td><div class="summary">
+            User defined callback function to encode sample data. 
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1558.xhtml">BASSACMFormat</a></td><td><div class="summary">
+            ACM Format flags to be used with <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1620.xhtml">BASSEncode</a></td><td><div class="summary">
+            BASS Encode Start flags for use with <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1621.xhtml">BASSEncodeCast</a></td><td><div class="summary">
+            To be used with <a href="chap_1565.xhtml">BASS_Encode_CastInit(Int32, String, String, String, String, String, String, String, String, Int32, BASSEncodeCast)</a> to define optional server flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1622.xhtml">BASSEncodeCount</a></td><td><div class="summary">
+            To be used with <a href="chap_1579.xhtml">BASS_Encode_GetCount(Int32, BASSEncodeCount)</a> to define the type of count you want to get.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1623.xhtml">BASSEncodeMetaDataType</a></td><td><div class="summary">
+            To be used with <span class="nolink">BASS_Encode_CastSendMeta(Int32, BASSEncodeMetaDataType, <span id="LST3E873F03_0"></span>Byte<span id="LST3E873F03_1">[]</span>, Int32)</span> to define the type of metadata to send.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1624.xhtml">BASSEncodeNotify</a></td><td><div class="summary">
+            To be used with <a href="chap_1587.xhtml">BASS_Encode_SetNotify(Int32, ENCODENOTIFYPROC, IntPtr)</a> to receive notifications on an encoder's status.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1625.xhtml">BASSEncodeServer</a></td><td><div class="summary">
+            To be used with <a href="chap_1584.xhtml">BASS_Encode_ServerInit(Int32, String, Int32, Int32, BASSEncodeServer, ENCODECLIENTPROC, IntPtr)</a> to define optional server flags.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_1626.xhtml">BASSEncodeStats</a></td><td><div class="summary">
+            To be used with <a href="chap_1564.xhtml">BASS_Encode_CastGetStats(Int32, BASSEncodeStats, String)</a> to define the type of stats you want to get.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassHls.BASS_HLS_StreamCreateURL Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassHls.BASS_HLS_StreamCreateURL Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a sample stream from an HLS playlist on the internet, optionally receiving the downloaded data in a callback. 
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2074.xhtml">Un4seen.Bass.AddOn.Hls</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_HLS_StreamCreateURL</span>(
+	<span class="identifier">string</span> <span class="parameter">url</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">DOWNLOADPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_HLS_StreamCreateURL</span> ( 
+	<span class="parameter">url</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">DOWNLOADPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">url</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTAED95994_1">.</span>String</a><br />URL of the file to stream. Should begin with "http://" or "ftp://".</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTAED95994_2">.</span>BASSFlag</a><br />Any combination of these flags: see <a href="chap_1112.xhtml">BASSFlag</a>.
+            </dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1156.xhtml">Un4seen.Bass<span id="LSTAED95994_3">.</span>DOWNLOADPROC</a><br />Callback function to receive the file as it is downloaded... <span class="keyword"><span id="LSTAED95994_4"></span></span> = no callback.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTAED95994_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTAED95994_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Works in the same way <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a> does - so for details look there.
+            <p>HLS streams consist of a media playlist and segments. The media segments usually contain AAC audio data, but MP3 or AC3 are also possible. 
+            AAC support is available as standard with BASS via OS codecs on some platforms, but the BASS_AAC add-on can otherwise be used to provide that support; 
+            BASSHLS can make use of any add-on that has been loaded via <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>. The data will usually be in an MPEG-TS container, but it can also be plain audio data, possibly with ID3v2 tags.</p><p>As well as possibly ID3v2 tags, the current segment's EXTINF tag in the media playlist is available from BASS_ChannelGetTags with the BASS_TAG_HLS_EXTINF tag type. 
+            If present, the ID3v2 tags can/will change with each segment. A sync can be set to be informed of when a new segment starts downloading, which could be used to refresh the tags. 
+            The current segment's sequence number is available from <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a> with BASS_FILEPOS_HLS_SEGMENT.</p><p>A DOWNLOADPROC callback function can be used to receive the downloaded data from all of the segments. When the data is in an MPEG-TS container, the audio data will be extracted from the container before being passed to the callback function.</p><p>Master playlists are supported, but BASSHLS will simply play the first entry from them. If you would like to play a different entry (eg. perhaps for a different bitrate), you could download the master playlist separately and then extract the wanted entry's URL from it and pass that to BASSHLS.</p><p>The BASS_STREAM_BLOCK flag is applied automatically to HLS streams, which means only a small amount of the downloaded data will be kept in memory. Be careful not to stop/pause the stream for too long, otherwise the connection may timeout due to there being no activity.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2075.xhtml">BassHls Class</a></div><div class="seeAlsoStyle"><a href="chap_2074.xhtml">Un4seen.Bass.AddOn.Hls Namespace</a></div>
+  </div>
+</body>
+</html>

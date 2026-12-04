@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordSetInput Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordSetInput Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Adjusts the settings of a recording input source.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_RecordSetInput</span>(
+	<span class="identifier">int</span> <span class="parameter">input</span>,
+	<span class="identifier">BASSInput</span> <span class="parameter">setting</span>,
+	<span class="identifier">float</span> <span class="parameter">volume</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordSetInput</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">setting</span> <span class="keyword">As</span> <span class="identifier">BASSInput</span>,
+	<span class="parameter">volume</span> <span class="keyword">As</span> <span class="identifier">Single</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTA02237C3_1">.</span>Int32</a><br />The input to adjust the settings of... 0 = first, -1 = master.</dd><dt><span class="parameter">setting</span></dt><dd>Type:&#160;<a href="chap_1117.xhtml">Un4seen.Bass<span id="LSTA02237C3_2">.</span>BASSInput</a><br />The new setting... a combination of these flags (<a href="chap_1117.xhtml">BASSInput</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_INPUT_OFF</td><td>Disable the input. This flag can't be used when the device supports only one input at a time.</td></tr><tr><td>BASS_INPUT_ON</td><td>Enable the input. If the device only allows one input at a time, then any previously enabled input will be disabled by this.</td></tr><tr><td>BASS_INPUT_NONE</td><td>Don't change any setting. Use this flag, if you only want to set the volume.</td></tr></tbody></table></div></dd><dt><span class="parameter">volume</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTA02237C3_3">.</span>Single</a><br />The volume level... 0 (silent) to 1 (max), less than 0 = leave current.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTA02237C3_4"></span></span> is returned, else <span class="keyword"><span id="LSTA02237C3_5"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTA02237C3_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The actual volume level may not be exactly the same as requested, due to underlying precision differences. <a href="chap_0517.xhtml">BASS_RecordGetInput(Int32, Single<span id="LSTA02237C3_7"></span>)</a> can be used to confirm what the volume is.</p><p>The volume curve used by this function is always linear, the BASS_CONFIG_CURVE_VOL config option setting has no effect on this.</p><p>Changes made by this function are system-wide, ie. other software using the device will be affected by it.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_0521.xhtml">BASS_RecordInit(Int32)</a> has not been successfully called - there are no initialized.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">input</span> or <span class="parameter">volume</span> is invalid.</td></tr><tr><td>BASS_NOTAVAIL</td><td>The soundcard/driver doesn't allow you to change the input or it's volume.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>On OSX, there is no master input (-1), and only the currently enabled input has its volume setting available (if it has a volume control).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// Disable the master input without changing the volume:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">-1</span>, BASSInput.BASS_INPUT_OFF, <span class="highlight-number">-1</span>f );
+
+<span class="highlight-comment">// Enable the first input and set the volume to 50%:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">0</span>, BASSInput.BASS_INPUT_ON, <span class="highlight-number">0.5</span>f );
+
+<span class="highlight-comment">// Set the volume of the first input without changing the settings:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">0</span>, BASSInput.BASS_INPUT_NONE, <span class="highlight-number">1</span>f );</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' Disable the master input without changing the volume:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">-1</span>, BASSInput.BASS_INPUT_OFF, <span class="highlight-number">-1</span>F)
+
+<span class="highlight-comment">' Enable the first input and set the volume to 50%:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">0</span>, BASSInput.BASS_INPUT_ON, <span class="highlight-number">0.5</span>F)
+
+<span class="highlight-comment">' Set the volume of the first input without changing the settings:</span>
+Bass.BASS_RecordSetInput(<span class="highlight-number">0</span>, BASSInput.BASS_INPUT_NONE, <span class="highlight-number">1</span>F );</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

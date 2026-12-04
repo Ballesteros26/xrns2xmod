@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSEncode Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSEncode Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS Encode Start flags for use with <a href="chap_1590.xhtml">BASS_Encode_Start(Int32, String, BASSEncode, ENCODEPROC, IntPtr)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSEncode</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSEncode</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_DEFAULT"><span class="selflink">BASS_ENCODE_DEFAULT</span></td><td>0</td><td>
+            Default option, incl. wave header, little-endian and no FP conversion.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_NOHEAD"><span class="selflink">BASS_ENCODE_NOHEAD</span></td><td>1</td><td>
+            Do NOT send a WAV header to the encoder.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FP_8BIT"><span class="selflink">BASS_ENCODE_FP_8BIT</span></td><td>2</td><td>
+            Convert floating-point sample data to 8-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FP_16BIT"><span class="selflink">BASS_ENCODE_FP_16BIT</span></td><td>4</td><td>
+            Convert floating-point sample data to 16-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FP_24BIT"><span class="selflink">BASS_ENCODE_FP_24BIT</span></td><td>6</td><td>
+            Convert floating-point sample data to 24-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FP_32BIT"><span class="selflink">BASS_ENCODE_FP_32BIT</span></td><td>8</td><td>
+            Convert floating-point sample data to 32-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FP_AUTO"><span class="selflink">BASS_ENCODE_FP_AUTO</span></td><td>14</td><td>
+            Convert floating-point sample data back to channel's format
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_BIGEND"><span class="selflink">BASS_ENCODE_BIGEND</span></td><td>16</td><td>
+            Big-Endian sample data.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_PAUSE"><span class="selflink">BASS_ENCODE_PAUSE</span></td><td>32</td><td>
+            Start the encoder paused.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_PCM"><span class="selflink">BASS_ENCODE_PCM</span></td><td>64</td><td>
+            Write PCM sample data (no encoder).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_RF64"><span class="selflink">BASS_ENCODE_RF64</span></td><td>128</td><td>
+            Write RF64 WAV header (no encoder).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_MONO"><span class="selflink">BASS_ENCODE_MONO</span></td><td>256</td><td>
+            Convert to mono (if not already).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_QUEUE"><span class="selflink">BASS_ENCODE_QUEUE</span></td><td>512</td><td>
+            Queue data to feed encoder asynchronously.
+            <p>The queue buffer will grow as needed to fit the data, but its size can be limited by the <a href="chap_1104.xhtml">BASS_CONFIG_ENCODE_QUEUE</a> config option (0 = no limit); the default is 10000ms.
+            If the queue reaches the size limit and data is lost, the <a href="chap_1624.xhtml">BASS_ENCODE_NOTIFY_QUEUE_FULL</a> notification will be triggered.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_WFEXT"><span class="selflink">BASS_ENCODE_WFEXT</span></td><td>1024</td><td>
+            Send the sample format information to the encoder in WAVEFORMATEXTENSIBLE form instead of WAVEFORMATEX form.
+            <p>This flag is ignored if the BASS_ENCODE_NOHEAD flag is used.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_CAST_NOLIMIT"><span class="selflink">BASS_ENCODE_CAST_NOLIMIT</span></td><td>4096</td><td>
+            Don't limit the data rate (to real-time speed) when sending to a Shoutcast or Icecast server.
+            <p>With this option you might disable the rate limiting during casting (as it'll be limited by the playback rate anyway if the source channel is being played).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_LIMIT"><span class="selflink">BASS_ENCODE_LIMIT</span></td><td>8192</td><td>
+            Limit data rate to real-time.
+            <p>Limit the data rate to real-time speed, by introducing a delay when the rate is too high. With BASS 2.4.6 or above, this flag is ignored when the encoder is fed in a playback buffer update cycle (including <a href="chap_0597.xhtml">BASS_Update(Int32)</a> and <a href="chap_0405.xhtml">BASS_ChannelUpdate(Int32, Int32)</a> calls), to avoid possibly causing playback buffer underruns.
+            Except for in those instances, this flag is applied automatically when the encoder is feeding a Shoutcast or Icecast server.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_AIFF"><span class="selflink">BASS_ENCODE_AIFF</span></td><td>16384</td><td>
+            Send an AIFF header to the encoder instead of a WAVE header.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_DITHER"><span class="selflink">BASS_ENCODE_DITHER</span></td><td>32768</td><td>
+            Apply dither when converting floating-point sample data to integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_AUTOFREE"><span class="selflink">BASS_ENCODE_AUTOFREE</span></td><td>262144</td><td>
+            Free the encoder when the channel is freed.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FLAC_NOCOUNT"><span class="selflink">BASS_ENCODE_FLAC_NOCOUNT</span></td><td>16777216</td><td>
+            BASSENC_FLAC addon flag: Do not count the encoder output to make available from BASS_Encode_GetCount (with BASS_ENCODE_COUNT_OUT). This saves a bit of processing. It also prevents casting (via BASS_Encode_CastInit) or serving (via BASS_Encode_ServerInit) the data, so it should not be used in those cases
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_FLAC_RESET"><span class="selflink">BASS_ENCODE_FLAC_RESET</span></td><td>16777216</td><td>
+            BASSENC_FLAC addon flag: Reset all settings to defaults before processing the new options, else start with the encoder's current settings. Metadata/tag settings are always reset.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_OGG_RESET"><span class="selflink">BASS_ENCODE_OGG_RESET</span></td><td>16777216</td><td>
+            BASSENC_OGG addon flag: Reset all settings to defaults before processing the new options, else start with the encoder's current settings. Metadata/tag settings are always reset.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_OPUS_RESET"><span class="selflink">BASS_ENCODE_OPUS_RESET</span></td><td>16777216</td><td>
+            BASSENC_OPUS addon flag: Reset all settings to defaults before processing the new options, else start with the encoder's current settings. Metadata/tag settings are always reset.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_ENCODE_OPUS_CTLONLY"><span class="selflink">BASS_ENCODE_OPUS_CTLONLY</span></td><td>33554432</td><td>
+            Only apply '--set-ctl-int' options without starting a new bitstream. This is ignored if BASS_ENCODE_OPUS_RESET is also specified.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Enc.BASSEncode.BASS_UNICODE"><span class="selflink">BASS_UNICODE</span></td><td>-2147483648</td><td>
+            Cmdline is Unicode (16-bit characters).
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

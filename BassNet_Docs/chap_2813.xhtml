@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASSWMA.DLL
+            <p>Requires: basswma.dll - Windows Media Audio Format (WMA) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p><p>The Windows Media Format modules are also required to be installed on the user's system. They are installed with Windows Media Player, so will already be on most users' systems, but they can also be installed separately (WMFDIST.EXE).</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST76F7902_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Wma<span id="LST76F7902_1">.</span>BassWma</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassWma</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassWma</span></pre></div></div><p>The <span class="selflink">BassWma</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2815.xhtml">BASS_WMA_IsDRMVersion</a></td><td><div class="summary">
+            Return <span class="keyword"><span id="LST76F7902_2"></span></span>, if this version is a WMA DRM version - else <span class="keyword"><span id="LST76F7902_3"></span></span>.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2817.xhtml">BASS_WMA_EncodeClose</a></td><td><div class="summary">
+            Finishes encoding and closes the file or network port.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2818.xhtml">BASS_WMA_EncodeGetClients</a></td><td><div class="summary">
+            Retrieves the number of clients currently connected to the encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2819.xhtml">BASS_WMA_EncodeGetPort</a></td><td><div class="summary">
+            Retrieves the network port for clients to connect to.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2820.xhtml">BASS_WMA_EncodeGetRates</a></td><td><div class="summary">
+            Retrieves the WMA encoding bitrates available for a specified sample format.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2821.xhtml">BASS_WMA_EncodeOpen</a></td><td><div class="summary">
+            Initializes WMA encoding to a user defined function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2822.xhtml">BASS_WMA_EncodeOpenFile</a></td><td><div class="summary">
+            Initializes WMA encoding to a file.
+            <p>This overload implements UNICODE filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2823.xhtml">BASS_WMA_EncodeOpenNetwork</a></td><td><div class="summary">
+            Initializes WMA encoding to the network.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2824.xhtml">BASS_WMA_EncodeOpenNetworkMulti</a></td><td><div class="summary">
+            Initializes WMA encoding to the network, using multiple bitrates.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2825.xhtml">BASS_WMA_EncodeOpenPublish</a></td><td><div class="summary">
+            Initializes WMA encoding to a publishing point on a Windows Media server.
+            <p>This overload implements the Unicode version for url, user and pass. BASS_UNICODE will automatically be added if not set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2826.xhtml">BASS_WMA_EncodeOpenPublishMulti</a></td><td><div class="summary">
+            Initializes WMA encoding to a publishing point on a Windows Media server, using multiple bitrates.
+            <p>This overload implements the Unicode version for url, user and pass. BASS_UNICODE will automatically be added if not set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2827.xhtml">BASS_WMA_EncodeSetNotify</a></td><td><div class="summary">
+            Sets a client connection notification callback on a network encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2829.xhtml">BASS_WMA_EncodeSetTag(Int32, String, String)</a></td><td><div class="summary">
+            Sets a tag in a WMA encoding (Unicode version).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2830.xhtml">BASS_WMA_EncodeSetTag(Int32, IntPtr, IntPtr, BASSWMATag)</a></td><td><div class="summary">
+            Sets a tag in a WMA encoding.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2831.xhtml">BASS_WMA_EncodeSetTag(Int32, String, IntPtr, Int32)</a></td><td><div class="summary">
+            Sets a binary tag in a WMA encoding.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2832.xhtml">BASS_WMA_EncodeSetTag(Int32, String, String, BASSWMATag)</a></td><td><div class="summary">
+            Sets a tag in a WMA encoding.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2834.xhtml">BASS_WMA_EncodeWrite(Int32, <span id="LST76F7902_4"></span>Byte<span id="LST76F7902_5">[]</span>, Int32)</a></td><td><div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses a managed byte[] to handover sample data to the encoder (perfect for 8-bit samples).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2835.xhtml">BASS_WMA_EncodeWrite(Int32, <span id="LST76F7902_6"></span>Int16<span id="LST76F7902_7">[]</span>, Int32)</a></td><td><div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses a managed short[] to handover sample data to the encoder (perfect for 16-bit samples).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2836.xhtml">BASS_WMA_EncodeWrite(Int32, <span id="LST76F7902_8"></span>Int32<span id="LST76F7902_9">[]</span>, Int32)</a></td><td><div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses a managed int[] to handover sample data to the encoder (Note: An int[] is 32-bit. When using 16-bit samples we can keep a stereo pair in here).</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2837.xhtml">BASS_WMA_EncodeWrite(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses an IntPtr to point to the memory block containing the data.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2838.xhtml">BASS_WMA_EncodeWrite(Int32, <span id="LST76F7902_10"></span>Single<span id="LST76F7902_11">[]</span>, Int32)</a></td><td><div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses a managed float[] to handover sample data to the encoder.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2839.xhtml">BASS_WMA_GetTags</a></td><td><div class="summary">
+            Get the tags from a file, can be used on DRM protected files (not thread-safe!).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2840.xhtml">BASS_WMA_GetTagsArray</a></td><td><div class="summary">
+            Get the tags from a file, can be used on DRM protected files (not thread-safe!).
+            <p>This special helper method already evaluates the null-terminated and variable length data block using UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2841.xhtml">BASS_WMA_GetWMObject</a></td><td><div class="summary">
+            Retrieves a pointer to the IWMReader interface of a WMA stream, or IWMWriter interface of a WMA encoder.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2843.xhtml">BASS_WMA_StreamCreateFile(IntPtr, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a WMA memory IntPtr.
+            <p>This overload implements streaming from memory.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2844.xhtml">BASS_WMA_StreamCreateFile(String, Int64, Int64, BASSFlag)</a></td><td><div class="summary">
+            Creates a sample stream from a WMA file.
+            <p>This overload implements unicode filenames. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2846.xhtml">BASS_WMA_StreamCreateFileAuth(IntPtr, Int64, Int64, BASSFlag, String, String)</a></td><td><div class="summary">
+            Creates a sample stream from a WMA memory IntPtr.
+            <p>This overload implements streaming from memory. Username and Password are UNICODE, so the BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2847.xhtml">BASS_WMA_StreamCreateFileAuth(String, Int64, Int64, BASSFlag, String, String)</a></td><td><div class="summary">
+            Creates a sample stream from a WMA file.
+            <p>This overload implements Unicode filenames, username and password. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2848.xhtml">BASS_WMA_StreamCreateFileUser</a></td><td><div class="summary">
+            Creates a sample stream from a WMA file via a user callback function.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2849.xhtml">BASS_WMA_StreamCreateIStream</a></td><td><div class="summary">
+            Creates a sample stream from an IStream object.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2850.xhtml">BASS_WMA_StreamCreateIStreamAuth</a></td><td><div class="summary">
+            Creates a sample stream from an IStream object.
+            <p>This overload implements UNICODE user name and password. The BASS_UNICODE flag will be added automatically, if not alreday set.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2851.xhtml">BASS_WMA_StreamCreateURL</a></td><td><div class="summary">
+            Creates a sample stream from a URL.
+            <p>This overload implements Unicode urls. The BASS_UNICODE flag will be added automatically.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2852.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2854.xhtml">LoadMe<span id="LST76F7902_12">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2854.xhtml">LoadMe<span id="LST76F7902_13">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2855.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2857.xhtml">SupportedStreamExtensions</a></td><td><div class="summary">
+            Supported file extensions of the basswma.dll
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2858.xhtml">SupportedStreamName</a></td><td><div class="summary">
+            Supported file format name of the basswma.dll
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSWMA is an extension to the BASS audio library, enabling the playback of WMA files and network streams. The audio tracks of WMV files can also be played. WMA file encoding and network broadcasting functions are also provided.</p><p>The WMA format is used in very much the same way as any of the built-in BASS stream formats - simply call the WMA stream creation function instead of the BASS built-in functions. The BASS plugin system (see <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>) is also supported for local WMA files.</p><p>More information can be found on <a href="http://www.microsoft.com/windows/windowsmedia">Microsoft Windows Media — Your Digital Entertainment Resource</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

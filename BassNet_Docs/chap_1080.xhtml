@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSBuffer Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSBuffer Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Implements a fast and generic circular ring buffer (FiFo).
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST7D8E356E_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST7D8E356E_1">.</span>BASSBuffer</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASSBuffer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASSBuffer</span></pre></div></div><p>The <span class="selflink">BASSBuffer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1082.xhtml">BASSBuffer<span id="LST7D8E356E_2">()</span></a></td><td><div class="summary">
+            Default Constructor using the default buffer size.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1083.xhtml">BASSBuffer(Single, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Creates an instance of the ring buffer with a size acconding to the given parameters.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1085.xhtml">Bps</a></td><td><div class="summary">
+            Gets the Bytes per sample used with the ring buffer (1=8-bit, 2=16-bit default, 4=32-bit).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1086.xhtml">BufferLength</a></td><td><div class="summary">
+            Gets the total length in bytes of the ring buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1087.xhtml">NumChans</a></td><td><div class="summary">
+            Gets the number of channels used with the ring buffer (1=mono, 2=stereo default, etc).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1088.xhtml">Readers</a></td><td><div class="summary">
+            Gets or Sets the number of parallel Readers which can be used with the ring buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_1089.xhtml">SampleRate</a></td><td><div class="summary">
+            Gets the sample rate in Hz used with the ring buffer (default is 44100 Hz).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1091.xhtml">Clear</a></td><td><div class="summary">
+            Clears the ring buffer (zeros all elements) and resets all read and write pointers.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1092.xhtml">Count</a></td><td><div class="summary">
+            Returns the number of bytes available in the ring buffer for reading.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1093.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div></td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_1094.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/4k87zsw7">Object<span id="LST7D8E356E_3">.</span>Finalize<span id="LST7D8E356E_4">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1096.xhtml">Read(<span id="LST7D8E356E_5"></span>Byte<span id="LST7D8E356E_6">[]</span>, Int32, Int32)</a></td><td><div class="summary">
+            Reads (removes) the given number of sample data from the ring buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1097.xhtml">Read(IntPtr, Int32, Int32)</a></td><td><div class="summary">
+            Reads (removes) the given number of sample data from the ring buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1098.xhtml">Resize</a></td><td><div class="summary">
+            Resizes (enlarges) the ring buffer by the given factor.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1099.xhtml">Space</a></td><td><div class="summary">
+            Returns the number of bytes available in the ring buffer for writing until an overflow of the read pointer will happen.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1101.xhtml">Write(<span id="LST7D8E356E_7"></span>Byte<span id="LST7D8E356E_8">[]</span>, Int32)</a></td><td><div class="summary">
+            Writes (add) the given number of sample data to the ring buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_1102.xhtml">Write(IntPtr, Int32)</a></td><td><div class="summary">
+            Writes (add) the given number of sample data to the ring buffer.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This implementation uses an internal byte array as a buffer and can be used in multi-threading environments, since all members are thread-safe.
+            <p>The default size of the ring buffer is 2 seconds (when using it with 44.1kHz, 16-bit stereo sample data).</p><p>This class supports multiple readers using the ring buffer (default is 1). Use the <a href="chap_1088.xhtml">Readers</a> property to set the maximum number of parallel readers accessing the ring buffer.</p><p>The ring buffer is not a dynamic buffer, meaning it has a fixed size once created. However, the ring buffer size might be increased at any time through the <a href="chap_1098.xhtml">Resize(Single)</a> method, even if you should avoid this for performance reasons.</p><p>Use the <a href="chap_1102.xhtml">Write(IntPtr, Int32)</a> method to add sample data to the ring buffer. And use the <a href="chap_1097.xhtml">Read(IntPtr, Int32, Int32)</a> method to retrieve sample data from the ring buffer.</p><p>This class might be useful for full-duplex monitoring of a recording streams or in order to clone existing streams.</p><p>In order to reduce latency, you might probably want to minimize the recording update period (see <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>.
+            You'll probably also want to reduce the update period (BASS_CONFIG_UPDATEPERIOD) and buffer length (BASS_CONFIG_BUFFER), to reduce output latency (see <a href="chap_0561.xhtml">BASS_SetConfig(BASSConfig, Int32)</a>).</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            BASS Recording with full-duplex monitoring:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> RECORDPROC _myRecProc; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _recHandle = <span class="highlight-number">0</span>;
+<span class="highlight-comment">// The buffer: 44.1kHz, 16-bit, stereo (like we record!)</span>
+<span class="highlight-keyword">private</span> BASSBuffer _monBuffer = <span class="highlight-keyword">new</span> BASSBuffer(<span class="highlight-number">2</span>f, <span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-number">16</span>);
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _monStream = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> STREAMPROC _monProc = <span class="highlight-keyword">null</span>;
+...
+<span class="highlight-comment">// enable lower latency settings (optional)</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">20</span>);
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_BUFFER, <span class="highlight-number">100</span>);
+<span class="highlight-comment">// start recording with 20ms update period</span>
+_myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">20</span>, _myRecProc, IntPtr.Zero);
+<span class="highlight-comment">// setup the full-duplex monitoring</span>
+_monProc = <span class="highlight-keyword">new</span> STREAMPROC(MonitoringStream);
+_monStream = Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>, _monProc, IntPtr.Zero); <span class="highlight-comment">// user = reader#</span>
+Bass.BASS_ChannelPlay(_monStream, <span class="highlight-keyword">false</span>);
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    monBuffer.Write(buffer, length);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> MonitoringStream(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-keyword">return</span> monBuffer.Read(buffer, length, user.ToInt32());
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-comment">' The buffer: 44.1kHz, 16-bit, stereo (like we record!)</span>
+<span class="highlight-keyword">Private</span> _monBuffer <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASSBuffer(<span class="highlight-number">2</span>F, <span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-number">16</span>)
+<span class="highlight-keyword">Private</span> _monStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _monProc <span class="highlight-keyword">As</span> STREAMPROC = <span class="highlight-keyword">Nothing</span>
+...
+<span class="highlight-comment">' enable lower latency settings (optional)</span>
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_UPDATEPERIOD, <span class="highlight-number">20</span>)
+Bass.BASS_SetConfig(BASSConfig.BASS_CONFIG_BUFFER, <span class="highlight-number">100</span>)
+<span class="highlight-comment">' start recording with 20ms update period</span>
+_myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(MyRecording)
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">20</span>, _myRecProc, IntPtr.Zero)
+<span class="highlight-comment">' setup the full-duplex monitoring</span>
+_monProc = <span class="highlight-keyword">New</span> STREAMPROC(<span class="highlight-keyword">AddressOf</span> MonitoringStream)
+_monStream = Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, <span class="highlight-number">0</span>, _monProc, IntPtr.Zero) <span class="highlight-comment">' user = reader#</span>
+Bass.BASS_ChannelPlay(_monStream, <span class="highlight-keyword">False</span>)
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  monBuffer.Write(buffer, length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MonitoringStream(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">Return</span> monBuffer.Read(buffer, length, user.ToInt32())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

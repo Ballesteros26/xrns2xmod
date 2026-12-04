@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSStreamFilePosition Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSStreamFilePosition Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Stream File Position modes to be used with <a href="chap_0583.xhtml">BASS_StreamGetFilePosition(Int32, BASSStreamFilePosition)</a></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSStreamFilePosition</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSStreamFilePosition</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_CURRENT"><span class="selflink">BASS_FILEPOS_CURRENT</span></td><td>0</td><td>
+            Position that is to be decoded for playback next. This will be a bit ahead of the position actually being heard due to buffering.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_DOWNLOAD"><span class="selflink">BASS_FILEPOS_DOWNLOAD</span></td><td>1</td><td>
+            Download progress of an internet file stream or "buffered" user file stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_END"><span class="selflink">BASS_FILEPOS_END</span></td><td>2</td><td>
+            End of the file, in other words the file length. When streaming in blocks, the file length is unknown, so the download buffer length is returned instead.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_START"><span class="selflink">BASS_FILEPOS_START</span></td><td>3</td><td>
+            Start of stream data in the file.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_CONNECTED"><span class="selflink">BASS_FILEPOS_CONNECTED</span></td><td>4</td><td>
+            Internet file stream or "buffered" user file stream is still connected? 0 = no, 1 = yes.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_BUFFER"><span class="selflink">BASS_FILEPOS_BUFFER</span></td><td>5</td><td>
+            The amount of data in the buffer of an internet file stream or "buffered" user file stream. 
+            <p>Unless streaming in blocks, this is the same as BASS_FILEPOS_DOWNLOAD.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_SOCKET"><span class="selflink">BASS_FILEPOS_SOCKET</span></td><td>6</td><td>
+            Returns the socket hanlde used for streaming.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_ASYNCBUF"><span class="selflink">BASS_FILEPOS_ASYNCBUF</span></td><td>7</td><td>
+            The amount of data in the asynchronous file reading buffer. This requires that the BASS_ASYNCFILE flag was used at the stream's creation.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_SIZE"><span class="selflink">BASS_FILEPOS_SIZE</span></td><td>8</td><td>
+            Total size of the file.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_BUFFERING"><span class="selflink">BASS_FILEPOS_BUFFERING</span></td><td>9</td><td>
+            The percentage of buffering remaining before playback of an internet file stream or "buffered" user file stream can resume
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_AVAILABLE"><span class="selflink">BASS_FILEPOS_AVAILABLE</span></td><td>10</td><td>
+            The amount of data currently available to read from the current position.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_ASYNCSIZE"><span class="selflink">BASS_FILEPOS_ASYNCSIZE</span></td><td>12</td><td>
+            Size of the asynchronous file reading buffer. This requires that the BASS_ASYNCFILE flag was used at the stream's creation
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_WMA_BUFFER"><span class="selflink">BASS_FILEPOS_WMA_BUFFER</span></td><td>1000</td><td>
+            WMA add-on: internet buffering progress (0-100%)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSStreamFilePosition.BASS_FILEPOS_HLS_SEGMENT"><span class="selflink">BASS_FILEPOS_HLS_SEGMENT</span></td><td>65536</td><td>
+            HLS add-on: segment sequence number
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

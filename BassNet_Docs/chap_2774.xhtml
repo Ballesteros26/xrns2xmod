@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WINAMPWINPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WINAMPWINPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined Window Message Process Handler (to be used with <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).
+            <p>Normally this is not needed, since BASS_WADSP implements a default handler which emulates most functions needed by Winamp DSPs.
+            However, some very special Winamp DSPs might require something special. So you might implement your own windows message handler here.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="identifier">int</span> <span class="identifier">WINAMPWINPROC</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">hwnd</span>,
+	<span class="identifier">int</span> <span class="parameter">msg</span>,
+	<span class="identifier">int</span> <span class="parameter">wParam</span>,
+	<span class="identifier">int</span> <span class="parameter">lParam</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Function</span> <span class="identifier">WINAMPWINPROC</span> ( 
+	<span class="parameter">hwnd</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">msg</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">wParam</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">lParam</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">hwnd</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST513057DE_0">.</span>IntPtr</a><br />The Window handle we are dealing with - which is the hidden fake window which BASS_WADSP has created during <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a> and which emulates a Winamp 1.x class.</dd><dt><span class="parameter">msg</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST513057DE_1">.</span>Int32</a><br />The window message send. You typically might only react on WM_USER messages (also defined as <a href="chap_2752.xhtml">BASS_WADSP_IPC</a>).</dd><dt><span class="parameter">wParam</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST513057DE_2">.</span>Int32</a><br />The wParam message parameter see the Winamp SDK for further details.</dd><dt><span class="parameter">lParam</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST513057DE_3">.</span>Int32</a><br />The lParam message parameter see the Winamp SDK for further details.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />See the Winamp SDK documentation for information.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The <a href="chap_2752.xhtml">BASSWADSPIpc</a> enumeration defines all lParam values which you should typically handle. See the Winamp SDK for further details.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

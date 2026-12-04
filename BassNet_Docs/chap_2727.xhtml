@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp.BASS_WADSP_ModifySamplesDSP Method (Int32, IntPtr, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp.BASS_WADSP_ModifySamplesDSP Method (Int32, IntPtr, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Invokes the internal 'ModifySamples' method of the Winamp DSP directly (which is only needed for user defined <a href="chap_1157.xhtml">DSPPROC</a> callbacks).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_wadsp")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_WADSP_ModifySamplesDSP</span>(
+	<span class="identifier">int</span> <span class="parameter">plugin</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_wadsp"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WADSP_ModifySamplesDSP</span> ( 
+	<span class="parameter">plugin</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">plugin</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB810747A_1">.</span>Int32</a><br />The plugin handle (returned by <a href="chap_2722.xhtml">BASS_WADSP_Load(String, Int32, Int32, Int32, Int32, WINAMPWINPROC)</a>).</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTB810747A_2">.</span>IntPtr</a><br />The IntPtr to the memory block containing the sample data to modify.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB810747A_3">.</span>Int32</a><br />The number of bytes contained in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes modified, which should always be the number of bytes specified when calling this method. Or 0, if an error occured.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method can and should only be used with those Winamp DSPs which return exactly as much samples as provided - meaning not modifying the samplerate, tempo, pitch etc.!
+            <p>This method can be used with 8-bit, 16-bit or float channels. Since all Winamp DSPs will internally only work with 16-bit channels an automatic internal conversion from 8-bit resp. float to 16-bit and back will take place.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _streamA = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _dspPluginA = <span class="highlight-number">0</span>;
+<span class="highlight-keyword">private</span> DSPPROC _myDSPAddr;
+...
+_dspPluginA = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">null</span>);
+BassWaDsp.BASS_WADSP_Start(_dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+...
+_streamA = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                BASSFlag.BASS_DEFAULT | BASSFlag.BASS_STREAM_AUTOFREE);
+<span class="highlight-comment">// play the stream</span>
+<span class="highlight-keyword">if</span> (_streamA != <span class="highlight-number">0</span> )
+{
+  _myDSPAddr = <span class="highlight-keyword">new</span> DSPPROC(MyWinampDSP);
+  Bass.BASS_ChannelSetDSP(_streamA, _myDSPAddr, <span class="highlight-keyword">new</span> IntPtr(_dspPluginA), <span class="highlight-number">-500</span>);
+  BassWaDsp.BASS_WADSP_SetChannel(_dspPluginA, _streamA);
+  Bass.BASS_ChannelPlay(_streamA, <span class="highlight-keyword">false</span>);
+}
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyWinampDSP(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+    <span class="highlight-keyword">return</span>;
+  BassWaDsp.BASS_WADSP_ModifySamplesDSP(user.ToInt32(), buffer, length);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _streamA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _dspPluginA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+<span class="highlight-keyword">Private</span> _myDSPAddr <span class="highlight-keyword">As</span> DSPPROC
+...
+_dspPluginA = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">Nothing</span>)
+BassWaDsp.BASS_WADSP_Start(_dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+...
+_streamA = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                BASSFlag.BASS_DEFAULT <span class="highlight-keyword">Or</span> BASSFlag.BASS_STREAM_AUTOFREE)
+<span class="highlight-comment">' play the stream</span>
+<span class="highlight-keyword">If</span> _streamA &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  _myDSPAddr = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyWinampDSP)
+  Bass.BASS_ChannelSetDSP(_streamA, _myDSPAddr, <span class="highlight-keyword">New</span> IntPtr(_dspPluginA), - <span class="highlight-number">500</span>)
+  BassWaDsp.BASS_WADSP_SetChannel(_dspPluginA, _streamA)
+  Bass.BASS_ChannelPlay(_streamA, <span class="highlight-keyword">False</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyWinampDSP(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                        buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> length = <span class="highlight-number">0</span> <span class="highlight-keyword">OrElse</span> buffer = IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  BassWaDsp.BASS_WADSP_ModifySamplesDSP(user.ToInt32(), buffer, length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2723.xhtml">BASS_WADSP_ModifySamplesDSP Overload</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

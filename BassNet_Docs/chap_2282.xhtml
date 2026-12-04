@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API wrapper for BASSMIX.DLL
+            <p>Requires: bassmix.dll - Mixing and resample channels (MIX) Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p><p>A fairly common question is how to mix and/or resample channels. To make that task simple, here's the add-on that'll do it.</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST855D23C2_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Mix<span id="LST855D23C2_1">.</span>BassMix</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BassMix</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BassMix</span></pre></div></div><p>The <span class="selflink">BassMix</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2284.xhtml">BASS_Mixer_ChannelFlags</a></td><td><div class="summary">
+            Modifies and/or retrieves a channel's mixer flags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2286.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST855D23C2_2"></span>Byte<span id="LST855D23C2_3">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed byte[] to reference the buffer data!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2287.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST855D23C2_4"></span>Int16<span id="LST855D23C2_5">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed short[] to reference the buffer data as 16-bit values - each element will represent one channel in this case!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2288.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST855D23C2_6"></span>Int32<span id="LST855D23C2_7">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed int[] to reference the buffer data (Note: an int is 32-bit meaning if we expect to receive 16-bit data stereo a single int value will contain 2 x 16-bit, so a full stereo pair of data)!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2289.xhtml">BASS_Mixer_ChannelGetData(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a mixer source channel.
+            This overload uses an IntPtr to reference the buffer data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2290.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST855D23C2_8"></span>Single<span id="LST855D23C2_9">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a mixer source channel.
+            This overload uses a managed float[] to reference the buffer data as 32-bit!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_FLOAT!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2292.xhtml">BASS_Mixer_ChannelGetEnvelopePos(Int32, BASSMIXEnvelope, Object)</a></td><td><div class="summary">
+            Retrieves the current position and value of an envelope on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2293.xhtml">BASS_Mixer_ChannelGetEnvelopePos(Int32, BASSMIXEnvelope, Single<span id="LST855D23C2_10"></span>)</a></td><td><div class="summary">
+            Retrieves the current position and value of an envelope on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2295.xhtml">BASS_Mixer_ChannelGetLevel(Int32)</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2296.xhtml">BASS_Mixer_ChannelGetLevel(Int32, Single, BASSLevel)</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2297.xhtml">BASS_Mixer_ChannelGetLevel(Int32, <span id="LST855D23C2_11"></span>Single<span id="LST855D23C2_12">[]</span>, Single, BASSLevel)</a></td><td><div class="summary">
+            Retrieves the level (peak amplitude) of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2298.xhtml">BASS_Mixer_ChannelGetMatrix</a></td><td><div class="summary">
+            Retrieves a channel's mixing matrix, if it has one.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2299.xhtml">BASS_Mixer_ChannelGetMixer</a></td><td><div class="summary">
+            Retrieves the mixer that a channel is plugged into.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2301.xhtml">BASS_Mixer_ChannelGetPosition(Int32)</a></td><td><div class="summary">
+            Retrieves the playback position in bytes of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2302.xhtml">BASS_Mixer_ChannelGetPosition(Int32, BASSMode)</a></td><td><div class="summary">
+            Retrieves the playback position of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2303.xhtml">BASS_Mixer_ChannelGetPositionEx</a></td><td><div class="summary">
+            Retrieves the playback position of a mixer source channel, optionally accounting for some latency.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2304.xhtml">BASS_Mixer_ChannelIsActive</a></td><td><div class="summary">
+            Checks if a mixer source channel is active.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2305.xhtml">BASS_Mixer_ChannelPause</a></td><td><div class="summary">
+            Pauses a mixer source channel (don't process the source).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2306.xhtml">BASS_Mixer_ChannelPlay</a></td><td><div class="summary">
+            Starts (or resumes) playback of a mixer source channel (process the source).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2307.xhtml">BASS_Mixer_ChannelRemove</a></td><td><div class="summary">
+            Unplugs a channel from a mixer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2308.xhtml">BASS_Mixer_ChannelRemoveSync</a></td><td><div class="summary">
+            Removes a synchronizer from a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2310.xhtml">BASS_Mixer_ChannelSetEnvelope(Int32, BASSMIXEnvelope, <span id="LST855D23C2_13"></span>BASS_MIXER_NODE<span id="LST855D23C2_14">[]</span>)</a></td><td><div class="summary">
+            Sets an envelope to modify the sample rate, volume or pan of a channel over a period of time.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2311.xhtml">BASS_Mixer_ChannelSetEnvelope(Int32, BASSMIXEnvelope, <span id="LST855D23C2_15"></span>BASS_MIXER_NODE<span id="LST855D23C2_16">[]</span>, Int32)</a></td><td><div class="summary">
+            Sets an envelope to modify the sample rate, volume or pan of a channel over a period of time.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2312.xhtml">BASS_Mixer_ChannelSetEnvelopePos</a></td><td><div class="summary">
+            Sets the current position of an envelope on a channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2313.xhtml">BASS_Mixer_ChannelSetMatrix</a></td><td><div class="summary">
+            Sets a channel's mixing matrix, if it has one.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2314.xhtml">BASS_Mixer_ChannelSetMatrixEx</a></td><td><div class="summary">
+            Fades to a channel's mixing matrix, if it has one.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2316.xhtml">BASS_Mixer_ChannelSetPosition(Int32, Int64)</a></td><td><div class="summary">
+            Sets the playback position in bytes of a mixer source channel (using <a href="chap_1122.xhtml">BASS_POS_BYTE</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2317.xhtml">BASS_Mixer_ChannelSetPosition(Int32, Int64, BASSMode)</a></td><td><div class="summary">
+            Sets the playback position of a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2318.xhtml">BASS_Mixer_ChannelSetSync</a></td><td><div class="summary">
+            Sets up a synchronizer on a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2319.xhtml">BASS_Mixer_ChannelSetSyncEx</a></td><td><div class="summary">
+            Sets up an extended synchronizer on a mixer source channel.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2321.xhtml">BASS_Mixer_GetVersion<span id="LST855D23C2_17">()</span></a></td><td><div class="summary">
+            Retrieves the version number of the BASSmix.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2322.xhtml">BASS_Mixer_GetVersion(Int32)</a></td><td><div class="summary">
+            Retrieves the version of the BASSmix.DLL that is loaded.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel</a></td><td><div class="summary">
+            Plugs a channel into a mixer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx</a></td><td><div class="summary">
+            Plugs a channel into a mixer, optionally delaying the start and limiting the length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2325.xhtml">BASS_Mixer_StreamCreate</a></td><td><div class="summary">
+            Creates a mixer stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2326.xhtml">BASS_Mixer_StreamGetChannelCount</a></td><td><div class="summary">
+            Gets the number of a mixer's source channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2327.xhtml">BASS_Mixer_StreamGetChannels</a></td><td><div class="summary">
+            Retrieves a mixer's source channels.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2328.xhtml">BASS_Split_StreamCreate</a></td><td><div class="summary">
+            Creates a splitter stream (adds a reader channel to a decoding source channel).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2329.xhtml">BASS_Split_StreamGetAvailable</a></td><td><div class="summary">
+            Retrieves the amount of buffered data available to a splitter stream, or the amount of data in a splitter source buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2330.xhtml">BASS_Split_StreamGetSource</a></td><td><div class="summary">
+            Retrieves the source of a splitter stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2331.xhtml">BASS_Split_StreamGetSplits</a></td><td><div class="summary">
+            Retrieves the channel's splitters.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2332.xhtml">BASS_Split_StreamReset</a></td><td><div class="summary">
+            Resets a splitter stream or all splitter streams of a source.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2333.xhtml">BASS_Split_StreamResetEx</a></td><td><div class="summary">
+            Resets a splitter stream and sets its position in the source buffer.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2334.xhtml">FreeMe</a></td><td><div class="summary">
+            Unloads this library. This must be called when you have previously called <a href="chap_2336.xhtml">LoadMe<span id="LST855D23C2_18">()</span></a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2336.xhtml">LoadMe<span id="LST855D23C2_19">()</span></a></td><td><div class="summary">
+            Loads this library into memory. The library will be search in the current application directory.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2337.xhtml">LoadMe(String)</a></td><td><div class="summary">
+            Loads this library into memory. The library will be loaded from the given path.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2339.xhtml">BASSMIXVERSION</a></td><td><div class="summary">
+            Current BASSmix version (without minor revision).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>BASSMIX is an extension to the BASS audio library, enabling the mixing and resampling of streams and channels.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

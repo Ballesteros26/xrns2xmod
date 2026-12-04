@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMpc.BASS_MPC_StreamCreateFileUser Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMpc.BASS_MPC_StreamCreateFileUser Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a sample stream from a MusePack Audio file via a user callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2342.xhtml">Un4seen.Bass.AddOn.Mpc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_mpc")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_MPC_StreamCreateFileUser</span>(
+	<span class="identifier">BASSStreamSystem</span> <span class="parameter">system</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASS_FILEPROCS</span> <span class="parameter">procs</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_mpc"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MPC_StreamCreateFileUser</span> ( 
+	<span class="parameter">system</span> <span class="keyword">As</span> <span class="identifier">BASSStreamSystem</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">procs</span> <span class="keyword">As</span> <span class="identifier">BASS_FILEPROCS</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">system</span></dt><dd>Type:&#160;<a href="chap_1137.xhtml">Un4seen.Bass<span id="LST78DD7C9D_1">.</span>BASSStreamSystem</a><br />File system to use: see <a href="chap_1137.xhtml">BASSStreamSystem</a>.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST78DD7C9D_2">.</span>BASSFlag</a><br />Any combination of these flags: see <a href="chap_1112.xhtml">BASSFlag</a>.</dd><dt><span class="parameter">procs</span></dt><dd>Type:&#160;<a href="chap_0790.xhtml">Un4seen.Bass<span id="LST78DD7C9D_3">.</span>BASS_FILEPROCS</a><br />The user defined file function (see <a href="chap_0790.xhtml">BASS_FILEPROCS</a>).</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST78DD7C9D_4">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST78DD7C9D_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Works in the same way <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a> does - so for details look there.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>See <a href="chap_0790.xhtml">BASS_FILEPROCS</a>.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2343.xhtml">BassMpc Class</a></div><div class="seeAlsoStyle"><a href="chap_2342.xhtml">Un4seen.Bass.AddOn.Mpc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm Methods</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm Methods</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4041.xhtml">WaveForm</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4090.xhtml">AddMarker(String, Double)</a></td><td><div class="summary">
+            Add or replace a marker to the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4091.xhtml">AddMarker(String, Int64)</a></td><td><div class="summary">
+            Add or replace a marker to the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4093.xhtml">AddVolumePoint(Double, Single)</a></td><td><div class="summary">
+            Add or replace a volume point to the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4094.xhtml">AddVolumePoint(Int64, Single)</a></td><td><div class="summary">
+            Add or replace a volume point to the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4095.xhtml">ClearAllMarker</a></td><td><div class="summary">
+            Removes all markers from the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4096.xhtml">ClearAllVolumePoints</a></td><td><div class="summary">
+            Removes all volume points from the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4097.xhtml">Clone</a></td><td><div class="summary">
+            Returns a new WaveForm instance which is a clone of the current one.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4099.xhtml">CreateBitmap(Graphics, Rectangle, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Draws the rendered wave form directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4100.xhtml">CreateBitmap(Int32, Int32, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap from a rendered wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4102.xhtml">DetectNextLevel(Double, Double, Boolean, Boolean)</a></td><td><div class="summary">
+            Finds the next position with a certain volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4103.xhtml">DetectNextLevel(Int64, Double, Boolean, Boolean)</a></td><td><div class="summary">
+            Finds the next position with a certain volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4104.xhtml">FindNextZeroCrossing</a></td><td><div class="summary">
+            Finds the next zero crossing position related to the given position (forward seeking).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4105.xhtml">FindPreviousZeroCrossing</a></td><td><div class="summary">
+            Finds the previous zero crossing position related to the given position (backward seeking).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4106.xhtml">Frame2Bytes</a></td><td><div class="summary">
+            Converts a given frame to the position (in bytes).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4107.xhtml">Frame2Seconds</a></td><td><div class="summary">
+            Converts a given frame to the position (in seconds).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4108.xhtml">GetBytePositionFromX</a></td><td><div class="summary">
+            Translates a X coordinate of a drawn WaveForm graphic to the related byte position within the rendered stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4110.xhtml">GetCuePoints(Double<span id="LSTFA10A090_0"></span>, Double<span id="LSTFA10A090_1"></span>, Double)</a></td><td><div class="summary">
+            Determines silence positions at the beginning and end of a rendered wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4111.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_2"></span>, Int64<span id="LSTFA10A090_3"></span>, Double)</a></td><td><div class="summary">
+            Determines silence positions at the beginning and end of a rendered wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4112.xhtml">GetCuePoints(Double<span id="LSTFA10A090_4"></span>, Double<span id="LSTFA10A090_5"></span>, Double, Double)</a></td><td><div class="summary">
+            Determines silence positions at the beginning and end of a rendered wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4113.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_6"></span>, Int64<span id="LSTFA10A090_7"></span>, Double, Double)</a></td><td><div class="summary">
+            Determines silence positions at the beginning and end of a rendered wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4114.xhtml">GetCuePoints(Double<span id="LSTFA10A090_8"></span>, Double<span id="LSTFA10A090_9"></span>, Double, Double, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4115.xhtml">GetCuePoints(Double<span id="LSTFA10A090_10"></span>, Double<span id="LSTFA10A090_11"></span>, Double, Int32, Int32)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4116.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_12"></span>, Int64<span id="LSTFA10A090_13"></span>, Double, Double, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4117.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_14"></span>, Int64<span id="LSTFA10A090_15"></span>, Double, Int32, Int32)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4118.xhtml">GetCuePoints(Double<span id="LSTFA10A090_16"></span>, Double<span id="LSTFA10A090_17"></span>, Double, Double, Int32, Int32)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4119.xhtml">GetCuePoints(Double<span id="LSTFA10A090_18"></span>, Double<span id="LSTFA10A090_19"></span>, Double, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4120.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_20"></span>, Int64<span id="LSTFA10A090_21"></span>, Double, Double, Int32, Int32)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4121.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_22"></span>, Int64<span id="LSTFA10A090_23"></span>, Double, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4122.xhtml">GetCuePoints(Double<span id="LSTFA10A090_24"></span>, Double<span id="LSTFA10A090_25"></span>, Double, Double, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4123.xhtml">GetCuePoints(Int64<span id="LSTFA10A090_26"></span>, Int64<span id="LSTFA10A090_27"></span>, Double, Double, Int32, Int32, Boolean)</a></td><td><div class="summary">
+            Determines silence positions of a rendered wave form within a given range.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4124.xhtml">GetMarker</a></td><td><div class="summary">
+            Returns a given marker position.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4125.xhtml">GetMarkerCount</a></td><td><div class="summary">
+            Returns the number of markers within the wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4126.xhtml">GetMarkers</a></td><td><div class="summary">
+            Returns an array of strings containing all marker names.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4127.xhtml">GetMarkerSec</a></td><td><div class="summary">
+            Returns a given marker position.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4128.xhtml">GetNormalizationGain</a></td><td><div class="summary">
+            Determines a gain factor (normalization), so that the maximum peak level of the sample data will be at 0 dB.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4130.xhtml">GetVolumeLevel(Double, Boolean, Double<span id="LSTFA10A090_28"></span>, Single<span id="LSTFA10A090_29"></span>)</a></td><td><div class="summary">
+            Returns the volume level at the given position of the volume curve.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4131.xhtml">GetVolumeLevel(Int64, Boolean, Int64<span id="LSTFA10A090_30"></span>, Single<span id="LSTFA10A090_31"></span>)</a></td><td><div class="summary">
+            Returns the volume level at the given position of the volume curve.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4133.xhtml">GetVolumePoint(Double)</a></td><td><div class="summary">
+            Returns the level of a given volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4134.xhtml">GetVolumePoint(Int32)</a></td><td><div class="summary">
+            Returns a certain volume point at the given index.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4135.xhtml">GetVolumePoint(Int64)</a></td><td><div class="summary">
+            Returns the level of a given volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4136.xhtml">GetVolumePointCount</a></td><td><div class="summary">
+            Returns the number of volume points within the wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4137.xhtml">IsZeroCrossingFrame</a></td><td><div class="summary">
+            Detects, if the two given positions reflect a zero crossing.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4138.xhtml">PeakLevelOfFrame</a></td><td><div class="summary">
+            Returns the peak level (between 0 and 32767) of a given frame position.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4140.xhtml">Position2Frames(Double)</a></td><td><div class="summary">
+            Converts a given position (in seconds) to the frame number.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4141.xhtml">Position2Frames(Int64)</a></td><td><div class="summary">
+            Converts a given position (in bytes) to the frame number.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4143.xhtml">Position2Playback(Double)</a></td><td><div class="summary">
+            Converts a given rendering position to the playback position according to the <a href="chap_4082.xhtml">SyncFactor</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4144.xhtml">Position2Playback(Int64)</a></td><td><div class="summary">
+            Converts a given rendering position to the playback position according to the <a href="chap_4082.xhtml">SyncFactor</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4146.xhtml">Position2Rendering(Double)</a></td><td><div class="summary">
+            Converts a given playback position to the rendering position according to the <a href="chap_4082.xhtml">SyncFactor</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4147.xhtml">Position2Rendering(Int64)</a></td><td><div class="summary">
+            Converts a given playback position to the rendering position according to the <a href="chap_4082.xhtml">SyncFactor</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4148.xhtml">RemoveMarker</a></td><td><div class="summary">
+            Removes an existing marker from the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4150.xhtml">RemoveVolumePoint(Double)</a></td><td><div class="summary">
+            Removes an existing volume point from the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4151.xhtml">RemoveVolumePoint(Int64)</a></td><td><div class="summary">
+            Removes an existing volume point from the WaveForm.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4153.xhtml">RemoveVolumePointsBetween(Double, Double)</a></td><td><div class="summary">
+            Removes all volume points between the two given points exclusive.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4154.xhtml">RemoveVolumePointsBetween(Int64, Int64)</a></td><td><div class="summary">
+            Removes all volume points between the two given points exclusive.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4156.xhtml">RenderRecording<span id="LSTFA10A090_32">()</span></a></td><td><div class="summary">
+            Renders live recorded data and generates the WaveForm data for it.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4157.xhtml">RenderRecording(IntPtr, Int32)</a></td><td><div class="summary">
+            Renders live recorded data and generates the WaveForm data for it.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4159.xhtml">RenderStart(Boolean, BASSFlag)</a></td><td><div class="summary">
+            Start the rendering process for the <a href="chap_4070.xhtml">FileName</a> given (peak levels will be scanned).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a></td><td><div class="summary">
+            Start the rendering process for the specified decoding stream (peak levels will be scanned).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4161.xhtml">RenderStart(Boolean, ThreadPriority, BASSFlag)</a></td><td><div class="summary">
+            Start the rendering process for the <a href="chap_4070.xhtml">FileName</a> given (peak levels will be scanned).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4162.xhtml">RenderStart(Boolean, BASSFlag, IntPtr, Int64)</a></td><td><div class="summary">
+            Start the rendering process for audio data located at the <span class="parameter">memory</span> position (peak levels will be scanned).
+            Note: The <a href="chap_4070.xhtml">FileName</a> will be ignored.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4163.xhtml">RenderStart(Int32, Boolean, Boolean, Int64)</a></td><td><div class="summary">
+            Start the rendering process for the specified decoding stream (peak levels will be scanned).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4164.xhtml">RenderStart(Int32, Boolean, ThreadPriority, Boolean, Int64)</a></td><td><div class="summary">
+            Start the rendering process for the specified decoding stream (peak levels will be scanned).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4166.xhtml">RenderStartRecording(Int32, Int32, Int32)</a></td><td><div class="summary">
+            Start a live recording rendering process for the specified non-decoding handle (peak levels will not be scanned at this point).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4167.xhtml">RenderStartRecording(Int32, Single, Single)</a></td><td><div class="summary">
+            Start a live recording rendering process for the specified stream handle (peak levels will not be scanned at this point).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4168.xhtml">RenderStop</a></td><td><div class="summary">
+            Stops a currently running rendering process.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4169.xhtml">RenderStopRecording</a></td><td><div class="summary">
+            Stops live recording rendering.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4170.xhtml">Reset</a></td><td><div class="summary">
+            Resets the wave form.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4172.xhtml">SearchVolumePoint(Double)</a></td><td><div class="summary">
+            Searches for a certain volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4173.xhtml">SearchVolumePoint(Int64)</a></td><td><div class="summary">
+            Searches for a certain volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4174.xhtml">SearchVolumePoint(Double, WaveForm<span id="LSTFA10A090_33">.</span>VolumePoint<span id="LSTFA10A090_34"></span>, WaveForm<span id="LSTFA10A090_35">.</span>VolumePoint<span id="LSTFA10A090_36"></span>)</a></td><td><div class="summary">
+            Searches for a certain volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4175.xhtml">SearchVolumePoint(Int64, WaveForm<span id="LSTFA10A090_37">.</span>VolumePoint<span id="LSTFA10A090_38"></span>, WaveForm<span id="LSTFA10A090_39">.</span>VolumePoint<span id="LSTFA10A090_40"></span>)</a></td><td><div class="summary">
+            Searches for a certain volume point.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4176.xhtml">SyncPlayback</a></td><td><div class="summary">
+            Sets a playback channel to synchronize the wave form positions.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4178.xhtml">WaveFormLoadFromFile(String)</a></td><td><div class="summary">
+            Loads a rendered WaveForm from a file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4179.xhtml">WaveFormLoadFromFile(String, Boolean)</a></td><td><div class="summary">
+            Loads a rendered WaveForm from a file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4181.xhtml">WaveFormLoadFromMemory(<span id="LSTFA10A090_41"></span>Byte<span id="LSTFA10A090_42">[]</span>)</a></td><td><div class="summary">
+            Loads a rendered WaveForm from a byte array.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4182.xhtml">WaveFormLoadFromMemory(<span id="LSTFA10A090_43"></span>Byte<span id="LSTFA10A090_44">[]</span>, Boolean)</a></td><td><div class="summary">
+            Loads a rendered WaveForm from a byte array.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4184.xhtml">WaveFormSaveToFile(String)</a></td><td><div class="summary">
+            Saves a rendered WaveForm to a file (uncompressed).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4185.xhtml">WaveFormSaveToFile(String, Boolean)</a></td><td><div class="summary">
+            Saves a rendered WaveForm to a file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4187.xhtml">WaveFormSaveToMemory<span id="LSTFA10A090_45">()</span></a></td><td><div class="summary">
+            Saves a rendered WaveForm to a byte array.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4188.xhtml">WaveFormSaveToMemory(Boolean)</a></td><td><div class="summary">
+            Saves a rendered WaveForm to a byte array.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

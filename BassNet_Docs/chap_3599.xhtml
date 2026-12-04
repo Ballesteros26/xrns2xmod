@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderOPUS Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderOPUS Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_3597.xhtml">EncoderOPUS</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3600.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This return the default extension of an output file for this encoder (".opus").
+            </div> (Overrides <a href="chap_2919.xhtml">BaseEncoder<span id="LST66657A3_0">.</span>DefaultOutputExtension</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3601.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div> (Overrides <a href="chap_2920.xhtml">BaseEncoder<span id="LST66657A3_1">.</span>EffectiveBitrate</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3602.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            Gets the actual encoder command-line string (using all OPUS_xxx properties).
+            </div> (Overrides <a href="chap_2921.xhtml">BaseEncoder<span id="LST66657A3_2">.</span>EncoderCommandLine</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3603.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property return <span class="keyword"><span id="LST66657A3_3"></span></span>, if the file "opusenc.exe" exists in the <a href="chap_2922.xhtml">EncoderDirectory</a> - else <span class="keyword"><span id="LST66657A3_4"></span></span> is returned.
+            </div> (Overrides <a href="chap_2923.xhtml">BaseEncoder<span id="LST66657A3_5">.</span>EncoderExists</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3604.xhtml">EncoderType</a></td><td><div class="summary">
+            Gets a value indicating the type of content. Here BASS_CTYPE_STREAM_OPUS is always returned.
+            </div> (Overrides <a href="chap_2925.xhtml">BaseEncoder<span id="LST66657A3_6">.</span>EncoderType</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2926.xhtml">Force16Bit</a></td><td><div class="summary">
+            Gets or Sets if a encoding in 16-bit sample data should be forced (default is <span class="keyword"><span id="LST66657A3_7"></span></span>).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2928.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LST66657A3_8"></span></span> will be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2929.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_2948.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LST66657A3_9"></span></span> must be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3605.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            "opusenc.exe" implements STDOUT, so <span class="keyword"><span id="LST66657A3_10"></span></span> is always returned.
+            </div> (Overrides <a href="chap_2933.xhtml">BaseEncoder<span id="LST66657A3_11">.</span>SupportsSTDOUT</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3597.xhtml">EncoderOPUS Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

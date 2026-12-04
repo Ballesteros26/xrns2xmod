@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.BassWasapi Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.BassWasapi Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native basswasapi.dll.
+BASSWASAPI makes it simple to use the new Windows CoreAudio driver model as introduced with Vista/Windows7.
+<p>All BASSWASAPI API calls are contained in the main class <a href="chap_4489.xhtml">BassWasapi</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_4489.xhtml">BassWasapi</a> class!</p><p>All BASSWASAPI structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSWASAPI would expect. Those classes needs to be instantiated before their use.</p><p>Beside using the native BassWasapi methods you might also use the <a href="chap_4541.xhtml">BassWasapiHandler</a> class which contains ready-made members for direct and more simple WASAPI usage together with a BASS channel.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4454.xhtml">BASS_WASAPI_DEVICEINFO</a></td><td><div class="summary">
+            Used with <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a> to retrieve information on a Wasapi device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4476.xhtml">BASS_WASAPI_INFO</a></td><td><div class="summary">
+            Used with <a href="chap_4508.xhtml">BASS_WASAPI_GetInfo(BASS_WASAPI_INFO)</a> to retrieve information on the current device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4489.xhtml">BassWasapi</a></td><td><div class="summary">
+            .NET API wrapper for BASSWASAPI.DLL
+            <p>Requires: basswasapi.dll - Windows Audio Session API driver library - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4541.xhtml">BassWasapiHandler</a></td><td><div class="summary">
+            This class provides ready-made members for direct and more simple WASAPI usage together with BASS channels.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_4582.xhtml">BassWasapiHandlerEventArgs</a></td><td><div class="summary">
+            EventArgs class to be passed as the second parameter of a <a href="chap_4580.xhtml">Notification</a> event handler.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4581.xhtml">BassWasapiHandler<span id="LST2BE3097E_0">.</span>BassWasapiHandlerEventHandler</a></td><td><div class="summary">
+            Definition of the <a href="chap_4580.xhtml">Notification</a> event handler.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4591.xhtml">WASAPINOTIFYPROC</a></td><td><div class="summary">
+            User defined notification callback function.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_4592.xhtml">WASAPIPROC</a></td><td><div class="summary">
+            User defined WASAPI output/input processing callback function (to be used with <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4538.xhtml">BASSWASAPIDeviceInfo</a></td><td><div class="summary">
+            BassWasapi device info flags to be used with <a href="chap_4454.xhtml">BASS_WASAPI_DEVICEINFO</a> and <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4539.xhtml">BASSWASAPIDeviceType</a></td><td><div class="summary">
+            BassWasapi device info types to be used with <a href="chap_4454.xhtml">BASS_WASAPI_DEVICEINFO</a> and <a href="chap_4503.xhtml">BASS_WASAPI_GetDeviceInfo(Int32, BASS_WASAPI_DEVICEINFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4540.xhtml">BASSWASAPIFormat</a></td><td><div class="summary">
+            BassWasapi sample formats to be used with <a href="chap_4476.xhtml">BASS_WASAPI_INFO</a> and <a href="chap_4508.xhtml">BASS_WASAPI_GetInfo(BASS_WASAPI_INFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4587.xhtml">BassWasapiHandlerSyncType</a></td><td><div class="summary">
+            Types of event that has occurred with the <a href="chap_4541.xhtml">BassWasapiHandler</a> class.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4588.xhtml">BASSWASAPIInit</a></td><td><div class="summary">
+            BassWasapi initialization flags to be used with <a href="chap_4519.xhtml">BASS_WASAPI_Init(Int32, Int32, Int32, BASSWASAPIInit, Single, Single, WASAPIPROC, IntPtr)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4589.xhtml">BASSWASAPINotify</a></td><td><div class="summary">
+            BassWasapi sample formats to be used with <a href="chap_4476.xhtml">BASS_WASAPI_INFO</a> and <a href="chap_4508.xhtml">BASS_WASAPI_GetInfo(BASS_WASAPI_INFO)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_4590.xhtml">BASSWASAPIVolume</a></td><td><div class="summary">
+            The BassWasapi Volume curve to use with <a href="chap_4517.xhtml">BASS_WASAPI_GetVolume(BASSWASAPIVolume)</a> and <a href="chap_4529.xhtml">BASS_WASAPI_SetVolume(BASSWASAPIVolume, Single)</a>.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

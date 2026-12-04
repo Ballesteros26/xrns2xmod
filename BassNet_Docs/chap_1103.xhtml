@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSChannelType Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSChannelType Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Channel Type flags to be used with <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> (see also <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a>)
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSChannelType</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSChannelType</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_UNKNOWN"><span class="selflink">BASS_CTYPE_UNKNOWN</span></td><td>0</td><td>
+            Unknown channel format.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_SAMPLE"><span class="selflink">BASS_CTYPE_SAMPLE</span></td><td>1</td><td>
+            Sample channel. (HCHANNEL)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_RECORD"><span class="selflink">BASS_CTYPE_RECORD</span></td><td>2</td><td>
+            Recording channel. (HRECORD)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_MO3"><span class="selflink">BASS_CTYPE_MUSIC_MO3</span></td><td>256</td><td>
+            MO3 format music.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM"><span class="selflink">BASS_CTYPE_STREAM</span></td><td>65536</td><td>
+            User sample stream. This can also be used as a flag to test if the channel is any kind of HSTREAM.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_OGG"><span class="selflink">BASS_CTYPE_STREAM_OGG</span></td><td>65538</td><td>
+            OGG VORBIS format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MP1"><span class="selflink">BASS_CTYPE_STREAM_MP1</span></td><td>65539</td><td>
+            MP1 format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MP2"><span class="selflink">BASS_CTYPE_STREAM_MP2</span></td><td>65540</td><td>
+            MP2 format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MP3"><span class="selflink">BASS_CTYPE_STREAM_MP3</span></td><td>65541</td><td>
+            MP2 format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_AIFF"><span class="selflink">BASS_CTYPE_STREAM_AIFF</span></td><td>65542</td><td>
+            WAV format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_CA"><span class="selflink">BASS_CTYPE_STREAM_CA</span></td><td>65543</td><td>
+            CoreAudio codec stream. Additional information is avaliable via the <a href="chap_0921.xhtml">BASS_TAG_CACODEC</a> tag.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MF"><span class="selflink">BASS_CTYPE_STREAM_MF</span></td><td>65544</td><td>
+            Media Foundation codec stream. Additional information is avaliable via the <a href="chap_1139.xhtml">BASS_TAG_MF</a> tag.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_AM"><span class="selflink">BASS_CTYPE_STREAM_AM</span></td><td>65545</td><td>
+            Android Foundation codec stream. Additional information is avaliable via the <a href="chap_1139.xhtml">BASS_TAG_AM_MIME</a> tag.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_SAMPLE"><span class="selflink">BASS_CTYPE_STREAM_SAMPLE</span></td><td>65546</td><td>
+            A sample (HSAMPLE) stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_DUMMY"><span class="selflink">BASS_CTYPE_STREAM_DUMMY</span></td><td>98304</td><td>
+            A "dummy" stream (using STREAMPROC_DUMMY). 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_DEVICE"><span class="selflink">BASS_CTYPE_STREAM_DEVICE</span></td><td>98305</td><td>
+            A "dummy" stream for device final output mix (using STREAMPROC_DEVICE).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MIXER"><span class="selflink">BASS_CTYPE_STREAM_MIXER</span></td><td>67584</td><td>
+            BASSmix mixer stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_SPLIT"><span class="selflink">BASS_CTYPE_STREAM_SPLIT</span></td><td>67585</td><td>
+            BASSmix splitter stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WAV"><span class="selflink">BASS_CTYPE_STREAM_WAV</span></td><td>262144</td><td>
+            WAV format stream, LOWORD=codec.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WAV_PCM"><span class="selflink">BASS_CTYPE_STREAM_WAV_PCM</span></td><td>327681</td><td>
+            WAV format stream, PCM 16-bit.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WAV_FLOAT"><span class="selflink">BASS_CTYPE_STREAM_WAV_FLOAT</span></td><td>327683</td><td>
+            WAV format stream, FLOAT 32-bit.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_MOD"><span class="selflink">BASS_CTYPE_MUSIC_MOD</span></td><td>131072</td><td>
+            MOD format music. This can also be used as a flag to test if the channel is any kind of HMUSIC.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_MTM"><span class="selflink">BASS_CTYPE_MUSIC_MTM</span></td><td>131073</td><td>
+            MTM format music.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_S3M"><span class="selflink">BASS_CTYPE_MUSIC_S3M</span></td><td>131074</td><td>
+            S3M format music.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_XM"><span class="selflink">BASS_CTYPE_MUSIC_XM</span></td><td>131075</td><td>
+            XM format music.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_MUSIC_IT"><span class="selflink">BASS_CTYPE_MUSIC_IT</span></td><td>131076</td><td>
+            IT format music.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WV"><span class="selflink">BASS_CTYPE_STREAM_WV</span></td><td>66816</td><td>
+            WavPack Lossless format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WV_H"><span class="selflink">BASS_CTYPE_STREAM_WV_H</span></td><td>66817</td><td>
+             WavPack Hybrid Lossless format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WV_L"><span class="selflink">BASS_CTYPE_STREAM_WV_L</span></td><td>66818</td><td>
+            WavPack Lossy format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WV_LH"><span class="selflink">BASS_CTYPE_STREAM_WV_LH</span></td><td>66819</td><td>
+             WavPack Hybrid Lossy format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_CD"><span class="selflink">BASS_CTYPE_STREAM_CD</span></td><td>66048</td><td>
+            Audio-CD, CDA
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WMA"><span class="selflink">BASS_CTYPE_STREAM_WMA</span></td><td>66304</td><td>
+            WMA format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WMA_MP3"><span class="selflink">BASS_CTYPE_STREAM_WMA_MP3</span></td><td>66305</td><td>
+            MP3 over WMA format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_FLAC"><span class="selflink">BASS_CTYPE_STREAM_FLAC</span></td><td>67840</td><td>
+            FLAC format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_FLAC_OGG"><span class="selflink">BASS_CTYPE_STREAM_FLAC_OGG</span></td><td>67841</td><td>
+            FLAC OGG format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_OFR"><span class="selflink">BASS_CTYPE_STREAM_OFR</span></td><td>67072</td><td>
+            Optimfrog format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_APE"><span class="selflink">BASS_CTYPE_STREAM_APE</span></td><td>67328</td><td>
+            APE format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MPC"><span class="selflink">BASS_CTYPE_STREAM_MPC</span></td><td>68096</td><td>
+            MPC format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_AAC"><span class="selflink">BASS_CTYPE_STREAM_AAC</span></td><td>68352</td><td>
+            AAC format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MP4"><span class="selflink">BASS_CTYPE_STREAM_MP4</span></td><td>68353</td><td>
+            MP4 format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_SPX"><span class="selflink">BASS_CTYPE_STREAM_SPX</span></td><td>68608</td><td>
+            Speex format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_ALAC"><span class="selflink">BASS_CTYPE_STREAM_ALAC</span></td><td>69120</td><td>
+            Apple Lossless (ALAC) format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_TTA"><span class="selflink">BASS_CTYPE_STREAM_TTA</span></td><td>69376</td><td>
+            TTA format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_AC3"><span class="selflink">BASS_CTYPE_STREAM_AC3</span></td><td>69632</td><td>
+            AC3 format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_OPUS"><span class="selflink">BASS_CTYPE_STREAM_OPUS</span></td><td>70144</td><td>
+            Opus format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_WINAMP"><span class="selflink">BASS_CTYPE_STREAM_WINAMP</span></td><td>66560</td><td>
+            Winamp input format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_DSD"><span class="selflink">BASS_CTYPE_STREAM_DSD</span></td><td>71424</td><td>
+            Direct Stream Digital (DSD) format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_MIDI"><span class="selflink">BASS_CTYPE_STREAM_MIDI</span></td><td>68864</td><td>
+            MIDI sound format stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_ADX"><span class="selflink">BASS_CTYPE_STREAM_ADX</span></td><td>126976</td><td>
+            ADX format stream.
+            <p>ADX is a lossy proprietary audio storage and compression format developed by CRI Middleware specifically for use in video games, it is derived from ADPCM.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_AIX"><span class="selflink">BASS_CTYPE_STREAM_AIX</span></td><td>126977</td><td>
+            AIX format stream.
+            <p>Only for ADX of all versions (with AIXP support).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_TEMPO"><span class="selflink">BASS_CTYPE_STREAM_TEMPO</span></td><td>127488</td><td>
+            BASS_FX tempo stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_REVERSE"><span class="selflink">BASS_CTYPE_STREAM_REVERSE</span></td><td>127489</td><td>
+            BASS_FX reverse stream.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSChannelType.BASS_CTYPE_STREAM_VIDEO"><span class="selflink">BASS_CTYPE_STREAM_VIDEO</span></td><td>69888</td><td>
+            Video format stream.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

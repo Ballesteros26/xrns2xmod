@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage.MessageWrite16Wave Method (Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage.MessageWrite16Wave Method (Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Writes a 24-bit waveform value (4 bytes) to the <a href="chap_0263.xhtml">Message</a> data buffer  (left-justified).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">MessageWrite16Wave</span>(
+	<span class="keyword">ref</span> <span class="identifier">int</span> <span class="parameter">offset</span>,
+	<span class="identifier">int</span> <span class="parameter">value</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">MessageWrite16Wave</span> ( 
+	<span class="keyword">ByRef</span> <span class="parameter">offset</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">value</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">offset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB283E7D7_2">.</span>Int32</a><span id="LSTB283E7D7_3"></span><br />The zero-base offset (index) of the <a href="chap_0263.xhtml">Message</a> data buffer where to start writing (the offset will be automatically be increased by the number of bytes written).</dd><dt><span class="parameter">value</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB283E7D7_4">.</span>Int32</a><br />The int value (between -8388608 and 8388607) to write to the given position representing the waveform point.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>You first need to initialize the <a href="chap_0263.xhtml">Message</a> data buffer with <a href="chap_0277.xhtml">CreateBuffer(Int32)</a> before being able to write to the buffer.</p><p>Do not call this method after you have prepared the message with <a href="chap_0298.xhtml">Prepare<span id="LSTB283E7D7_5">()</span></a>, since after calling <a href="chap_0298.xhtml">Prepare<span id="LSTB283E7D7_6">()</span></a> this method would have no effect.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0288.xhtml">MessageWrite16Wave Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

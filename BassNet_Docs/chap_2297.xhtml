@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelGetLevel Method (Int32, Single[], Single, BASSLevel)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelGetLevel Method (Int32, Single[], Single, BASSLevel)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the level (peak amplitude) of a mixer source channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix", EntryPoint = "BASS_Mixer_ChannelGetLevelEx")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Mixer_ChannelGetLevel</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">float</span>[] <span class="parameter">levels</span>,
+	<span class="identifier">float</span> <span class="parameter">length</span>,
+	<span class="identifier">BASSLevel</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix", EntryPoint := "BASS_Mixer_ChannelGetLevelEx"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelGetLevel</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">levels</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Single</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSLevel</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF9F1DD26_3">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM, or HRECORD.</dd><dt><span class="parameter">levels</span></dt><dd>Type:&#160;<span id="LSTF9F1DD26_4"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTF9F1DD26_5">.</span>Single</a><span id="LSTF9F1DD26_6"></span><br />The array in which the levels are to be returned.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LSTF9F1DD26_7">.</span>Single</a><br />The amount of data to inspect to calculate the level, in seconds. The maximum is 1 second. 
+            Less data than requested may be used if the full amount is not available, eg. if the source's buffer (determined by the <a href="chap_1104.xhtml">BASS_CONFIG_MIXER_BUFFER</a> config option) is shorter.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1121.xhtml">Un4seen.Bass<span id="LSTF9F1DD26_8">.</span>BASSLevel</a><br />What levels to retrieve. One of the following (see <a href="chap_1121.xhtml">BASSLevel</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_LEVEL_ALL</td><td>Retrieves a separate level for each channel.</td></tr><tr><td>BASS_LEVEL_MONO</td><td>Retrieve a single mono level.</td></tr><tr><td>BASS_LEVEL_STEREO</td><td>Get a stereo level. The left level will be from the even channels, and the right level will be from the odd channels. If there are an odd number of channels then the left and right levels will both include all channels.</td></tr><tr><td>BASS_LEVEL_RMS</td><td>Flag: Get the RMS level. Otherwise the peak level.</td></tr><tr><td>BASS_LEVEL_VOLPAN</td><td>Apply the current <a href="chap_1078.xhtml">BASS_ATTRIB_VOL</a> and <a href="chap_1078.xhtml">BASS_ATTRIB_PAN</a> values and volume and pan envelopes to the level reading. Due to buffering, these values might not be the same as they were when the currently heard data was mixed.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LSTF9F1DD26_9"></span></span> is returned - else <span class="keyword"><span id="LSTF9F1DD26_10"></span></span>, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTF9F1DD26_11">()</span></a> to get the error code.
+            <p>If successful, the requested levels are returned in the <span class="parameter">levels</span> array.</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This function is like the standard <a href="chap_2295.xhtml">BASS_Mixer_ChannelGetLevel(Int32)</a>, but it gets the level from the channel's buffer instead of decoding data from the channel, 
+            which means that the mixer does not miss out on any data. In order to do this, the source channel must have buffering enabled via the <a href="chap_1112.xhtml">BASS_MIXER_CHAN_BUFFER</a> flag.
+            <p>This function measures the level of the channel's sample data, not its level in the mixer output. 
+            It includes the effect of any DSP/FX set on the channel, but not the effect of the channel's <a href="chap_1078.xhtml">BASS_ATTRIB_VOL</a> or <a href="chap_1078.xhtml">BASS_ATTRIB_PAN</a> attributes or matrix mixing or any envelope set via <a href="chap_2311.xhtml">BASS_Mixer_ChannelSetEnvelope(Int32, BASSMIXEnvelope, <span id="LSTF9F1DD26_12"></span>BASS_MIXER_NODE<span id="LSTF9F1DD26_13">[]</span>, Int32)</a>.</p><p>If the mixer is being played by BASS, the returned level will be in sync with what is currently being heard from the mixer. 
+            If another output system is being used, the <a href="chap_1078.xhtml">BASS_ATTRIB_MIXER_LATENCY</a> option can be used to tell the mixer what the latency is so that it can be taken account of, otherwise the channel's most recent data will be used to get the level. 
+            The <a href="chap_1104.xhtml">BASS_CONFIG_MIXER_BUFFER</a> config option determines how far back the level will be available from, so it should be set high enough to cover any latency.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">length</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The channel does not have buffering (BASS_MIXER_CHAN_BUFFER) enabled.</td></tr><tr><td>BASS_ERROR_NOPLAY</td><td>The mixer is not playing.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2294.xhtml">BASS_Mixer_ChannelGetLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

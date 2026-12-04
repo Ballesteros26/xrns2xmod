@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelGetEnvelopePos Method (Int32, BASSMIXEnvelope, Object)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelGetEnvelopePos Method (Int32, BASSMIXEnvelope, Object)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the current position and value of an envelope on a channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmix")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">BASS_Mixer_ChannelGetEnvelopePos</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSMIXEnvelope</span> <span class="parameter">type</span>,
+	<span class="identifier">Object</span> <span class="parameter">value</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmix"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Mixer_ChannelGetEnvelopePos</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSMIXEnvelope</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">value</span> <span class="keyword">As</span> <span class="identifier">Object</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAE0BEB44_1">.</span>Int32</a><br />The mixer source channel handle (which was add via <a href="chap_2323.xhtml">BASS_Mixer_StreamAddChannel(Int32, Int32, BASSFlag)</a> or <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>) beforehand).</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_2340.xhtml">Un4seen.Bass.AddOn.Mix<span id="LSTAE0BEB44_2">.</span>BASSMIXEnvelope</a><br />The envelope to get the position/value of. One of the following (see <a href="chap_2340.xhtml">BASSMIXEnvelope</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIXER_ENV_FREQ</td><td>Sample rate.</td></tr><tr><td>BASS_MIXER_ENV_VOL</td><td>Volume.</td></tr><tr><td>BASS_MIXER_ENV_PAN</td><td>Panning/balance.</td></tr></tbody></table></div></dd><dt><span class="parameter">value</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTAE0BEB44_3">.</span>Object</a><br />A reference to an object to receive the envelope value at the current position (<span class="keyword"><span id="LSTAE0BEB44_4"></span></span> = don't retrieve it).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If successful, the current position of the envelope is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTAE0BEB44_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The envelope's current position is not necessarily what is currently being heard, due to buffering.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not plugged into a mixer.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td><span class="parameter">type</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>There is no envelope of the requested type on the channel.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> pos = BassMix.BASS_Mixer_ChannelGetEnvelope(source, 
+                  BASSMIXEnvelope.BASS_MIXER_ENV_VOL, <span class="highlight-keyword">null</span>);
+Console.WriteLine(<span class="highlight-literal">"Pos={0}"</span>, val);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> pos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMix.BASS_Mixer_ChannelGetEnvelope(source, 
+                             BASSMIXEnvelope.BASS_MIXER_ENV_VOL, <span class="highlight-keyword">Nothing</span>)
+Console.WriteLine(<span class="highlight-literal">"Pos={0}"</span>, pos)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2291.xhtml">BASS_Mixer_ChannelGetEnvelopePos Overload</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

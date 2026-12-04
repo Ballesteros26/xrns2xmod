@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_Get3DPosition Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_Get3DPosition Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the position, velocity, and orientation of the listener.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_Get3DPosition</span>(
+	<span class="identifier">BASS_3DVECTOR</span> <span class="parameter">pos</span>,
+	<span class="identifier">BASS_3DVECTOR</span> <span class="parameter">vel</span>,
+	<span class="identifier">BASS_3DVECTOR</span> <span class="parameter">front</span>,
+	<span class="identifier">BASS_3DVECTOR</span> <span class="parameter">top</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Get3DPosition</span> ( 
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">pos</span> <span class="keyword">As</span> <span class="identifier">BASS_3DVECTOR</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">vel</span> <span class="keyword">As</span> <span class="identifier">BASS_3DVECTOR</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">front</span> <span class="keyword">As</span> <span class="identifier">BASS_3DVECTOR</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">top</span> <span class="keyword">As</span> <span class="identifier">BASS_3DVECTOR</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">pos</span></dt><dd>Type:&#160;<a href="chap_0610.xhtml">Un4seen.Bass<span id="LST9BF4A642_1">.</span>BASS_3DVECTOR</a><br />The position of the listener... <span class="keyword"><span id="LST9BF4A642_2"></span></span> = don't retrieve it.</dd><dt><span class="parameter">vel</span></dt><dd>Type:&#160;<a href="chap_0610.xhtml">Un4seen.Bass<span id="LST9BF4A642_3">.</span>BASS_3DVECTOR</a><br />The listener's velocity... <span class="keyword"><span id="LST9BF4A642_4"></span></span> = don't retrieve it.</dd><dt><span class="parameter">front</span></dt><dd>Type:&#160;<a href="chap_0610.xhtml">Un4seen.Bass<span id="LST9BF4A642_5">.</span>BASS_3DVECTOR</a><br />The direction that the listener's front is pointing... <span class="keyword"><span id="LST9BF4A642_6"></span></span>=don't retrieve it.</dd><dt><span class="parameter">top</span></dt><dd>Type:&#160;<a href="chap_0610.xhtml">Un4seen.Bass<span id="LST9BF4A642_7">.</span>BASS_3DVECTOR</a><br />The direction that the listener's top is pointing... <span class="keyword"><span id="LST9BF4A642_8"></span></span> = don't retrieve it.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LST9BF4A642_9"></span></span> is returned, else <span class="keyword"><span id="LST9BF4A642_10"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST9BF4A642_11">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The <span class="parameter">front</span> and <span class="parameter">top</span> parameters must both be retrieved in a single call, they can not be retrieved individually.</p><p>When using multiple devices, the current thread's device setting (as set with <a href="chap_0564.xhtml">BASS_SetDevice(Int32)</a>) determines which device this function call applies to.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>The device was not initialized with 3D support.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the current listener position only:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_3DVECTOR pos = <span class="highlight-keyword">new</span> BASS_3DVECTOR();
+Bass.BASS_Get3DPosition(pos, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>, <span class="highlight-keyword">null</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> pos <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_3DVECTOR()
+Bass.BASS_Get3DPosition(pos, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>, <span class="highlight-keyword">Nothing</span>)</pre></div></div>
+            Updates the position, velocity and top of the listener:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_3DVECTOR position = <span class="highlight-keyword">new</span> BASS_3DVECTOR(camera.RealPosition.x, camera.RealPosition.y, camera.RealPosition.z);
+BASS_3DVECTOR direction = <span class="highlight-keyword">new</span> BASS_3DVECTOR(camera.RealDirection.x, camera.RealDirection.y, camera.RealDirection.z);
+BASS_3DVECTOR up = <span class="highlight-keyword">new</span> BASS_3DVECTOR(-camera.RealUp.x, -camera.RealUp.y, -camera.RealUp.z);
+
+<span class="highlight-keyword">if</span> (!Bass.BASS_Set3DPosition(position, velocity, direction, up))
+    <span class="highlight-keyword">throw</span> <span class="highlight-keyword">new</span> AudioException(<span class="highlight-literal">"Could not set the 3d position of the listener"</span>, <span class="highlight-literal">"listener"</span>, Bass.BASS_ErrorGetCode());
+
+Bass.BASS_Apply3D();</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> position <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_3DVECTOR(camera.RealPosition.x, camera.RealPosition.y, camera.RealPosition.z)
+<span class="highlight-keyword">Dim</span> direction <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_3DVECTOR(camera.RealDirection.x, camera.RealDirection.y, camera.RealDirection.z)
+<span class="highlight-keyword">Dim</span> up <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> BASS_3DVECTOR(-camera.RealUp.x, -camera.RealUp.y, -camera.RealUp.z)
+
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> Bass.BASS_Set3DPosition(position, velocity, direction, up) <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Throw</span> <span class="highlight-keyword">New</span> AudioException(<span class="highlight-literal">"Could not set the 3d position of the listener"</span>, <span class="highlight-literal">"listener"</span>, Bass.BASS_ErrorGetCode())
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+
+Bass.BASS_Apply3D()</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

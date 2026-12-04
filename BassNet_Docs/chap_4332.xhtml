@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelEnableMirror Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelEnableMirror Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enables an output channel, and makes it mirror another channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelEnableMirror</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">bool</span> <span class="parameter">input2</span>,
+	<span class="identifier">int</span> <span class="parameter">channel2</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelEnableMirror</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">input2</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel2</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB4C015D9_1">.</span>Int32</a><br />The output channel number... 0 = first.</dd><dt><span class="parameter">input2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTB4C015D9_2">.</span>Boolean</a><br />Mirroring an input channel? <span class="keyword"><span id="LSTB4C015D9_3"></span></span> = an output channel.</dd><dt><span class="parameter">channel2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTB4C015D9_4">.</span>Int32</a><br />The channel to mirror.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LSTB4C015D9_5"></span></span> is returned, else <span class="keyword"><span id="LSTB4C015D9_6"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTB4C015D9_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function allows an input or output channel to be duplicated in other output channel. This can be achieved using normal <a href="chap_4289.xhtml">ASIOPROC</a> processing, but it's more efficient to let BASSASIO simply copy the data from one channel to another.</p><p>Mirror channels can't be joined together to form multi-channel mirrors. Instead, to mirror multiple channels, an individual mirror should be setup for each of them.</p><p>After <a href="chap_4378.xhtml">BASS_ASIO_Start(Int32)</a> has been called to begin processing, it's not possible to setup new mirror channels, but it is still possible to change the channel that a mirror is mirroring.</p><p>When mirroring an output channel that hasn't been enabled, the mirror channel will just produce silence. When mirroring an input channel that hasn't already been enabled, the channel is automatically enabled for processing when <a href="chap_4378.xhtml">BASS_ASIO_Start(Int32)</a> is called, so that it can be mirrored. 
+            If the mirror is switched to a disabled input channel once processing has begun, then it will produce silence.</p><p>A mirror channel can be made to have a different volume level to the channel that it's mirroring, using <a href="chap_4346.xhtml">BASS_ASIO_ChannelSetVolume(Boolean, Int32, Single)</a>. The volume setting is cumulative. 
+            For example, if the mirror channel has a volume setting of 0.5 and the mirrored channel has a volume setting of 0.4, the effective volume of the mirror channel will be 0.2 (0.5 x 0.4).</p><p><a href="chap_4330.xhtml">BASS_ASIO_ChannelEnable(Boolean, Int32, ASIOPROC, IntPtr)</a> can be used to disable a mirror channel.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_START</td><td>The device has been started - it needs to be stopped before enabling channels.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>At least one of the channels is invalid.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>It is not possible to mirror channels that do not have the same sample format.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Enable output channel 0, and mirror it to channel 1 for stereo output:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> Un4seen.Bass;
+<span class="highlight-keyword">using</span> Un4seen.BassAsio;
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                  BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+    <span class="highlight-comment">// now setup ASIO</span>
+    _myAsioProc = <span class="highlight-keyword">new</span> ASIOPROC(AsioCallback);
+    <span class="highlight-comment">// enable 1st output channel...(0=first)</span>
+    BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-keyword">new</span> IntPtr(stream));
+    <span class="highlight-comment">// mirror it to channel 1</span>
+    BassAsio.BASS_ASIO_ChannelEnableMirror(<span class="highlight-number">1</span>, <span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>);
+    <span class="highlight-comment">// and start playing it...start output using default buffer/latency</span>
+    BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>);
+}
+...
+<span class="highlight-keyword">private</span> ASIOPROC _myAsioProc; <span class="highlight-comment">// make it global, so that it can not be removed by the GC</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> AsioCallback(<span class="highlight-keyword">bool</span> input, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-comment">// Note: 'user' contains the underlying stream channel (see above)</span>
+    <span class="highlight-comment">// We can simply use the bass method to get some data from a decoding channel </span>
+    <span class="highlight-comment">// and store it to the asio buffer in the same moment...</span>
+    <span class="highlight-keyword">return</span> Bass.BASS_ChannelGetData(user.ToInt32(), buffer, length);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> Un4seen.Bass
+<span class="highlight-keyword">Imports</span> Un4seen.BassAsio
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, 
+                             BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' now setup ASIO</span>
+  _myAsioProc = <span class="highlight-keyword">New</span> ASIOPROC(<span class="highlight-keyword">AddressOf</span> AsioCallback)
+  <span class="highlight-comment">' enable 1st output channel...(0=first)</span>
+  BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-keyword">New</span> IntPtr(stream))
+  // mirror it <span class="highlight-keyword">to</span> channel <span class="highlight-number">1</span>
+  BassAsio.BASS_ASIO_ChannelEnableMirror(<span class="highlight-number">1</span>, <span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>)
+  <span class="highlight-comment">' and start playing it...start output using default buffer/latency</span>
+  BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> _myAsioProc <span class="highlight-keyword">As</span> ASIOPROC <span class="highlight-comment">' make it global, so that it can not be removed by the GC</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> AsioCallback(input <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, 
+                              length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-comment">' Note: 'user' contains the underlying stream channel (see above)</span>
+  <span class="highlight-comment">' We can simply use the bass method to get some data from a decoding channel </span>
+  <span class="highlight-comment">' and store it to the asio buffer in the same moment...</span>
+  <span class="highlight-keyword">Return</span> Bass.BASS_ChannelGetData(user.ToInt32(), buffer, length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

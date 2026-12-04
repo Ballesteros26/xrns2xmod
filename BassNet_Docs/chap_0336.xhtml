@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_ChannelGetLevel Method (Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_ChannelGetLevel Method (Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the level (peak amplitude) of a sample, stream, MOD music or recording channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_ChannelGetLevel</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ChannelGetLevel</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD363D018_1">.</span>Int32</a><br />The channel handle... a HCHANNEL, HMUSIC, HSTREAM, or HRECORD.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If an error occurs, -1 is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTD363D018_2">()</span></a> to get the error code.
+            <p>If successful, the level of the left channel is returned in the low word (low 16-bits, use <a href="chap_1250.xhtml">LowWord32(Int32)</a>), and the level of the right channel is returned in the high word (high 16-bits, use <a href="chap_1224.xhtml">HighWord32(Int32)</a>). If the channel is mono, then the low word is duplicated in the high word. 
+            The level ranges linearly from 0 (silent) to 32768 (max). 0 will be returned when a channel is stalled.</p><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function measures the level of the channel's sample data, not the level of the channel in the final output mix, 
+            so the channel's volume and panning/balance (as set with <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>, BASS_ATTRIB_VOL or BASS_ATTRIB_PAN) does not affect it.
+            The effect of any DSP/FX set on the channel is present in the measurement, except for DX8 effects when using the "With FX flag" <a>DX8 effect implementation</a>.</p><p>For channels that are more than stereo, the left level will include all left channels (eg. front-left, rear-left, center), and the right will include all right (front-right, rear-right, LFE).
+            If there are an odd number of channels then the left and right levels will include all channels. If the level of each individual channel is required, that is available from the other overload(s).</p><p>20ms of data is inspected to calculate the level. When used with a decoding channel, that means 20ms of data needs to be decoded from the channel in order to calculate the level, and that data is then gone, eg. it is not available to a subsequent <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> call.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not a valid channel.</td></tr><tr><td>BASS_ERROR_NOPLAY</td><td>The channel is not playing.</td></tr><tr><td>BASS_ERROR_ENDED</td><td>The decoding channel has reached the end.</td></tr><tr><td>BASS_ERROR_BUFLOST</td><td>Should not happen... check that a valid window handle was used with <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the left and right levels of a stereo channel:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> level = Bass.BASS_ChannelGetLevel(channel);
+<span class="highlight-keyword">int</span> left = Utils.LowWord32(level); <span class="highlight-comment">// the left level</span>
+<span class="highlight-keyword">int</span> right = Utils.HighWord32(level); <span class="highlight-comment">// the right level</span></pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> level <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetLevel(channel)
+<span class="highlight-keyword">Dim</span> left <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Utils.LowWord32(level) <span class="highlight-comment">' the left level</span>
+<span class="highlight-keyword">Dim</span> right <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Utils.HighWord32(level) <span class="highlight-comment">' the right level</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0335.xhtml">BASS_ChannelGetLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

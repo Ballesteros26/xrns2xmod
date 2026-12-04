@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>SHOUTcast Constructor (IBaseEncoder, Boolean)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>SHOUTcast Constructor (IBaseEncoder, Boolean)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance for a SHOUTcast configuration parameter setting.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">SHOUTcast</span>(
+	<span class="identifier">IBaseEncoder</span> <span class="parameter">encoder</span>,
+	<span class="identifier">bool</span> <span class="parameter">useBASS</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">encoder</span> <span class="keyword">As</span> <span class="identifier">IBaseEncoder</span>,
+	<span class="parameter">useBASS</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">encoder</span></dt><dd>Type:&#160;<a href="chap_3846.xhtml">Un4seen.Bass.Misc<span id="LST3C5145D0_0">.</span>IBaseEncoder</a><br />The output encoder instance to be used.</dd><dt><span class="parameter">useBASS</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST3C5145D0_1">.</span>Boolean</a><br /><span class="keyword"><span id="LST3C5145D0_2"></span></span>, if BASSenc should be used to handle all cast server handling. <span class="keyword"><span id="LST3C5145D0_3"></span></span>, if the internal implementation should be used.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/3w1b3114">ArgumentException</a></td><td>Invalid EncoderType (only MP3 and AAC is supported)!</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>An instance of this class is needed in order to create a <a href="chap_2970.xhtml">BroadCast</a> instance.
+            <p>Please note, that you need an appropriate encoder for SHOUTcast streaming. For MP3 streaming we recommend using the latest stable version of LAME (see <a href="chap_3432.xhtml">EncoderLAME</a>).</p><p>When streaming in AACplus format an external encoder is needed as well, which accepts pcm data from STDIN and is able to send it's encoded data to STDOUT.
+            As of today the only 'free' AACplus encoders comes with Winamp - you might use the 'enc_aacPlus.exe' (see <a href="chap_3774.xhtml">EncoderWinampAACplus</a>) or 'fhgaacenc.exe' (see <a href="chap_3388.xhtml">EncoderFHGAACplus</a>) with it.</p><p>Also take care of all neccessary patent and license issues when streaming or broadcasting!</p><p>Use the <a href="chap_3980.xhtml">UseBASS</a> property to decide, whether you want to use the BASS build-in streaming support (default) or if you want to use the BASS.NET internal implementation.
+            The major difference is, that the BASS.NET implementation allows you to use <a href="chap_3943.xhtml">SendData(IntPtr, Int32)</a> manually.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Creates a SHOUTcast configuration instance.
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create an encoder instance</span>
+EncoderLAME lame = <span class="highlight-keyword">new</span> EncoderLAME(_recHandle);
+lame.LAME_Bitrate = (<span class="highlight-keyword">int</span>)EncoderLAME.BITRATE.kbps_56;
+lame.LAME_Mode = EncoderLAME.LAMEMode.Mono;
+lame.LAME_TargetSampleRate = (<span class="highlight-keyword">int</span>)EncoderLAME.SAMPLERATE.Hz_22050;
+lame.LAME_Quality = EncoderLAME.LAMEQuality.Quality;
+
+<span class="highlight-comment">// now create the SHOUTcast instance using LAME</span>
+SHOUTcast shoutcast = <span class="highlight-keyword">new</span> SHOUTcast(lame, <span class="highlight-keyword">true</span>);
+shoutcast.ServerAddress = <span class="highlight-literal">"http://serveraddress.com"</span>;
+shoutcast.ServerPort = <span class="highlight-number">8000</span>;
+shoutcast.Password = <span class="highlight-literal">"password"</span>;
+...</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create an encoder instance</span>
+<span class="highlight-keyword">Dim</span> lame <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> EncoderLAME(_recHandle)
+lame.LAME_Bitrate = <span class="highlight-keyword">CInt</span>(EncoderLAME.BITRATE.kbps_56)
+lame.LAME_Mode = EncoderLAME.LAMEMode.Mono
+lame.LAME_TargetSampleRate = <span class="highlight-keyword">CInt</span>(EncoderLAME.SAMPLERATE.Hz_22050)
+lame.LAME_Quality = EncoderLAME.LAMEQuality.Quality
+
+<span class="highlight-comment">' now create the SHOUTcast instance using LAME</span>
+<span class="highlight-keyword">Dim</span> shoutcast <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> SHOUTcast(lame, <span class="highlight-keyword">True</span>)
+shoutcast.ServerAddress = <span class="highlight-literal">"http://serveraddress.com"</span>
+shoutcast.ServerPort = <span class="highlight-number">8000</span>
+shoutcast.Password = <span class="highlight-literal">"password"</span>
+...</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3928.xhtml">SHOUTcast Class</a></div><div class="seeAlsoStyle"><a href="chap_3929.xhtml">SHOUTcast Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

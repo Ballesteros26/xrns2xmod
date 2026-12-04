@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMix.BASS_Mixer_ChannelGetData Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMix.BASS_Mixer_ChannelGetData Method</h1>
+<span class="introStyle"></span> <div class="OH_CollapsibleAreaRegion"><h2>Overload List</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="overloadMembersList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2286.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST785BDA53_1"></span>Byte<span id="LST785BDA53_2">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed byte[] to reference the buffer data!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2287.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST785BDA53_3"></span>Int16<span id="LST785BDA53_4">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed short[] to reference the buffer data as 16-bit values - each element will represent one channel in this case!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2288.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST785BDA53_5"></span>Int32<span id="LST785BDA53_6">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data of a mixer source channel.
+            This overload uses a managed int[] to reference the buffer data (Note: an int is 32-bit meaning if we expect to receive 16-bit data stereo a single int value will contain 2 x 16-bit, so a full stereo pair of data)!
+            SHOULD ONLY BE USED, if the stream was created WITHOUT BASS_SAMPLE_FLOAT or BASS_SAMPLE_8BITS!
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2289.xhtml">BASS_Mixer_ChannelGetData(Int32, IntPtr, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a mixer source channel.
+            This overload uses an IntPtr to reference the buffer data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2290.xhtml">BASS_Mixer_ChannelGetData(Int32, <span id="LST785BDA53_7"></span>Single<span id="LST785BDA53_8">[]</span>, Int32)</a></td><td><div class="summary">
+            Retrieves the immediate sample data (or an FFT representation of it) of a mixer source channel.
+            This overload uses a managed float[] to reference the buffer data as 32-bit!
+            SHOULD ONLY BE USED, if the stream was created with BASS_SAMPLE_FLOAT!
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2282.xhtml">BassMix Class</a></div><div class="seeAlsoStyle"><a href="chap_2274.xhtml">Un4seen.Bass.AddOn.Mix Namespace</a></div>
+  </div>
+</body>
+</html>

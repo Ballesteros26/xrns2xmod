@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsio.BASS_ASIO_ChannelEnable Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsio.BASS_ASIO_ChannelEnable Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Enable/disable processing of an Asio channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassasio")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_ASIO_ChannelEnable</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">int</span> <span class="parameter">channel</span>,
+	<span class="identifier">ASIOPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassasio"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_ASIO_ChannelEnable</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">ASIOPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LSTACF5558A_1">.</span>Boolean</a><br />Dealing with an input channel? <span class="keyword"><span id="LSTACF5558A_2"></span></span> = an output channel.</dd><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTACF5558A_3">.</span>Int32</a><br />The input/output channel number... 0 = first.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_4289.xhtml">Un4seen.BassAsio<span id="LSTACF5558A_4">.</span>ASIOPROC</a><br />The user defined function to process the channel... <span class="keyword"><span id="LSTACF5558A_5"></span></span> = disable the channel.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTACF5558A_6">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, then <span class="keyword"><span id="LSTACF5558A_7"></span></span> is returned, else <span class="keyword"><span id="LSTACF5558A_8"></span></span> is returned. Use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LSTACF5558A_9">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>All ASIO channels are mono. Stereo (and above) channels can be formed by joining multiple channels together using <a href="chap_4341.xhtml">BASS_ASIO_ChannelJoin(Boolean, Int32, Int32)</a>.</p><p>Use <a href="chap_4378.xhtml">BASS_ASIO_Start(Int32)</a> to begin processing the enabled channels.</p><p>You might also use this function on an already enabled ASIO channel if you just want to change the <a href="chap_4289.xhtml">ASIOPROC</a> which should be used.
+            However changing the callback procedure to <span class="keyword"><span id="LSTACF5558A_10"></span></span> would disable the channel - which is only possible, if the ASIO device is stopped.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a> has not been successfully called.</td></tr><tr><td>BASS_ERROR_START</td><td>The device has been started - it needs to be stopped before (dis)enabling channels.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>The <span class="parameter">input</span> and <span class="parameter">channel</span> combination is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> Un4seen.Bass;
+<span class="highlight-keyword">using</span> Un4seen.BassAsio;
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero);
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD);
+...
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+    <span class="highlight-comment">// now setup ASIO</span>
+    _myAsioProc = <span class="highlight-keyword">new</span> ASIOPROC(AsioCallback);
+    <span class="highlight-comment">// enable 1st output channel...(0=first)</span>
+    BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-keyword">new</span> IntPtr(stream));
+    <span class="highlight-comment">// and join the next channels to it</span>
+    BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">false</span>, <span class="highlight-number">1</span>, <span class="highlight-number">0</span>);
+    <span class="highlight-comment">// since we joined the channels, the next commands will apply to all channles joined</span>
+    <span class="highlight-comment">// so setting the values to the first channels changes them all automatically</span>
+    <span class="highlight-comment">// set the source format (float, as the decoding channel is)</span>
+    BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">false</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT);
+    <span class="highlight-comment">// and start playing it...start output using default buffer/latency</span>
+    BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>);
+}
+...
+<span class="highlight-keyword">private</span> ASIOPROC _myAsioProc; <span class="highlight-comment">// make it global, so that it can not be removed by the Garbage Collector</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> AsioCallback(<span class="highlight-keyword">bool</span> input, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-comment">// Note: 'user' contains the underlying stream channel (see above)</span>
+    <span class="highlight-comment">// We can simply use the bass method to get some data from a decoding channel </span>
+    <span class="highlight-comment">// and store it to the asio buffer in the same moment...</span>
+    <span class="highlight-keyword">return</span> Bass.BASS_ChannelGetData(user.ToInt32(), buffer, length);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> Un4seen.Bass
+<span class="highlight-keyword">Imports</span> Un4seen.BassAsio
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, IntPtr.Zero)
+BassAsio.BASS_ASIO_Init(<span class="highlight-number">0</span>, BASSASIOInit.BASS_ASIO_THREAD)
+...
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"test.mp3"</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_DECODE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' now setup ASIO</span>
+  _myAsioProc = <span class="highlight-keyword">New</span> ASIOPROC(<span class="highlight-keyword">AddressOf</span> AsioCallback)
+  <span class="highlight-comment">' enable 1st output channel...(0=first)</span>
+  BassAsio.BASS_ASIO_ChannelEnable(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, _myAsioProc, <span class="highlight-keyword">New</span> IntPtr(stream))
+  <span class="highlight-comment">' and join the next channels to it</span>
+  BassAsio.BASS_ASIO_ChannelJoin(<span class="highlight-keyword">False</span>, <span class="highlight-number">1</span>, <span class="highlight-number">0</span>)
+  <span class="highlight-comment">' since we joined the channels, the next commands will apply to all channles joined</span>
+  <span class="highlight-comment">' so setting the values to the first channels changes them all automatically</span>
+  <span class="highlight-comment">' set the source format (float, as the decoding channel is)</span>
+  BassAsio.BASS_ASIO_ChannelSetFormat(<span class="highlight-keyword">False</span>, <span class="highlight-number">0</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT)
+  <span class="highlight-comment">' and start playing it...start output using default buffer/latency</span>
+  BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-keyword">Private</span> _myAsioProc <span class="highlight-keyword">As</span> ASIOPROC <span class="highlight-comment">' make it global, so that it can not be removed by the Garbage Collector</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> AsioCallback(input <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-comment">' Note: 'user' contains the underlying stream channel (see above)</span>
+  <span class="highlight-comment">' We can simply use the bass method to get some data from a decoding channel </span>
+  <span class="highlight-comment">' and store it to the asio buffer in the same moment...</span>
+  <span class="highlight-keyword">Return</span> Bass.BASS_ChannelGetData(user.ToInt32(), buffer, length)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4327.xhtml">BassAsio Class</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_StreamCreate Method (Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_StreamCreate Method (Int32, Int32, BASSFlag, STREAMPROC, IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a user sample stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_StreamCreate</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">STREAMPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_StreamCreate</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">STREAMPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAA8063DD_1">.</span>Int32</a><br />The default sample rate. The sample rate can be changed using <a href="chap_0388.xhtml">BASS_ChannelSetAttribute(Int32, BASSAttribute, Single)</a>.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTAA8063DD_2">.</span>Int32</a><br />The number of channels... 1 = mono, 2 = stereo, 4 = quadraphonic, 6 = 5.1, 8 = 7.1. More than stereo requires WDM drivers, and the SPEAKER flags are ignored.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTAA8063DD_3">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>Use 8-bit resolution. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then the stream is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data. WDM drivers or the BASS_STREAM_DECODE flag are required to use this flag. See <a>Floating-point channels</a> for more info.</td></tr><tr><td>BASS_SAMPLE_3D</td><td>Use 3D functionality. This is ignored if BASS_DEVICE_3D wasn't specified when calling <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 3D streams must be mono (chans=1). The SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_STREAM_AUTOFREE</td><td>Automatically free the stream's resources when it has reached the end, or when <a href="chap_0404.xhtml">BASS_ChannelStop(Int32)</a> (or <a href="chap_0567.xhtml">BASS_Stop<span id="LSTAA8063DD_4">()</span></a>) is called.</td></tr><tr><td>BASS_STREAM_DECODE</td><td>Decode the sample data, without outputting it. Use <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> to retrieve decoded sample data. The BASS_SAMPLE_SOFTWARE, BASS_SAMPLE_3D, BASS_SAMPLE_FX, BASS_STREAM_AUTOFREE and SPEAKER flags can not be used together with this flag.</td></tr><tr><td>BASS_SPEAKER_xxx</td><td><a>Speaker assignment flags</a>.</td></tr></tbody></table></div></dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1165.xhtml">Un4seen.Bass<span id="LSTAA8063DD_5">.</span>STREAMPROC</a><br />The user defined stream writing function (see <a href="chap_1165.xhtml">STREAMPROC</a>).
+            <p>To create a DUMMY stream use the <a href="chap_0574.xhtml">BASS_StreamCreateDummy(Int32, Int32, BASSFlag, IntPtr)</a> method.</p><p>To create a PUSH stream use the <a href="chap_0580.xhtml">BASS_StreamCreatePush(Int32, Int32, BASSFlag, IntPtr)</a> method.</p><p>To create a DEVICE stream use the <a href="chap_0572.xhtml">BASS_StreamCreateDevice(Int32, Int32, BASSFlag, IntPtr)</a> method.</p></dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTAA8063DD_6">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTAA8063DD_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Sample streams allow any sample data to be played through BASS, and are particularly useful for playing a large amount of sample data without requiring a large amount of memory.
+            If you wish to play a sample format that BASS does not support, then you can create a stream and decode the sample data into it.</p><p>BASS can automatically stream MP3, MP2, MP1, OGG, WAV and AIFF files, using <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a>, and also from HTTP and FTP servers, 
+            using <a href="chap_0581.xhtml">BASS_StreamCreateURL(String, Int32, BASSFlag, DOWNLOADPROC, IntPtr)</a>, <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a> allows streaming from other sources too.</p><p>However, the callback method must deliver PCM sample data as specified, so opening an MP3 file and just passing that file data will not work here.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>Only decoding channels (BASS_STREAM_DECODE) are allowed when using the "no sound" device. The BASS_STREAM_AUTOFREE flag is also unavailable to decoding channels.</td></tr><tr><td>BASS_ERROR_FORMAT</td><td>The sample format is not supported by the device/drivers. If the stream is more than stereo or the BASS_SAMPLE_FLOAT flag is used, it could be that they are not supported.</td></tr><tr><td>BASS_ERROR_SPEAKER</td><td>The specified SPEAKER flags are invalid. The device/drivers do not support them, they are attempting to assign a stereo stream to a mono speaker or 3D functionality is enabled.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_NO3D</td><td>Could not initialize 3D support.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><p><b>Platform-specific</b></p><p>Away from Windows, all mixing is done in software (by BASS), so the BASS_SAMPLE_SOFTWARE flag is unnecessary. The BASS_SAMPLE_FX flag is also ignored.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            A callback function to stream a file, in 44100hz 16-bit stereo:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> STREAMPROC _myStreamCreate;  <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">byte</span>[] _data = <span class="highlight-keyword">null</span>; <span class="highlight-comment">// our local buffer</span>
+...
+_myStreamCreate = <span class="highlight-keyword">new</span> STREAMPROC(MyFileProc);
+FileStream fs = File.OpenRead(<span class="highlight-literal">"test.raw"</span>);
+<span class="highlight-keyword">int</span> channel = Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, 
+                   BASSFlag.BASS_DEFAULT, _myStreamCreate, IntPtr.Zero);
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> MyFileProc(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// implementing the callback for BASS_StreamCreate...</span>
+  <span class="highlight-comment">// here we need to deliver PCM sample data</span>
+
+  <span class="highlight-comment">// increase the data buffer as needed</span>
+  <span class="highlight-keyword">if</span> (_data == <span class="highlight-keyword">null</span> || _data.Length &lt; length)
+    _data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+
+  <span class="highlight-keyword">int</span> bytesread = _fs.Read( _data, <span class="highlight-number">0</span>, length ); 
+  Marshal.Copy( _data, <span class="highlight-number">0</span>, buffer, bytesread );
+  <span class="highlight-keyword">if</span> ( bytesread &lt; length )
+  {
+    <span class="highlight-comment">// set indicator flag</span>
+    bytesread |= (<span class="highlight-keyword">int</span>)BASSStreamProc.BASS_STREAMPROC_END;
+    _fs.Close();
+  }
+  <span class="highlight-keyword">return</span> bytesread;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myStreamCreate <span class="highlight-keyword">As</span> STREAMPROC  <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = <span class="highlight-keyword">Nothing</span>  <span class="highlight-comment">' our local buffer</span>
+...
+_myStreamCreate = <span class="highlight-keyword">New</span> STREAMPROC(<span class="highlight-keyword">AddressOf</span> MyFileProc)
+<span class="highlight-keyword">Dim</span> fs <span class="highlight-keyword">As</span> FileStream =  File.OpenRead(<span class="highlight-literal">"test.raw"</span>)
+<span class="highlight-keyword">Dim</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  Bass.BASS_StreamCreate(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, 
+                               BASSFlag.BASS_DEFAULT, _myStreamCreate, IntPtr.Zero) 
+Bass.BASS_ChannelPlay(channel, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyFileProc(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> buffer <span class="highlight-keyword">As</span> IntPtr, 
+                            <span class="highlight-keyword">ByVal</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-comment">' implementing the callback for BASS_StreamCreate...</span>
+  <span class="highlight-comment">' here we need to deliver PCM sample data</span>
+
+  <span class="highlight-comment">' increase the data buffer as needed</span>
+  <span class="highlight-keyword">If</span> _data = <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">OrElse</span> _data.Length &lt; length <span class="highlight-keyword">Then</span>
+    _data = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Byte</span>(length) {}
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+
+  <span class="highlight-keyword">Dim</span> bytesread <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = _fs.Read(_data, <span class="highlight-number">0</span>, length) 
+  Marshal.Copy(_data, <span class="highlight-number">0</span>, buffer, bytesread)
+  <span class="highlight-keyword">If</span> bytesread &lt; length <span class="highlight-keyword">Then</span>
+    bytesread = bytesread <span class="highlight-keyword">Or</span> <span class="highlight-keyword">CInt</span>(BASSStreamProc.BASS_STREAMPROC_END) <span class="highlight-comment">' set indicator flag</span>
+    _fs.Close()
+  EndIf
+  <span class="highlight-keyword">Return</span> bytesread
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0569.xhtml">BASS_StreamCreate Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAsioHandler.SetFullDuplex Method (Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAsioHandler.SetFullDuplex Method (Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the full-duplex option for ASIO input using the given ASIO output device and channel.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SetFullDuplex</span>(
+	<span class="identifier">int</span> <span class="parameter">asioDevice</span>,
+	<span class="identifier">int</span> <span class="parameter">asioChannel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SetFullDuplex</span> ( 
+	<span class="parameter">asioDevice</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">asioChannel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">asioDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST38A6D34F_1">.</span>Int32</a><br />The ASIO output device which should be used for full-duplex monitoring.</dd><dt><span class="parameter">asioChannel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST38A6D34F_2">.</span>Int32</a><br />The ASIO output channel which should be used for full-duplex monitoring.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LST38A6D34F_3"></span></span> is returned, else <span class="keyword"><span id="LST38A6D34F_4"></span></span> will be returned (use <a href="chap_4349.xhtml">BASS_ASIO_ErrorGetCode<span id="LST38A6D34F_5">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The full-duplex options is only available on input channels. However even a full-duplex output channel on a different ASIO device might even be used.</p><p>If you want to mirror an ASIO input channel to an output channel on the same device, you might might also use the <a href="chap_4433.xhtml">SetMirror(Int32)</a> method instead, which is more efficient in such case.</p><p>The following will be done internally:</p><p>1. The ASIO input <a href="chap_4397.xhtml">Channel</a> will be used (and enabled and joined, only if not enabled yet).</p><p>2. A custom dummy decoding stream (see <a href="chap_4411.xhtml">OutputChannel</a>) will be created with the <a href="chap_4421.xhtml">AsioToAsioFullDuplexCallback(Boolean, Int32, IntPtr, Int32, IntPtr)</a> as the internal <a href="chap_4289.xhtml">ASIOPROC</a>.</p><p>3. The samplerate, format and number of channels will not be changed for ASIO input, since this will be used as already specified in the constructor.</p><p>4. The ASIO output <span class="parameter">asioDevice</span> will only be stopped, if already started and the <span class="parameter">asioChannel</span> has not yet been enabled - it will automatically be started again if needed.</p><p>5. The ASIO output device will be set to the same samplerate as the ASIO input. If this fails, the current ASIO samplerate will not be changed. In this case it might happen (if ASIO device samplerate and input samplerate are different) that the ASIO output needs to be resampled.</p><p>6. The ASIO output <span class="parameter">asioChannel</span> will be enabled and joined (only if not already enabled) as well as the format and samplerate will be set. All according to the given number of channels, samplerate and format of the ASIO input <a href="chap_4397.xhtml">Channel</a>.</p><p>This method can not be used with ASIO output (see <a href="chap_4406.xhtml">IsInput</a>). It will immediately return with no effect.</p><p>To disable and remove the full-duplex option call <a href="chap_4428.xhtml">RemoveFullDuplex(Boolean)</a>.</p><p>The full-duplex ASIO output is provided by an internal custom dummy decoding stream <a href="chap_4411.xhtml">OutputChannel</a>. You might use this stream to set up DSPs or FX on it so that these are applied on the ASIO output.</p><p>You might bypass any full-duplex output procesing by setting the <a href="chap_4396.xhtml">BypassFullDuplex</a> property to <span class="keyword"><span id="LST38A6D34F_6"></span></span>.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Automatic use of the BassAsioHandler (Asio recording input, full-duplex Asio output):
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> BassAsioHandler _asio;
+<span class="highlight-keyword">private</span> DSP_PeakLevelMeter _plm;
+...
+<span class="highlight-comment">// assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">new</span> BassAsioHandler(<span class="highlight-keyword">true</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>);
+<span class="highlight-comment">// set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">// the ASIO output format will always be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+
+<span class="highlight-comment">// set up a ready-made DSP (here the PeakLevelMeter) on the full-duplex channel</span>
+_plm = <span class="highlight-keyword">new</span> DSP_PeakLevelMeter(_asio.OutputChannel, <span class="highlight-number">0</span>);
+_plm.UpdateTime = <span class="highlight-number">0.1</span>f; <span class="highlight-comment">// 100ms</span>
+_plm.CalcRMS = <span class="highlight-keyword">true</span>;
+_plm.Notification += <span class="highlight-keyword">new</span> EventHandler(OnPlmNotification);
+
+<span class="highlight-comment">// start ASIO</span>
+BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> OnPlmNotification(<span class="highlight-keyword">object</span> sender, EventArgs e)
+{
+  <span class="highlight-keyword">if</span> (_plm == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span>;
+  <span class="highlight-comment">// sender will be the DSP_PeakLevelMeter instance</span>
+  <span class="highlight-comment">// you could also access it via: DSP_PeakLevelMeter p = (DSP_PeakLevelMeter)sender;</span>
+  <span class="highlight-keyword">this</span>.progressBarPeak1Left.Value = _plm.LevelL;
+  <span class="highlight-keyword">this</span>.progressBarPeak1Right.Value = _plm.LevelR;
+  <span class="highlight-keyword">this</span>.labelLevel1.Text = String.Format( <span class="highlight-literal">"RMS: {0:#00.0} dB   AVG: {1:#00.0} dB   Peak: {2:#00.0} dB"</span>, 
+       _plm.RMS_dBV, _plm.AVG_dBV, Math.Max(_plm.PeakHoldLevelL_dBV, _plm.PeakHoldLevelR_dBV) );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _asio <span class="highlight-keyword">As</span> BassAsioHandler
+<span class="highlight-keyword">Private</span> _plm <span class="highlight-keyword">As</span> DSP_PeakLevelMeter
+...
+<span class="highlight-comment">' assign ASIO input to the first device and channel (stereo, 32-bit float, 48kHz)</span>
+_asio = <span class="highlight-keyword">New</span> BassAsioHandler(<span class="highlight-keyword">True</span>, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, <span class="highlight-number">2</span>, BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT, <span class="highlight-number">48000</span>)
+<span class="highlight-comment">' set the full-duplex option to the first ASIO output device and channel</span>
+<span class="highlight-comment">' the ASIO output format will always be the same as the input for full-duplex</span>
+_asio.SetFullDuplex(<span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+
+<span class="highlight-comment">' set up a ready-made DSP (here the PeakLevelMeter) on the full-duplex channel</span>
+_plm = <span class="highlight-keyword">New</span> DSP_PeakLevelMeter(_asio.OutputChannel, <span class="highlight-number">0</span>)
+_plm.UpdateTime = <span class="highlight-number">0.1</span>F <span class="highlight-comment">' 100ms</span>
+_plm.CalcRMS = <span class="highlight-keyword">True</span>
+<span class="highlight-keyword">AddHandler</span> _plm.Notification, <span class="highlight-keyword">AddressOf</span> OnPlmNotification
+
+<span class="highlight-comment">' start ASIO</span>
+BassAsio.BASS_ASIO_Start(<span class="highlight-number">0</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> OnPlmNotification(sender <span class="highlight-keyword">As</span> <span class="highlight-keyword">Object</span>, e <span class="highlight-keyword">As</span> EventArgs)
+  <span class="highlight-keyword">If</span> _plm <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-comment">' sender will be the DSP_PeakLevelMeter instance</span>
+  <span class="highlight-comment">' you could also access it via: </span>
+  <span class="highlight-comment">' Dim p As DSP_PeakLevelMeter = CType(sender, DSP_PeakLevelMeter)</span>
+  <span class="highlight-keyword">Me</span>.progressBarPeak1Left.Value = _plm.LevelL
+  <span class="highlight-keyword">Me</span>.progressBarPeak1Right.Value = _plm.LevelR
+  <span class="highlight-keyword">Me</span>.labelLevel1.Text = [<span class="highlight-keyword">String</span>].Format(<span class="highlight-literal">"RMS: {0:#00.0} dB   AVG: {1:#00.0} dB   Peak: {2:#00.0} dB"</span>, 
+     _plm.RMS_dBV, _plm.AVG_dBV, Math.Max(_plm.PeakHoldLevelL_dBV, _plm.PeakHoldLevelR_dBV))
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4390.xhtml">BassAsioHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4430.xhtml">SetFullDuplex Overload</a></div><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

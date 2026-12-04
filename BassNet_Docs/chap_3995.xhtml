@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Visuals Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Visuals Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Provides general visualisation methods to generate spectrum analyzers etc.
+            <p>Requires: bass.dll - available @ www.un4seen.com</p></div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST51158DC0_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST51158DC0_1">.</span>Visuals</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">Visuals</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">Visuals</span></pre></div></div><p>The <span class="selflink">Visuals</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3996.xhtml">Visuals</a></td><td><div class="summary">
+            Default constructor. Simply create an instance and use it.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3998.xhtml">ChannelIsMixerSource</a></td><td><div class="summary">
+            Gets or Sets, if the channel being used in one of the Create methods (e.g. <a href="chap_4011.xhtml">CreateSpectrum(Int32, Int32, Int32, Color, Color, Color, Boolean, Boolean, Boolean)</a>) is a buffered mixer source channel. (Default=<span class="keyword"><span id="LST51158DC0_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3999.xhtml">MaxFFT</a></td><td><div class="summary">
+            Gets or Sets the number of FFT data to get (can be either <a href="chap_1105.xhtml">BASS_DATA_FFT512</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT1024</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT2048</a>, <a href="chap_1105.xhtml">BASS_DATA_FFT4096</a> or <a href="chap_1105.xhtml">BASS_DATA_FFT8192</a> (Default is 4096).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4000.xhtml">MaxFFTData</a></td><td><div class="summary">
+            Gets the number of FFT data used (see <a href="chap_3999.xhtml">MaxFFT</a> (Defaut is 4096).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4001.xhtml">MaxFFTSampleIndex</a></td><td><div class="summary">
+            Gets the maximum FFT data index which can be used (according to <a href="chap_3999.xhtml">MaxFFT</a>, default is 2047).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4002.xhtml">MaxFrequencySpectrum</a></td><td><div class="summary">
+            Gets or Sets the maximum number of samples to use when the fullSpectrum option is used (Default=2047 - all).
+            <p>By default the full spectrum is drawn, which are 2047 samples. With this option you might limit this, since very high frequencies are often not much relevant for a visual display.
+            You might use the <a href="chap_1203.xhtml">FFTFrequency2Index(Int32, Int32, Int32)</a> method with a length value of <a href="chap_4000.xhtml">MaxFFTData</a> here to calculate an index for a desired upper limit frequency.
+            E.g. if you want to limit the full spectrum display to an upper limit of around 11843Hz with a stream having a sampling rate of 44100Hz you might set this value to 1100.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4003.xhtml">ScaleFactorLinear</a></td><td><div class="summary">
+            Gets or Sets the scaling factor to apply when linear spectrum drawing is selected. (Default=9).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4004.xhtml">ScaleFactorLinearBoost</a></td><td><div class="summary">
+            Gets or Sets the boost factor for higher frequencies to apply when linear spectrum drawing is selected. (Default=0.05).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4005.xhtml">ScaleFactorSqr</a></td><td><div class="summary">
+            Gets or Sets the scaling factor to apply when non-linear spectrum drawing is selected to make low values more visible. (Default=4).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4006.xhtml">ScaleFactorSqrBoost</a></td><td><div class="summary">
+            Gets or Sets the boost factor for higher frequencies to apply when non-linear spectrum drawing is selected. (Default=0.005).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4008.xhtml">ClearPeaks</a></td><td><div class="summary">
+            Clears all last peak values. This is needed, if you changed from one peak spectrum to another or if you change a channel, to make sure no old history data is present.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4010.xhtml">CreateSpectrum(Int32, Graphics, Rectangle, Color, Color, Color, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4011.xhtml">CreateSpectrum(Int32, Int32, Int32, Color, Color, Color, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4012.xhtml">CreateSpectrum3DVoicePrint</a></td><td><div class="summary">
+            Draws one line of a 3D voice print spectrum at the given position.
+            <p>horizontal=time, vertical=frequency, color=amplitude</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4014.xhtml">CreateSpectrumBean(Int32, Graphics, Rectangle, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum dancing beans graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4015.xhtml">CreateSpectrumBean(Int32, Int32, Int32, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum dancing beans graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4017.xhtml">CreateSpectrumDot(Int32, Graphics, Rectangle, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum line graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4018.xhtml">CreateSpectrumDot(Int32, Int32, Int32, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum dot graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4020.xhtml">CreateSpectrumEllipse(Int32, Graphics, Rectangle, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum ellipse graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4021.xhtml">CreateSpectrumEllipse(Int32, Int32, Int32, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum ellipse graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4023.xhtml">CreateSpectrumLine(Int32, Graphics, Rectangle, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum line graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4024.xhtml">CreateSpectrumLine(Int32, Int32, Int32, Color, Color, Color, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum line graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4026.xhtml">CreateSpectrumLinePeak(Int32, Graphics, Rectangle, Color, Color, Color, Color, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum line graph with peak hold directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4027.xhtml">CreateSpectrumLinePeak(Int32, Int32, Int32, Color, Color, Color, Color, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum line graph with peak hold.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4029.xhtml">CreateSpectrumText(Int32, Graphics, Rectangle, Color, Color, Color, String, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum dancing text graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4030.xhtml">CreateSpectrumText(Int32, Int32, Int32, Color, Color, Color, String, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum dancing text graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4032.xhtml">CreateSpectrumWave(Int32, Graphics, Rectangle, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the spectrum wave graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4033.xhtml">CreateSpectrumWave(Int32, Int32, Int32, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a FFT spectrum wave graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4035.xhtml">CreateWaveForm(Int32, Graphics, Rectangle, Color, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Draws the sample data wave form graph directly on the provided GDI+ graphics.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4036.xhtml">CreateWaveForm(Int32, Int32, Int32, Color, Color, Color, Color, Int32, Boolean, Boolean, Boolean)</a></td><td><div class="summary">
+            Creates a bitmap representing a sample data wave form graph.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4037.xhtml">DetectFrequency</a></td><td><div class="summary">
+            Gets the interpolated amplification value for a given frequency band.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4038.xhtml">DetectPeakFrequency</a></td><td><div class="summary">
+            Returns the frequency (in Hz) containing the maximum energy within the current FFT data when calling this method.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4039.xhtml">GetAmplitudeFromPosY</a></td><td><div class="summary">
+            Returns the amplitude (power) as a float value which is represented by the given Y coordinate position of a visual control.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_4040.xhtml">GetFrequencyFromPosX</a></td><td><div class="summary">
+            Returns the frequency in Hz represented by the given X coordinate position of a visual control.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The Visuals class is an internal implementation of the BASS.NET API and does not require any additional extension or add-on to the BASS audio library, meaning only bass.dll is required.</p><p>There is the need to create an instance of the class in order to use it!</p><p>Most create spectrum methods have two overloads. One which directly creates a bitmap image (e.g. to be used with a PictureBox) and one which receives a Graphics GDI+ object (e.g. to be used when you build your own custom components).</p><p>Take a look at the Simple.cs demo code for a list of all spectrum graphs available. All methods accept a long list of parameters to even customize each spectrum graph.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

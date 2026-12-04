@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSASIOInit Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSASIOInit Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Initialization flags to be used with <a href="chap_4369.xhtml">BASS_ASIO_Init(Int32, BASSASIOInit)</a></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSASIOInit</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSASIOInit</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOInit.BASS_ASIO_DEFAULT"><span class="selflink">BASS_ASIO_DEFAULT</span></td><td>0</td><td>
+            Host the driver in the current thread.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOInit.BASS_ASIO_THREAD"><span class="selflink">BASS_ASIO_THREAD</span></td><td>1</td><td>
+            Host the driver in a dedicated thread.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOInit.BASS_ASIO_JOINORDER"><span class="selflink">BASS_ASIO_JOINORDER</span></td><td>2</td><td>
+            Order joined channels by when they were joined.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOInit.BASS_ASIO_VOLRAMP"><span class="selflink">BASS_ASIO_VOLRAMP</span></td><td>4</td><td>
+            Ramp volume changes (of output channels)?
+            <p>Volume changes take effect from the next ASIO buffer update cycle.
+            BASSASIO doesn't currently ramp volume changes, so there will be a sudden jump/step between the old and new levels, which can cause a click if the step is large.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

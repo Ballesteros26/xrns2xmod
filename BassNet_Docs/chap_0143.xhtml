@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiMessageEventArgs Constructor</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiMessageEventArgs Constructor</h1>
+<span class="introStyle"></span> <div class="summary">
+            Initializes a new instance of the MidiMessageEventArgs class by initializing all of its properties.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">MidiMessageEventArgs</span>(
+	<span class="identifier">MidiMessageEventType</span> <span class="parameter">pEventType</span>,
+	<span class="identifier">int</span> <span class="parameter">pDeviceID</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">pDevice</span>,
+	<span class="identifier">Object</span> <span class="parameter">pMessage</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">pEventType</span> <span class="keyword">As</span> <span class="identifier">MidiMessageEventType</span>,
+	<span class="parameter">pDeviceID</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">pDevice</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">pMessage</span> <span class="keyword">As</span> <span class="identifier">Object</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">pEventType</span></dt><dd>Type:&#160;<a href="chap_0154.xhtml">radio42.Multimedia.Midi<span id="LST6585B7AB_0">.</span>MidiMessageEventType</a><br />The type of event which occurred (see <a href="chap_0142.xhtml">MidiMessageEventArgs</a>).</dd><dt><span class="parameter">pDeviceID</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6585B7AB_1">.</span>Int32</a><br />The Midi device ID associated to this event.</dd><dt><span class="parameter">pDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST6585B7AB_2">.</span>IntPtr</a><br />The Midi device handle associated to this event.</dd><dt><span class="parameter">pMessage</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST6585B7AB_3">.</span>Object</a><br />The data which should be passed along with the message event (depending on the event type this could be a <a href="chap_0189.xhtml">MidiShortMessage</a>, <a href="chap_0249.xhtml">MidiSysExMessage</a> or <span class="keyword"><span id="LST6585B7AB_4"></span></span>).</dd></dl><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0142.xhtml">MidiMessageEventArgs Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassLoud.BASS_Loudness_GetVersion Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassLoud.BASS_Loudness_GetVersion Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the version number of the BASSloud.DLL that is loaded.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassloud")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_Loudness_GetVersion</span>()</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassloud"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_Loudness_GetVersion</span> <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The BASSloud version. For example, 0x02040103 (hex), would be version 2.4.1.3.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>There is no guarantee that a previous or future version of BASSloud supports all the BASSloud functions that you are using, so you should always use this function to make sure the correct version is loaded.
+            It is safe to assume that future minor revisions (indicated in the LOWORD) will be fully compatible.
+            <p>You might use the global constant <a href="chap_2104.xhtml">BASSLOUDVERSION</a> to check the major revision.</p><p>Note: Calling this method will also automatically load the library into memory.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Checking the major version only:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBDABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">if</span> ( Utils.HighWord(BassLoud.BASS_Loudness_GetVersion()) != BassLoud.BASSLOUDVERSION )
+{
+  MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Wrong BassLoud Version!"</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBDABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">If</span> Utils.HighWord(BassLoud.BASS_Loudness_GetVersion()) &lt;&gt; BassLoud.BASSLOUDVERSION <span class="highlight-keyword">Then</span>
+  MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Wrong BassLoud Version!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Checking for full version "2.4.1.3":
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">If</span> BassLoud.BASS_Loudness_GetVersion() &lt; Utils.MakeLong(<span class="highlight-number">&amp;H103</span>, <span class="highlight-number">&amp;H204</span>) <span class="highlight-keyword">Then</span>
+  MessageBox.Show(<span class="highlight-keyword">Me</span>, <span class="highlight-literal">"Wrong BassLoud Version!"</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">if</span> (BassLoud.BASS_Loudness_GetVersion() &lt; Utils.MakeLong(<span class="highlight-number">0x0103</span>, <span class="highlight-number">0x0204</span>))
+{
+  MessageBox.Show(<span class="highlight-keyword">this</span>, <span class="highlight-literal">"Wrong BassLoud Version!"</span>);
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2086.xhtml">BassLoud Class</a></div><div class="seeAlsoStyle"><a href="chap_2091.xhtml">BASS_Loudness_GetVersion Overload</a></div><div class="seeAlsoStyle"><a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud Namespace</a></div>
+  </div>
+</body>
+</html>

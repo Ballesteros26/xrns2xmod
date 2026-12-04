@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_SetChunk Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_SetChunk Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the VST plug-in state with a plain byte array (memory chunk storage).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_VST_SetChunk</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">bool</span> <span class="parameter">isPreset</span>,
+	<span class="identifier">byte</span>[] <span class="parameter">chunk</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_SetChunk</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">isPreset</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">chunk</span> <span class="keyword">As</span> <span class="identifier">Byte</span>()
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST48316F5E_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">isPreset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST48316F5E_2">.</span>Boolean</a><br /><span class="keyword"><span id="LST48316F5E_3"></span></span> when restoring a single program; <span class="keyword"><span id="LST48316F5E_4"></span></span> for all programs.</dd><dt><span class="parameter">chunk</span></dt><dd>Type:&#160;<span id="LST48316F5E_5"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LST48316F5E_6">.</span>Byte</a><span id="LST48316F5E_7"></span><br />The byte array containing the memory chunk storage to set.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The number of bytes written.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Might be used to restore a VST plug-in state which was previously saved via <span class="nolink">BASS_VST_GetChunk(Int32, Boolean, Int32<span id="LST48316F5E_8"></span>)</span>.
+            <p>After restoring a plug-in state you might need to retrieve the program names again (see <a href="chap_2668.xhtml">BASS_VST_GetProgramName(Int32, Int32)</a> resp. <a href="chap_2667.xhtml">BASS_VST_GetProgramCount(Int32)</a>) as they might have changed.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

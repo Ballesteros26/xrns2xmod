@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_FILEPROCS Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_FILEPROCS Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Table of callback functions used with <a href="chap_0579.xhtml">BASS_StreamCreateFileUser(BASSStreamSystem, BASSFlag, BASS_FILEPROCS, IntPtr)</a>.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST42AC0458_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST42AC0458_1">.</span>BASS_FILEPROCS</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+[<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">BASS_FILEPROCS</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+&lt;<span class="identifier">StructLayoutAttribute</span>(LayoutKind.Sequential, CharSet := CharSet.Ansi)&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">BASS_FILEPROCS</span></pre></div></div><p>The <span class="selflink">BASS_FILEPROCS</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_0791.xhtml">BASS_FILEPROCS</a></td><td><div class="summary">
+            Default constructor taking the callback delegates.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0793.xhtml">close</a></td><td><div class="summary">
+            Callback function to close the file.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0794.xhtml">length</a></td><td><div class="summary">
+            Callback function to get the file length.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0795.xhtml">read</a></td><td><div class="summary">
+            Callback function to read from the file.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_0796.xhtml">seek</a></td><td><div class="summary">
+            Callback function to seek in the file. Not used by buffered file streams.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A copy is made of the procs callback function table, so it does not have to persist beyond this function call. 
+            This means it is not required to pin the 'procs' instance, but it is still required to keep a reference as long as BASS uses the callback delegates in order to prevent the callbacks from being garbage collected.
+            <div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">using</span> Un4seen.Bass;
+...
+<span class="highlight-keyword">private</span> BASS_FILEPROCS _myStreamCreateUser;
+<span class="highlight-keyword">private</span> FileStream _fs;
+...
+Bass.BASS_Init(<span class="highlight-number">-1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// creating the user file callback delegates</span>
+_myStreamCreateUser = <span class="highlight-keyword">new</span> BASS_FILEPROCS(
+    <span class="highlight-keyword">new</span> FILECLOSEPROC(MyFileProcUserClose), 
+    <span class="highlight-keyword">new</span> FILELENPROC(MyFileProcUserLength), 
+    <span class="highlight-keyword">new</span> FILEREADPROC(MyFileProcUserRead), 
+    <span class="highlight-keyword">new</span> FILESEEKPROC(MyFileProcUserSeek));
+<span class="highlight-comment">// open the file...</span>
+_fs = File.OpenRead(<span class="highlight-literal">"test.mp3"</span>);
+<span class="highlight-comment">// create the stream (the PRESCAN flag shows you what BASS is doing at the beginning to scan the entire file)</span>
+<span class="highlight-comment">// if that generates to much output for you, you can simply remove it</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFileUser(BASSStreamSystem.STREAMFILE_NOBUFFER, BASSFlag.BASS_STREAM_PRESCAN | BASSFlag.BASS_STREAM_AUTOFREE, _myStreamCreateUser, IntPtr.Zero);
+<span class="highlight-comment">// play the channel</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyFileProcUserClose(IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_fs == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span>;
+  _fs.Close();
+  Console.WriteLine(<span class="highlight-literal">"File Closed"</span>);
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">long</span> MyFileProcUserLength(IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_fs == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>L;
+  <span class="highlight-keyword">return</span> _fs.Length;
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> MyFileProcUserRead(IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_fs == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>;
+  <span class="highlight-keyword">try</span>
+  {
+    <span class="highlight-comment">// at first we need to create a byte[] with the size of the requested length</span>
+    <span class="highlight-keyword">byte</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+    <span class="highlight-comment">// read the file into data</span>
+    <span class="highlight-keyword">int</span> bytesread = _fs.Read(data, <span class="highlight-number">0</span>, length);
+    <span class="highlight-comment">// and now we need to copy the data to the buffer</span>
+    <span class="highlight-comment">// we write as many bytes as we read via the file operation</span>
+    Marshal.Copy(data, <span class="highlight-number">0</span>, buffer, bytesread);
+    <span class="highlight-keyword">return</span> bytesread;
+  }
+  <span class="highlight-keyword">catch</span> { <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>; }
+}
+
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyFileProcUserSeek(<span class="highlight-keyword">long</span> offset, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (_fs == <span class="highlight-keyword">null</span>)
+    <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+  <span class="highlight-keyword">try</span>
+  {
+    <span class="highlight-keyword">long</span> pos = _fs.Seek(offset, SeekOrigin.Begin);
+    <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>;
+  }
+  <span class="highlight-keyword">catch</span>
+  {
+    <span class="highlight-keyword">return</span> <span class="highlight-keyword">false</span>;
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Imports</span> Un4seen.Bass
+...
+<span class="highlight-keyword">Private</span> _myStreamCreateUser <span class="highlight-keyword">As</span> BASS_FILEPROCS
+<span class="highlight-keyword">Private</span> _fs <span class="highlight-keyword">As</span> FileStream
+...
+Bass.BASS_Init(- <span class="highlight-number">1</span>, <span class="highlight-number">44100</span>, BASSInit.BASS_DEVICE_DEFAULT, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' creating the user file callback delegates</span>
+_myStreamCreateUser = <span class="highlight-keyword">New</span> BASS_FILEPROCS(
+    <span class="highlight-keyword">New</span> FILECLOSEPROC(<span class="highlight-keyword">AddressOf</span> MyFileProcUserClose), 
+    <span class="highlight-keyword">New</span> FILELENPROC(<span class="highlight-keyword">AddressOf</span> MyFileProcUserLength), 
+    <span class="highlight-keyword">New</span> FILEREADPROC(<span class="highlight-keyword">AddressOf</span> MyFileProcUserRead), 
+    <span class="highlight-keyword">New</span> FILESEEKPROC(<span class="highlight-keyword">AddressOf</span> MyFileProcUserSeek))
+<span class="highlight-comment">' open the file...</span>
+_fs = File.OpenRead(<span class="highlight-literal">"test.mp3"</span>)
+<span class="highlight-comment">' create the stream (the PRESCAN flag shows you what BASS is doing at the beginning to scan the entire file)</span>
+<span class="highlight-comment">' if that generates to much output for you, you can simply remove it</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFileUser(BASSStreamSystem.STREAMFILE_NOBUFFER, BASSFlag.BASS_STREAM_PRESCAN <span class="highlight-keyword">Or</span> BASSFlag.BASS_STREAM_AUTOFREE, _myStreamCreateUser, IntPtr.Zero)
+<span class="highlight-comment">' play the channel</span>
+Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyFileProcUserClose(user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> _fs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  _fs.Close()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyFileProcUserLength(user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span>
+  <span class="highlight-keyword">If</span> _fs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>L
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  <span class="highlight-keyword">Return</span> _fs.Length   
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyFileProcUserRead(buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">If</span> _fs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  <span class="highlight-keyword">Try</span>
+    <span class="highlight-comment">' at first we need to create a byte[] with the size of the requested length</span>
+    <span class="highlight-keyword">Dim</span> data(length - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+    <span class="highlight-comment">' read the file into data</span>
+    <span class="highlight-keyword">Dim</span> bytesread <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = _fs.Read(data, <span class="highlight-number">0</span>, length)
+    <span class="highlight-comment">' and now we need to copy the data to the buffer</span>
+    <span class="highlight-comment">' we write as many bytes as we read via the file operation</span>
+    Marshal.Copy(data, <span class="highlight-number">0</span>, buffer, bytesread)
+    <span class="highlight-keyword">Return</span> bytesread
+  <span class="highlight-keyword">Catch</span>
+    <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyFileProcUserSeek(offset <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-keyword">If</span> _fs <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  <span class="highlight-keyword">Try</span>
+    <span class="highlight-keyword">Dim</span> pos <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = _fs.Seek(offset, SeekOrigin.Begin)
+    <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span>
+  <span class="highlight-keyword">Catch</span>
+    <span class="highlight-keyword">Return</span> <span class="highlight-keyword">False</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSWMAEncode Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSWMAEncode Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            WMA encoding flags for use with <a href="chap_2821.xhtml">BASS_WMA_EncodeOpen(Int32, Int32, BASSWMAEncode, Int32, WMENCODEPROC, IntPtr)</a>, <a href="chap_2822.xhtml">BASS_WMA_EncodeOpenFile(Int32, Int32, BASSWMAEncode, Int32, String)</a>, <a href="chap_2823.xhtml">BASS_WMA_EncodeOpenNetwork(Int32, Int32, BASSWMAEncode, Int32, Int32, Int32)</a>, <a href="chap_2825.xhtml">BASS_WMA_EncodeOpenPublish(Int32, Int32, BASSWMAEncode, Int32, String, String, String)</a> or <a href="chap_2820.xhtml">BASS_WMA_EncodeGetRates(Int32, Int32, BASSWMAEncode)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSWMAEncode</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSWMAEncode</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT"><span class="selflink">BASS_WMA_ENCODE_DEFAULT</span></td><td>0</td><td>
+            Default encoding, no tags.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_SAMPLE_8BITS"><span class="selflink">BASS_SAMPLE_8BITS</span></td><td>1</td><td>
+            8 bit sample data.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_SAMPLE_FLOAT"><span class="selflink">BASS_SAMPLE_FLOAT</span></td><td>256</td><td>
+            32-bit floating-point sample data.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_STANDARD"><span class="selflink">BASS_WMA_ENCODE_STANDARD</span></td><td>8192</td><td>
+            Standard WMA encoding.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_PRO"><span class="selflink">BASS_WMA_ENCODE_PRO</span></td><td>16384</td><td>
+            WMA Professional encoding.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_24BIT"><span class="selflink">BASS_WMA_ENCODE_24BIT</span></td><td>32768</td><td>
+             Enable 24-bit encoding.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_PCM"><span class="selflink">BASS_WMA_ENCODE_PCM</span></td><td>65536</td><td>
+            Save uncompressed PCM data.
+            <p>When the sample data is floating-point (BASS_SAMPLE_FLOAT flag is used), the BASS_WMA_ENCODE_24BIT flag is considered; 24-bit data is written with it and 16-bit without. The "bitrate" parameter is ignored, except that it should be non-0.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_SCRIPT"><span class="selflink">BASS_WMA_ENCODE_SCRIPT</span></td><td>131072</td><td>
+            Enable the specification of tags mid-stream (after encoding has begun).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_QUEUE"><span class="selflink">BASS_WMA_ENCODE_QUEUE</span></td><td>262144</td><td>
+            Queue data to feed encoder asynchronously
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_SOURCE"><span class="selflink">BASS_WMA_ENCODE_SOURCE</span></td><td>524288</td><td>
+            Use a BASS channel as source
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_VOICE"><span class="selflink">BASS_WMA_ENCODE_VOICE</span></td><td>1048576</td><td>
+            WMA Voice encoding.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_VOICE_MIXED"><span class="selflink">BASS_WMA_ENCODE_VOICE_MIXED</span></td><td>3145728</td><td>
+            WMA Voice mixed mode encoding.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_RATES_VBR"><span class="selflink">BASS_WMA_ENCODE_RATES_VBR</span></td><td>65536</td><td>
+            GetRates: get available VBR quality settings.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_WMA_ENCODE_RATES_CBR"><span class="selflink">BASS_WMA_ENCODE_RATES_CBR</span></td><td>0</td><td>
+            GetRates: get available CBR quality settings.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Wma.BASSWMAEncode.BASS_UNICODE"><span class="selflink">BASS_UNICODE</span></td><td>-2147483648</td><td>
+            file is a Unicode (16-bit characters) filename.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

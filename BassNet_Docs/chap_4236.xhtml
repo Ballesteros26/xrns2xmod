@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveWriter.Write Method (IntPtr, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveWriter.Write Method (IntPtr, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Use this method to provide the sample data to the WaveWriter and write these samples to the wave file.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">Write</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">Write</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST40EA00FF_1">.</span>IntPtr</a><br />The IntPtr containing the sample data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST40EA00FF_2">.</span>Int32</a><br />The number of BYTEs in the buffer.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This method is best used in <a href="chap_1157.xhtml">DSPPROC</a>, <a href="chap_1156.xhtml">DOWNLOADPROC</a> or <a href="chap_1164.xhtml">RECORDPROC</a> callback delegates.
+            <p>Please note, that the sample data provided in the <span class="parameter">buffer</span> must conform the <a href="chap_4227.xhtml">OrigResolution</a> property!
+            Meaning if the <a href="chap_4227.xhtml">OrigResolution</a>=32 float sample data is expected, if <a href="chap_4227.xhtml">OrigResolution</a>=16 short sample data is expected and if <a href="chap_4227.xhtml">OrigResolution</a>=8 byte samples are expected!</p><p>However, the data written to the wave file will be in <a href="chap_4224.xhtml">BitsPerSample</a> resolution (as specified in the constructor). If the <a href="chap_4227.xhtml">OrigResolution</a> is different from this one an automatic bit resolution conversion will take place.</p><p>When using a decoding stream other overloads might be more conviniant.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Using a WaveWriter in a RECORDPROC to record 24-bit at 44.1kHz, stereo:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> WaveWriter _waveWriter = <span class="highlight-keyword">null</span>; <span class="highlight-comment">// make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">private</span> RECORDPROC _myRecProc;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _recHandle = <span class="highlight-number">0</span>;
+...
+<span class="highlight-comment">// start recording</span>
+_myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecording);
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, 
+                  BASSFlag.BASS_RECORD_PAUSE | BASSFlag.BASS_SAMPLE_FLOAT, _myRecProc, IntPtr.Zero);
+<span class="highlight-comment">// create a WaveWriter using the _recHandle to set the freq. and channels, but write the wave at 24-bit</span>
+_waveWriter = <span class="highlight-keyword">new</span> WaveWriter( <span class="highlight-literal">"test.wav"</span>, _recHandle, <span class="highlight-number">24</span>, <span class="highlight-keyword">true</span>);
+Bass.BASS_ChannelPlay(_recHandle, <span class="highlight-keyword">false</span>);
+...
+<span class="highlight-comment">// when finished recording call this!</span>
+<span class="highlight-keyword">if</span> (_waveWriter != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-comment">// finilize the wave file!</span>
+  _waveWriter.Close();
+}
+...
+<span class="highlight-comment">// the recording callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecording(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+  <span class="highlight-comment">// we will get float sample data here</span>
+  <span class="highlight-comment">// so make sure the _waveWriter.OrigResolution property is set to 32</span>
+  <span class="highlight-comment">// this was automatically done, since we started recording with BASSFlag.BASS_SAMPLE_FLOAT</span>
+  _waveWriter.Write( buffer, length );
+  <span class="highlight-keyword">return</span> <span class="highlight-keyword">true</span>; <span class="highlight-comment">// always continue recording</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _waveWriter <span class="highlight-keyword">As</span> WaveWriter = <span class="highlight-keyword">Nothing</span> <span class="highlight-comment">' make it global, so that the GC can not remove it</span>
+<span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC
+<span class="highlight-keyword">Private</span> _recHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-number">0</span>
+...
+<span class="highlight-comment">' start recording</span>
+_myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecording)
+_recHandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, 
+                  BASSFlag.BASS_RECORD_PAUSE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT, _myRecProc, IntPtr.Zero)
+<span class="highlight-comment">' create a WaveWriter using the _recHandle to set the freq. and channels, but write the wave at 24-bit</span>
+_waveWriter = <span class="highlight-keyword">New</span> WaveWriter(<span class="highlight-literal">"test.wav"</span>, _recHandle, <span class="highlight-number">24</span>, <span class="highlight-keyword">True</span>)
+Bass.BASS_ChannelPlay(_recHandle, <span class="highlight-keyword">False</span>)
+...
+<span class="highlight-comment">' when finished recording call this!</span>
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (_waveWriter <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' finilize the wave file!</span>
+  _waveWriter.Close()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' the recording callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecording(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+  <span class="highlight-comment">' we will get float sample data here</span>
+  <span class="highlight-comment">' so make sure the _waveWriter.OrigResolution property is set to 32</span>
+  <span class="highlight-comment">' this was automatically done, since we started recording with BASSFlag.BASS_SAMPLE_FLOAT</span>
+  _waveWriter.Write(buffer, length)
+  <span class="highlight-keyword">Return</span> <span class="highlight-keyword">True</span> <span class="highlight-comment">' always continue recording</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4218.xhtml">WaveWriter Class</a></div><div class="seeAlsoStyle"><a href="chap_4233.xhtml">Write Overload</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

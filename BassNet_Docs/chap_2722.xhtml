@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWaDsp.BASS_WADSP_Load Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWaDsp.BASS_WADSP_Load Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Loads a Winamp DSP library.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_wadsp")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_WADSP_Load</span>(
+	<span class="identifier">string</span> <span class="parameter">dspfile</span>,
+	<span class="identifier">int</span> <span class="parameter">x</span>,
+	<span class="identifier">int</span> <span class="parameter">y</span>,
+	<span class="identifier">int</span> <span class="parameter">width</span>,
+	<span class="identifier">int</span> <span class="parameter">height</span>,
+	<span class="identifier">WINAMPWINPROC</span> <span class="parameter">proc</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_wadsp"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WADSP_Load</span> ( 
+	<span class="parameter">dspfile</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">x</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">y</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">width</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">height</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">WINAMPWINPROC</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">dspfile</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTF6F5E40C_1">.</span>String</a><br />The fully qualified path and name of the Winamp DSP library you want to load (e.g. "C:\\Program Files\\Winamp\\Plugins\\dsp_ss.dll").
+            Both Unicode as well as Ansi filenames are supported, whereas Unicode is tried first.</dd><dt><span class="parameter">x</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF6F5E40C_2">.</span>Int32</a><br />The X-coordinate of the fake Winamp window to create.</dd><dt><span class="parameter">y</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF6F5E40C_3">.</span>Int32</a><br />The Y-coordinate of the fake Winamp window to create.</dd><dt><span class="parameter">width</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF6F5E40C_4">.</span>Int32</a><br />The width of the fake Winamp window to create.</dd><dt><span class="parameter">height</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTF6F5E40C_5">.</span>Int32</a><br />The height of the fake Winamp window to create.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2774.xhtml">Un4seen.Bass.AddOn.WaDsp<span id="LSTF6F5E40C_6">.</span>WINAMPWINPROC</a><br />An optional <a href="chap_2774.xhtml">WINAMPWINPROC</a> which should be used instead of the internal window process message handler. Or <span class="keyword"><span id="LSTF6F5E40C_7"></span></span>, if you want BASS_WADSP to handle it by default.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />The handle of the loaded plugin, which is needed in all further method calls.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Most Winamp DSP plugins do save their location and visibility state in an own .ini file. So the parameters specifying the location and size are in most cases only uses for the first time a plugin is used. So don't worry, if they do not take effect.
+            <p>In most cases the internal Windows message process handler should be fine and sufficient - however, if you encounter problems you might implement your own.</p><p>Make sure to call <a href="chap_2711.xhtml">BASS_WADSP_FreeDSP(Int32)</a> when the Winamp DSP is not needed anymore and should be unloaded and removed from memory.</p><p>Winamp DSPs are designed to run only for one stream. So if you have multiple streams or multiple players in your application and you want to use the same Winamp DSP you need to create temporary copies of the library files (e.g. copy "dsp_ss.dll" to "dsp_ss2.dll", "dsp_ss3.dll" etc.).
+            Then you should load each individual library copy with this function. This will enable you to load multiple instances of the same Winamp DSP. Each loaded instance can then be used for individual streams.</p><p>NOTE: Do not use this method while you have already loaded the same Winamp plugin, as this might result in any unexpected behavior, since some Winamp plugins might crash when they are loaded twice.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_FILEOPEN</td><td>The <span class="parameter">dspfile</span> can not be found or loaded.</td></tr><tr><td>BASS_ERROR_FILEFORM</td><td>The <span class="parameter">dspfile</span> doesn't seem to be a Winamp DSP library file.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other problem (the internal fake Winamp window could not be created).</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> dspPluginA = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">null</span>);
+<span class="highlight-keyword">if</span> (dspPluginA != <span class="highlight-number">0</span>)
+{
+  BassWaDsp.BASS_WADSP_Start(dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> dspPluginA <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassWaDsp.BASS_WADSP_Load(<span class="highlight-literal">"dsp_test.dll"</span>, <span class="highlight-number">5</span>, <span class="highlight-number">5</span>, <span class="highlight-number">100</span>, <span class="highlight-number">100</span>, <span class="highlight-keyword">Nothing</span>)
+<span class="highlight-keyword">If</span> dspPluginA &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  BassWaDsp.BASS_WADSP_Start(dspPluginA, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2705.xhtml">BassWaDsp Class</a></div><div class="seeAlsoStyle"><a href="chap_2704.xhtml">Un4seen.Bass.AddOn.WaDsp Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_RecordStart Method (Int32, Int32, BASSFlag, BASSRecordProc, IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_RecordStart Method (Int32, Int32, BASSFlag, BASSRecordProc, IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Starts recording with a predefined <a href="chap_1134.xhtml">BASSRecordProc</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_RecordStart</span>(
+	<span class="identifier">int</span> <span class="parameter">freq</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">BASSRecordProc</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_RecordStart</span> ( 
+	<span class="parameter">freq</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">BASSRecordProc</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">freq</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC0F7D998_1">.</span>Int32</a><br />The sample rate to record at.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC0F7D998_2">.</span>Int32</a><br />The number of channels... 1 = mono, 2 = stereo.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTC0F7D998_3">.</span>BASSFlag</a><br />Any combination of these flags (see <a href="chap_1112.xhtml">BASSFlag</a>)
+            <div class="tableSection"><table><tbody><tr><td>BASS_SAMPLE_8BITS</td><td>Use 8-bit resolution. If neither this or the BASS_SAMPLE_FLOAT flags are specified, then the recorded data is 16-bit.</td></tr><tr><td>BASS_SAMPLE_FLOAT</td><td>Use 32-bit floating-point sample data. WDM drivers are required to use this flag in Windows. See <a>Floating-point channels</a> for more information.</td></tr><tr><td>BASS_RECORD_PAUSE</td><td>Start the recording paused. Use <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a> together with the handle returned by this method to start it.</td></tr><tr><td>BASS_RECORD_OPENSLES</td><td>Use OpenSL ES instead of AAudio on Android. If AAudio is not available (pre-Android 8.1) then this will be applied automatically.</td></tr></tbody></table></div></dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_1134.xhtml">Un4seen.Bass<span id="LSTC0F7D998_4">.</span>BASSRecordProc</a><br />Any of these predefined <a href="chap_1134.xhtml">BASSRecordProc</a>:
+            <div class="tableSection"><table><tbody><tr><td>RECORDPROC_NONE</td><td>No function. The data is instead pulled from the recording via <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>.</td></tr><tr><td>RECORDPROC_TRUE</td><td>A function that only contains 'return true'.</td></tr></tbody></table></div></dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTC0F7D998_5">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new recording's handle is returned, else <span class="keyword"><span id="LSTC0F7D998_6"></span></span> is returned. Use BASS_ErrorGetCode to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Behaves the same as <a href="chap_0526.xhtml">BASS_RecordStart(Int32, Int32, BASSFlag, RECORDPROC, IntPtr)</a>, but uses a predefined <a href="chap_1134.xhtml">BASSRecordProc</a> instead of a custom callback function.
+            <p>When not using a callback function (RECORDPROC_NONE), the recorded data is instead retrieved via <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a>. To keep latency at a minimum, the amount of data in the recording buffer should be monitored (also done via BASS_ChannelGetData, with the BASS_DATA_AVAILABLE flag) to check that there is not too much data; freshly recorded data will only be retrieved after the older data in the buffer is.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0524.xhtml">BASS_RecordStart Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_EncodeWrite Method (Int32, Byte[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_EncodeWrite Method (Int32, Byte[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encodes sample data, and writes it to the file or network.
+            <p>This overload uses a managed byte[] to handover sample data to the encoder (perfect for 8-bit samples).</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswma")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_WMA_EncodeWrite</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">byte</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswma"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_EncodeWrite</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Byte</span>(),
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE5E9984_3">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LSTE5E9984_4"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">System<span id="LSTE5E9984_5">.</span>Byte</a><span id="LSTE5E9984_6"></span><br />The buffer containing the sample data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTE5E9984_7">.</span>Int32</a><br />The number of BYTES in the buffer.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, <span class="keyword"><span id="LSTE5E9984_8"></span></span> is returned, else <span class="keyword"><span id="LSTE5E9984_9"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTE5E9984_10">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The WMA codec expects 16-bit or 24-bit sample data depending on the BASS_WMA_ENCODE_24BIT flag, but BASSWMA will accept 8-bit, 16-bit or floating-point data, and convert it to the appropriate format.
+            <p>There is generally no need to call this function if the BASS_WMA_ENCODE_SOURCE flag has been set on the encoder, as the encoder will automatically be fed the data that its source BASS channel produces.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_MEM</td><td>There is insufficient memory.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Initialize encoding 44100hz 16-bit stereo sample data at 128kb/s to a file called "output.wma":
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"input.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE);
+<span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span>)
+{
+  <span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[<span class="highlight-number">16384</span>]; <span class="highlight-comment">// 16KB decode buffer</span>
+  <span class="highlight-keyword">int</span> enc = BassWma.BASS_WMA_EncodeOpenFile(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                    <span class="highlight-number">128000</span>, <span class="highlight-literal">"output.wma"</span>);
+  <span class="highlight-keyword">while</span> (Bass.BASS_ChannelIsActive(stream) == BASSActive.BASS_ACTIVE_PLAYING)
+  {
+    <span class="highlight-keyword">int</span> len = Bass.BASS_ChannelGetData(stream, buffer, <span class="highlight-number">16384</span>);
+    <span class="highlight-keyword">if</span> (len &gt; <span class="highlight-number">0</span>)
+      BassWma.BASS_WMA_EncodeWrite(enc, buffer, len);
+  }
+  BassWma.BASS_WMA_EncodeClose(enc);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(<span class="highlight-literal">"input.mp3"</span>, <span class="highlight-number">0</span>L, <span class="highlight-number">0</span>L, BASSFlag.BASS_STREAM_DECODE)
+<span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> buffer(<span class="highlight-number">16384</span> - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span> <span class="highlight-comment">' 16KB decode buffer</span>
+  <span class="highlight-keyword">Dim</span> enc <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassWma.BASS_WMA_EncodeOpenFile(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSWMAEncode.BASS_WMA_ENCODE_DEFAULT, 
+                               <span class="highlight-number">128000</span>, <span class="highlight-literal">"output.wma"</span>)
+  <span class="highlight-keyword">While</span> Bass.BASS_ChannelIsActive(stream) = BASSActive.BASS_ACTIVE_PLAYING
+    <span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_ChannelGetData(stream, buffer, <span class="highlight-number">16384</span>)
+    <span class="highlight-keyword">If</span> len &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+      BassWma.BASS_WMA_EncodeWrite(enc, buffer, len)
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">While</span>
+  BassWma.BASS_WMA_EncodeClose(enc)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2833.xhtml">BASS_WMA_EncodeWrite Overload</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_StreamGetFilePosition Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_StreamGetFilePosition Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the decoding/download/end position of a file stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">long</span> <span class="identifier">BASS_StreamGetFilePosition</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASSStreamFilePosition</span> <span class="parameter">mode</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_StreamGetFilePosition</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">mode</span> <span class="keyword">As</span> <span class="identifier">BASSStreamFilePosition</span>
+) <span class="keyword">As</span> <span class="identifier">Long</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST93873007_1">.</span>Int32</a><br />The stream's handle.</dd><dt><span class="parameter">mode</span></dt><dd>Type:&#160;<a href="chap_1135.xhtml">Un4seen.Bass<span id="LST93873007_2">.</span>BASSStreamFilePosition</a><br />The file position to retrieve. One of the following (<a href="chap_1135.xhtml">BASSStreamFilePosition</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_FILEPOS_ASYNCBUF</td><td>The amount of data in the asynchronous file reading buffer. This requires that the BASS_ASYNCFILE flag was used at the stream's creation.</td></tr><tr><td>BASS_FILEPOS_AVAILABLE</td><td>The amount of data currently available to read from the current position.</td></tr><tr><td>BASS_FILEPOS_BUFFER</td><td>The amount of data in the buffer of an internet file stream or "buffered" user file stream. Unless streaming in blocks, this is the same as BASS_FILEPOS_DOWNLOAD.</td></tr><tr><td>BASS_FILEPOS_BUFFERING</td><td>The percentage of buffering remaining before playback of an internet file stream or 'buffered' user file stream can resume.</td></tr><tr><td>BASS_FILEPOS_CONNECTED</td><td>Internet file stream or "buffered" user file stream is still connected? 0 = no, 1 = yes.</td></tr><tr><td>BASS_FILEPOS_CURRENT</td><td>Position that is to be decoded for playback next. This will be a bit ahead of the position actually being heard due to buffering.</td></tr><tr><td>BASS_FILEPOS_DOWNLOAD</td><td>Download progress of an internet file stream or "buffered" user file stream.</td></tr><tr><td>BASS_FILEPOS_END</td><td>End of the file, in other words the file length. When streaming in blocks, the file length is unknown, so the download buffer length is returned instead.</td></tr><tr><td>BASS_FILEPOS_SIZE</td><td>Total size of the file.</td></tr><tr><td>BASS_FILEPOS_START</td><td>Start of stream data in the file.</td></tr></tbody></table></div><i>Other modes may be supported by add-ons, see the documentation.</i></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">Int64</a><br />If succesful, then the requested file position is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST93873007_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>ID3 tags (both v1 and v2) and WAVE headers, as well as any other rubbish at the start of the file, are excluded from the BASS_FILEPOS_CURRENT, BASS_FILEPOS_DOWNLOAD, and BASS_FILEPOS_END positions. 
+            The BASS_FILEPOS_START position can be added to get the actual file position.</p><p>When streaming a file from the internet or a 'buffered' user file stream, the entire file is downloaded even if the audio data ends before that, in case there are tags to be read. This means that the BASS_FILEPOS_DOWNLOAD position may go beyond the BASS_FILEPOS_END position.</p><p>It's unwise to use this function (with mode = BASS_FILEPOS_CURRENT) for syncing purposes because it returns the position that's being decoded, not the position that's being heard.
+            Use <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a> for syncing instead.</p><p><b>Platform-specific:</b> When an Android media codec (except AAC/ADTS) is used by a stream, only the BASS_FILEPOS_SIZE mode is supported, as the file reading will not be handled by BASS.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTFILE</td><td>The stream is not a file stream.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The requested file position/status is not available.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get the percentage downloaded of an internet file stream, 
+            or the buffering progress when streaming in blocks:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">float</span> progress;
+<span class="highlight-comment">// file length</span>
+<span class="highlight-keyword">int</span> len = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_END);
+<span class="highlight-comment">// download progress</span>
+<span class="highlight-keyword">int</span> down = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_DOWNLOAD);
+<span class="highlight-comment">// get channel info</span>
+BASS_CHANNELINFO info = Bass.BASS_ChannelGetInfo(stream);
+<span class="highlight-comment">// streaming in blocks?</span>
+<span class="highlight-keyword">if</span> (info.flags &amp; BASSFlag.BASS_STREAM_BLOCK != BASSFlag.BASS_DEFAULT)
+{ 
+  <span class="highlight-comment">// decode position</span>
+  <span class="highlight-keyword">int</span> dec = BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_CURRENT);
+  <span class="highlight-comment">// percentage of buffer used</span>
+  progress = (down-dec)*<span class="highlight-number">100</span>f / len;
+  <span class="highlight-keyword">if</span> (progress &gt; <span class="highlight-number">100</span>)
+    progress = <span class="highlight-number">100</span>; <span class="highlight-comment">// restrict to 100 (can be higher)</span>
+} 
+<span class="highlight-keyword">else</span>
+{
+  <span class="highlight-comment">// percentage of file downloaded</span>
+  progress = down*<span class="highlight-number">100</span>f / len;
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> progress <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-comment">' file length</span>
+<span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_END)
+<span class="highlight-comment">' download progress</span>
+<span class="highlight-keyword">Dim</span> down <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_DOWNLOAD)
+<span class="highlight-comment">' get channel info</span>
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> BASS_CHANNELINFO = Bass.BASS_ChannelGetInfo(stream)
+<span class="highlight-comment">' streaming in blocks?</span>
+<span class="highlight-keyword">If</span> info.flags <span class="highlight-keyword">And</span> BASSFlag.BASS_STREAM_BLOCK &lt;&gt; BASSFlag.BASS_DEFAULT <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' decode position</span>
+  <span class="highlight-keyword">Dim</span> dec <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_CURRENT)
+  <span class="highlight-comment">' percentage of buffer used</span>
+  progress =(down - dec) * <span class="highlight-number">100</span>F / len
+  <span class="highlight-keyword">If</span> progress &gt; <span class="highlight-number">100</span> <span class="highlight-keyword">Then</span>
+    progress = <span class="highlight-number">100</span> <span class="highlight-comment">' restrict to 100 (can be higher)</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">Else</span>
+  <span class="highlight-comment">' percentage of file downloaded</span>
+  progress = down * <span class="highlight-number">100</span>F / len
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div>
+            Get the average bitrate of a file:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// playback duration</span>
+<span class="highlight-keyword">double</span> time = Bass.BASS_ChannelBytes2Seconds(stream, Bass.BASS_ChannelGetLength(stream));
+<span class="highlight-comment">// file length</span>
+<span class="highlight-keyword">long</span> len = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_END);
+<span class="highlight-comment">// bitrate (kbps)</span>
+<span class="highlight-keyword">int</span> bitrate = (<span class="highlight-keyword">int</span>)(len/(<span class="highlight-number">125</span>*time)<span class="highlight-number">+0.5</span>d);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' playback duration</span>
+<span class="highlight-keyword">Dim</span> time <span class="highlight-keyword">As</span> <span class="highlight-keyword">Double</span> = Bass.BASS_ChannelBytes2Seconds(stream, Bass.BASS_ChannelGetLength(stream))
+<span class="highlight-comment">' file length</span>
+<span class="highlight-keyword">Dim</span> len <span class="highlight-keyword">As</span> <span class="highlight-keyword">Long</span> = Bass.BASS_StreamGetFilePosition(stream, BASSStreamFilePosition.BASS_FILEPOS_END)
+<span class="highlight-comment">' bitrate (kbps)</span>
+<span class="highlight-keyword">Dim</span> bitrate <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(len /(<span class="highlight-number">125</span> * time) + <span class="highlight-number">0.5</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

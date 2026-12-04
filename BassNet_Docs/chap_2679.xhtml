@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_SetCallback Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_SetCallback Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Assign a callback function to a vstHandle.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bass_vst")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_VST_SetCallback</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">VSTPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bass_vst"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_SetCallback</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">VSTPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC329CC63_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2703.xhtml">Un4seen.Bass.AddOn.Vst<span id="LSTC329CC63_2">.</span>VSTPROC</a><br />The user defined callback delegate (see <a href="chap_2703.xhtml">VSTPROC</a>).</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTC329CC63_3">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LSTC329CC63_4"></span></span> is returned, else <span class="keyword"><span id="LSTC329CC63_5"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTC329CC63_6">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The callback function is called with one of the following actions (see <a href="chap_2693.xhtml">BASSVSTAction</a>):
+            </p><div class="tableSection"><table><tbody><tr><th>Actions:</th><th></th></tr><tr><td>BASS_VST_PARAM_CHANGED</td><td>Some parameters are changed by the editor opened by <a href="chap_2655.xhtml">BASS_VST_EmbedEditor(Int32, IntPtr)</a>, NOT called if you call <a href="chap_2682.xhtml">BASS_VST_SetParam(Int32, Int32, Single)</a>.</td></tr><tr><td>BASS_VST_EDITOR_RESIZED</td><td>The embedded editor window should be resized, the new width/height can be found in param1/param2 and in <a href="chap_2660.xhtml">BASS_VST_GetInfo(Int32, BASS_VST_INFO)</a>.</td></tr><tr><td>BASS_VST_AUDIO_MASTER</td><td>Can be used to subclass the audioMaster callback (see the VST SDK), param1 is a pointer to a <a href="chap_2604.xhtml">BASS_VST_AUDIO_MASTER_PARAM</a> structure.</td></tr></tbody></table></div><p></p><p>Unless defined otherwise, the callback function should always return 0.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> VSTPROC _myVstProc; <span class="highlight-comment">// keep the callback delegate in a global member</span>
+...
+<span class="highlight-comment">// your VST callback - referenced below by BASS_VST_SetCallback()</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> YourVstProc(<span class="highlight-keyword">int</span> vstHandle, BASSVSTAction action, <span class="highlight-keyword">int</span> param1, <span class="highlight-keyword">int</span> param2, IntPtr user)
+{
+  <span class="highlight-keyword">switch</span> (action)
+  {
+    <span class="highlight-keyword">case</span> BASSVSTAction.BASS_VST_PARAM_CHANGED:
+      <span class="highlight-comment">// we get notified that the user has changed some sliders in the editor - </span>
+      <span class="highlight-comment">// do what to do here ...</span>
+      <span class="highlight-keyword">break</span>;
+    <span class="highlight-keyword">case</span> BASSVSTAction.BASS_VST_EDITOR_RESIZED:
+      <span class="highlight-comment">// the editor window requests a new size,</span>
+      <span class="highlight-comment">// maybe we should resize the window the editor is embedded in?</span>
+      <span class="highlight-comment">// the new width/height can be found in param1/param2</span>
+      <span class="highlight-keyword">break</span>;
+    <span class="highlight-keyword">case</span> BASSVSTAction.BASS_VST_AUDIO_MASTER:
+      <span class="highlight-comment">// this is only for people familiar with the VST SDK,</span>
+      <span class="highlight-comment">// param1 is a pointer to a BASS_VST_AUDIO_MASTER_PARAM structure</span>
+      <span class="highlight-comment">// which contains all information needed</span>
+      <span class="highlight-keyword">break</span>;
+  }
+  <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>;
+}
+...
+<span class="highlight-comment">// open the VST editor (e.g. if we are inside a System.Windows.Forms.Form)</span>
+BassVst.BASS_VST_EmbedEditor(vstHandle, <span class="highlight-keyword">this</span>.Handle);
+<span class="highlight-comment">// we want to get notified for parameter changes etc.</span>
+_myVstProc = <span class="highlight-keyword">new</span> VSTPROC(YourVstProc);
+BassVst.BASS_VST_SetCallback(vstHandle, _myVstProc, IntPtr.Zero);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myVstProc <span class="highlight-keyword">As</span> VSTPROC <span class="highlight-comment">' keep the callback delegate in a global member</span>
+...
+<span class="highlight-comment">' your VST callback - referenced below by BASS_VST_SetCallback()</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> YourVstProc(vstHandle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, action <span class="highlight-keyword">As</span> BASSVSTAction, param1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, param2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">Select</span> <span class="highlight-keyword">Case</span> action
+    <span class="highlight-keyword">Case</span> BASSVSTAction.BASS_VST_PARAM_CHANGED
+      <span class="highlight-comment">' we get notified that the user has changed some sliders in the editor - </span>
+      <span class="highlight-comment">' do what to do here ...</span>
+    <span class="highlight-keyword">Case</span> BASSVSTAction.BASS_VST_EDITOR_RESIZED
+      <span class="highlight-comment">' the editor window requests a new size,</span>
+      <span class="highlight-comment">' maybe we should resize the window the editor is embedded in?</span>
+      <span class="highlight-comment">' the new width/height can be found in param1/param2</span>
+    <span class="highlight-keyword">Case</span> BASSVSTAction.BASS_VST_AUDIO_MASTER
+      <span class="highlight-comment">' this is only for people familiar with the VST SDK,</span>
+      <span class="highlight-comment">' param1 is a pointer to a BASS_VST_AUDIO_MASTER_PARAM structure</span>
+      <span class="highlight-comment">' which contains all information needed</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">Select</span>
+  <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span>
+...
+<span class="highlight-comment">' open the VST editor (e.g. if we are inside a System.Windows.Forms.Form)</span>
+BassVst.BASS_VST_EmbedEditor(vstHandle, <span class="highlight-keyword">Me</span>.Handle)
+<span class="highlight-comment">' we want to get notified for parameter changes etc.</span>
+_myVstProc = <span class="highlight-keyword">New</span> VSTPROC(<span class="highlight-keyword">AddressOf</span> YourVstProc)
+BassVst.BASS_VST_SetCallback(vstHandle, _myVstProc, IntPtr.Zero)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

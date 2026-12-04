@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_GetChunk Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_GetChunk Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets the VST plug-in state as a plain byte array (memory chunk storage).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">byte</span>[] <span class="identifier">BASS_VST_GetChunk</span>(
+	<span class="identifier">int</span> <span class="parameter">vstHandle</span>,
+	<span class="identifier">bool</span> <span class="parameter">isPreset</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_VST_GetChunk</span> ( 
+	<span class="parameter">vstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">isPreset</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Byte</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">vstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2D22910B_1">.</span>Int32</a><br />The VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.</dd><dt><span class="parameter">isPreset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST2D22910B_2">.</span>Boolean</a><br /><span class="keyword"><span id="LST2D22910B_3"></span></span> when saving a single program; <span class="keyword"><span id="LST2D22910B_4"></span></span> for all programs.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LST2D22910B_5"></span><a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y">Byte</a><span id="LST2D22910B_6"></span><br />The array of bytes representing the VST plug-in state - or <span class="keyword"><span id="LST2D22910B_7"></span></span> if the VST doesn't support the chunk data mode.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>There are two ways to store the current state of a VST plug-In:
+            Either trough the parameter interfaces (<a href="chap_2661.xhtml">BASS_VST_GetParam(Int32, Int32)</a> and <a href="chap_2682.xhtml">BASS_VST_SetParam(Int32, Int32, Single)</a>) or as an opaque memory block (chunk mode).
+            <p>You might first queries this method to see, if the VST supports the chunk mode. If it is not implemented (<span class="keyword"><span id="LST2D22910B_8"></span></span> is returned), 
+            the values of all parameters might be used to save the plug-in state.</p><p>Chunk storage allows to save additional data (besides the parameter state) which is specific to the VST plug-in.
+            Please note, that if you decide to use the chunk storage, you have to take care of saving and loading parameter states on your own (see <span class="nolink">BASS_VST_SetChunk(Int32, Boolean, <span id="LST2D22910B_9"></span>Byte<span id="LST2D22910B_10">[]</span>, Int32)</span> for details)!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Midi.MIDI_OutUnprepareHeader Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Midi.MIDI_OutUnprepareHeader Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Cleans up the preparation performed by the midiOutPrepareHeader function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">MIDIError</span> <span class="identifier">MIDI_OutUnprepareHeader</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">handle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">headerPtr</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">MIDI_OutUnprepareHeader</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">headerPtr</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">MIDIError</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST6261209D_1">.</span>IntPtr</a><br />Handle to the MIDI output device.</dd><dt><span class="parameter">headerPtr</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST6261209D_2">.</span>IntPtr</a><br />Pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure identifying the buffer to be cleaned up.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_0099.xhtml">MIDIError</a><br />Returns 0 if successful or an error code otherwise. For possible error values see <a href="chap_0099.xhtml">MIDIError</a>.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This function is complementary to the <a href="chap_0031.xhtml">MIDI_OutPrepareHeader(IntPtr, IntPtr)</a> function. You must call <span class="selflink">MIDI_OutUnprepareHeader(IntPtr, IntPtr)</span> before freeing the buffer. 
+            After passing a buffer to the device driver with the <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> function, you must wait until the device driver is finished with the buffer before calling <span class="selflink">MIDI_OutUnprepareHeader(IntPtr, IntPtr)</span>.</p><p>Unpreparing a buffer that has not been prepared has no effect, and the function returns 0.</p><p>For convenience the <a href="chap_0050.xhtml">Prepare(Boolean, IntPtr)</a> might also be used, which calls <a href="chap_0019.xhtml">MIDI_InPrepareHeader(IntPtr, IntPtr)</a> internally and provides the prepared header pointer in it's <a href="chap_0044.xhtml">HeaderPtr</a> member.
+            In order to convert an IntPtr (e.g. as given in the <a href="chap_0102.xhtml">MIDIINPROC</a> with the <a href="chap_0141.xhtml">MIM_LONGDATA</a> or <a href="chap_0141.xhtml">MIM_LONGERROR</a> as param1) back to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure use the appropriate constructor overload of the <a href="chap_0035.xhtml">MIDI_HEADER</a> class taking a headerPtr.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0008.xhtml">Midi Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

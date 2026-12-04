@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS.NET API helper and misc. class containing some general useful methods.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST8BDE6C00_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass<span id="LST8BDE6C00_1">.</span>Utils</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">Utils</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">Utils</span></pre></div></div><p>The <span class="selflink">Utils</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1169.xhtml">Is64Bit</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LST8BDE6C00_2"></span></span>, if running in a 64-bit environment - else false (32-bit).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1172.xhtml">AbsSignMax(Int16, Int16)</a></td><td><div class="summary">
+            Returns the absolute signed maximum value of two values.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1173.xhtml">AbsSignMax(Single, Single)</a></td><td><div class="summary">
+            Returns the absolute signed maximum value of two values.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1175.xhtml">BASSAddOnGetPluginFileFilter(Dictionary<span id="LST8BDE6C00_3">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_4">&amp;gt;</span>, String)</a></td><td><div class="summary">
+            Returns a file filter which can be used in a standard 'OpenFileDialog'.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1176.xhtml">BASSAddOnGetPluginFileFilter(Dictionary<span id="LST8BDE6C00_5">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_6">&amp;gt;</span>, String, Boolean)</a></td><td><div class="summary">
+            Returns a file filter which can be used in a standard 'OpenFileDialog'.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1178.xhtml">BASSAddOnGetSupportedFileExtensions(String)</a></td><td><div class="summary">
+            Returns the supported stream file extensions of the given add-on file (e.g. "bassflac.dll").
+            <p>Use <span class="keyword"><span id="LST8BDE6C00_7"></span></span> to retrieve the native supported stream file extensions of Bass.</p><p>Use "music" to retrive the native supported music file extensions of Bass.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1179.xhtml">BASSAddOnGetSupportedFileExtensions(Dictionary<span id="LST8BDE6C00_8">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_9">&amp;gt;</span>, Boolean)</a></td><td><div class="summary">
+            Returns the supported stream file extensions for all loaded plugins.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1181.xhtml">BASSAddOnGetSupportedFileFilter(Dictionary<span id="LST8BDE6C00_10">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_11">&amp;gt;</span>, String)</a></td><td><div class="summary">
+            Returns a file filter which can be used in a standard 'OpenFileDialog'.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1182.xhtml">BASSAddOnGetSupportedFileFilter(Dictionary<span id="LST8BDE6C00_12">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_13">&amp;gt;</span>, String, Boolean)</a></td><td><div class="summary">
+            Returns a file filter which can be used in a standard 'OpenFileDialog'.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1183.xhtml">BASSAddOnGetSupportedFileFilter(Dictionary<span id="LST8BDE6C00_14">&amp;lt;</span>Int32, String<span id="LST8BDE6C00_15">&amp;gt;</span>, String, Boolean, Dictionary<span id="LST8BDE6C00_16">&amp;lt;</span>String, String<span id="LST8BDE6C00_17">&amp;gt;</span>)</a></td><td><div class="summary">
+            Returns a file filter which can be used in a standard 'OpenFileDialog'.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1184.xhtml">BASSAddOnGetSupportedFileName</a></td><td><div class="summary">
+            Returns the supported stream file name of the given add-on file (e.g. "bassflac.dll").
+            <p>Use <span class="keyword"><span id="LST8BDE6C00_18"></span></span> to retrieve the native supported stream file name of Bass.</p><p>Use "music" to retrive the native supported music name of Bass.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1185.xhtml">BASSAddOnIsFileSupported</a></td><td><div class="summary">
+            Checks if a certain file is supported by the currently loaded add-ons.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1186.xhtml">BASSChannelTypeToString</a></td><td><div class="summary">
+            Converts a <a href="chap_1103.xhtml">BASSChannelType</a> to a character representation describing the channel type or file type. Returns e.g. 'WMA', 'FLAC', 'MP3' etc.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1187.xhtml">BASSTagTypeToString</a></td><td><div class="summary">
+            Converts a <a href="chap_1139.xhtml">BASSTag</a> to a character representation describing the tag type. Returns e.g. 'ID3v1', 'ID3v2', 'WMA', 'APE' etc.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1188.xhtml">BPM2Seconds</a></td><td><div class="summary">
+            Calculates the length of one beat for a given BPM value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1189.xhtml">ByteToHex</a></td><td><div class="summary">
+            Converts a byte array to a hex string.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1190.xhtml">ChannelNumberToString</a></td><td><div class="summary">
+            Converts a channel number to a string.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1192.xhtml">DBToLevel(Double, Double)</a></td><td><div class="summary">
+            Converts any dB level value to its level value (double).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1193.xhtml">DBToLevel(Double, Int32)</a></td><td><div class="summary">
+            Converts any dB level value to its level value (integer).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1194.xhtml">DecodeAllData</a></td><td><div class="summary">
+            Decodes all the available data of the given channel right away.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1196.xhtml">DetectCuePoints(Int32, Single, Double<span id="LST8BDE6C00_19"></span>, Double<span id="LST8BDE6C00_20"></span>, Double, Double, Int32)</a></td><td><div class="summary">
+            Detects the cue-in and -out points of a given decoding stream.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1197.xhtml">DetectCuePoints(String, Single, Double<span id="LST8BDE6C00_21"></span>, Double<span id="LST8BDE6C00_22"></span>, Double, Double, Int32)</a></td><td><div class="summary">
+            Detects the cue-in and -out points of a given audio file.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1198.xhtml">DetectNextLevel</a></td><td><div class="summary">
+            Finds the next position with a certain volume level.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1199.xhtml">DMACopyMemory</a></td><td><div class="summary">
+            DMA (kernel32.dll) - The CopyMemory function copies a block of memory from one location to another.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1200.xhtml">DMAFillMemory</a></td><td><div class="summary">
+            DMA (kernel32.dll) - The FillMemory macro fills a block of memory with a specified value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1201.xhtml">DMAMoveMemory</a></td><td><div class="summary">
+            DMA (kernel32.dll) - The MoveMemory function moves a block of memory from one location to another.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1202.xhtml">DMAZeroMemory</a></td><td><div class="summary">
+            DMA (kernel32.dll) - The ZeroMemory macro fills a block of memory with zeros.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1203.xhtml">FFTFrequency2Index</a></td><td><div class="summary">
+            Returns the index of a specific frequency for FFT data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1204.xhtml">FFTIndex2Frequency</a></td><td><div class="summary">
+            Returns the frequency of a specific index in FFT data.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1206.xhtml">FixTimespan(Double)</a></td><td><div class="summary">
+            Converts a second value as reveived by <a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds(Int32, Int64)</a> to a string representation.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1207.xhtml">FixTimespan(Double, String)</a></td><td><div class="summary">
+            Converts a second value as reveived by <a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds(Int32, Int64)</a> to a string representation.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1209.xhtml">GetLevel(<span id="LST8BDE6C00_23"></span>Byte<span id="LST8BDE6C00_24">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1210.xhtml">GetLevel(<span id="LST8BDE6C00_25"></span>Int16<span id="LST8BDE6C00_26">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1211.xhtml">GetLevel(<span id="LST8BDE6C00_27"></span>Single<span id="LST8BDE6C00_28">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1212.xhtml">GetLevel(IntPtr, Int32, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1214.xhtml">GetLevel2(<span id="LST8BDE6C00_29"></span>Byte<span id="LST8BDE6C00_30">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1215.xhtml">GetLevel2(<span id="LST8BDE6C00_31"></span>Int16<span id="LST8BDE6C00_32">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1216.xhtml">GetLevel2(<span id="LST8BDE6C00_33"></span>Single<span id="LST8BDE6C00_34">[]</span>, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1217.xhtml">GetLevel2(IntPtr, Int32, Int32, Int32, Int32)</a></td><td><div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1218.xhtml">GetNormalizationGain</a></td><td><div class="summary">
+            Determines a gain factor (normalization), so that the maximum peak level of the stream will be at 0 dB.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1219.xhtml">GetVersion</a></td><td><div class="summary">
+            Returns the version of the BASS.NET API (Bass.Net.dll)
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1220.xhtml">HexToByte</a></td><td><div class="summary">
+            Converts a hex string to a byte array.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1222.xhtml">HighWord(Int32)</a></td><td><div class="summary">
+            Returns the higher 16-bit of an signed Int32 as a short value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1223.xhtml">HighWord(Int64)</a></td><td><div class="summary">
+            Returns the higher 32-bit of an signed Int64 as an integer value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1224.xhtml">HighWord32</a></td><td><div class="summary">
+            Returns the higher 16-bit of an signed Int32 as an integer value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1225.xhtml">IntAsObject</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed object of a given <a href="http://msdn2.microsoft.com/en-us/library/42892f65">Type</a>.
+            <p>Sometime BASS returns a pointer which actually represents a memory block containing a structured object.
+            This method does this translation for you and returns the actual object.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1227.xhtml">IntPtrAsStringAnsi(IntPtr)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated Ansi *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1228.xhtml">IntPtrAsStringAnsi(IntPtr, Int32)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated Ansi *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1229.xhtml">IntPtrAsStringLatin1</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated Latin-1 (ISO-8859-1) *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1231.xhtml">IntPtrAsStringUnicode(IntPtr)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated Unicode *char (string, 16-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1232.xhtml">IntPtrAsStringUnicode(IntPtr, Int32)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated Unicode *char (string, 16-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1234.xhtml">IntPtrAsStringUtf8(IntPtr)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated UTF-8 *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1235.xhtml">IntPtrAsStringUtf8(IntPtr, Int32<span id="LST8BDE6C00_35"></span>)</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing a null-terminated UTF-8 *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1236.xhtml">IntPtrAsStringUtf8orLatin1</a></td><td><div class="summary">
+            Translates an IntPtr into a .NET managed string.
+            <p>Sometime BASS returns an IntPtr which actually represents a pointer to a memory block containing either a null-terminated UTF-8 or Latin-1 *char (string, 8-bit).
+            This method does this translation for you and returns the actual string.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1237.xhtml">IntPtrToArrayNullTermAnsi</a></td><td><div class="summary">
+            Retrieves an array of strings from a given unmanaged memory location.
+            <p>NOTE: This method evaluates the pointer as 'a series/array of null-terminated Ansi strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1238.xhtml">IntPtrToArrayNullTermInt16</a></td><td><div class="summary">
+            Retrieves an array of int from a given unmanaged memory location.
+            <p>NOTE: This method evaluates the pointer as 'a series/array of Int16 values terminated by a 0 value.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1239.xhtml">IntPtrToArrayNullTermInt32</a></td><td><div class="summary">
+            Retrieves an array of int from a given unmanaged memory location.
+            <p>NOTE: This method evaluates the pointer as 'a series/array of Int32 values terminated by a 0 value.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1240.xhtml">IntPtrToArrayNullTermUnicode</a></td><td><div class="summary">
+            Retrieves an array of strings from a given unmanaged memory location.
+            <p>NOTE: This method evaluates the pointer as 'a series/array of null-terminated UNICODE strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1241.xhtml">IntPtrToArrayNullTermUtf8</a></td><td><div class="summary">
+            Retrieves an array of strings from a given unmanaged memory location.
+            <p>NOTE: This method evaluates the pointer as 'a series/array of null-terminated UTF-8 strings.</p></div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1243.xhtml">LevelToDB(Double, Double)</a></td><td><div class="summary">
+            Converts any level value to its dB value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1244.xhtml">LevelToDB(Int32, Int32)</a></td><td><div class="summary">
+            Converts any integer level value to its dB value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1245.xhtml">LIBFreeLibrary</a></td><td><div class="summary">
+            This function decrements the reference count of the loaded dynamic-link library (DLL) loaded via <a href="chap_1246.xhtml">LIBLoadLibrary(String)</a>. 
+            When the reference count reaches zero, the module is unmapped from the address space of the calling process and the handle is no longer valid.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1246.xhtml">LIBLoadLibrary</a></td><td><div class="summary">
+            LIB (kernel32.dll) - Loads a native unmanaged library (dll) into the process of our executable.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1248.xhtml">LowWord(Int32)</a></td><td><div class="summary">
+            Returns the lower 16-bit of an signed Int32 as a short value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1249.xhtml">LowWord(Int64)</a></td><td><div class="summary">
+            Returns the lower 32-bit of an signed Int64 as an integer value
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1250.xhtml">LowWord32</a></td><td><div class="summary">
+            Returns the lower 16-bit of an signed Int32 as an integer value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1251.xhtml">MakeBASSDSPTypeMono</a></td><td><div class="summary">
+            Returns a BASSDSPType BASS_DSP_MONO_N(n) flag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1252.xhtml">MakeBASSFXTypeMono</a></td><td><div class="summary">
+            Returns a BASSFXType BASS_DSP_MONO_N(n) flag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1253.xhtml">MakeByte</a></td><td><div class="summary">
+            Returns an unsigned byte value which is composed out of a low and high 4-bit.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1255.xhtml">MakeLong(Int16, Int16)</a></td><td><div class="summary">
+            Returns an signed Int32 value which is composed out of a low and high value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1256.xhtml">MakeLong(Int32, Int32)</a></td><td><div class="summary">
+            Returns an signed Int32 value which is composed out of a low and high value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1258.xhtml">MakeLong64(Int32, Int32)</a></td><td><div class="summary">
+            Returns an signed Int64 value which is composed out of a low and high value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1259.xhtml">MakeLong64(Int64, Int64)</a></td><td><div class="summary">
+            Returns an signed Int64 value which is composed out of a low and high value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1260.xhtml">MakeWord</a></td><td><div class="summary">
+            Returns an signed Int16 value which is composed out of a low and high byte.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1261.xhtml">SampleDither</a></td><td><div class="summary">
+            Applies a dither to a single sample value.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1263.xhtml">SampleTo16Bit(Byte)</a></td><td><div class="summary">
+            Converts an 8-bit unsigned sample to a 16-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1264.xhtml">SampleTo16Bit(<span id="LST8BDE6C00_36"></span>Byte<span id="LST8BDE6C00_37">[]</span>)</a></td><td><div class="summary">
+            Converts a byte array (in "Little Endian" notation) to a 16-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1265.xhtml">SampleTo16Bit(Int16)</a></td><td><div class="summary">
+            Converts a 16-bit signed sample to a 16-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1266.xhtml">SampleTo16Bit(Single)</a></td><td><div class="summary">
+            Converts a float 32-bit signed sample to a 16-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1268.xhtml">SampleTo24Bit(Byte)</a></td><td><div class="summary">
+            Converts an 8-bit unsigned sample to a 24-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1269.xhtml">SampleTo24Bit(<span id="LST8BDE6C00_38"></span>Byte<span id="LST8BDE6C00_39">[]</span>)</a></td><td><div class="summary">
+            Converts a byte array (in "Little Endian" notation) to a 24-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1270.xhtml">SampleTo24Bit(Int16)</a></td><td><div class="summary">
+            Converts a 16-bit signed sample to a 24-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1271.xhtml">SampleTo24Bit(Single)</a></td><td><div class="summary">
+            Converts a float 32-bit signed sample to a 24-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1273.xhtml">SampleTo32Bit(Byte)</a></td><td><div class="summary">
+            Converts an 8-bit unsigned sample to a float 32-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1274.xhtml">SampleTo32Bit(<span id="LST8BDE6C00_40"></span>Byte<span id="LST8BDE6C00_41">[]</span>)</a></td><td><div class="summary">
+            Converts a byte array (in "Little Endian" notation) to a float 32-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1275.xhtml">SampleTo32Bit(Int16)</a></td><td><div class="summary">
+            Converts a 16-bit signed sample to a float 32-bit signed sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1277.xhtml">SampleTo8Bit(Byte)</a></td><td><div class="summary">
+            Converts an 8-bit unsigned sample to an unsigned 8-bit sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1278.xhtml">SampleTo8Bit(<span id="LST8BDE6C00_42"></span>Byte<span id="LST8BDE6C00_43">[]</span>)</a></td><td><div class="summary">
+            Converts a byte array (in "Little Endian" notation) to an 8-bit unsigned sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1279.xhtml">SampleTo8Bit(Int16)</a></td><td><div class="summary">
+            Converts a 16-bit signed sample to an 8-bit unsigned sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1280.xhtml">SampleTo8Bit(Single)</a></td><td><div class="summary">
+            Converts a float 32-bit signed sample to an 8-bit unsigned sample.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1281.xhtml">Seconds2BPM</a></td><td><div class="summary">
+            Calculates the BPM value which represented the given length for one beat.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1282.xhtml">Semitone2Samplerate</a></td><td><div class="summary">
+            Calculates a new samplerate according to a shift of an original samplerate by a number of semitones.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1284.xhtml">StringToNullTermAnsi(String, IntPtr)</a></td><td><div class="summary">
+            Copies the contents of a managed string into unmanaged memory, 
+            converting into ANSI format as it copies and appends a null-terminator.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1285.xhtml">StringToNullTermAnsi(<span id="LST8BDE6C00_44"></span>String<span id="LST8BDE6C00_45">[]</span>, IntPtr, Boolean)</a></td><td><div class="summary">
+            Copies the contents of a managed string array into unmanaged memory, 
+            converting each element into ANSI format as it copies and appends a null-terminator.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1287.xhtml">StringToNullTermUnicode(String, IntPtr)</a></td><td><div class="summary">
+            Copies the contents of a managed string into unmanaged memory 
+            and appends a null-terminator.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1288.xhtml">StringToNullTermUnicode(<span id="LST8BDE6C00_46"></span>String<span id="LST8BDE6C00_47">[]</span>, IntPtr, Boolean)</a></td><td><div class="summary">
+            Copies the contents of a managed string array into unmanaged memory
+            and appends a null-terminator.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1290.xhtml">StringToNullTermUtf8(String, IntPtr)</a></td><td><div class="summary">
+            Copies the contents of a managed string into unmanaged memory, 
+            converting into UFT-8 format as it copies and appends a null-terminator.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_1291.xhtml">StringToNullTermUtf8(<span id="LST8BDE6C00_48"></span>String<span id="LST8BDE6C00_49">[]</span>, IntPtr, Boolean)</a></td><td><div class="summary">
+            Copies the contents of a managed string array into unmanaged memory, 
+            converting each element into UTF-8 format as it copies and appends a null-terminator.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Contains basically some generic converter utilities.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BroadCast.AutomaticMode Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BroadCast.AutomaticMode Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets if the automatic mode was used (<span class="keyword"><span id="LSTD378CC24_1"></span></span>, if <a href="chap_2985.xhtml">AutoConnect<span id="LSTD378CC24_2">()</span></a> was called, else <span class="keyword"><span id="LSTD378CC24_3"></span></span> meaning <a href="chap_2986.xhtml">Connect<span id="LSTD378CC24_4">()</span></a> was used instead).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">AutomaticMode</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">AutomaticMode</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>When the automatic mode is used, the following is handled directly by this class and does not need to be handled manually:
+            <p>Setup of an internal encoder callback procedure and sending of the encoded data to the <a href="chap_2980.xhtml">Server</a> (either internally or via <a href="chap_2990.xhtml">SendData(IntPtr, Int32)</a>).
+            So the only task you need to handle is title updates manually when in automatic mode.</p><p>Please note, that some methods should NOT be used, if in automatic mode: <a href="chap_2986.xhtml">Connect<span id="LSTD378CC24_5">()</span></a>, <a href="chap_2991.xhtml">StartEncoder(ENCODEPROC, IntPtr, Boolean)</a>, <a href="chap_2992.xhtml">StopEncoder<span id="LSTD378CC24_6">()</span></a> and <a href="chap_2990.xhtml">SendData(IntPtr, Int32)</a>!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2970.xhtml">BroadCast Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

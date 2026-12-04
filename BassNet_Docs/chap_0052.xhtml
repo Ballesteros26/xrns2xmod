@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDI_HEADER.Unprepare Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDI_HEADER.Unprepare Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Unprepares the MIDI_HEADER structure and frees all used resources.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">Unprepare</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">Unprepare</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST5D5A1BBB_1">.</span>Boolean</a><br />Dealing with a Midi input device? (<span class="keyword"><span id="LST5D5A1BBB_2"></span></span>=input, <span class="keyword"><span id="LST5D5A1BBB_3"></span></span>=output).</dd><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST5D5A1BBB_4">.</span>IntPtr</a><br />The handle to the MIDI device.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function is complementary to <a href="chap_0050.xhtml">Prepare(Boolean, IntPtr)</a>. You must call this method in order to free all uses and allocated resources. 
+            After passing a MIDIHDR structure to a Midi device by using the <a href="chap_0013.xhtml">MIDI_InAddBuffer(IntPtr, IntPtr)</a> or <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a> function, you must wait until the driver is finished with the MIDIHDR before using <a href="chap_0023.xhtml">MIDI_InUnprepareHeader(IntPtr, IntPtr)</a> (this is at best done within the callback procedure <a href="chap_0102.xhtml">MIDIINPROC</a> resp. <a href="chap_0158.xhtml">MIDIOUTPROC</a>).
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0035.xhtml">MIDI_HEADER Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

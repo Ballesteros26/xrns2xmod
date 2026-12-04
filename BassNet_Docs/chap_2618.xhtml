@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_VST_INFO Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_VST_INFO Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_2614.xhtml">BASS_VST_INFO</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2619.xhtml">aeffect</a></td><td><div class="summary">
+            The underlying AEffect object (see the VST SDK).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2620.xhtml">channelHandle</a></td><td><div class="summary">
+            The channelHandle as given to <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2621.xhtml">chansIn</a></td><td><div class="summary">
+            Maximum number of possible input channels (should be at least 1 here).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2622.xhtml">chansOut</a></td><td><div class="summary">
+            Maximum number of possible output channels (should be at least 1 here).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2623.xhtml">dspHandle</a></td><td><div class="summary">
+            The internal DSP handle.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2624.xhtml">editorHeight</a></td><td><div class="summary">
+            Initial/current height of the embedded editor, see also BASS_VST_EDITOR_RESIZED in <a href="chap_2693.xhtml">BASSVSTAction</a>.
+            <p>For a very few plugins, editorWidth and editorHeight may be 0 if the editor is not yet opened.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2625.xhtml">editorWidth</a></td><td><div class="summary">
+            Initial/current width of the embedded editor, see also BASS_VST_EDITOR_RESIZED in <a href="chap_2693.xhtml">BASSVSTAction</a>.
+            <p>For a very few plugins, editorWidth and editorHeight may be 0 if the editor is not yet opened.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2626.xhtml">effectName</a></td><td><div class="summary">
+            The effect name (empty strings returned if a plugin does not provide these information).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2627.xhtml">effectVersion</a></td><td><div class="summary">
+            The effect version (example 0x01010000 for version 1.1.0.0).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2628.xhtml">effectVstVersion</a></td><td><div class="summary">
+            The VST version, the effect was written for (example 0x02030000 for version 2.3.0.0).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2629.xhtml">hasEditor</a></td><td><div class="summary">
+            Has this plugin an embedded editor?
+            <p>If <span class="keyword"><span id="LSTC5BDCE1_0"></span></span>, the <a href="chap_2655.xhtml">BASS_VST_EmbedEditor(Int32, IntPtr)</a> method can be called.</p></div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2630.xhtml">hostVstVersion</a></td><td><div class="summary">
+            The VST version supported by BASS_VST (e.g. 2.4).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2631.xhtml">initialDelay</a></td><td><div class="summary">
+            For algorithms which need input in the first place, in number of samples.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2632.xhtml">isInstrument</a></td><td><div class="summary"><span class="keyword"><span id="LSTC5BDCE1_1"></span></span>=the VST plugin is an instrument, <span class="keyword"><span id="LSTC5BDCE1_2"></span></span>=the VST plugin is an effect.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2633.xhtml">productName</a></td><td><div class="summary">
+            The product name (may be empty).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2634.xhtml">uniqueID</a></td><td><div class="summary">
+            A unique ID for the effect (the IDs are registered at Steinberg).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2635.xhtml">vendorName</a></td><td><div class="summary">
+            The vendor name (may be empty).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2636.xhtml">vendorVersion</a></td><td><div class="summary">
+            The vendor-specific version number (example 0x01010000 for version 1.1.0.0).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2614.xhtml">BASS_VST_INFO Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

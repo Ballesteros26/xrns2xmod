@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_4041.xhtml">WaveForm</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4047.xhtml">BeatLength</a></td><td><div class="summary">
+            Gets or Sets the length of the beat position line to be drawn in percentage of the total height (default is 0.05 = 5%).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4048.xhtml">BeatWidth</a></td><td><div class="summary">
+            Gets or Sets the width in pixel of the beat position line to be drawn (default is 1px).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4049.xhtml">CallbackFrequency</a></td><td><div class="summary">
+            Gets or Sets the frequency in <a href="chap_4071.xhtml">FrameResolution</a> frames - how often the <a href="chap_4217.xhtml">WAVEFORMPROC</a> callback should be invoked (default=250, every 5sec. - if the FrameResolution is set to 20ms).
+            <p>Specify 0, if you want to invoke the callback only at the end of the rendering process.</p><p>Example: Specify 50, if you want the callback to be called for every second of the deconding stream (slow - if the FrameResolution is set to 20ms).
+            Or specify 500 to invoke the callback for every 10 seconds (if the FrameResolution is set to 20ms) rendered.
+            Default is 250 = every 5sec. (if the FrameResolution is set to 20ms default).</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4050.xhtml">ColorBackground</a></td><td><div class="summary">
+            Gets or Sets the background color to be used when drawing the wave form image (Default = SystemColors.Control).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4051.xhtml">ColorBeat</a></td><td><div class="summary">
+            Gets or Sets the color to be used when drawing beat position marker (Default = Color.CornflowerBlue).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4052.xhtml">ColorLeft</a></td><td><div class="summary">
+            Gets or Sets the base color (left channel) to be used when drawing the wave form image (Default = Color.Gainsboro).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4053.xhtml">ColorLeft2</a></td><td><div class="summary">
+            Gets or Sets the gradient color (left channel) to be used when drawing the wave form image (Default = Color.Gainsboro).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4054.xhtml">ColorLeftEnvelope</a></td><td><div class="summary">
+            Gets or Sets the envelope color (left channel) to be used when drawing the wave form image (Default = Color.Gray).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4055.xhtml">ColorMarker</a></td><td><div class="summary">
+            Gets or Sets the color to be used when drawing a marker (Default = Color.DarkBlue).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4056.xhtml">ColorMiddleLeft</a></td><td><div class="summary">
+            Gets or Sets the center line color (left channel) to be used when drawing the wave form image (Default = Color.Empty).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4057.xhtml">ColorMiddleRight</a></td><td><div class="summary">
+            Gets or Sets the center line color (right channel) to be used when drawing the wave form image (Default = Color.Empty).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4058.xhtml">ColorRight</a></td><td><div class="summary">
+            Gets or Sets the base color (right channel) to be used when drawing the wave form image (Default = Color.LightGray).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4059.xhtml">ColorRight2</a></td><td><div class="summary">
+            Gets or Sets the gradient color (right channel) to be used when drawing the wave form image (Default = Color.White).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4060.xhtml">ColorRightEnvelope</a></td><td><div class="summary">
+            Gets or Sets the envelope color (right channel) to be used when drawing the wave form image (Default = Color.DimGray).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4061.xhtml">ColorVolume</a></td><td><div class="summary">
+            Gets or Sets the color to be used when drawing volume curve (Default = Color.IndianRed).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4062.xhtml">DetectBeats</a></td><td><div class="summary">
+            Gets or Sets, if the beat positions should also be detected during the rendering process.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4063.xhtml">DrawBeat</a></td><td><div class="summary">
+            Gets or Sets if and how beat position should be drawn in the WaveForm (Default = None).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4064.xhtml">DrawCenterLine</a></td><td><div class="summary">
+            Gets or Sets a flag if the center line should be drawn in the wave form image (Default = <span class="keyword"><span id="LST760B58BD_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4065.xhtml">DrawEnvelope</a></td><td><div class="summary">
+            Gets or Sets a flag if the envelope should be drawn in the wave form image (Default = <span class="keyword"><span id="LST760B58BD_1"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4066.xhtml">DrawGradient</a></td><td><div class="summary">
+            Gets or Sets a flag if the wave form should be drawn in gradient mode (Default = <span class="keyword"><span id="LST760B58BD_2"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4067.xhtml">DrawMarker</a></td><td><div class="summary">
+            Gets or Sets if and how markers should be drawn in the WaveForm (Default = None).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4068.xhtml">DrawVolume</a></td><td><div class="summary">
+            Gets or Sets if and how a volume curve should be drawn in the WaveForm (Default = None).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4069.xhtml">DrawWaveForm</a></td><td><div class="summary">
+            Gets or Sets how the wave form should be drawn (Default = Stereo).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4070.xhtml">FileName</a></td><td><div class="summary">
+            Gets or Sets the file name to render. Needs to be set before calling the RenderFile method.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4071.xhtml">FrameResolution</a></td><td><div class="summary">
+            Gets or Sets the rendering resolution in seconds. The resolution defines the length of one frame which is the smallest unit to display.
+            <p>The minimum is 0.001 (1ms) and the maximum is 5.0 (5000ms, 5sec.).
+            Default is 0.01 = 10ms.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4072.xhtml">FramesRendered</a></td><td><div class="summary">
+            Gets how many frames have been rendered (one frame = <a href="chap_4071.xhtml">FrameResolution</a> ms).
+            <p>When rendering has finished this should be equal to <a href="chap_4073.xhtml">FramesToRender</a>.</p></div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4073.xhtml">FramesToRender</a></td><td><div class="summary">
+            Gets how many frames have to be rendered in total (one frame = <a href="chap_4071.xhtml">FrameResolution</a> ms).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4074.xhtml">GainFactor</a></td><td><div class="summary">
+            Gets or Sets a gain factor which should be used when creating the WaveForm image to amplify the amplitude (default is 1.0 = no amplification).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4075.xhtml">IsRendered</a></td><td><div class="summary">
+            Gets, if the wave form has already been rendered.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4076.xhtml">IsRenderingInProgress</a></td><td><div class="summary">
+            Gets, if the wave form rendering process is still in progress.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4077.xhtml">MarkerFont</a></td><td><div class="summary">
+            Gets or Sets the font to be used when drawing a marker (Default = Arial, 7.5, regular).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4078.xhtml">MarkerLength</a></td><td><div class="summary">
+            Gets or Sets the length of the marker line to be drawn in percentage of the total height (default is 0.1 = 10%).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4079.xhtml">NotifyHandler</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_4217.xhtml">WAVEFORMPROC</a> callback delegete which should be invoked during the rendering progress started with <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4080.xhtml">PixelFormat</a></td><td><div class="summary">
+            Gets or Sets the pixel format to use for drawing a bitmap (Default = Format32bppArgb).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4081.xhtml">PreScan</a></td><td><div class="summary">
+            Gets or Sets, if the PRESCAN flag should be added by default when rendering the WaveForm.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4082.xhtml">SyncFactor</a></td><td><div class="summary">
+            Gets the current sync factor between rendering and playback.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4083.xhtml">TempoFactor</a></td><td><div class="summary">
+            Gets or Sets the tempo adjustment factor in percent (e.g. 0.05 for +5% or -0.1 for -10%, default is 0).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4084.xhtml">UseSimpleScan</a></td><td><div class="summary">
+            Gets or Sets, if a faster simple scan algo should be used.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4085.xhtml">VolumeCurveZeroLevel</a></td><td><div class="summary">
+            Gets or Sets if the initial level when drawing a volume curve should be silent (default is <span class="keyword"><span id="LST760B58BD_3"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4086.xhtml">Wave</a></td><td><div class="summary">
+            Gets or Sets the rendered wave buffer instance, ie. lets you access the peak levels scanned.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_4087.xhtml">WinControl</a></td><td><div class="summary">
+            Gets or Sets the application window control (use null for console applications).
+            <p>This window control will be used to invoke the <a href="chap_4217.xhtml">WAVEFORMPROC</a> (if set), so that the callback will be executed in the 'correct' GUI thread, if the background option was set during <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

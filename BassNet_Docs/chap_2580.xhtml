@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASS_VST_AEFFECT Fields</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASS_VST_AEFFECT Fields</h1>
+<span class="introStyle"></span> <p>The <a href="chap_2569.xhtml">BASS_VST_AEFFECT</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2581.xhtml">dispatcher</a></td><td><div class="summary">
+            Host to Plug-in dispatcher delegate method (see <a href="chap_2697.xhtml">VST_AEFFECT_Dispatcher</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2582.xhtml">flags</a></td><td><div class="summary">
+            Effect flags (see <a href="chap_2694.xhtml">BASSVSTAEffectFlags</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2583.xhtml">future</a></td><td><div class="summary">
+            Reserved for future use (please zero)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2584.xhtml">getParameter</a></td><td><div class="summary">
+            Returns current value of automatable parameter (see <a href="chap_2698.xhtml">VST_AEFFECT_GetParameter</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2585.xhtml">initialDelay</a></td><td><div class="summary">
+            For algorithms which need input in the first place (group delay or latency). This value should be initialized in a resume state.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2586.xhtml">ioRatio</a></td><td><div class="summary">
+            Input samplerate to output samplerate ratio, not used yet.
+            Deprecated in VST 2.4!
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2587.xhtml">magic</a></td><td><div class="summary">
+            Must be kEffectMagic ('VstP')
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2588.xhtml">numInputs</a></td><td><div class="summary">
+            Number of audio inputs.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2589.xhtml">numOutputs</a></td><td><div class="summary">
+            Number of audio outputs.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2590.xhtml">numParams</a></td><td><div class="summary">
+            All programs are assumed to have numParams parameters.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2591.xhtml">numPrograms</a></td><td><div class="summary">
+            Number of programs.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2592.xhtml">obj</a></td><td><div class="summary">
+            AudioEffect class pointer.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2593.xhtml">offQualities</a></td><td><div class="summary">
+            Number of offline qualities (0: realtime only).
+            Deprecated in VST 2.4!
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2594.xhtml">process</a></td><td><div class="summary">
+            Accumulating process mode delegate method (deprecated in VST 2.4, use processReplacing instead - see <a href="chap_2699.xhtml">VST_AEFFECT_Process</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2595.xhtml">processDoubleReplacing</a></td><td><div class="summary">
+            Process double-precision audio samples in replacing mode (see <a href="chap_2700.xhtml">VST_AEFFECT_ProcessDoubleProc</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2596.xhtml">processReplacing</a></td><td><div class="summary">
+            Realtime process mode delegate method (see <a href="chap_2701.xhtml">VST_AEFFECT_ProcessReplacing</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2597.xhtml">realQualities</a></td><td><div class="summary">
+            Number of realtime qualities (0: realtime).
+            Deprecated in VST 2.4!
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2598.xhtml">resvd1</a></td><td><div class="summary">
+            Reserved for Host, must be 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2599.xhtml">resvd2</a></td><td><div class="summary">
+            Reserved for Host, must be 0.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2600.xhtml">setParameter</a></td><td><div class="summary">
+            Set new value of automatable parameter (see <a href="chap_2702.xhtml">VST_AEFFECT_SetParameter</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2601.xhtml">uniqueID</a></td><td><div class="summary">
+            Registered unique identifier (register it at Steinberg 3rd party support Web). This is used to identify a plug-in during save+load of preset and project.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2602.xhtml">user</a></td><td><div class="summary">
+            User-defined pointer.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2603.xhtml">version</a></td><td><div class="summary">
+            Plug-in version (example 0x1100 for version 1.1.0.0)
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2569.xhtml">BASS_VST_AEFFECT Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

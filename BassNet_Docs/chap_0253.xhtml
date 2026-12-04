@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage Constructor (Boolean, IntPtr, IntPtr, MidiSysExMessage)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage Constructor (Boolean, IntPtr, IntPtr, MidiSysExMessage)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a new instance of the MidiSysExMessage from a pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> and also evaluates a previous system-exclusive message.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">MidiSysExMessage</span>(
+	<span class="identifier">bool</span> <span class="parameter">input</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">handle</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">headerPtr</span>,
+	<span class="identifier">MidiSysExMessage</span> <span class="parameter">previous</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">input</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">headerPtr</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">previous</span> <span class="keyword">As</span> <span class="identifier">MidiSysExMessage</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">input</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST3C21D8C8_0">.</span>Boolean</a><br />Dealing with a Midi input device? (<span class="keyword"><span id="LST3C21D8C8_1"></span></span>=input, <span class="keyword"><span id="LST3C21D8C8_2"></span></span>=output).</dd><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3C21D8C8_3">.</span>IntPtr</a><br />The handle to the MIDI device.</dd><dt><span class="parameter">headerPtr</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST3C21D8C8_4">.</span>IntPtr</a><br />A pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure to use with this system-exclusive message.</dd><dt><span class="parameter">previous</span></dt><dd>Type:&#160;<a href="chap_0249.xhtml">radio42.Multimedia.Midi<span id="LST3C21D8C8_5">.</span>MidiSysExMessage</a><br />The previous system-exclusive message received (in order to check, if data buffers need to be concatenated).</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>You might use this constuctor in your <a href="chap_0102.xhtml">MIDIINPROC</a> or <a href="chap_0158.xhtml">MIDIOUTPROC</a> when receiving a <a href="chap_0141.xhtml">MIM_LONGDATA</a>, <a href="chap_0141.xhtml">MIM_LONGERROR</a> resp. <a href="chap_0141.xhtml">MOM_DONE</a> message with the 'prarm1' value.</p><p>This overload ensures, that sub-sequent system-exclusive messages are automatically concatenated (if needed) until the <a href="chap_0257.xhtml">IsDone</a> property is set to <span class="keyword"><span id="LST3C21D8C8_6"></span></span>.
+            It might be the case, that an input device needs to use more than one system-exclusive message in order to complete one message. This because for input devices your application provide empty buffers of a given size to the device. If this buffer is not large enough to keep the full message multiple system-exclusive messages are used.
+            The <a href="chap_0257.xhtml">IsDone</a> property indicates, if the current data buffer is complete and the device driver indicates that it is finished with the buffer.
+            If the <a href="chap_0257.xhtml">IsDone</a> property is set to <span class="keyword"><span id="LST3C21D8C8_7"></span></span> this would indicate, that more data is about to come and the current <a href="chap_0263.xhtml">Message</a> data buffer needs to be concatenated with sub-sequent system-exclusive messages until <a href="chap_0257.xhtml">IsDone</a> returns <span class="keyword"><span id="LST3C21D8C8_8"></span></span>.
+            This overload ensures, that the current data buffer of the <span class="parameter">headerPtr</span> will automatically be appended to the data buffer of the <span class="parameter">previous</span> data buffer if the previous buffer was not finished, so that this instance will contain the data buffer of the previous and this message.
+            If the <span class="parameter">previous</span> buffer was already done or is <span class="keyword"><span id="LST3C21D8C8_9"></span></span> nothing will be done and only the current data buffer will be used.
+            All this only applies to input devices (<a href="chap_0258.xhtml">IsInput</a> should be <span class="keyword"><span id="LST3C21D8C8_10"></span></span>), since when dealing with output devices you control the amount of data to send.</p><p>Calling this constructor with a valid pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure will automatically unprepare the header (using <a href="chap_0052.xhtml">Unprepare(Boolean, IntPtr)</a>)!</p><p>The <a href="chap_0263.xhtml">Message</a> data buffer will only be set, if the <a href="chap_0045.xhtml">IsDone</a> flag was set - meaning the Midi device finished with the buffer.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0250.xhtml">MidiSysExMessage Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

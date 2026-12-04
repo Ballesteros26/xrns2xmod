@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Interoperating with Unmanaged Code</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Interoperating with Unmanaged Code</h1>
+<span class="introStyle"></span> <div class="introduction"><p>Content:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#ManagedVsUnmanaged">Managed vs. Unmanaged Code</a></li><li class="outlineSectionEntry"><a href="#GC">Garbage Collection</a></li><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#Pinning">Lifetime and Pinning</a></li><li class="outlineSectionEntry"><a href="#BASS_SetConfigPtr">Using BASS_SetConfigPtr</a></li><li class="outlineSectionEntry"><a href="#BASS_StreamCreateFile">Streaming from Memory with BASS_StreamCreateFile</a></li><li class="outlineSectionEntry"><a href="#userParam">Using Callbacks with a 'user' Parameter</a></li><li class="outlineSectionEntry"><a href="#Marshaling">Internal Marshaling</a></li></ul><li class="outlineSectionEntry"><a href="#Callbacks">Callbacks and Delegates</a></li><li class="outlineSectionEntry"><a href="#xThreadCom">Cross Thread Communication</a></li><li class="outlineSectionEntry"><a href="#MemoryAccess">Marshaling and Memory Access</a></li><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#DataFromBASS">Using Data in .NET which has been allocated by BASS</a></li><li class="outlineSectionEntry"><a href="#DataToBASS">Allocating Data in .NET which should be used by BASS</a></li></ul><li class="outlineSectionEntry"><a href="#seeAlsoSection">See Also</a></li></ul><p>Interoperating with Unmanaged Code</p></div><div class="OH_CollapsibleAreaRegion" id="ManagedVsUnmanaged"><h2>Managed vs. Unmanaged Code</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        Applications written in .NET (e.g. with C# or VB.Net) are managed code.
+        <strong>BASS.NET</strong> is written in C# and hence <strong>is managed code</strong>.</p><p><strong>BASS</strong> and all add-ons are written in C/C++, hence all native BASS/Add-On dll's <strong>are unmanaged</strong> or native code
+        (some add-ons might be written in Delphi, but that does make any difference).
+        </p><p>
+        In the <em>managed</em> runtime environment, the garbage-collected heap manages all class objects.
+        This heap monitors the lifetime of objects and frees them only when no part of the program references the objects.
+        This ensures that objects never leak memory and that references to objects are always valid.
+        This has some advantages, like overflow inspection, type safety checking etc.
+        and some disadvantages, since it is not you managing the memory, it is the Garbage Collector (GC).
+        The GC allocates and frees memory automatically and it might also move the location 
+        of already created objects to a different location in the heap!
+        </p><p>
+        You typically don't have to take care when memory is allocated and when it should be freed -
+        also the location in the heap (and the fact that the location might change at any unpredictable time) 
+        is normally not of much interest.</p><p><strong>BUT!</strong> when you want to exchange data between a managed .NET application
+        and an unmanaged, native dynamic-linked library (like BASS) - then all this matters a lot!
+        When you access or call BASS from .NET - like when using the BASS.NET API -
+        you have to deal with some aspects of communication between managed and unmanaged code.
+        You have to be aware of this and things can get a bit more complicated when using native dll's
+        like BASS.
+        </p><p>
+        The common language runtime provides Platform Invocation Services, or PInvoke, 
+        that enables managed code to call C-style functions in native dynamic-linked libraries (DLLs).
+        </p><div class="ps_mediaNear"><img alt="PInvoke" src="images/a4.bmp" /></div>
+        When platform invoke calls an unmanaged function, it performs the following sequence of actions:
+        <ol><li>Locates the DLL containing the function.</li><li>Loads the DLL into memory (if not already loaded).</li><li>Locates the address of the function in memory and pushes its arguments onto the stack, marshaling data as required.<p>
+              Note: Locating and loading the DLL, and locating the address of the function in memory occur only on the first call to the function.
+          </p></li><li>Transfers control to the unmanaged function.</li></ol>
+        BASS.NET tries to shield as much details about Platform Invoke, Marshaling etc. as possible from you.
+        However, it is a good idea to understand the details of the next chapters...
+      <p></p><div class="OH_CollapsibleAreaRegion" id="GC"><h2>Garbage Collection</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This section contains the following subsections:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#Pinning">Lifetime and Pinning</a></li><li class="outlineSectionEntry"><a href="#BASS_SetConfigPtr">Using BASS_SetConfigPtr</a></li><li class="outlineSectionEntry"><a href="#BASS_StreamCreateFile">Streaming from Memory with BASS_StreamCreateFile</a></li><li class="outlineSectionEntry"><a href="#userParam">Using Callbacks with a 'user' Parameter</a></li><li class="outlineSectionEntry"><a href="#Marshaling">Internal Marshaling</a></li></ul><p>
+        The .NET Framework's garbage collector manages the allocation and release of memory for your application. 
+        Each time you use the <em>new</em> operator to create an object, the runtime allocates memory for the object from the managed heap. 
+        As long as address space is available in the managed heap, the runtime continues to allocate space for new objects. 
+        However, memory is not infinite. Eventually the garbage collector must perform a collection in order to free some memory. 
+        The garbage collector's optimizing engine determines the best time to perform a collection, based upon the allocations being made. 
+        When the garbage collector performs a collection, it checks for objects in the managed heap that are no longer being used by the application 
+        and performs the necessary operations to reclaim their memory.
+        During garbage collection it might be possible, that the GC engine decides to move your objects to a different place in the heap to
+        prevent segmentation!
+        </p><p>
+        Be aware of all this when you hand over objects to unmanage code (since unmanaged BASS has no idea of all this):
+        </p><ol><li><strong>Objects might be disposed (collected) during garbage collection.</strong></li><li><strong>Objects might be re-located during garbage collection.</strong></li></ol>
+        So whenever you call an unmanaged BASS fuction (which is obviously almost all the time the case when you call any BASS.NET method)
+        you might pass a reference to a managed object. 
+        Note, that in such cases the garbage collector would have no idea, if that unmanaged function is still in need of that reference!
+        By calling an unmanaged function and passing an object reference no reference counter will be increased, 
+        nor will any other reference be made to give the garbage collector a hint to prevent this object from being removed from the heap. 
+        <p>
+        So it is <em>unluckily</em> your responsibility to make sure, that no object is being garbage collected
+        while it might still be in use by any native BASS function!</p><p>
+        To achieve this is pretty easy: Simply keep a reference to the object in question locally in your managed code.
+        Forgetting this aspect is the most common mistake which results in a "memory access violation" error - 
+        causing your application to crash.
+        </p><p><em>Luckily</em> all this only applies to reference types (e.g. a class instance, a callback delegate etc.).
+        Value type parameters (Int32, Int64, Float, Boolean etc.) are not affected by this.
+        </p><div class="OH_CollapsibleAreaRegion" id="Pinning"><h2>Lifetime and Pinning</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The other aspect to take care about is the fact, that the GC might move the location of any heap object
+        to a different place (re-location). This applies to all objects created with the <em>new</em> (<em>New</em> in Visial Basic) operator.
+        Those objects must be pinned before they are handed over to the unmanaged function!
+        </p><p>
+        When the .NET runtime marshaler sees that your code is passing a reference to a managed reference object to native code,
+        it automatically pins the object. This means that the object is put in a special state where the garbage collector
+        will neither move the object in memory nor remove the object from memory.
+        Pinned objects hurt the performance of the garbage collector, but they assure that the memory remains intact for the life
+        of the native call; this is critical to the proper functioning of the native code.
+        When the native function returns, the marshaled object is automatically unpinned.
+        Or in other words: when BASS.NET performs a PInvoke to an unmanaged DLL (by calling the native function) all parameters to such function
+        are automatically marshaled. And whenever the .NET Framework common language runtime marshals an object,
+        the object is automatically pinned for the duration of the platform invoke call to ensure that the garbage collector
+        does not free or re-locate the object.
+        Automatic pinning is very convenient, but it raises another question.</p><p><em>What happens if an unmanaged function caches the pointer for later use?</em></p><p>
+        When an unmanaged function returns, won't the garbage collector be free to move the object again? 
+        The answer is yes, and the solution for your code in such a situation is to manually pin the object 
+        using the <a href="http://msdn2.microsoft.com/en-us/library/khk3k17t">System.Runtime.InteropServices<span id="LST8736C9AB_0">.</span>GCHandle</a> type
+        for as long as the unmanaged function might use such reference.
+        The following lines of code use the GCHandle type in order to pin and unpin a managed string:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAJAAEAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">string</span> s = <span class="highlight-literal">"BASS.NET"</span>;
+<span class="highlight-spacerShort"></span>GCHandle hGC = GCHandle.Alloc(s, GCHandleType.Pinned);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// use the pointer to the string with an unmanaged function</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// via "hGC.AddrOfPinnedObject()"</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// further code might run here</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// when the pointer is not needed anymore by the unmanaged function</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// make sure to call</span>
+<span class="highlight-spacerShort"></span>hGC.Free();</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAIAAEAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> s <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">"BASS.NET"</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> hGC <span class="highlight-keyword">As</span> GCHandle = GCHandle.Alloc(s, GCHandleType.Pinned)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' use the pointer to the string with an unmanaged function</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' via "hGC.AddrOfPinnedObject()"</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' further code might run here</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' when the pointer is not needed anymore by the unmanaged function</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' make sure to call</span>
+<span class="highlight-spacerShort"></span>hGC.Free()</pre></div></div>
+        As you can see manually pinning an object is not difficult. The tricky part is knowing when you should.
+        Generally, PInvoke will either copy your data to fixed memory outside the GC heap,
+        or it will pin memory in the GC heap and expose those bytes directly to unmanaged code.
+        In either case, you don't need to explicitly pin - as long as access to these bytes is scoped to within the duration
+        of the PInvoke call. This means, that in most cases there is no need to worry about pinning objects.
+        However, you need to know the behavior of the function you are calling well enough to decide whether automatic pinning is sufficient, 
+        or whether you will need to manually pin your managed object.
+        There are a few functions, where BASS (or an add-on) might hold a pointer to a managed object
+        for longer than the duration of the platform invoke call. These are amongst others:
+        <ul><li>Any call to <a href="chap_0562.xhtml">BASS_SetConfigPtr</a>.</li><li>Any call to <a href="chap_0575.xhtml">BASS_StreamCreateFile</a> when providing a memory block to stream from.</li><li>Any call to a function which takes a callback "user" parameter to which you want to pass a class instance, e.g.<p><a href="chap_0569.xhtml">BASS_StreamCreate</a>/<a href="chap_1165.xhtml">STREAMPROC</a>,
+              <a href="chap_0579.xhtml">BASS_StreamCreateFileUser</a>/<a href="chap_0790.xhtml">BASS_FILEPROCS</a>,
+              <a href="chap_0581.xhtml">BASS_StreamCreateURL</a>/<a href="chap_1156.xhtml">DOWNLOADPROC</a>,
+              <a href="chap_0524.xhtml">BASS_RecordStart</a>/<a href="chap_1164.xhtml">RECORDPROC</a>,
+              <a href="chap_0391.xhtml">BASS_ChannelSetDSP</a>/<a href="chap_1157.xhtml">DSPPROC</a>,
+              <a href="chap_0401.xhtml">BASS_ChannelSetSync</a>/<a href="chap_1166.xhtml">SYNCPROC</a> etc.
+          </p></li></ul>
+        In such case you might need to manually pin the respective object using the <a href="http://msdn2.microsoft.com/en-us/library/khk3k17t">GCHandle</a> structure.
+        Make sure to call <a href="http://msdn2.microsoft.com/en-us/library/5shw7k9t">GCHandle<span id="LST8736C9AB_1">.</span>Free</a> on the GCHandle once it is not needed
+        anymore to avoid memory leaks.<p></p><div class="OH_CollapsibleAreaRegion" id="BASS_SetConfigPtr"><h2>Using BASS_SetConfigPtr</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            This BASS method requires pinning, since BASS caches the configuration pointer for later use.
+        Beside pinning, this method adds another complexity, as it expects a pointer to an
+        ANSI string - but in the .NET world all Strings are Unicode. So before pinning an object you first
+        need to convert the Unicode string to an ANSI string.
+        This can be done in two ways: 
+        </p><ol><li>Use an <a href="http://msdn2.microsoft.com/en-us/library/h5y3703w">System.Text<span id="LST8736C9AB_2">.</span>Encoder</a> to convert the Unicode string to a byte array and pin the array.</li><li>Directly allocate an ANSI string in unmanaged memory using the <a href="http://msdn2.microsoft.com/en-us/library/asx0thw2">System.Runtime.InteropServices<span id="LST8736C9AB_3">.</span>Marshal</a> class.</li></ol>
+        Here are the two examples:
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADAADAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> GCHandle _userAgentGCH;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">string</span> userAgent = <span class="highlight-literal">"BASS.NET"</span>;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">byte</span>[] userAgentBytes = Encoding.ASCII.GetBytes(userAgent);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a pinned handle to our managed object</span>
+<span class="highlight-spacerShort"></span>_userAgentGCH = GCHandle.Alloc(userAgentBytes, GCHandleType.Pinned);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// use the pointer to the string</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, _userAgentGCH.AddrOfPinnedObject());
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// make sure to free the handle when you don't need it anymore!</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// e.g. when you dispose your class or application</span>
+<span class="highlight-spacerShort"></span>_userAgentGCH.Free();</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACAADAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _userAgentGCH <span class="highlight-keyword">As</span> GCHandle
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> userAgent <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">"BASS.NET"</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> userAgentBytes <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = Encoding.ASCII.GetBytes(userAgent)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a pinned handle to our managed object</span>
+<span class="highlight-spacerShort"></span>_userAgentGCH = GCHandle.Alloc(userAgentBytes, GCHandleType.Pinned)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' use the pointer to the string</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, _userAgentGCH.AddrOfPinnedObject())
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' make sure to free the handle when you don't need it anymore!</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' e.g. when you dispose your class or application</span>
+<span class="highlight-spacerShort"></span>_userAgentGCH.Free()</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAADAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> IntPtr _myUserAgentPtr;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">string</span> userAgent = <span class="highlight-literal">"radio42"</span>;
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create an unmanaged pointer containing a copy of the string</span>
+<span class="highlight-spacerShort"></span>_myUserAgentPtr = Marshal.StringToHGlobalAnsi(userAgent);
+<span class="highlight-spacerShort"></span>Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, _myUserAgentPtr);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// make sure to free the myUserAgentPtr!!! </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// e.g. when you dispose your class or application</span>
+<span class="highlight-spacerShort"></span>Marshal.FreeHGlobal(_myUserAgentPtr);</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAADAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _myUserAgentPtr <span class="highlight-keyword">As</span> IntPtr
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> userAgent <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span> = <span class="highlight-literal">"radio42"</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create an unmanaged pointer containing a copy of the string</span>
+<span class="highlight-spacerShort"></span>_myUserAgentPtr = Marshal.StringToHGlobalAnsi(userAgent)
+<span class="highlight-spacerShort"></span>Bass.BASS_SetConfigPtr(BASSConfig.BASS_CONFIG_NET_AGENT, _myUserAgentPtr)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' make sure to free the myUserAgentPtr!!! </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' e.g. when you dispose your class or application</span>
+<span class="highlight-spacerShort"></span>Marshal.FreeHGlobal(_myUserAgentPtr)</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="BASS_StreamCreateFile"><h2>Streaming from Memory with BASS_StreamCreateFile</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            The data to stream is provided as a pointer to a memory location and might be used after the method returns (i.e. during playback).
+        So the memory object needs to be pinned to prevent re-location. Here is an example:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAACAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> GCHandle _hGCFile;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// open a file</span>
+<span class="highlight-spacerShort"></span>FileStream fs = File.OpenRead(<span class="highlight-literal">"test.mp3"</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// get the legth of the file</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> length = (<span class="highlight-keyword">int</span>)fs.Length;
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create the buffer which will keep the file in memory</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[length];
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// read the file into the buffer</span>
+<span class="highlight-spacerShort"></span>fs.Read(buffer, <span class="highlight-number">0</span>, length);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// buffer is filled, file can be closed</span>
+<span class="highlight-spacerShort"></span>fs.Close();
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// now create a pinned handle, so that the GC will not move this object</span>
+<span class="highlight-spacerShort"></span>_hGCFile = GCHandle.Alloc(buffer, GCHandleType.Pinned);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create the stream (AddrOfPinnedObject delivers the necessary IntPtr)</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(_hGCFile.AddrOfPinnedObject(), <span class="highlight-number">0</span>L,
+<span class="highlight-spacerShort"></span>               length, BASSFlag.BASS_SAMPLE_SOFTWARE | BASSFlag.BASS_SAMPLE_FLOAT);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">if</span> (stream != <span class="highlight-number">0</span> &amp;&amp; Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>) )
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// playing...</span>
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">else</span>
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  Console.WriteLine(<span class="highlight-literal">"Error = {0}"</span>, Bass.BASS_ErrorGetCode());
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// when playback has ended and the pinned object is not needed anymore, </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// we need to free the handle!</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// Note: calling this method to early will crash the application, </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// since the buffer would be stolen from BASS while still playing!</span>
+<span class="highlight-spacerShort"></span>_hGCFile.Free();</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAACAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _hGCFile <span class="highlight-keyword">As</span> GCHandle
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' open a file</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> fs <span class="highlight-keyword">As</span> FileStream = File.OpenRead(<span class="highlight-literal">"test.mp3"</span>)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' get the legth of the file</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(fs.Length)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create the buffer which will keep the file in memory</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> buffer(length) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' read the file into the buffer</span>
+<span class="highlight-spacerShort"></span>fs.Read(buffer, <span class="highlight-number">0</span>, length)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' buffer is filled, file can be closed</span>
+<span class="highlight-spacerShort"></span>fs.Close()
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' now create a pinned handle, so that the Garbage Collector will not move this object</span>
+<span class="highlight-spacerShort"></span>_hGCFile = GCHandle.Alloc(buffer, GCHandleType.Pinned)
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create the stream (AddrOfPinnedObject delivers the necessary IntPtr)</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(_hGCFile.AddrOfPinnedObject(), <span class="highlight-number">0</span>L,
+<span class="highlight-spacerShort"></span>                          length, BASSFlag.BASS_SAMPLE_SOFTWARE <span class="highlight-keyword">Or</span> BASSFlag.BASS_SAMPLE_FLOAT)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">If</span> stream &lt;&gt; <span class="highlight-number">0</span> <span class="highlight-keyword">And</span> Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>) <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' playing...</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Else</span>
+<span class="highlight-spacerShort"></span>  Console.WriteLine(<span class="highlight-literal">"Error = {0}"</span>, Bass.BASS_ErrorGetCode())
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' when playback has ended and the pinned object is not needed anymore, </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' we need to free the handle!</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' Note: calling this method to early will crash the application, </span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' since the buffer would be stolen from BASS while still playing!</span>
+<span class="highlight-spacerShort"></span>_hGCFile.Free()</pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="userParam"><h2>Using Callbacks with a 'user' Parameter</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            In previous versions of BASS you could only pass an Int32 value as a 'user' parameter to a callback delegate.
+        With BASS 2.4 pointers have been introduced. This allows you to pass any value 
+        (e.g. an instance of an arbitrary class) to a callback. This means pinning would be required,
+        if you pass a reference to an object!
+        This might be a rather rare case (as in most scenarios you would still only pass an Int32 value as a 'user' parameter
+        and as this is a value type no extra pinning is needed at all) - but let's look to both cases:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAIAABAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> DSPPROC _myDSPProc;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> myValue = <span class="highlight-number">123</span>;
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">new</span> DSPPROC(MyDSP);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, <span class="highlight-keyword">new</span> IntPtr(myValue), <span class="highlight-number">0</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSP(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> userValue = user.ToInt32();
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// userValue now contains 123 again</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAHAABAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _myDSPProc <span class="highlight-keyword">As</span> DSPPROC
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> myValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  <span class="highlight-number">123</span> 
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyDSP)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, <span class="highlight-keyword">New</span> IntPtr(myValue), <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyDSP(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+<span class="highlight-spacerShort"></span>                  <span class="highlight-keyword">ByVal</span> buffer <span class="highlight-keyword">As</span> IntPtr, <span class="highlight-keyword">ByVal</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> userValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> =  user.ToInt32() 
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' userValue now contains 123 again</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+        As you see you can simply create an IntPtr from your Int32 value which in such case doesn't need to be pinned,
+        as the pointer value will not be changed by the garbage collector at any time.<p>
+        But when you want to pass a pointer to an instance of an arbitrary class to a callback - again
+        you will need to pin the object by using the GCHandle structure.
+        The following example assumes, that a class 'MyClass' exists somewhere in your code:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADAABAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> DSPPROC _myDSPProc;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _hdsp;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> GCHandle _hGCClass;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">new</span> DSPPROC(MyDSP);
+<span class="highlight-spacerShort"></span>MyClass myValue = <span class="highlight-keyword">new</span> MyClass(<span class="highlight-literal">"demo"</span>);
+<span class="highlight-spacerShort"></span>_hGCClass = GCHandle.Alloc(myValue, GCHandleType.Pinned);
+<span class="highlight-spacerShort"></span>_hdsp = Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, _hGCClass.AddrOfPinnedObject(), <span class="highlight-number">0</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyDSP(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// use the following to convert the user parameter back to it's origin</span>
+<span class="highlight-spacerShort"></span>  GCHandle gch = GCHandle.FromIntPtr(user);
+<span class="highlight-spacerShort"></span>  MyClass userValue = (MyClass)gch.Target;
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// make sure to free the GCHandle when it is really not needed anymore</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelRemoveDSP(_stream, _hdsp);
+<span class="highlight-spacerShort"></span>_hGCClass.Free();</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EACAABAEAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _myDSPProc <span class="highlight-keyword">As</span> DSPPROC
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _hdsp <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _hGCClass <span class="highlight-keyword">As</span> GCHandle
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span>_myDSPProc = <span class="highlight-keyword">New</span> DSPPROC(<span class="highlight-keyword">AddressOf</span> MyDSP)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> myValue <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> [<span class="highlight-keyword">MyClass</span>](<span class="highlight-literal">"demo"</span>)
+<span class="highlight-spacerShort"></span>_hGCClass = GCHandle.Alloc(myValue, GCHandleType.Pinned)
+<span class="highlight-spacerShort"></span>_hdsp = Bass.BASS_ChannelSetDSP(_stream, _myDSPProc, _hGCClass.AddrOfPinnedObject(), <span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyDSP(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+<span class="highlight-spacerShort"></span>                  buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' use the following to convert the user parameter back to it's origin</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> gch <span class="highlight-keyword">As</span> GCHandle = GCHandle.FromIntPtr(user)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> userValue <span class="highlight-keyword">As</span> [<span class="highlight-keyword">MyClass</span>] = <span class="highlight-keyword">CType</span>(gch.Target, [<span class="highlight-keyword">MyClass</span>])
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' make sure to free the GCHandle when it is really not needed anymore</span>
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelRemoveDSP(_stream, _hdsp)
+<span class="highlight-spacerShort"></span>_hGCClass.Free()</pre></div></div>
+        However, don't get too worried for now, as for all the rest BASS.NET normally marshals everything for you.<p></p><div class="OH_CollapsibleAreaRegion" id="Marshaling"><h2>Internal Marshaling</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            When marshaling data, the interop marshaler can copy or pin the data being marshaled. 
+        Copying the data places a copy of data from one memory location in another memory location. 
+        The following illustration shows the differences between copying a value type and 
+        copying a type passed by reference from managed to unmanaged memory:
+            </p><div class="ps_mediaNear"><img alt="Pin or Copy" src="images/a5.bmp" /></div>
+            Method arguments passed by value are marshaled to unmanaged code as values on the stack. 
+        The copying process is direct. Arguments passed by reference are passed as pointers on the stack. 
+        Reference types are also passed by value and by reference. As the following illustration shows, 
+        reference types passed by value are either copied or pinned:
+            <div class="ps_mediaNear"><img alt="Pin or Copy 2" src="images/a6.bmp" /></div>
+            As you can see in the above picture the second case (in the middle) is by far the best (fastest) scenario, 
+        as here no extra memory needs to be allocated/copied, this for example is being used when you call <a href="chap_0322.xhtml">BASS_ChannelGetData</a>
+        or <a href="chap_0584.xhtml">BASS_StreamPutData</a>.<p>
+        Pinning temporarily locks the data in its current memory location, 
+        thus keeping it from being relocated by the common language runtime's garbage collector. 
+        The marshaler pins data to reduce the overhead of copying and enhance performance. 
+        The type of the data determines whether it is copied or pinned during the marshaling process.
+        Just keep in mind, that during marshaling data might be copied and such it wouldn't make sense to modify the
+        managed object as long as the platform invoke hasn't returned or as long as the unmanaged code still keeps a reference to the pinned data.</p><p>
+        I hope that's clear now ;-)
+            </p><div class="OH_CollapsibleAreaRegion" id="Callbacks"><h2>Callbacks and Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        Callbacks are widely used within BASS. They are used to signal the occurrence of an action or event.
+        Callbacks are function pointers and the .NET Framework defines a special type 
+        (see <a href="http://msdn2.microsoft.com/en-us/library/y22acf51">Delegate</a>) that provides 
+        the functionality of a function pointer. A delegate is a class that can hold a reference to a method.
+        But as a delegate is a class the same rules for garbage collection applies as for any other object -
+        meaning delegates might a) be disposed (collected) or b) be re-located by the garbage collector!
+        </p><p>
+        Clearly an unmanaged function pointer must refer to a fixed address. 
+        It would be a disaster if the garbage collector were relocating that! 
+        This leads many applications to create a pinning handle for the delegate. 
+        This is completely unnecessary. Any unmanaged function pointer actually refers to a native code stub 
+        that is dynamically generated to perform the transition and marshaling. 
+        This stub exists in fixed memory outside of the GC heap. 
+        This means the re-locating issue doen't apply to delegates!
+        </p><p>
+        However, your application is responsible for somehow extending the lifetime of the delegate 
+        until no more calls will occur from unmanaged code. The lifetime of the native code stub is directly related 
+        to the lifetime of the delegate. Once the delegate is collected, subsequent calls via the unmanaged function pointer 
+        will crash or otherwise corrupt the process.
+        </p><p><strong>Scenario:</strong> You pass a managed delegate to unmanaged code as a function pointer but don't keep a reference
+        to that delegate in your code for the lifetime of the unmanaged function pointer.</p><p><strong>Failure:</strong> Access violations occur when the unmanaged code attempts to call into your managed code
+        through that function pointer. This is because the delegate from which the function pointer was created and
+        exposed to unmanaged code was garbage collected! The failure is not consistent; sometimes the call on the function pointer succeeds 
+        and sometimes it fails. The failure might occur only under heavy load or on a random number of attempts.</p><p><strong>Cause:</strong> The failure appears random because it depends on when garbage collection occurs.
+        If a delegate is eligible for collection, the garbage collection can occur after the callback and the call succeeds.
+        At other times, the garbage collection occurs before the callback, the callback generates an access violation,
+        and the program stops.</p><p><strong>Resolution:</strong> Once a delegate has been marshaled out as an unmanaged function pointer,
+        the garbage collector cannot track its lifetime. Instead, your code must keep a reference to the delegate for the lifetime 
+        of the unmanaged function pointer!
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAMAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> StartRecording()
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// create a callback delegate</span>
+<span class="highlight-spacerShort"></span>  RECORDPROC myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecoring);
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// expose the delegate to unmanaged BASS  </span>
+<span class="highlight-spacerShort"></span>  rechandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSRecord.BASS_DEFAULT, myRecProc, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecoring(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// this code will be invoked by unmanaged BASS</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EALAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> StartRecording()
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' create a callback delegate</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> myRecProc <span class="highlight-keyword">As</span> RECORDPROC = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecoring) 
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' expose the delegate to unmanaged BASS  </span>
+<span class="highlight-spacerShort"></span>  rechandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSRecord.BASS_DEFAULT, myRecProc, IntPtr.Zero)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecoring(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> buffer <span class="highlight-keyword">As</span> IntPtr, 
+<span class="highlight-spacerShort"></span>                            <span class="highlight-keyword">ByVal</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' this code will be invoked by unmanaged BASS</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div>
+        In the above example the garbage collector might dispose the local instance of <em>myRecProc</em> once the method <em>StartRecording</em> is left,
+        since after that it is eligible for collection!
+        This might happen at any time, as you don't know when garbage collection is performed.
+        So it might be the case, that the <em>MyRecoring</em> callback will invoked several times
+        and suddenly an access violation is raised, which might simply be shown as a 'unhandled null reference exception'
+        as the delegate was disposed and doesn't exist anymore.<p>
+        So here is the correct way when passing callback delegates:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// declare it as a member, to keep a reference</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> RECORDPROC _myRecProc;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> StartRecording()
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// create a callback delegate</span>
+<span class="highlight-spacerShort"></span>  _myRecProc = <span class="highlight-keyword">new</span> RECORDPROC(MyRecoring);
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// expose the delegate to unmanaged BASS  </span>
+<span class="highlight-spacerShort"></span>  rechandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSRecord.BASS_DEFAULT, _myRecProc, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">bool</span> MyRecoring(<span class="highlight-keyword">int</span> handle, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// this code will be invoked by unmanaged BASS</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAADAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' declare it as a member, to keep a reference</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _myRecProc <span class="highlight-keyword">As</span> RECORDPROC
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span>  <span class="highlight-keyword">Sub</span> StartRecording()
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' create a callback delegate</span>
+<span class="highlight-spacerShort"></span>  _myRecProc = <span class="highlight-keyword">New</span> RECORDPROC(<span class="highlight-keyword">AddressOf</span> MyRecoring)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' expose the delegate to unmanaged BASS  </span>
+<span class="highlight-spacerShort"></span>  rechandle = Bass.BASS_RecordStart(<span class="highlight-number">44100</span>, <span class="highlight-number">2</span>, BASSRecord.BASS_DEFAULT, _myRecProc, IntPtr.Zero)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Function</span> MyRecoring(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> buffer <span class="highlight-keyword">As</span> IntPtr, 
+<span class="highlight-spacerShort"></span>                            <span class="highlight-keyword">ByVal</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' this code will be invoked by unmanaged BASS</span>
+<span class="highlight-spacerShort"></span>  ...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="xThreadCom"><h2>Cross Thread Communication</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+        Multi-Threading is another complex subject to understand. BASS itself is already multi-threaded
+        (even if this is not directly visible to you). For example BASS creates various threads by itself - 
+        as there is for example an update thread for each device being initialized, which is responsible for
+        things like keeping the output buffers up-to-date. But there might be even more threads being used by BASS
+        in various other scenarios.
+        </p><p>
+        When it comes to develop a nice User Interface (UI) it is often also necessary to use threads.
+        This because multi-threading allows your application to run more efficiently (in most cases),
+        and it affords you the opportunity to run resource intensive processes in the background,
+        allowing your user interface to remain usable. This is especially the case with BASS.
+        If your UI and BASS would run in a single thread, you would notice at times that your user interface 
+        would, for all intents and purposes, be unusable, until the current audio processing completed.
+        </p><p>
+        Though there are numerous advantages to creating multi-threaded applications, there are also safety concerns. 
+        The main concern when creating multi-threaded applications (and note! here you have no choice - 
+        an application using BASS is always multi-threaded) is the possibility of multiple threads manipulating the same data, 
+        or space in memory, at the same time, this is known as a '<em>race condition</em>'. But we are not to discuss this subject here.
+        A more common issue with creating a user interface and dealing with multi-threading is the fact, that
+        you can not access or modify a UI control from any other thread. Or in other words:
+        </p><p>
+        You can only update/modify a UI control from the thread which created the control - the so called UI thread.
+        Otherwise you will get a 'cross thread operation not valid' exception.
+        </p><p><strong>Scenario:</strong> You are using <a href="chap_0401.xhtml">BASS_ChannelSetSync</a> 
+        and a <a href="chap_1166.xhtml">SYNCPROC</a> callback
+        to get notified by BASS whenever a certain event occures and would like to update a UI control to reflect this event.</p><p><strong>Failure:</strong> It is a common mistake to believe, that only because you have called
+        <a href="chap_0401.xhtml">BASS_ChannelSetSync</a> from your UI thread, that the callback delegate will also be executed
+        in the UI thread. <strong>No</strong>: As BASS is multi-threading, the callback delegate will be executed on another thread created by BASS (actually the update thread).
+        When you now try to update certain UI controls directly from within you callback code you will get a 'cross thread operation not valid' exception.
+        This is because you try to update a UI control from a thread which is not the one which created the control.</p><p><strong>Resolution:</strong> You will have to use a delegate and invoke the thread which the UI control was created from.
+        Therefore each UI control has an <a href="http://msdn2.microsoft.com/en-us/library/30s4t80c">Invoke</a> method in order to do so 
+        (which executes a delegate on the thread that owns the control's underlying window handle).
+        There are several ways to implement the logic to ensure, that a UI control is only updated from it's own UI thread. Here are some:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAGAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// Process metadata received from an internet stream:</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> SYNCPROC _mySync;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">null</span>, <span class="highlight-number">0</span>);
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// set a sync to get notified on stream title updates</span>
+<span class="highlight-spacerShort"></span>_mySync = <span class="highlight-keyword">new</span> SYNCPROC(MetaSync);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero);
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">false</span>);
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// BASS_SYNC_META is triggered</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsMETA(channel);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// this would raise an error, </span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// since 'MetaSync' will be executed on a non UI thread!</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">this</span>.textBox1.Text = tags[<span class="highlight-number">0</span>];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// so instead create and invoke a delegate on the UI thread</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// assuming, that 'this' references a Windows.Forms.Form</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">this</span>.Invoke(<span class="highlight-keyword">new</span> UpdateUIDelegate(UpdateUI), <span class="highlight-keyword">new</span> <span class="highlight-keyword">object</span>[] {tags[<span class="highlight-number">0</span>]});
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">delegate</span> <span class="highlight-keyword">void</span> UpdateUIDelegate(<span class="highlight-keyword">string</span> tagText);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> UpdateUI(<span class="highlight-keyword">string</span> tagText)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// this code must run on the UI thread</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">this</span>.textBox1.Text = tagText;
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAFAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' Process metadata received from an internet stream:</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _mySync <span class="highlight-keyword">As</span> SYNCPROC
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateURL(url, <span class="highlight-number">0</span>, BASSFlag.BASS_STREAM_STATUS, <span class="highlight-keyword">Nothing</span>, <span class="highlight-number">0</span>) 
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' set a sync to get notified on stream title updates</span>
+<span class="highlight-spacerShort"></span>_mySync = <span class="highlight-keyword">New</span> SYNCPROC(<span class="highlight-keyword">AddressOf</span> MetaSync)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelSetSync(stream, BASSSync.BASS_SYNC_META, <span class="highlight-number">0</span>, _mySync, IntPtr.Zero)
+<span class="highlight-spacerShort"></span>Bass.BASS_ChannelPlay(stream, <span class="highlight-keyword">False</span>)
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MetaSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+<span class="highlight-spacerShort"></span>                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' BASS_SYNC_META is triggered</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> tags <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>() = Bass.BASS_ChannelGetTagsMETA(channel)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' this would raise an error, </span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' since 'MetaSync' will be executed on a non UI thread!</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Me</span>.textBox1.Text = tags(<span class="highlight-number">0</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' so instead create and invoke a delegate on the UI thread</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' assuming, that 'Me' references a Windows.Forms.Form</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Me</span>.Invoke(<span class="highlight-keyword">New</span> UpdateUIDelegate(<span class="highlight-keyword">AddressOf</span> UpdateUI), <span class="highlight-keyword">New</span> <span class="highlight-keyword">Object</span>() {tags(<span class="highlight-number">0</span>)})
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Delegate</span> <span class="highlight-keyword">Sub</span> UpdateUIDelegate(<span class="highlight-keyword">ByVal</span> tagText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> UpdateUI(<span class="highlight-keyword">ByVal</span> tagText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>) 
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">' this code must run on the UI thread </span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Me</span>.textBox1.Text = tagText
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+        Another way is to use anonymous delegates, which only exist in C# (but be aware, that BASS callbacks should be as fast as possible,
+        so do not introduce unnecessary code):
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EADAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// BASS_SYNC_META is triggered</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsMETA(channel);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  BeginInvoke( (MethodInvoker)<span class="highlight-keyword">delegate</span>()    
+<span class="highlight-spacerShort"></span>  {        
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// this code runs on the UI thread!</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">this</span>.textBox1.Text = tags[<span class="highlight-number">0</span>];
+<span class="highlight-spacerShort"></span>  } );
+<span class="highlight-spacerShort"></span>}</pre></div></div>
+        And finally another appropriate way to handle cross UI thread calls is to just 
+        call a method and let the method decide whether it's on the correct thread or not:
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EABAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MetaSync(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, <span class="highlight-keyword">int</span> data, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// BASS_SYNC_META is triggered</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">string</span>[] tags = Bass.BASS_ChannelGetTagsMETA(channel);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  UpdateUI(tags[<span class="highlight-number">0</span>]);
+<span class="highlight-spacerShort"></span>}
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">delegate</span> <span class="highlight-keyword">void</span> UpdateUIDelegate(<span class="highlight-keyword">string</span> tagText);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> UpdateUI(<span class="highlight-keyword">string</span> tagText)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">if</span> (<span class="highlight-keyword">this</span>.InvokeRequired)
+<span class="highlight-spacerShort"></span>  {
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// this is not the UI thread</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">this</span>.Invoke(<span class="highlight-keyword">new</span> UpdateUIDelegate(UpdateUI), <span class="highlight-keyword">new</span> <span class="highlight-keyword">object</span>[] {tagText});
+<span class="highlight-spacerShort"></span>  }
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">else</span> 
+<span class="highlight-spacerShort"></span>  {
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// this is the UI thread</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">this</span>.textBox1.Text = tagText; 
+<span class="highlight-spacerShort"></span>  }
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAAACAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MetaSync(<span class="highlight-keyword">ByVal</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+<span class="highlight-spacerShort"></span>                     <span class="highlight-keyword">ByVal</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, <span class="highlight-keyword">ByVal</span> user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' BASS_SYNC_META is triggered</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> tags <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>() = Bass.BASS_ChannelGetTagsMETA(channel) 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  UpdateUI(tags(<span class="highlight-number">0</span>))
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Delegate</span> <span class="highlight-keyword">Sub</span> UpdateUIDelegate(<span class="highlight-keyword">ByVal</span> tagText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> UpdateUI(<span class="highlight-keyword">ByVal</span> tagText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">If</span> <span class="highlight-keyword">Me</span>.textBox1.InvokeRequired <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">' this is not the UI thread</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Me</span>.Invoke(<span class="highlight-keyword">New</span> UpdateUIDelegate(<span class="highlight-keyword">AddressOf</span> UpdateUI), <span class="highlight-keyword">New</span> <span class="highlight-keyword">Object</span>() {tagText})
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Else</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">' this is the UI thread</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">Me</span>.textBox1.Text = tagText
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><p></p><div class="OH_CollapsibleAreaRegion" id="MemoryAccess"><h2>Marshaling and Memory Access</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This section contains the following subsections:</p><ul class="autoOutline"><li class="outlineSectionEntry"><a href="#DataFromBASS">Using Data in .NET which has been allocated by BASS</a></li><li class="outlineSectionEntry"><a href="#DataToBASS">Allocating Data in .NET which should be used by BASS</a></li></ul><p>
+        There are several ways to deal with managed libraries within .NET and there are even ways to access unmanaged memory directly - which is as fast a native C/C++ code. 
+        Here is a quick overview about the different techniques when it comes to marshalling and memory access.
+        </p><p>
+        When calling unmanaged functions or when sharing data between managed and unmanaged code, this is called marshaling.
+        Typically data will be copied between managed and unmanaged code (when using value types) or pinned (when using reference types) - see above for details.
+        This to ensure, that the .NET runtime environment can still ensure that all objects are type safe and that any objects can be freed by the garbage collector.
+        The downside is that when data is marshaled (as it might be copied) more memory might be needed and that this additional memory needs to be allocated - which takes some time.
+        Often this is not critical and even not a performance issue at all, e.g. if for a short string a copy is created you would not even notice that.
+        However, when it comes to more data and to methods where performance is critical, e.g. when implementing DSP routines,
+        then this might be an issue. But marshaling is often more than simply creating a copy of some memory.
+        Strings for example can automatically be converted from ANSI (single-byte characters, 8-bit) to Unicode (double-byte characters, 16-bit) vice versa.
+        </p><p>
+        In the BASS.NET API nearly all methods have several overloads. Most overloads already take care about marshaling in the best (fastest) way automatically.
+        So for 99% of the methods you don't have to care about marshaling at all - all is done for you already by a proper external function declaration within the BASS.NET implementation.
+        All methods returning or taking an <a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a> as a parameter admittedly are to be considered as raw method calls where you would have to deal with marshalling.
+        </p><p>
+        In most cases these <a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a> methods are dealing with sample data buffers. Sometimes you have to provide sample data in a buffer to BASS, 
+        but most of the time BASS is actually providing you with an already created buffer.
+        </p><p>
+        An <a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">IntPtr</a> is a managed pointer to a block of memory. However you can access the data at the address specified by the IntPtr 
+        in various ways. Normally be using the <a href="http://msdn2.microsoft.com/en-us/library/asx0thw2">System.Runtime.InteropServices<span id="LST8736C9AB_4">.</span>Marshal</a> class.
+        But an IntPtr can also be created for any blittable .NET object instance (using the <a href="http://msdn2.microsoft.com/en-us/library/khk3k17t">System.Runtime.InteropServices<span id="LST8736C9AB_5">.</span>GCHandle</a> structure).
+        Plus (if you are into C#) an IntPtr can also be converted to a real pointer behaving like in C/C++,
+        which allows direct memory access (using unsafe code blocks and avoiding the need to copy data between managed and unmanaged code)!
+        Especially the last option (using native pointer access) makes C# an absolute favourite when it comes to deciding which 
+        managed language to choose for your application (since in VB.Net you unluckily don't have the possibility to use direct pointer access with unsafe code blocks).
+        </p><div class="OH_CollapsibleAreaRegion" id="DataFromBASS"><h2>Using Data in .NET which has been allocated by BASS</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            A typical example are all DSP routines, i.e. when you declare your own callback method using the delegate <a href="chap_1157.xhtml">DSPPROC</a>.
+        Here BASS has already allocated memory and filled the data buffer. 
+        The actual sample data provided by BASS can be found at the address specified by the 'IntPtr buffer' parameter. 
+        You just need to access the memory at this address.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EA1AABABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">float</span> _gainAmplification = <span class="highlight-number">1</span>f;
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">float</span>[] _sampleData = <span class="highlight-keyword">null</span>;
+<span class="highlight-spacerShort"></span>...
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// a DSP callback - which will apply a gain factor to the volume</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyGain(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">if</span> (_gainAmplification == <span class="highlight-number">1</span>f || length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">return</span>;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// byte = 8-bit, float = 32-bit</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> l4 = length / <span class="highlight-number">4</span>;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// increase the data buffer as needed</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">if</span> (_sampleData == <span class="highlight-keyword">null</span> || _sampleData.Length &lt; l4)
+<span class="highlight-spacerShort"></span>    _sampleData = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[l4];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// copy from unmanaged to managed memory</span>
+<span class="highlight-spacerShort"></span>  Marshal.Copy(buffer, _sampleData, <span class="highlight-number">0</span>, l4);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// apply the gain, assuming 32-bit floats (no clipping)</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;l4; a++)
+<span class="highlight-spacerShort"></span>    _sampleData[a] = _sampleData[a] * _gainAmplification;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// copy back from unmanaged to managed memory</span>
+<span class="highlight-spacerShort"></span>  Marshal.Copy(_sampleData, <span class="highlight-number">0</span>, buffer, l4);
+<span class="highlight-spacerShort"></span>}</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAZAABABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _gainAmplification <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span> = <span class="highlight-number">1</span>f
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> _sampleData <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>() = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' a DSP callback - which will apply a gain factor to the volume</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyGain(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, channel <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+<span class="highlight-spacerShort"></span>                   buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">If</span> _gainAmplification = <span class="highlight-number">1</span>f <span class="highlight-keyword">Or</span> length = <span class="highlight-number">0</span> <span class="highlight-keyword">Or</span> buffer = IntPtr.Zero <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>      <span class="highlight-keyword">Return</span>
+<span class="highlight-spacerShort"></span>   <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' byte = 8-bit, float = 32-bit</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> l4 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = length / <span class="highlight-number">4</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' increase the data buffer as needed</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">If</span> _sampleData <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Or</span> _sampleData.Length &lt; l4 <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>    _sampleData = <span class="highlight-keyword">New</span> <span class="highlight-keyword">Single</span>(l4) {}
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' copy from unmanaged to managed memory</span>
+<span class="highlight-spacerShort"></span>  Marshal.Copy(buffer, _sampleData, <span class="highlight-number">0</span>, l4)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' apply the gain, assuming 32-bit floats (no clipping)</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Dim</span> a <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">For</span> a = <span class="highlight-number">0</span> <span class="highlight-keyword">To</span> l4 - <span class="highlight-number">1</span>
+<span class="highlight-spacerShort"></span>    _sampleData(a) = _sampleData(a) * _gainAmplification
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">Next</span> a 
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">' copy back from unmanaged to managed memory</span>
+<span class="highlight-spacerShort"></span>  Marshal.Copy(_sampleData, <span class="highlight-number">0</span>, buffer, l4)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div>
+        This example is type safe but 'slow', since two copy operations are involved. 
+        One from unmanaged BASS to managed .NET and when processing has been done locally from .NET back to BASS.
+        However, for VB.Net users this is almost the only way to do it.<p>
+        C# user can be a little more lucky, since C# supports unsafe code blocks and native pointer access - 
+        which will be shown in the following example.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAVAABABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// a DSP callback - which will apply a gain factor to the volume</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">private</span> <span class="highlight-keyword">unsafe</span> <span class="highlight-keyword">void</span> MyGain(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">int</span> channel, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">if</span> (_gainAmplification == <span class="highlight-number">1</span>f || length == <span class="highlight-number">0</span> || buffer == IntPtr.Zero)
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">return</span>;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// byte = 8-bit, float = 32-bit</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">int</span> l4 = length / <span class="highlight-number">4</span>;
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-comment">// simply cast the given IntPtr to a native pointer to float values</span>
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">float</span> *data = (<span class="highlight-keyword">float</span>*)buffer;
+<span class="highlight-spacerShort"></span>  <span class="highlight-keyword">for</span> (<span class="highlight-keyword">int</span> a=<span class="highlight-number">0</span>; a&lt;l4; a++)
+<span class="highlight-spacerShort"></span>  {
+<span class="highlight-spacerShort"></span>    data[a] = data[a] * _gainAmplification;
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// alternatively you can also use:</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// *data = *data * _gainAmplification;</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// data++;</span>
+<span class="highlight-spacerShort"></span>  }
+<span class="highlight-spacerShort"></span>}</pre></div></div>
+        In this example we directly access the memory as given by BASS.
+        When using unsafe code blocks all happens pretty much like as if you would handle things in C/C++.
+        Unsafe here just means no overflow and no type safety checking is performed -
+        so we are just as 'unsafe' as a C/C++ application.
+        Note, that here BASS has allocated the memory, so there is no reason to pin the pointers with the 'fixed' statement,
+        as all memory allocated by unmanaged BASS is of course not subject to garbage collection.
+        The major advantage of unsafe code is, that you don't need to copy or allocate addition memory.
+        So accessing the memory with native pointers is by far the fastest way.
+        And performance can be a critical thing when dealing with BASS callbacks such as a DSP.<p>
+        For compiling unsafe code use the <span class="code">/unsafe</span> option in your compiler settings.
+        In VS.NET go to the project property page and in 'configuration properties - build'
+        set 'Allow Unsafe Code Blocks' to 'True'.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAPAABABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">float</span> *ptrToAFloatValue;  <span class="highlight-comment">// pointer to a float value</span>
+<span class="highlight-keyword">short</span> *ptrToAShortValue;  <span class="highlight-comment">// pointer to an Int16 value</span>
+<span class="highlight-keyword">byte</span>  *ptrToAByteValue;   <span class="highlight-comment">// pointer to a byte value</span>
+<span class="highlight-keyword">int</span>   var1 = <span class="highlight-number">7</span>;           <span class="highlight-comment">// regular variable</span>
+<span class="highlight-keyword">int</span>   *ptr1 = &amp;var1;      <span class="highlight-comment">// ptr1 points to the address of var1</span>
+*ptr1 = <span class="highlight-number">20</span>;               <span class="highlight-comment">// assign a value of 20 to the content ptr1 is pointing to</span></pre></div></div>
+        The operator <span class="code">&amp;</span> means AddressOf, as such <span class="code">int *ptr1 = &amp;var1;</span> will hold the address of <em>var1</em>, 
+        where <em>ptr1</em> is the address of the object in memory.
+        Using a <span class="code">*</span> before a pointer name means 'the content of the address', e.g. <span class="code">*ptr1 = 20;</span> means assigning a value of 20 - 
+        <em>var1</em> will now hold this value.
+        But remember, if you are passing data allocated in .NET to unmanaged BASS you'll need to pin those objects in order to prevent garbage collection and re-location.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="DataToBASS"><h2>Allocating Data in .NET which should be used by BASS</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            A typical example is <a href="chap_0322.xhtml">BASS_ChannelGetData</a>.
+        After calling this method BASS will provide the requested data at the address specified by the <span class="code">IntPtr</span> buffer.
+        Note: BASS will not allocate memory for you. Instead you just tell BASS the address of the memory location where BASS should put the data. 
+        BASS will assume, that the memory is already allocated and just puts the requested data in there.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAWAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> length = (<span class="highlight-keyword">int</span>)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// first we need a mananged object where the sample data should be placed</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[length/<span class="highlight-number">4</span>];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// get the sample data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, data, length);</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAVAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>))
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' first we need a mananged object where the sample data should be placed</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> data(length / <span class="highlight-number">4</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' get the sample data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, data, length)</pre></div></div>
+        This example is by far the most easiest way to get the data filled to your buffer (and it is also the fastest,
+        as we are making a PInvoke with a reference type which will just be pinned automatically).
+        .NET resp. the declaration in BASS.NET takes care internally of marshaling and converting the address of the managed object
+        to an appropriate unmanaged address pointer. So this is the recommended way of providing an address space to BASS.
+        Note, that here you also don't need to pin the data object, since
+        the object is automatically pinned during the internal marshaling process for the duration of the platform invoke call.
+        And since in this example BASS doesn't use the provided address pointer after the method call returns
+        there is definitly no need for further pinning it.<p>
+        The next possibility is to manually allocate memory directly on the heap and provide
+        that pointer to BASS:
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EARAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> length = (<span class="highlight-keyword">int</span>)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// first we need a mananged object where the sample data should be placed</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[length/<span class="highlight-number">4</span>];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// allocate a buffer of that size for unmanaged code</span>
+<span class="highlight-spacerShort"></span>IntPtr buffer = Marshal.AllocCoTaskMem( length );
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// get the data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, buffer, length);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// and copy the data from unmanaged BASS to our local managed application</span>
+<span class="highlight-spacerShort"></span>Marshal.Copy( buffer, data, <span class="highlight-number">0</span>, length/<span class="highlight-number">4</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// and free the allocated unmanaged memory</span>
+<span class="highlight-spacerShort"></span>Marshal.FreeCoTaskMem( buffer );</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAQAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>))
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' first we need a mananged object where the sample data should be placed</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' length is in bytes, so the number of floats to process is length/4 </span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> data(length / <span class="highlight-number">4</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' allocate a buffer of that size for unmanaged code</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> buffer <span class="highlight-keyword">As</span> IntPtr = Marshal.AllocCoTaskMem(length)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' get the data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, buffer, length)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' and copy the data from unmanaged BASS to our local managed application</span>
+<span class="highlight-spacerShort"></span>Marshal.Copy(buffer, data, <span class="highlight-number">0</span>, length / <span class="highlight-number">4</span>)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' and free the allocated unmanaged memory</span>
+<span class="highlight-spacerShort"></span>Marshal.FreeCoTaskMem(buffer)</pre></div></div>
+        As you can see there are three steps involved: Allocating memory, copying the data received to our .NET array and freeing the memory.
+        This technique works perfectly and is 100% type safe, but in terms of performance not really optimal, but it shows you what is possible.
+        <p>
+        In the next example BASS will write the data directly to a managed object, since we create a handle pointing to a float array and tell BASS to write it's data at the address referenced by the handle.
+        In terms of performance this is also a good way to do it, since no additional memory allocation is required and no copy operation is involved - 
+        and it is type safe as well - but the GCHandle operation requires some extra time.
+        </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAMAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> length = (<span class="highlight-keyword">int</span>)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// first we need a mananged object where the sample data should be held</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// only length / 4 elements needed, since length is in byte and a float rep. 4 bytes</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[length/<span class="highlight-number">4</span>];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// create a pinned handle to a managed object</span>
+<span class="highlight-spacerShort"></span>GCHandle hGC = GCHandle.Alloc(data, GCHandleType.Pinned);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// get the data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, hGC.AddrOfPinnedObject(), length);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// free the pinned handle</span>
+<span class="highlight-spacerShort"></span>hGC.Free();</pre></div></div><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EALAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = <span class="highlight-keyword">CInt</span>(Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>))
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' first we need a mananged object where the sample data should be held</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' only length / 4 elements needed, since length is in byte and a float rep. 4 bytes</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> data(length / <span class="highlight-number">4</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Single</span>
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' create a pinned handle to a managed object</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> hGC <span class="highlight-keyword">As</span> GCHandle = GCHandle.Alloc(data, GCHandleType.Pinned)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' get the data</span>
+<span class="highlight-spacerShort"></span>length = Bass.BASS_ChannelGetData(channel, hGC.AddrOfPinnedObject(), length)
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' free the pinned handle</span>
+<span class="highlight-spacerShort"></span>hGC.Free()</pre></div></div>
+        And finally a way to provide an address pointer to BASS (which is as fast as the first example) and again is only possible on C#,
+        as it again uses an unsafe code block and allows BASS to directly write it's data to
+        our managed object (using a direct pointer). Performance is perfect, but no type safety is checked at all.
+        Note: You need to compile your application with the <span class="code">/unsafe</span> option in order to allow unsafe code.
+        In this example you need to pin the object using the 'fixed statement', as here no marshaling is involved at all and
+        you need to prevent garbage collection and re-location.
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAHAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">// a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">int</span> length = (<span class="highlight-keyword">int</span>)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// first we need a mananged object where the sample data should be held</span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// only length / 4 elements needed, since length is in byte and a float rep. 4 bytes</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">float</span>[] data = <span class="highlight-keyword">new</span> <span class="highlight-keyword">float</span>[length/<span class="highlight-number">4</span>];
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">// start an unsafe code block allowing you to use native pointers</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">unsafe</span>
+<span class="highlight-spacerShort"></span>{
+<span class="highlight-spacerShort"></span>    <span class="highlight-comment">// pointers to managed objects need to be fixed</span>
+<span class="highlight-spacerShort"></span>    <span class="highlight-keyword">fixed</span> (<span class="highlight-keyword">float</span>* p = data)    <span class="highlight-comment">// equivalent to p = &amp;data[0]</span>
+<span class="highlight-spacerShort"></span>    {
+<span class="highlight-spacerShort"></span>        length = Bass.BASS_ChannelGetData(channel, (IntPtr)p, length);
+<span class="highlight-spacerShort"></span>    }
+<span class="highlight-spacerShort"></span>}</pre></div></div>
+        If you are into VB.Net the following example almost does the same and is as quick as the above:
+        <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAFAAAABAAA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-spacerShort"></span><span class="highlight-comment">' a 30ms window in bytes to be filled with sample data</span>
+<span class="highlight-spacerShort"></span>int length = (int)Bass.BASS_ChannelSeconds2Bytes(channel, <span class="highlight-number">0.03</span>);
+<span class="highlight-spacerShort"></span>
+<span class="highlight-spacerShort"></span><span class="highlight-comment">' allocate the buffer of that size directly in unmanaged code</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Dim</span> buffer <span class="highlight-keyword">As</span> IntPtr = Marshal.AllocCoTaskMem(length)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Try</span>
+<span class="highlight-spacerShort"></span>    length = Bass.BASS_ChannelGetData(stream, buffer, length)
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Catch</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">Finally</span>
+<span class="highlight-spacerShort"></span>   <span class="highlight-comment">' free the allocated unmanaged memory</span>
+<span class="highlight-spacerShort"></span>   <span class="highlight-keyword">If</span> buffer &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+<span class="highlight-spacerShort"></span>      Marshal.FreeCoTaskMem(buffer)
+<span class="highlight-spacerShort"></span>   <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-spacerShort"></span><span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span></pre></div></div>
+        The only downside with the above VB.Net code is, that you are almost unable to access the buffer content
+        itself. However, there are various scenarios, where you only want to call <a href="chap_0322.xhtml">BASS_ChannelGetData</a>
+        without accessing the data, e.g. if you need to decode an entire channel in a loop to feed a <a href="chap_1157.xhtml">DSPPROC</a>.
+        In such scenarios the above makes complete sense, since the single unmanaged buffer pointer avoids the unnecessary copy operations
+        which will be carried out automatically by the .Net Runtime during marshaling if you where using managed array buffers.
+            <p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Other Resources</h4><div class="seeAlsoStyle"><a href="chap_0002.xhtml">BASS.NET Overview</a></div><div class="seeAlsoStyle"><a href="chap_0004.xhtml">Upgrading from Previous Versions</a></div><div class="seeAlsoStyle"><a href="chap_0005.xhtml">Version History</a></div>
+  </div>
+</body>
+</html>

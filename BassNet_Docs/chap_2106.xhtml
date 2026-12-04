@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Un4seen.Bass.AddOn.Midi Namespace</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Un4seen.Bass.AddOn.Midi Namespace</h1>
+<span class="introStyle"></span> <div class="summary"><div class="summary">
+This namespace contains all classes, delegates and enumerations to support the native bassmidi.dll.
+BASSMIDI is an extension enabling the playback of MIDI files and real-time events, using SF2 soundfonts to provide the sounds.
+<p>All BASSMIDI API calls are contained in the main class <a href="chap_2183.xhtml">BassMidi</a> and have been implemented as static methods. So there is NO need to create an instance of the <a href="chap_2183.xhtml">BassMidi</a> class!</p><p>All BASSMIDI structures have been implemented as real classes (named in capital letters). This because they are much easier to use and reflect exactly what BASSMIDI would expect. Those classes needs to be instantiated before their use.</p></div></div><div class="OH_CollapsibleAreaRegion"><h2>Classes</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Class</th><th>Description</th></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2107.xhtml">BASS_MIDI_DEVICEINFO</a></td><td><div class="summary">
+            Used with <a href="chap_2213.xhtml">BASS_MIDI_InGetDeviceInfo(Int32, BASS_MIDI_DEVICEINFO)</a> to retrieve information on a MIDI input device.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2161.xhtml">BASS_MIDI_FONTINFO</a></td><td><div class="summary">
+            Used with <a href="chap_2193.xhtml">BASS_MIDI_FontGetInfo(Int32, BASS_MIDI_FONTINFO)</a> to retrieve information on a soundfont.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2173.xhtml">BASS_MIDI_MARK</a></td><td><div class="summary">
+            Used with <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>, <a href="chap_1138.xhtml">BASS_SYNC_MIDI_LYRIC</a>, <a href="chap_1138.xhtml">BASS_SYNC_MIDI_CUE</a> and <a href="chap_1138.xhtml">BASS_SYNC_MIDI_MARKER</a> to retrieve markers.
+            </div></td></tr><tr><td><img alt="Public class" title="Public class" src="images/a7.gif" /></td><td><a href="chap_2183.xhtml">BassMidi</a></td><td><div class="summary">
+            BASS .NET API wrapper for BASSMIDI.
+            <p>Requires: bassmidi.dll - BASSMIDI Add-On - available @ <a href="http://www.un4seen.com/">www.un4seen.com</a>.</p></div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Structures</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="structureList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Structure</th><th>Description</th></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_2118.xhtml">BASS_MIDI_EVENT</a></td><td><div class="summary">
+            Used with <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST6197A498_0"></span>BASS_MIDI_EVENT<span id="LST6197A498_1">[]</span>, Int32)</span> to apply events 
+            and <a href="chap_2237.xhtml">BASS_MIDI_StreamGetEvents(Int32, Int32, BASSMIDIEvent, <span id="LST6197A498_2"></span>BASS_MIDI_EVENT<span id="LST6197A498_3">[]</span>)</a> to retrieve events, 
+            and <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST6197A498_4"></span>BASS_MIDI_EVENT<span id="LST6197A498_5">[]</span>, Int32, BASSFlag, Int32)</a> to play event sequences.
+            </div></td></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_2129.xhtml">BASS_MIDI_FONT</a></td><td><div class="summary">
+            Used with <a href="chap_2258.xhtml">BASS_MIDI_StreamSetFonts(Int32, <span id="LST6197A498_6"></span>BASS_MIDI_FONT<span id="LST6197A498_7">[]</span>, Int32)</a> and <a href="chap_2242.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST6197A498_8"></span>BASS_MIDI_FONT<span id="LST6197A498_9">[]</span>, Int32)</a> to set and retrieve soundfont configurations.
+            </div></td></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_2137.xhtml">BASS_MIDI_FONTEX</a></td><td><div class="summary">
+            Used with <a href="chap_2258.xhtml">BASS_MIDI_StreamSetFonts(Int32, <span id="LST6197A498_10"></span>BASS_MIDI_FONT<span id="LST6197A498_11">[]</span>, Int32)</a> and <a href="chap_2242.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST6197A498_12"></span>BASS_MIDI_FONT<span id="LST6197A498_13">[]</span>, Int32)</a> to set and retrieve soundfont configurations.
+            </div></td></tr><tr><td><img alt="Public structure" title="Public structure" src="images/a9.gif" /></td><td><a href="chap_2148.xhtml">BASS_MIDI_FONTEX2</a></td><td><div class="summary">
+            Used with <a href="chap_2258.xhtml">BASS_MIDI_StreamSetFonts(Int32, <span id="LST6197A498_14"></span>BASS_MIDI_FONT<span id="LST6197A498_15">[]</span>, Int32)</a> and <a href="chap_2242.xhtml">BASS_MIDI_StreamGetFonts(Int32, <span id="LST6197A498_16"></span>BASS_MIDI_FONT<span id="LST6197A498_17">[]</span>, Int32)</a> to set and retrieve soundfont configurations.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Delegates</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Delegate</th><th>Description</th></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2272.xhtml">MIDIFILTERPROC</a></td><td><div class="summary">
+            User defined callback function to filter events.
+            </div></td></tr><tr><td><img alt="Public delegate" title="Public delegate" src="images/a10.gif" /></td><td><a href="chap_2273.xhtml">MIDIINPROC</a></td><td><div class="summary">
+            User defined callback delegate to receive MIDI data (to be used with <a href="chap_2215.xhtml">BASS_MIDI_InInit(Int32, MIDIINPROC, IntPtr)</a>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Enumerations</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tbody><tr><th class="ps_iconColumn">
+					&#160;
+				</th><th>Enumeration</th><th>Description</th></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2267.xhtml">BASSMIDIEvent</a></td><td><div class="summary">
+            The MIDI event type, to be used with <a href="chap_2227.xhtml">BASS_MIDI_StreamEvent(Int32, Int32, BASSMIDIEvent, Int32)</a> resp. <a href="chap_2234.xhtml">BASS_MIDI_StreamGetEvent(Int32, Int32, BASSMIDIEvent)</a> or <a href="chap_2219.xhtml">BASS_MIDI_StreamCreateEvents(<span id="LST6197A498_18"></span>BASS_MIDI_EVENT<span id="LST6197A498_19">[]</span>, Int32, BASSFlag, Int32)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2268.xhtml">BASSMIDIEventMode</a></td><td><div class="summary">
+            The type of event data to apply, to be used with <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST6197A498_20"></span>BASS_MIDI_EVENT<span id="LST6197A498_21">[]</span>, Int32)</span>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2269.xhtml">BASSMIDIFont</a></td><td><div class="summary">
+            The LoadFont flags to be used with <a href="chap_2203.xhtml">BASS_MIDI_FontLoad(Int32, Int32, Int32)</a></div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2270.xhtml">BASSMIDIMarker</a></td><td><div class="summary">
+            The Marker type, to be used with <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>.
+            </div></td></tr><tr><td><img alt="Public enumeration" title="Public enumeration" src="images/a11.gif" /></td><td><a href="chap_2271.xhtml">BASSMIDISystem</a></td><td><div class="summary">
+            System mode parameter, to be used with <a href="chap_2267.xhtml">MIDI_EVENT_SYSTEM</a>, <a href="chap_2267.xhtml">MIDI_EVENT_SYSTEMEX</a>.
+            </div></td></tr></tbody></table>
+  </div>
+</body>
+</html>

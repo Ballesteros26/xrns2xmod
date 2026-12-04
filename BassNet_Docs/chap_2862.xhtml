@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CLIENTCONNECTPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>CLIENTCONNECTPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined client connection notification callback function.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">CLIENTCONNECTPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">bool</span> <span class="parameter">connect</span>,
+	<span class="identifier">string</span> <span class="parameter">ip</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">CLIENTCONNECTPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">connect</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>,
+	<span class="parameter">ip</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST2BF6FFAD_0">.</span>Int32</a><br />The encoder handle (as returned by <a href="chap_2827.xhtml">BASS_WMA_EncodeSetNotify(Int32, CLIENTCONNECTPROC, IntPtr)</a>).</dd><dt><span class="parameter">connect</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST2BF6FFAD_1">.</span>Boolean</a><br />The client's IP address... "xxx.xxx.xxx.xxx:port".</dd><dt><span class="parameter">ip</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST2BF6FFAD_2">.</span>String</a><br />The client is connecting?</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST2BF6FFAD_3">.</span>IntPtr</a><br />The user instance data given when <a href="chap_2827.xhtml">BASS_WMA_EncodeSetNotify(Int32, CLIENTCONNECTPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>
+            A client connection notification can be used to keep track of who's connected, where they're from, and for long they've been connected.
+            </p><p>NOTE: When you pass an instance of a callback delegate to one of the BASS functions, this delegate object will not be reference counted. 
+            This means .NET would not know, that it might still being used by BASS. The Garbage Collector might (re)move the delegate instance, if the variable holding the delegate is not declared as global.
+            So make sure to always keep your delegate instance in a variable which lives as long as BASS needs it, e.g. use a global variable or member.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> CLIENTCONNECTPROC _myClientConnectProc;
+...
+<span class="highlight-comment">// set the notification callback</span>
+_myClientConnectProc = <span class="highlight-keyword">new</span> CLIENTCONNECTPROC(MyClientConnectNotify);
+BassWma.BASS_WMA_EncodeSetNotify(encoder, _myClientConnectProc, IntPtr.Zero);
+...
+<span class="highlight-comment">// the recording callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyClientConnectNotify(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">bool</span> connect, <span class="highlight-keyword">string</span> ip, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (connect)
+    Console.Writeln( <span class="highlight-literal">"Connected: {0} at {1}"</span>, ip, DateTime.Now );
+  <span class="highlight-keyword">else</span>
+    Console.Writeln( <span class="highlight-literal">"Disconnected: {0} at {1}"</span>, ip, DateTime.Now );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myClientConnectProc <span class="highlight-keyword">As</span> CLIENTCONNECTPROC
+...
+<span class="highlight-comment">' set the notification callback</span>
+_myClientConnectProc = <span class="highlight-keyword">New</span> CLIENTCONNECTPROC(<span class="highlight-keyword">AddressOf</span> MyClientConnectNotify)
+BassWma.BASS_WMA_EncodeSetNotify(encoder, _myClientConnectProc, IntPtr.Zero)
+...
+<span class="highlight-comment">' the recording callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyClientConnectNotify(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, connect <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>, ip <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> connect <span class="highlight-keyword">Then</span>
+    Console.Writeln(<span class="highlight-literal">"Connected: {0} at {1}"</span>, ip, DateTime.Now)
+  <span class="highlight-keyword">Else</span>
+    Console.Writeln(<span class="highlight-literal">"Disconnected: {0} at {1}"</span>, ip, DateTime.Now)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

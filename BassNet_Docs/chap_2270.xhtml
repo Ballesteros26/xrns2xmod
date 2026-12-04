@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSMIDIMarker Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSMIDIMarker Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The Marker type, to be used with <a href="chap_2250.xhtml">BASS_MIDI_StreamGetMark(Int32, BASSMIDIMarker, Int32, BASS_MIDI_MARK)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSMIDIMarker</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSMIDIMarker</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_MARKER"><span class="selflink">BASS_MIDI_MARK_MARKER</span></td><td>0</td><td>
+            Marker events (MIDI meta event 6).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_CUE"><span class="selflink">BASS_MIDI_MARK_CUE</span></td><td>1</td><td>
+            Cue events (MIDI meta event 7).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_LYRIC"><span class="selflink">BASS_MIDI_MARK_LYRIC</span></td><td>2</td><td>
+            Lyric events (MIDI meta event 5).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_TEXT"><span class="selflink">BASS_MIDI_MARK_TEXT</span></td><td>3</td><td>
+            Text events (MIDI meta event 1).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_TIMESIG"><span class="selflink">BASS_MIDI_MARK_TIMESIG</span></td><td>4</td><td>
+            Time signature event (MIDI meta event 88).
+            <p>The time signature events are given in the form of "numerator/denominator metronome-pulse 32nd-notes-per-MIDI-quarter-note", eg. "4/4 24 8"</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_KEYSIG"><span class="selflink">BASS_MIDI_MARK_KEYSIG</span></td><td>5</td><td>
+            Key signature events (MIDI meta event 89).
+            <p>That gives the key signature (in BASS_MIDI_MARK.text) in the form of "a b", where "a" is the number of sharps (if positive) or flats (if negative) and "b" signifies major (if 0) or minor (if 1).</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_COPY"><span class="selflink">BASS_MIDI_MARK_COPY</span></td><td>6</td><td>
+            Copyright notice (MIDI meta event 2).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_TRACK"><span class="selflink">BASS_MIDI_MARK_TRACK</span></td><td>7</td><td>
+            Track name events (MIDI meta event 3).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_INST"><span class="selflink">BASS_MIDI_MARK_INST</span></td><td>8</td><td>
+            Instrument name events (MIDI meta event 4). 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_TRACKSTART"><span class="selflink">BASS_MIDI_MARK_TRACKSTART</span></td><td>9</td><td>
+            Track start (SMF2).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Midi.BASSMIDIMarker.BASS_MIDI_MARK_TICK"><span class="selflink">BASS_MIDI_MARK_TICK</span></td><td>65536</td><td>
+            FLAG: get position in ticks instead of bytes
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

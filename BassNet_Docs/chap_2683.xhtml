@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassVst.BASS_VST_SetParamCopyParams Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassVst.BASS_VST_SetParamCopyParams Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Copies all parameters from one vstHandle to another one.
+            <p>Both vstHandles must be of the same VST effect plugin!</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="identifier">BASS_VST_SetParamCopyParams</span>(
+	<span class="identifier">int</span> <span class="parameter">sourceVstHandle</span>,
+	<span class="identifier">int</span> <span class="parameter">destinVstHandle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Sub</span> <span class="identifier">BASS_VST_SetParamCopyParams</span> ( 
+	<span class="parameter">sourceVstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">destinVstHandle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">sourceVstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7D8E1856_1">.</span>Int32</a><br />The source VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a> from where to copy the parameters.</dd><dt><span class="parameter">destinVstHandle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST7D8E1856_2">.</span>Int32</a><br />The destination VST effect handle as returned by <a href="chap_2652.xhtml">BASS_VST_ChannelSetDSP(Int32, String, BASSVSTDsp, Int32)</a> to where the parameters should be copied.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Copying parameters might be useful, if you created multiple instances of a VST effect plugin (e.g. for different channels).<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            For crossfadings, you might use several BASS channels for playback - each should have the same VST-effects of course.
+            So changes done in the VST-editor need to be applied to several channels under some circumstances - on the other hand, if the player is stopped and no channel is available, the VST-editor should still be accessible.
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> VSTPROC _myVstProc; <span class="highlight-comment">// make global, so GC will not collect it</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> vst1;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> vst2;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> ch1;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> ch2;
+...
+<span class="highlight-comment">// create the 'real' channels to use</span>
+ch1 = BASS_StreamCreateFile(...);
+vst1 = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+               <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>);
+ch2 = BASS_StreamCreateFile(...);
+vst2 = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+               <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>);
+
+<span class="highlight-comment">// create an 'unchanneled' VST-editor</span>
+<span class="highlight-keyword">int</span> vstDummy = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+                       <span class="highlight-literal">"C:\\VstPlugins\\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">0</span>);
+
+<span class="highlight-comment">// we want to be notified about parameter changes ...</span>
+myVstProc = <span class="highlight-keyword">new</span> VSTPROC(vstEditorCallback);
+BassVst.BASS_VST_SetCallback(vstDummy, myVstProc, IntPtr.Zero);
+
+<span class="highlight-comment">// so when the user opens the VST-editor this is being called</span>
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">int</span> vstEditorCallback(<span class="highlight-keyword">int</span> vstDummy, <span class="highlight-keyword">int</span> action, <span class="highlight-keyword">int</span> param1, <span class="highlight-keyword">int</span> param2, IntPtr user)
+{
+    <span class="highlight-keyword">if</span> (action == BASS_VST_PARAM_CHANGED)
+    {
+        <span class="highlight-comment">// the user has changed some slider in the unchanneled editor</span>
+        <span class="highlight-comment">// copy the changes to the 'real' channels</span>
+        BassVst.BASS_VST_SetParamCopyParams(vstDummy, vst1);
+        BassVst.BASS_VST_SetParamCopyParams(vstDummy, vst2);
+    }
+    <span class="highlight-keyword">return</span> <span class="highlight-number">0</span>;  
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myVstProc <span class="highlight-keyword">As</span> VSTPROC <span class="highlight-comment">' make global, so GC will not collect it</span>
+<span class="highlight-keyword">Private</span> vst1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">Private</span> vst2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">Private</span> ch1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+<span class="highlight-keyword">Private</span> ch2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+...
+<span class="highlight-comment">' create the 'real' channels to use</span>
+ch1 = BASS_StreamCreateFile(...)
+vst1 = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+               <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>)
+ch2 = BASS_StreamCreateFile(...)
+vst2 = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+               <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">1</span>)
+
+<span class="highlight-comment">' create an 'unchanneled' VST-editor</span>
+<span class="highlight-keyword">Dim</span> vstDummy <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassVst.BASS_VST_ChannelSetDSP(<span class="highlight-number">0</span>, 
+                                  <span class="highlight-literal">"C:\VstPlugins\Ambience.dll"</span>, BASSVSTDsp.BASS_VST_DEFAULT, <span class="highlight-number">0</span>)
+
+<span class="highlight-comment">' we want to be notified about parameter changes ...</span>
+myVstProc = <span class="highlight-keyword">New</span> VSTPROC(vstEditorCallback)
+BassVst.BASS_VST_SetCallback(vstDummy, myVstProc, IntPtr.Zero)
+
+<span class="highlight-comment">' so when the user opens the VST-editor this is being called</span>
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Function</span> vstEditorCallback(vstDummy <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, action <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, 
+                                  param1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, param2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+  <span class="highlight-keyword">If</span> action = BASS_VST_PARAM_CHANGED <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' the user has changed some slider in the unchanneled editor</span>
+    <span class="highlight-comment">' copy the changes to the 'real' channels</span>
+    BassVst.BASS_VST_SetParamCopyParams(vstDummy, vst1)
+    BassVst.BASS_VST_SetParamCopyParams(vstDummy, vst2)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">Return</span> <span class="highlight-number">0</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Function</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2646.xhtml">BassVst Class</a></div><div class="seeAlsoStyle"><a href="chap_2568.xhtml">Un4seen.Bass.AddOn.Vst Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassTags.BASS_TAG_GetFromFile Method (Int32, TAG_INFO)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassTags.BASS_TAG_GetFromFile Method (Int32, TAG_INFO)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the requested tags/headers from a stream channel, if they are available.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_TAG_GetFromFile</span>(
+	<span class="identifier">int</span> <span class="parameter">stream</span>,
+	<span class="identifier">TAG_INFO</span> <span class="parameter">tags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_TAG_GetFromFile</span> ( 
+	<span class="parameter">stream</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">tags</span> <span class="keyword">As</span> <span class="identifier">TAG_INFO</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">stream</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST99F6FA7_1">.</span>Int32</a><br />The stream channel to get the TAG information from.</dd><dt><span class="parameter">tags</span></dt><dd>Type:&#160;<a href="chap_2464.xhtml">Un4seen.Bass.AddOn.Tags<span id="LST99F6FA7_2">.</span>TAG_INFO</a><br />The <a href="chap_2464.xhtml">TAG_INFO</a> class where to put the data.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If TAGs could be retrieved successfully <span class="keyword"><span id="LST99F6FA7_3"></span></span> is returned, else <span class="keyword"><span id="LST99F6FA7_4"></span></span> is returned.<div class="OH_CollapsibleAreaRegion"><h2>Exceptions</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tbody><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/8a7a4e64">NotSupportedException</a></td><td>Invalid/Unsupported tag version detected.</td></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/b5s9cs7s">FormatException</a></td><td>Invalid syncsafe integer found in tag data.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>This method first evaluates the BASS_CTYPE_xxx for the stream, by calling the <a href="chap_0331.xhtml">BASS_ChannelGetInfo(Int32, BASS_CHANNELINFO)</a> function internally.
+            Based on the retrieved <a href="chap_1103.xhtml">BASSChannelType</a> a call to the <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> function is made in order to retrieve the pointer to the tags/header data - if available.
+            Finally this tag pointer is evaluated and the related tag/header data is evaluated.</p><p>This method is able to retrieve the following TAGs:
+            </p><div class="tableSection"><table><tbody><tr><td>MP3, MP2, MP1</td><td>BASS_TAG_ID3V2 first, then BASS_TAG_ID3, then BASS_TAG_APE, then BASS_TAG_RIFF_BEXT.</td></tr><tr><td>OGG, FLAC, OPUS</td><td>BASS_TAG_OGG first, then BASS_TAG_APE</td></tr><tr><td>WAV, BWF</td><td>BASS_TAG_RIFF_INFO first, then BASS_TAG_RIFF_BEXT.</td></tr><tr><td>MF</td><td>BASS_TAG_MF.</td></tr><tr><td>WMA</td><td>BASS_TAG_WMA</td></tr><tr><td>MP4, AAC, ALAC</td><td>BASS_TAG_MP4 first, then BASS_TAG_ID3V2, then BASS_TAG_APE</td></tr><tr><td>APE, MPC, OFR, WV</td><td>BASS_TAG_APE first, then BASS_TAG_ID3V2, then BASS_TAG_ID3</td></tr><tr><td>WINAMP</td><td>BASS_TAG_ID3V2 first, then BASS_TAG_APE</td></tr><tr><td>SPX, AC3</td><td>not available</td></tr><tr><td>MOD</td><td>MOD music name and message are evaluated only.</td></tr></tbody></table></div>
+            All members of the <a href="chap_2464.xhtml">TAG_INFO</a> structure will be updated. However, some files and tag structures might not support all members.
+            <p></p><p>The following TAGs are combined in the following order (if multiple TAGs are found):
+            </p><div class="tableSection"><table><tbody><tr><td>BASS_TAG_ID3V2</td><td>BASS_TAG_ID3 + BASS_TAG_APE + BASS_TAG_ID3V2</td></tr><tr><td>BASS_TAG_ID3</td><td>BASS_TAG_APE + BASS_TAG_ID3</td></tr><tr><td>BASS_TAG_WMA</td><td>BASS_TAG_WMA</td></tr><tr><td>BASS_TAG_OGG</td><td>BASS_TAG_APE + BASS_TAG_OGG</td></tr><tr><td>BASS_TAG_APE</td><td>BASS_TAG_ID3 + BASS_TAG_APE</td></tr><tr><td>BASS_TAG_MP4</td><td>BASS_TAG_APE + BASS_TAG_ID3V2 + BASS_TAG_MP4</td></tr><tr><td>BASS_TAG_RIFF_INFO</td><td>BASS_TAG_RIFF_BEXT + BASS_TAG_RIFF_CART + BASS_TAG_ID3V2 + BASS_TAG_RIFF_INFO</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// create a stream</span>
+<span class="highlight-keyword">int</span> stream = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT);
+<span class="highlight-comment">// update the tags</span>
+TAG_INFO tagInfo = <span class="highlight-keyword">new</span> TAG_INFO(fileName);
+<span class="highlight-keyword">if</span> ( BassTags.BASS_TAG_GetFromFile( stream, tagInfo) )
+{
+  <span class="highlight-comment">// display the tags...</span>
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' create a stream</span>
+<span class="highlight-keyword">Dim</span> stream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_StreamCreateFile(fileName, <span class="highlight-number">0</span>, <span class="highlight-number">0</span>, BASSFlag.BASS_DEFAULT)
+<span class="highlight-keyword">Dim</span> tagInfo <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> TAG_INFO(fileName)
+<span class="highlight-keyword">If</span> BassTags.BASS_TAG_GetFromFile(stream, tagInfo) <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' display the tags...</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2448.xhtml">BassTags Class</a></div><div class="seeAlsoStyle"><a href="chap_2450.xhtml">BASS_TAG_GetFromFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

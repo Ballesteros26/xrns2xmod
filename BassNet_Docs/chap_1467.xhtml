@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_GetIDText Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_GetIDText Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves CD-Text identification info from the CD in a drive (BASS_CDID_TEXT).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">string</span>[] <span class="identifier">BASS_CD_GetIDText</span>(
+	<span class="identifier">int</span> <span class="parameter">drive</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_GetIDText</span> ( 
+	<span class="parameter">drive</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">String</span>()</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">drive</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD9132561_1">.</span>Int32</a><br />The drive... 0 = the first drive.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<span id="LSTD9132561_2"></span><a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><span id="LSTD9132561_3"></span><br />If an error occurs, <span class="keyword"><span id="LSTD9132561_4"></span></span> is returned, use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTD9132561_5">()</span></a> to get the error code. 
+            If successful, a string array of all CD-Text tags is returned.
+            <p><b>CD-TEXT tags:</b></p><p>When requesting CD-TEXT, the tags are returned in the form of "tag=text". 
+            The following is a list of all the possible tags. Where &lt;t&gt; is shown, that represents the track number, with "0" being the whole disc/album. For example, "TITLE0" is the album title, while "TITLE1" is the title of the first track.</p><div class="tableSection"><table><tbody><tr><td>TITLE<i>&lt;t&gt;</i></td><td>The track (or album) title.</td></tr><tr><td>PERFORMER<i>&lt;t&gt;</i></td><td>The performer(s), artist(s).</td></tr><tr><td>SONGWRITER<i>&lt;t&gt;</i></td><td>The song writer(s).</td></tr><tr><td>COMPOSER<i>&lt;t&gt;</i></td><td>The composer(s).</td></tr><tr><td>ARRANGER<i>&lt;t&gt;</i></td><td>The arranger(s).</td></tr><tr><td>MESSAGE<i>&lt;t&gt;</i></td><td>Message.</td></tr><tr><td>GENRE<i>&lt;t&gt;</i></td><td>Genre.</td></tr><tr><td>ISRC<i>&lt;t&gt;</i></td><td>International Standard Recording Code (ISRC) of the track... &lt;t&gt; is never 0.</td></tr><tr><td>UPC</td><td>UPC/EAN code of the album.</td></tr><tr><td>DISCID</td><td>Disc identification information.</td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The returned identification string will remain in memory until the next call to this function, when it'll be overwritten by the next result. If you need to keep the contents of an identification string, then you should copy it before calling this function again.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">drive</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOCD</td><td>There's no CD in the drive.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">drive</span> is invalid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The CD does not have a UPC, ISRC or CD-TEXT info.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            List all CD-Text tags of your first drive:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">string</span>[] cdText = BASS_CD_GetIDText(<span class="highlight-number">0</span>);
+<span class="highlight-keyword">if</span> (cdText != <span class="highlight-keyword">null</span>)
+{
+  <span class="highlight-keyword">foreach</span> (<span class="highlight-keyword">string</span> tag <span class="highlight-keyword">in</span> cdText)
+    Console.Writeln( tag );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> cdText <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>() = BASS_CD_GetIDText(<span class="highlight-number">0</span>)
+<span class="highlight-keyword">If</span> <span class="highlight-keyword">Not</span> (cdText <span class="highlight-keyword">Is</span> <span class="highlight-keyword">Nothing</span>) <span class="highlight-keyword">Then</span>
+  <span class="highlight-keyword">Dim</span> tag <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>
+  <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> tag <span class="highlight-keyword">In</span> cdText
+    Console.Writeln(tag)
+  <span class="highlight-keyword">Next</span> tag
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

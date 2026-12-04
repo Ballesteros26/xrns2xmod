@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWinampAACplus Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWinampAACplus Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encoder class implementation for Winamp AACplus encoding using "enc_aacPlus.exe" (the command-line encoder using the following Winamp DLLs: "enc_aacplus.dll", "nscrt.dll" and "libmp4v2.dll").
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LSTEFAFDCE0_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2911.xhtml">Un4seen.Bass.Misc<span id="LSTEFAFDCE0_1">.</span>BaseEncoder</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LSTEFAFDCE0_2">.</span>EncoderWinampAACplus</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">EncoderWinampAACplus</span> : <span class="identifier">BaseEncoder</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">EncoderWinampAACplus</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseEncoder</span></pre></div></div><p>The <span class="selflink">EncoderWinampAACplus</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3775.xhtml">EncoderWinampAACplus</a></td><td><div class="summary">
+            Creates an instance of a Winamp AACplus encoder implementation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3777.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This return the default extension of an output file for this encoder (either ".aac" or ".m4a").
+            </div> (Overrides <a href="chap_2919.xhtml">BaseEncoder<span id="LSTEFAFDCE0_3">.</span>DefaultOutputExtension</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3778.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div> (Overrides <a href="chap_2920.xhtml">BaseEncoder<span id="LSTEFAFDCE0_4">.</span>EffectiveBitrate</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3779.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            Gets the actual encoder command-line string (using all AACPlus_xxx properties).
+            </div> (Overrides <a href="chap_2921.xhtml">BaseEncoder<span id="LSTEFAFDCE0_5">.</span>EncoderCommandLine</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3780.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property return <span class="keyword"><span id="LSTEFAFDCE0_6"></span></span>, if the files "enc_aacPlus.exe" and "enc_aacplus.dll" exists in the <a href="chap_2922.xhtml">EncoderDirectory</a> - else <span class="keyword"><span id="LSTEFAFDCE0_7"></span></span> is returned.
+            </div> (Overrides <a href="chap_2923.xhtml">BaseEncoder<span id="LSTEFAFDCE0_8">.</span>EncoderExists</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3781.xhtml">EncoderType</a></td><td><div class="summary">
+            Gets a value indicating the type of content. Here BASS_CTYPE_STREAM_AAC is always returned.
+            </div> (Overrides <a href="chap_2925.xhtml">BaseEncoder<span id="LSTEFAFDCE0_9">.</span>EncoderType</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3782.xhtml">Force16Bit</a></td><td><div class="summary">
+            Always returns true, since this encoder only supports receiving 16 bit sample data.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2928.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LSTEFAFDCE0_10"></span></span> will be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2929.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_2948.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LSTEFAFDCE0_11"></span></span> must be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3783.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            The special "enc_aacPlus.exe" implements STDOUT, so <span class="keyword"><span id="LSTEFAFDCE0_12"></span></span> is always returned.
+            </div> (Overrides <a href="chap_2933.xhtml">BaseEncoder<span id="LSTEFAFDCE0_13">.</span>SupportsSTDOUT</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2937.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2947.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_3785.xhtml">IsWinampInstalled</a></td><td><div class="summary">
+            Determines, if Winamp is installed on your machine (only work on Windows using the Full Framework).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2948.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or resumes an encoder. 
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3786.xhtml">SettingsString</a></td><td><div class="summary">
+            Returns the string representation of the current encoder settings.
+            </div> (Overrides <a href="chap_2949.xhtml">BaseEncoder<span id="LSTEFAFDCE0_14">.</span>SettingsString<span id="LSTEFAFDCE0_15">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3787.xhtml">Start</a></td><td><div class="summary">
+            This method starts the actual AACplus encoder. 
+            </div> (Overrides <a href="chap_2950.xhtml">BaseEncoder<span id="LSTEFAFDCE0_16">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2952.xhtml">Stop<span id="LSTEFAFDCE0_17">()</span></a></td><td><div class="summary">
+            Stops the encoder immediately (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2953.xhtml">Stop(Boolean)</a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3788.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the Encoder.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LSTEFAFDCE0_18">.</span>ToString<span id="LSTEFAFDCE0_19">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3790.xhtml">AACPlus_Bitrate</a></td><td><div class="summary">
+            --br:  bitrate in kbps, default 128 kbps.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3791.xhtml">AACPlus_EnableParametricStereo</a></td><td><div class="summary">
+            --ps: Enable Parametric Stereo (bitrates up to 56000, only with HE-AAC, default=<span class="keyword"><span id="LSTEFAFDCE0_20"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3792.xhtml">AACPlus_HE</a></td><td><div class="summary">
+            --he: Encode as HE-AAC (supports bitrate up to 128000, default=<span class="keyword"><span id="LSTEFAFDCE0_21"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3793.xhtml">AACPlus_High</a></td><td><div class="summary">
+            --high: Encode as HE-AAC+ with high bitrates (supports bitrate up to 256000, multichannel not supported, default=<span class="keyword"><span id="LSTEFAFDCE0_22"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3794.xhtml">AACPlus_IndependedStereo</a></td><td><div class="summary">
+            --is: Independed Stereo, disables Joint Stereo M/S coding (default=<span class="keyword"><span id="LSTEFAFDCE0_23"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3795.xhtml">AACPlus_LC</a></td><td><div class="summary">
+            --lc: Encode as LC-AAC (supports bitrate up to 320000, default=<span class="keyword"><span id="LSTEFAFDCE0_24"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3796.xhtml">AACPlus_Mono</a></td><td><div class="summary">
+            --mono: Encode as Mono (default=<span class="keyword"><span id="LSTEFAFDCE0_25"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3797.xhtml">AACPlus_Mpeg2Aac</a></td><td><div class="summary">
+            --mpeg2aac: Force MPEG2 AAC instead of letting the encoder choose (default=<span class="keyword"><span id="LSTEFAFDCE0_26"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3798.xhtml">AACPlus_Mpeg4Aac</a></td><td><div class="summary">
+            --mpeg4aac: Force MPEG4 AAC instead of letting the encoder choose (default=<span class="keyword"><span id="LSTEFAFDCE0_27"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3799.xhtml">AACPlus_PNS</a></td><td><div class="summary">
+            --pns: Enable Perceptual Noise Subsitution (default=<span class="keyword"><span id="LSTEFAFDCE0_28"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3800.xhtml">AACPlus_PreferDualChannel</a></td><td><div class="summary">
+            --dc: Prefer Dual Channel (default=<span class="keyword"><span id="LSTEFAFDCE0_29"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3801.xhtml">AACPlus_Speech</a></td><td><div class="summary">
+            --speech: Tune for Speech encoding (default=<span class="keyword"><span id="LSTEFAFDCE0_30"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3802.xhtml">AACPlus_UseMp4Output</a></td><td><div class="summary">
+            Box the output to a MP4 container using the .m4a output file extension (default=<span class="keyword"><span id="LSTEFAFDCE0_31"></span></span>).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This class uses the <a href="chap_1103.xhtml">BASS_CTYPE_STREAM_AAC</a> encoder type.
+            <p>Please make sure to use the special "enc_aacPlus.exe" version (made by Bernd Niedergesäß) which can be downloaded here: <a href="http://www.un4seen.com/filez/4/enc_aacPlus.zip">enc_aacPlus.zip</a>.</p><p>Since "enc_aacPlus.exe" also needs the mentioned Winamp DLLs ("enc_aacplus.dll", "nscrt.dll" and and "libmp4v2.dll" as of version 5.57 or above) you also need to install Winamp and copy the Winamp DLLs from the Winamp/PlugIns folder into the same folder which contains enc_aacPlus.exe (or you might also copy enc_aacPlus.exe into the Winamp/PlugIns folder).</p><p>Since the Winamp AACPlus library does only support 16-bit sample data as input, the BASS_ENCODE_FP_16BIT will always be used. Also note, that 8-bit sample data is also not supported!
+            This will be used, whenever the underlying channel handle is float or the BASS_CONFIG_FLOATDSP option has been set.</p><p>Make sure to set the AACPlus_xxx flags before retrieving the <a href="chap_3779.xhtml">EncoderCommandLine</a> or calling <a href="chap_3787.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>.</p><p>This encoder does not support 8-bit channels!</p><p>This implementation uses the automatic DSP system for encoding. 
+            Meaning the sending of sample data to the encoder is done automatically when you play the channel (<a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>) or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (if it's a decoding channel).
+            So there is no need to call <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> manually!
+            </p><p>The extension of the <a href="chap_2932.xhtml">OutputFile</a> can be either .acc to write an aac bitstream output file or .m4a/.mp4 to box the output to a MP4 container (note, that using m4a/mp4 requires "libmp4v2.dll" to be present).</p><p>If you simply want to encode a physical file please also take a look to the <a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LSTEFAFDCE0_32">.</span>ENCODEFILEPROC, Boolean, Boolean)</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

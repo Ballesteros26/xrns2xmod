@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiSysExMessage Properties</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiSysExMessage Properties</h1>
+<span class="introStyle"></span> <p>The <a href="chap_0249.xhtml">MidiSysExMessage</a> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0255.xhtml">Device</a></td><td><div class="summary">
+            Gets the handle to the MIDI device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0256.xhtml">ID</a></td><td><div class="summary">
+            Gets a unique overall short message ID.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0257.xhtml">IsDone</a></td><td><div class="summary"><span class="keyword"><span id="LSTFB0353C2_0"></span></span>, if the data in the buffer is complete and contains all data (else <span class="keyword"><span id="LSTFB0353C2_1"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0258.xhtml">IsInput</a></td><td><div class="summary">
+            Dealing with a Midi input device? (<span class="keyword"><span id="LSTFB0353C2_2"></span></span>=input, <span class="keyword"><span id="LSTFB0353C2_3"></span></span>=output).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0259.xhtml">IsPrepared</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTFB0353C2_4"></span></span>, if the <a href="chap_0263.xhtml">Message</a> data buffer is prepared and can not be changed anymore (else <span class="keyword"><span id="LSTFB0353C2_5"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0260.xhtml">IsUniversalNonRealtime</a></td><td><div class="summary"><span class="keyword"><span id="LSTFB0353C2_6"></span></span>, if the system-exclusive message contains a <a href="chap_0262.xhtml">Manufacturer</a> ID of <a href="chap_0140.xhtml">NonRealTime</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0261.xhtml">IsUniversalRealtime</a></td><td><div class="summary"><span class="keyword"><span id="LSTFB0353C2_7"></span></span>, if the system-exclusive message contains a <a href="chap_0262.xhtml">Manufacturer</a> ID of <a href="chap_0140.xhtml">RealTime</a>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0262.xhtml">Manufacturer</a></td><td><div class="summary">
+            Gets the manufacturer ID from a system-exclusive message (or -32768 if not applicable or no <a href="chap_0263.xhtml">Message</a> data buffer is present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0263.xhtml">Message</a></td><td><div class="summary">
+            Gets the raw data buffer bytes representing the system-exclusive message.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0264.xhtml">MessageAsIntPtr</a></td><td><div class="summary">
+            Gets the prepared pointer to the <a href="chap_0035.xhtml">MIDI_HEADER</a> structure ready to be used with a Midi device.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0265.xhtml">MessageLength</a></td><td><div class="summary">
+            Gets the length of the system exclusive <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0266.xhtml">MessageType</a></td><td><div class="summary">
+            Gets the Midi message type (one of the <a href="chap_0155.xhtml">MIDIMessageType</a> values).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0267.xhtml">MMCCommand</a></td><td><div class="summary">
+            Gets the MMC Device ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0268.xhtml">MMCDeviceID</a></td><td><div class="summary">
+            Gets the MMC Device ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0269.xhtml">StatusType</a></td><td><div class="summary">
+            Gets the Midi status type (one of the <a href="chap_0248.xhtml">MIDIStatus</a> values) from the first byte of the <a href="chap_0263.xhtml">Message</a> data buffer.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0270.xhtml">UniversalChannel</a></td><td><div class="summary">
+            Gets the Universal SysEx Channel number (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0271.xhtml">UniversalSubID</a></td><td><div class="summary">
+            Gets the Universal SysEx Sub ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0272.xhtml">UniversalSubID2</a></td><td><div class="summary">
+            Gets the Universal SysEx Sub ID (or 255 on error or not present).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_0273.xhtml">User</a></td><td><div class="summary">
+            Gets the user instance data as passed with the <a href="chap_0298.xhtml">Prepare<span id="LSTFB0353C2_8">()</span></a> method.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0249.xhtml">MidiSysExMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

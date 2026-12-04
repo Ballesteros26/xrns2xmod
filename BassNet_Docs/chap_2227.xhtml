@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamEvent Method (Int32, Int32, BASSMIDIEvent, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamEvent Method (Int32, Int32, BASSMIDIEvent, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Applies an event to a MIDI stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("bassmidi")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_MIDI_StreamEvent</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">chan</span>,
+	<span class="identifier">BASSMIDIEvent</span> <span class="parameter">eventtype</span>,
+	<span class="identifier">int</span> <span class="parameter">param</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("bassmidi"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamEvent</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">chan</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">eventtype</span> <span class="keyword">As</span> <span class="identifier">BASSMIDIEvent</span>,
+	<span class="parameter">param</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21242C1F_1">.</span>Int32</a><br />The MIDI stream to apply the event to (as returned by <a href="chap_2218.xhtml">BASS_MIDI_StreamCreate(Int32, BASSFlag, Int32)</a>).</dd><dt><span class="parameter">chan</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21242C1F_2">.</span>Int32</a><br />The MIDI channel to apply the event to... 0 = channel 1.</dd><dt><span class="parameter">eventtype</span></dt><dd>Type:&#160;<a href="chap_2267.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST21242C1F_3">.</span>BASSMIDIEvent</a><br />The event to apply (see <a href="chap_2267.xhtml">BASSMIDIEvent</a> for details).</dd><dt><span class="parameter">param</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST21242C1F_4">.</span>Int32</a><br />The event parameter (see <a href="chap_2267.xhtml">BASSMIDIEvent</a> for details).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, <span class="keyword"><span id="LST21242C1F_5"></span></span> is returned, else <span class="keyword"><span id="LST21242C1F_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST21242C1F_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Apart from the "global" events, all events apply only to the specified MIDI channel.</p><p>Except for the "non-MIDI" events, events applied to a MIDI file stream can subsequently be overridden by events in the file itself, and will also be overridden when seeking or looping. That can be avoided by using additional channels, allocated via the <a href="chap_1078.xhtml">BASS_ATTRIB_MIDI_CHANS</a> attribute.</p><p>Event syncs (BASS_SYNC_MIDI_xxx, see <a href="chap_1138.xhtml">BASSSync</a>) are not triggered by this function. If sync triggering is wanted, <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST21242C1F_8"></span>BASS_MIDI_EVENT<span id="LST21242C1F_9">[]</span>, Int32)</span> can be used instead.</p><p>If the MIDI stream is being played (it's not a decoding channel), then there will be some delay in the effect of the event being heard. 
+            This latency can be reduced by making use of the <a href="chap_0561.xhtml">BASS_CONFIG_BUFFER</a> and <a href="chap_0561.xhtml">BASS_CONFIG_UPDATEPERIOD</a> config options when creating the stream.</p><p>If multiple events need to be applied at the same time, <span class="nolink">BASS_MIDI_StreamEvents(Int32, BASSMIDIEventMode, <span id="LST21242C1F_10"></span>BASS_MIDI_EVENT<span id="LST21242C1F_11">[]</span>, Int32)</span> can be used instead of this function.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td>One of the other parameters is invalid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Play the middle C note (key 60) with a velocity of 100, on channel 1 for 2 seconds:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// press the key</span>
+BassMidi.BASS_MIDI_StreamEvent(handle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, <span class="highlight-number">60</span>, <span class="highlight-number">100</span>);
+<span class="highlight-comment">// wait 2 seconds</span>
+Thread.Sleep(<span class="highlight-number">2000</span>);
+<span class="highlight-comment">// release the key</span>
+BassMidi.BASS_MIDI_StreamEvent(handle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, <span class="highlight-number">60</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' press the key</span>
+BassMidi.BASS_MIDI_StreamEvent(handle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, <span class="highlight-number">60</span>, <span class="highlight-number">100</span>)
+<span class="highlight-comment">' wait 2 seconds</span>
+Thread.Sleep(<span class="highlight-number">2000</span>)
+<span class="highlight-comment">' release the key</span>
+BassMidi.BASS_MIDI_StreamEvent(handle, <span class="highlight-number">0</span>, BASSMIDIEvent.MIDI_EVENT_NOTE, <span class="highlight-number">60</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2226.xhtml">BASS_MIDI_StreamEvent Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderTooLAME.TOOPsycModel Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderTooLAME.TOOPsycModel Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            The psychoacoustic model tooLAME should use (-1 to 4, default is 1).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">TOOPsycModel</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">TOOPsycModel</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.Default"><span class="selflink">Default</span></td><td>-2</td><td>
+            Default model will be selected by encoder.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.None"><span class="selflink">None</span></td><td>-1</td><td>
+            Psychoacoustic Model: -1 (turns off psycho-acoustic modelling and uses fixed default values instead)
+            <p>This PAM doesn't actually look at the samples being encoded to decide upon the output values. There is simply a set of 32 default values which are used, regardless of input.</p><p>Pros: Faaaast. Low complexity. Surprisingly good. "Surprising" in that the other PAMs go to the effort of calculating FFTs and subbands and masking, and this one does absolutely nothing. Zip. Nada. Diddly Squat. This model might be the best example of why it is hard to make a good model - if having no computations sounds OK, how do you improve on it?</p><p>Cons: Absolutely no attempt to consider any of the masking effects that would help the audio sound better.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.Fixed"><span class="selflink">Fixed</span></td><td>0</td><td>
+            Psychoacoustic Model: 0
+            <p>This PAM looks at the sizes of the scalefactors for the audio and combines it with the Absolute Threshold of Hearing (ATH) to make the 32 SMR values.</p><p>Pros: Faaast. Low complexity.</p><p>Cons: This model has absolutely no mathematical basis and does not use any perceptual model of hearing. It simply juggles some of the numbers of the input sound to determine the values.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.ISO_PAM1"><span class="selflink">ISO_PAM1</span></td><td>1</td><td>
+            Psychoacoustic Model: 1
+            <p>This PAM is from the ISO standard. Just because they are the standard, doesn't mean that they are any good. Look at LAME which basically threw out the MP3 standard psycho models and made their own (GPSYCHO).</p><p>Pros: A reference for future PAMs.</p><p>Cons: Terrible ISO code, buggy tables, poor documentation.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.ISO_PAM2"><span class="selflink">ISO_PAM2</span></td><td>2</td><td>
+            Psychoacoustic Model: 2
+            <p>This PAM is from the ISO standard. Just because they are the standard, doesn't mean that they are any good. Look at LAME which basically threw out the MP3 standard psycho models and made their own (GPSYCHO).</p><p>Pros: A reference for future PAMs.</p><p>Cons: Terrible ISO code, buggy tables, poor documentation.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.PAM3"><span class="selflink">PAM3</span></td><td>3</td><td>
+            Psychoacoustic Model: 3
+            <p>A re-implementation of psychoacoustic model 1. ISO11172 was used as the guide for re-writing this PAM from the ground up.</p><p>Pros: No more obscure tables of values from the ISO code. Hopefully a good base to work upon for tweaking PAMs.</p><p>Cons: At the moment, doesn't really sound any better than PAM1.</p></td></tr><tr><td></td><td target="F:Un4seen.Bass.Misc.EncoderTooLAME.TOOPsycModel.PAM4"><span class="selflink">PAM4</span></td><td>4</td><td>
+            Psychoacoustic Model: 4
+            <p>A cleaned up version of PAM2.</p><p>Pros: Faster than PAM2. No more obscure tables of values from the ISO standard. Hopefully a good base to work from for improving the PAMs.</p><p>Cons: Still has the same "warbling"/"Davros" problems as PAM2.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

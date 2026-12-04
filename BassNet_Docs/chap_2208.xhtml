@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_FontUnpack Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_FontUnpack Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Produces a decompressed version of a packed soundfont.
+            <p>Unicode version only here (BASS_UNICODE will be used automatically).</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_MIDI_FontUnpack</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">string</span> <span class="parameter">outfile</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_FontUnpack</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">outfile</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST84A63EE8_1">.</span>Int32</a><br />The soundfont to unpack.</dd><dt><span class="parameter">outfile</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST84A63EE8_2">.</span>String</a><br />Filename for the unpacked soundfont.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If successful, the <span class="keyword"><span id="LST84A63EE8_3"></span></span> is returned, else <span class="keyword"><span id="LST84A63EE8_4"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST84A63EE8_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>To unpack a soundfont, the appropriate BASS add-on needs to be loaded (via <a href="chap_0501.xhtml">BASS_PluginLoad(String)</a>) to decode the samples. 
+            For example, if the samples are FLAC encoded, BASSFLAC would need to be loaded. 
+            BASS also needs to have been initialized, using <span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span>. 
+            For just unpacking a soundfont, the "no sound" device could be used.
+            <p>A soundfont should not be unpacked while it is being used to render any MIDI streams, as that could delay the rendering.
+            <a href="chap_2193.xhtml">BASS_MIDI_FontGetInfo(Int32, BASS_MIDI_FONTINFO)</a> can be used to check if a soundfont is packed.</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The soundfont is not packed.</td></tr><tr><td>BASS_ERROR_INIT</td><td><span class="nolink">BASS_Init(Int32, Int32, BASSInit, IntPtr, IntPtr)</span> has not been successfully called - it needs to be to decode the samples.</td></tr><tr><td>BASS_ERROR_CODEC</td><td>The appropriate add-on to decode the samples is not loaded.</td></tr><tr><td>BASS_ERROR_CREATE</td><td>Couldn't create the output file, <span class="parameter">outfile</span>.</td></tr><tr><td>BASS_ERROR_UNKNOWN</td><td>Some other mystery problem!</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Unpack a FLAC encoded soundfont:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">// load FLAC plugin</span>
+Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>);
+<span class="highlight-comment">// open soundfont</span>
+<span class="highlight-keyword">int</span> handle = BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"afile.sf2pack"</span>);
+<span class="highlight-comment">// produce unpacked version</span>
+BassMidi.BASS_MIDI_FontUnpack(handle, <span class="highlight-literal">"afile.sf2"</span>);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-comment">' load FLAC plugin</span>
+Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>)
+<span class="highlight-comment">' open soundfont</span>
+<span class="highlight-keyword">Dim</span> handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMidi.BASS_MIDI_FontInit(<span class="highlight-literal">"afile.sf2pack"</span>)
+<span class="highlight-comment">' produce unpacked version</span>
+BassMidi.BASS_MIDI_FontUnpack(handle, <span class="highlight-literal">"afile.sf2"</span>)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

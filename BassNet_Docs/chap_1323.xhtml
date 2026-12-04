@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassAac.BASS_AAC_StreamCreateFile Method (String, Int64, Int64, BASSFlag)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassAac.BASS_AAC_StreamCreateFile Method (String, Int64, Int64, BASSFlag)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates a sample stream from a AAC file.
+            <p>This overload implements UNICODE filenames. The BASS_UNICODE flag will be added automatically, since all .Net strings are always unicode.</p></div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1318.xhtml">Un4seen.Bass.AddOn.Aac</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_AAC_StreamCreateFile</span>(
+	<span class="identifier">string</span> <span class="parameter">file</span>,
+	<span class="identifier">long</span> <span class="parameter">offset</span>,
+	<span class="identifier">long</span> <span class="parameter">length</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_AAC_StreamCreateFile</span> ( 
+	<span class="parameter">file</span> <span class="keyword">As</span> <span class="identifier">String</span>,
+	<span class="parameter">offset</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Long</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">file</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LSTA028DB30_1">.</span>String</a><br />Filename for which a stream should be created.</dd><dt><span class="parameter">offset</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LSTA028DB30_2">.</span>Int64</a><br />File offset to begin streaming from.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/6yy583ek">System<span id="LSTA028DB30_3">.</span>Int64</a><br />Data length... 0 = use all data up to the end of the file.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LSTA028DB30_4">.</span>BASSFlag</a><br />Any combination of these flags: see <a href="chap_1112.xhtml">BASSFlag</a>.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the new stream's handle is returned, else 0 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTA028DB30_5">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>Works in the same way <a href="chap_0578.xhtml">BASS_StreamCreateFile(BASSFiletype, IntPtr, Int64, Int64, BASSFlag)</a> does - so for details look there.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1319.xhtml">BassAac Class</a></div><div class="seeAlsoStyle"><a href="chap_1321.xhtml">BASS_AAC_StreamCreateFile Overload</a></div><div class="seeAlsoStyle"><a href="chap_1318.xhtml">Un4seen.Bass.AddOn.Aac Namespace</a></div>
+  </div>
+</body>
+</html>

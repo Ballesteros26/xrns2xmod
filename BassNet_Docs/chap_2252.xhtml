@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamGetMarksCount Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamGetMarksCount Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the number of markers in a MIDI file stream.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_MIDI_StreamGetMarksCount</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">int</span> <span class="parameter">track</span>,
+	<span class="identifier">BASSMIDIMarker</span> <span class="parameter">type</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamGetMarksCount</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">track</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">type</span> <span class="keyword">As</span> <span class="identifier">BASSMIDIMarker</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST20957557_1">.</span>Int32</a><br />The MIDI stream to retrieve the markers from.</dd><dt><span class="parameter">track</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST20957557_2">.</span>Int32</a><br />The track to get the markers from... 0 = 1st track, -1 = all tracks.</dd><dt><span class="parameter">type</span></dt><dd>Type:&#160;<a href="chap_2270.xhtml">Un4seen.Bass.AddOn.Midi<span id="LST20957557_3">.</span>BASSMIDIMarker</a><br />The type of marker to retrieve, one of the following (see <a href="chap_2270.xhtml">BASSMIDIMarker</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_MIDI_MARK_COPY</td><td>Copyright notice events (MIDI meta event 2).</td></tr><tr><td>BASS_MIDI_MARK_CUE</td><td>Cue events (MIDI meta event 07).</td></tr><tr><td>BASS_MIDI_MARK_INST</td><td>Instrument name events (MIDI meta event 4).</td></tr><tr><td>BASS_MIDI_MARK_KEYSIG</td><td>Key signature events (MIDI meta event 89). The marker text is in the form of "a b", where a is the number of sharps (if positive) or flats (if negative), and b signifies major (if 0) or minor (if 1).</td></tr><tr><td>BASS_MIDI_MARK_LYRIC</td><td>Lyric events (MIDI meta event 05).</td></tr><tr><td>BASS_MIDI_MARK_MARKER</td><td>Marker events (MIDI meta event 06).</td></tr><tr><td>BASS_MIDI_MARK_TEXT</td><td>Text events (MIDI meta event 01).</td></tr><tr><td>BASS_MIDI_MARK_TIMESIG</td><td>Time signature events (MIDI meta event 88). The marker text is in the form of "a/b c d", where a is the numerator, b is the denominator, c is the metronome pulse, and d is the number of 32nd notes per MIDI quarter-note.</td></tr><tr><td>BASS_MIDI_MARK_TRACK</td><td>Track name events (MIDI meta event 3).</td></tr><tr><td>BASS_MIDI_MARK_TRACKSTART</td><td>Start of a track in a standard MIDI format 2 file. The marker text is the track number (0 = the first).</td></tr><tr><td>BASS_MIDI_MARK_TICK</td><td>FLAG: get position in ticks instead of bytes.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />On success, the number of markers is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST20957557_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLTYPE</td><td><span class="parameter">type</span> is not valid.</td></tr><tr><td>BASS_ERROR_ILLPARAM</td><td><span class="parameter">track</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

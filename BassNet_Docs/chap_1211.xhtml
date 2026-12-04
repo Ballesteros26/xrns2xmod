@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Utils.GetLevel Method (Single[], Int32, Int32, Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Utils.GetLevel Method (Single[], Int32, Int32, Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Equivalent to <a href="chap_0336.xhtml">BASS_ChannelGetLevel(Int32)</a>, but with individual offset and length.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">GetLevel</span>(
+	<span class="identifier">float</span>[] <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">chans</span>,
+	<span class="identifier">int</span> <span class="parameter">startIndex</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">GetLevel</span> ( 
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">Single</span>(),
+	<span class="parameter">chans</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">startIndex</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<span id="LST8C8E126E_3"></span><a href="http://msdn2.microsoft.com/en-us/library/3www918f">System<span id="LST8C8E126E_4">.</span>Single</a><span id="LST8C8E126E_5"></span><br />The 32-bit buffer to get the level from.</dd><dt><span class="parameter">chans</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8C8E126E_6">.</span>Int32</a><br />The number of channels to use (1=mono, 2=stereo). In case of mono the left and right channel will contain the same value.</dd><dt><span class="parameter">startIndex</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8C8E126E_7">.</span>Int32</a><br />The starting index (sample offset, not byte offset!) within the buffer from where to to get the level (use -1 to start from the beginning).</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST8C8E126E_8">.</span>Int32</a><br />Number of samples (not bytes!) to use (startIndex + length must be less than the buffer size, use -1 to scan the whole buffer size).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the level of the left channel is returned in the low word (low 16-bits), and the level of the right channel is returned in the high word (high 16-bits). If the channel is mono, then the low word is duplicated in the high word.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Structure of the return value (int = 32-bit):
+            </p><div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAABABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">|               32-bit              |
+|    right-peak    |   left-peak    |</pre></div></div><p></p><p>Each peak level ranges linearly from 0 (silent) to +32767 (max).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1167.xhtml">Utils Class</a></div><div class="seeAlsoStyle"><a href="chap_1208.xhtml">GetLevel Overload</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

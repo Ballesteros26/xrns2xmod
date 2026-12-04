@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>IStreamingServer Interface</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>IStreamingServer Interface</h1>
+<span class="introStyle"></span> <div class="summary">
+            Defines a generalized streaming server class interface that a <a href="chap_3967.xhtml">StreamingServer</a> class must implement.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="identifier">IStreamingServer</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Interface</span> <span class="identifier">IStreamingServer</span></pre></div></div><p>The <span class="selflink">IStreamingServer</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3909.xhtml">Encoder</a></td><td><div class="summary">
+            Returns the encoder interface which is used with this instance.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3910.xhtml">ForceUTF8TitleUpdates</a></td><td><div class="summary">
+            Gets or Sets if title updates (via <a href="chap_3926.xhtml">UpdateTitle(String, String)</a>) should in any case use UTF-8 (default is <span class="keyword"><span id="LSTED890285_0"></span></span>).
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3911.xhtml">IsConnected</a></td><td><div class="summary">
+            Returns <span class="keyword"><span id="LSTED890285_1"></span></span>, if connected to a streaming server - else <span class="keyword"><span id="LSTED890285_2"></span></span>.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3912.xhtml">LastError</a></td><td><div class="summary">
+            Gets or Sets the last streaming error.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3913.xhtml">LastErrorMessage</a></td><td><div class="summary">
+            Gets or Sets the last streaming error message.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3914.xhtml">LocalNetworkCardIPAddress</a></td><td><div class="summary">
+            Gets or Sets a local IP address to use for cast server connections (<span class="keyword"><span id="LSTED890285_3"></span></span>=any, default):
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3915.xhtml">SongTitle</a></td><td><div class="summary">
+            Gets or Sets the current/last song title.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3916.xhtml">SongUrl</a></td><td><div class="summary">
+            Gets or Sets the current/last song url.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3917.xhtml">UseBASS</a></td><td><div class="summary">
+            Gets if native BASS should be used to connect and stream to the server.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3919.xhtml">Connect</a></td><td><div class="summary">
+            Connects to a streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3920.xhtml">Disconnect</a></td><td><div class="summary">
+            Disconnects to a streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3921.xhtml">GetListeners</a></td><td><div class="summary">
+            Returns the number of listeners currently connected.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3922.xhtml">GetStats</a></td><td><div class="summary">
+            Returns the XML stats of the server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3923.xhtml">Login</a></td><td><div class="summary">
+            Performs a login and/or init of the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3924.xhtml">SendData</a></td><td><div class="summary">
+            Sends encoded sample data (manually) to the streaming server (e.g. the data as received in an own <a href="chap_1629.xhtml">ENCODEPROC</a>).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3926.xhtml">UpdateTitle(String, String)</a></td><td><div class="summary">
+            Updates the title song and/or url of the streaming server.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3927.xhtml">UpdateTitle(TAG_INFO, String)</a></td><td><div class="summary">
+            Updates the song title and/or url of the streaming server.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This interface is for example used in the constructor of a <a href="chap_2970.xhtml">BroadCast</a> instance to specify which server should be used.<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

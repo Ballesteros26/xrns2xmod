@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TAG_INFO Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>TAG_INFO Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Used with <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a> to retrieve information on the current tags of a stream.
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST62F53FA9_0">.</span>Object</a><br />&#160;&#160;<span class="selflink">Un4seen.Bass.AddOn.Tags<span id="LST62F53FA9_1">.</span>TAG_INFO</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="identifier">TAG_INFO</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">Class</span> <span class="identifier">TAG_INFO</span></pre></div></div><p>The <span class="selflink">TAG_INFO</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2466.xhtml">TAG_INFO<span id="LST62F53FA9_2">()</span></a></td><td><div class="summary">
+            Default constructor (filename must be set manually in order to be available).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2467.xhtml">TAG_INFO(String)</a></td><td><div class="summary">
+            Constructor already setting the filename (full path) and the title (file name only).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2468.xhtml">TAG_INFO(TAG_INFO)</a></td><td><div class="summary">
+            Creates a new instance as a clone of an existing instance.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2469.xhtml">TAG_INFO(String, Boolean)</a></td><td><div class="summary">
+            Constructor already setting the filename (full path) and the title (file name only).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2471.xhtml">NativeTags</a></td><td><div class="summary">
+            Returns all native tags.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2472.xhtml">NativeTagsCount</a></td><td><div class="summary">
+            Returns the total number of available native tags.
+            </div></td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2473.xhtml">PictureCount</a></td><td><div class="summary">
+            Returns the number of pictures which are available.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2475.xhtml">AddNativeTag</a></td><td><div class="summary">
+            Adds a native tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2476.xhtml">AddOrReplaceNativeTag</a></td><td><div class="summary">
+            Adds or Replaces a native tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2477.xhtml">AddPicture</a></td><td><div class="summary">
+            Adds a picture tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2478.xhtml">ClearAllNativeTags</a></td><td><div class="summary">
+            Clears the collection of native tag entries.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2479.xhtml">Clone</a></td><td><div class="summary">
+            Returns a new TAG_INFO instance which is a clone of the current one.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2480.xhtml">ConvertToRiffBEXT</a></td><td><div class="summary">
+            Converts the members of this instance to a WAV RIFF BEXT chunk.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2481.xhtml">ConvertToRiffCART</a></td><td><div class="summary">
+            Converts the members of this instance to a WAV RIFF CART chunk.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2482.xhtml">ConvertToRiffINFO</a></td><td><div class="summary">
+            Converts the members of this instance to a WAV RIFF LIST INFO chunk.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2483.xhtml">NativeTag</a></td><td><div class="summary">
+            Returns a certain native tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2484.xhtml">PictureGet</a></td><td><div class="summary">
+            Returns a picture tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2485.xhtml">PictureGetDescription</a></td><td><div class="summary">
+            Returns the description of a picture.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2486.xhtml">PictureGetImage</a></td><td><div class="summary">
+            Returns a picture image.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2487.xhtml">PictureGetType</a></td><td><div class="summary">
+            Returns the type of the picture.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2489.xhtml">ReadPicturesFromDirectory(String, Boolean)</a></td><td><div class="summary">
+            Scans the directory of the <a href="chap_2513.xhtml">filename</a> location for additional pictures and adds them to the internal picture tags (see <a href="chap_2473.xhtml">PictureCount</a> for details).
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /><img alt="Static member" title="Static member" src="images/a13.gif" /></td><td><a href="chap_2490.xhtml">ReadPicturesFromDirectory(String, String, String, Boolean)</a></td><td><div class="summary">
+            Scans the directory of the <a href="chap_2513.xhtml">filename</a> location for additional pictures and returns any found pictures.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2491.xhtml">RemoveAllPictures</a></td><td><div class="summary">
+            Removes all picture tags.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2492.xhtml">RemoveNativeTag</a></td><td><div class="summary">
+            Removes a native tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2493.xhtml">RemovePicture</a></td><td><div class="summary">
+            Removes a picture tag.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2494.xhtml">ToString</a></td><td><div class="summary">
+            A description of the tag info object (artist - title or filename).
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST62F53FA9_3">.</span>ToString<span id="LST62F53FA9_4">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2496.xhtml">UpdateFromMETA(IntPtr, Boolean, Boolean)</a></td><td><div class="summary">
+            Update the tags from a meta data pointer, e.g. when streaming from a URL as triggered by a <a href="chap_1166.xhtml">SYNCPROC</a> using BASS_SYNC_META and as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2497.xhtml">UpdateFromMETA(IntPtr, TAGINFOEncoding, Boolean)</a></td><td><div class="summary">
+            Update the tags from a meta data pointer, e.g. when streaming from a URL as triggered by a <a href="chap_1166.xhtml">SYNCPROC</a> using BASS_SYNC_META and as returned by <a href="chap_0348.xhtml">BASS_ChannelGetTags(Int32, BASSTag)</a>.
+            </div></td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2498.xhtml">UpdateFromMIDILyric</a></td><td><div class="summary">
+            Update the tags from a meta data pointer, when using in a <a href="chap_1166.xhtml">SYNCPROC</a> using BASS_SYNC_MIDI_LYRIC or BASS_MIDI_MARK_TEXT.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2500.xhtml">album</a></td><td><div class="summary">
+            The Album name.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2501.xhtml">albumartist</a></td><td><div class="summary">
+            The Album Artist name (Band/Orchestra/Remixer).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2502.xhtml">artist</a></td><td><div class="summary">
+            The Artist name.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2503.xhtml">bitrate</a></td><td><div class="summary">
+            The estimated bitrate of the track in kBit/sec.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2504.xhtml">bpm</a></td><td><div class="summary">
+            Beats Per Minute.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2505.xhtml">channelinfo</a></td><td><div class="summary">
+            The <a href="chap_0620.xhtml">BASS_CHANNELINFO</a> structure.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2506.xhtml">comment</a></td><td><div class="summary">
+            The Comment text.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2507.xhtml">composer</a></td><td><div class="summary">
+            The Composer (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2508.xhtml">conductor</a></td><td><div class="summary">
+            The conductor (or director) of the content.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2509.xhtml">copyright</a></td><td><div class="summary">
+            The Copyright (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2510.xhtml">disc</a></td><td><div class="summary">
+            The disc number (as a string, either '99' or '99/99').
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2511.xhtml">duration</a></td><td><div class="summary">
+            The estimated duration of the track in seconds.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2512.xhtml">encodedby</a></td><td><div class="summary">
+            The EncodedBy (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2513.xhtml">filename</a></td><td><div class="summary">
+            The name of the file (only available, if set in the constructor or manually)
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2514.xhtml">genre</a></td><td><div class="summary">
+            The Genre (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2515.xhtml">grouping</a></td><td><div class="summary">
+            Content groups are collections of media to which individual files may belong. For example, an audio file may be a song that is a track on one compact disc that is part of a boxed set.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2516.xhtml">isrc</a></td><td><div class="summary">
+            The International Standard Recording Code (a 12 digit unique alphanumeric number).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2517.xhtml">lyricist</a></td><td><div class="summary">
+            The Lyricist, Songwriter (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2518.xhtml">mood</a></td><td><div class="summary">
+            The mood of the content.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2519.xhtml">producer</a></td><td><div class="summary">
+            The Producer (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2520.xhtml">publisher</a></td><td><div class="summary">
+            The Publisher, Label (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2521.xhtml">rating</a></td><td><div class="summary">
+            The rating of the content (e.g. 0=unrated, 1-20=poor, 21-40=average, 41-60=good, 61-80=very good, 81-100=excellent).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2522.xhtml">remixer</a></td><td><div class="summary">
+            The Remixer, Modifier (as a string).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2523.xhtml">replaygain_track_gain</a></td><td><div class="summary">
+            The track replaygain gain value in dB between -60.0 and +60.0 dB.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2524.xhtml">replaygain_track_peak</a></td><td><div class="summary">
+            The track replaygain peak level value as a float value between 0.0 (silence) and 1.0 (0dB).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2525.xhtml">tagType</a></td><td><div class="summary">
+            The type of TAG being read (one of <a href="chap_1139.xhtml">BASSTag</a>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2526.xhtml">title</a></td><td><div class="summary">
+            The song title.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2527.xhtml">track</a></td><td><div class="summary">
+            The track number (as a string, either '99' or '99/99').
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_2528.xhtml">year</a></td><td><div class="summary">
+            The Year (as a string, typically in the format YYYY or YYYY-MM).
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The following mapping is used with the diferent tag formats to read the content:
+            <div class="tableSection"><table><tbody><tr><th>Name</th><th>Mapping</th></tr><tr><td>title</td><td><p>ID3v2: TIT2, TT2</p><p>OGG: TITLE</p><p>APE: Title</p><p>MP4: ©nam</p><p>ASF: WM/Title</p><p>RIFF: INAM</p><p>Alternatives: --</p></td></tr><tr><td>artist</td><td><p>ID3v2: TPE1, TP1</p><p>OGG: ARTIST</p><p>APE: Artist</p><p>MP4: ©ART</p><p>ASF: WM/Author</p><p>RIFF: IART</p><p>Alternatives: ISTR, AUTHOR</p></td></tr><tr><td>album</td><td><p>ID3v2: TALB, TAL</p><p>OGG: ALBUM</p><p>APE: Album</p><p>MP4: ©alb</p><p>ASF: WM/AlbumTitle</p><p>RIFF: IPRD</p><p>Alternatives: --</p></td></tr><tr><td>albumartist</td><td><p>ID3v2: TPE2, TP2</p><p>OGG: ALBUMARTIST</p><p>APE: Album Artist</p><p>MP4: aART</p><p>ASF: WM/AlbumArtist</p><p>RIFF: ISBJ</p><p>Alternatives: H2_ALBUMARTIST, ENSEMBLE, ORCHESTRA, BAND, PERFORMER, iaar</p></td></tr><tr><td>track</td><td><p>ID3v2: TRCK, TRK</p><p>OGG: TRACKNUMBER</p><p>APE: Track</p><p>MP4: trkn</p><p>ASF: WM/TrackNumber</p><p>RIFF: IPRT, ITRK</p><p>Alternatives: TRACKNUM</p></td></tr><tr><td>disc</td><td><p>ID3v2: TPOS, TPA</p><p>OGG: DISCNUMBER</p><p>APE: Disc</p><p>MP4: disk</p><p>ASF: WM/PartOfSet</p><p>RIFF: IFRM</p><p>Alternatives: DISCNUM</p></td></tr><tr><td>year</td><td><p>ID3v2: TYER, TYE</p><p>OGG: DATE</p><p>APE: Year</p><p>MP4: ©day</p><p>ASF: WM/Year</p><p>RIFF: ICRD</p><p>Alternatives: TDRC, RELEASEDATE, RELEASE DATE</p></td></tr><tr><td>genre</td><td><p>ID3v2: TCON, TCO</p><p>OGG: GENRE</p><p>APE: Genre</p><p>MP4: ©gen</p><p>ASF: WM/Genre</p><p>RIFF: IGNR</p><p>Alternatives: --</p></td></tr><tr><td>copyright</td><td><p>ID3v2: TCOP, TCR</p><p>OGG: COPYRIGHT</p><p>APE: Copyright</p><p>MP4: cprt</p><p>ASF: Copyright</p><p>RIFF: ICOP</p><p>Alternatives: PROVIDER, WM/Provider</p></td></tr><tr><td>encodedby</td><td><p>ID3v2: TENC, TEN</p><p>OGG: ENCODEDBY</p><p>APE: EncodedBy</p><p>MP4: ©too</p><p>ASF: WM/EncodedBy</p><p>RIFF: ISFT</p><p>Alternatives: VERSION, ENCODED BY, ENCODED-BY, ENCODER, SOFTWARE, TOOL</p></td></tr><tr><td>publisher</td><td><p>ID3v2: TPUB, TPB</p><p>OGG: LABEL</p><p>APE: Label</p><p>MP4: ----:com.apple.iTunes:LABEL</p><p>ASF: WM/Publisher</p><p>RIFF: ICMS</p><p>Alternatives: PUBLISHER, ORIGINALSOURCE, VENDOR</p></td></tr><tr><td>composer</td><td><p>ID3v2: TCOM, TCM</p><p>OGG: COMPOSER</p><p>APE: Composer</p><p>MP4: ©wrt</p><p>ASF: WM/Composer</p><p>RIFF: IENG</p><p>Alternatives: ORGANIZATION, WRITER, IMUS</p></td></tr><tr><td>conductor</td><td><p>ID3v2: TPE3, TP3</p><p>OGG: CONDUCTOR</p><p>APE: Conductor</p><p>MP4: ----:com.apple.iTunes:CONDUCTOR</p><p>ASF: WM/Conductor</p><p>RIFF: ITCH</p><p>Alternatives: --</p></td></tr><tr><td>lyricist</td><td><p>ID3v2: TEXT, TXT</p><p>OGG: LYRICIST</p><p>APE: Lyricist</p><p>MP4: ----:com.apple.iTunes:LYRICIST</p><p>ASF: WM/Writer</p><p>RIFF: IWRI</p><p>Alternatives: TEXTER, SONGWRITER</p></td></tr><tr><td>remixer</td><td><p>ID3v2: TPE4, TP4</p><p>OGG: REMIXER</p><p>APE: MixArtist</p><p>MP4: ----:com.apple.iTunes:REMIXER</p><p>ASF: WM/ModifiedBy</p><p>RIFF: IEDT</p><p>Alternatives: ModifiedBy</p></td></tr><tr><td>producer</td><td><p>ID3v2: TIPL, IPL</p><p>OGG: PRODUCER</p><p>APE: Producer</p><p>MP4: ----:com.apple.iTunes:PRODUCER</p><p>ASF: WM/Producer</p><p>RIFF: IPRO</p><p>Alternatives: --</p></td></tr><tr><td>comment</td><td><p>ID3v2: COMM, COM</p><p>OGG: COMMENT</p><p>APE: Comment</p><p>MP4: ©cmt</p><p>ASF: WM/Description</p><p>RIFF: ICMT</p><p>Alternatives: DESCRIPTION</p></td></tr><tr><td>grouping</td><td><p>ID3v2: TIT1, TT1</p><p>OGG: GROUPING</p><p>APE: Grouping</p><p>MP4: ©grp</p><p>ASF: WM/ContentGroupDescription</p><p>RIFF: ISRF</p><p>Alternatives: GROUP</p></td></tr><tr><td>mood</td><td><p>ID3v2: TMOO</p><p>OGG: MOOD</p><p>APE: Mood</p><p>MP4: ----:com.apple.iTunes:MOOD</p><p>ASF: WM/Mood</p><p>RIFF: IKEY</p><p>Alternatives: --</p></td></tr><tr><td>rating</td><td><p>ID3v2: POPM</p><p>OGG: RATING</p><p>APE: Rating</p><p>MP4: rtng</p><p>ASF: WM/SharedUserRating</p><p>RIFF: ISHP</p><p>Alternatives: TXXX:RATING, IRTD</p></td></tr><tr><td>isrc</td><td><p>ID3v2: TSCR</p><p>OGG: ISRC</p><p>APE: ISRC</p><p>MP4: ----:com.apple.iTunes:ISRC</p><p>ASF: WM/ISRC</p><p>RIFF: ISRC</p><p>Alternatives: --</p></td></tr><tr><td>bpm</td><td><p>ID3v2: TBPM, TBP</p><p>OGG: BPM</p><p>APE: BPM</p><p>MP4: ----:com.apple.iTunes:BPM</p><p>ASF: WM/BeatsPerMinute</p><p>RIFF: IBPM</p><p>Alternatives: TEMPO, IDPI, tmpo, H2_BPM, BEATSPERMINUTE</p></td></tr><tr><td>replaygain_track_gain</td><td><p>ID3v2: TXXX:replaygain_track_gain</p><p>OGG: replaygain_track_gain</p><p>APE: replaygain_track_gain</p><p>MP4: ----:com.apple.iTunes:replaygain_track_gain</p><p>ASF: replaygain_track_gain</p><p>RIFF: IRGG</p><p>Alternatives: itgl</p></td></tr><tr><td>replaygain_track_peak</td><td><p>ID3v2: TXXX:replaygain_track_peak</p><p>OGG: replaygain_track_peak</p><p>APE: replaygain_track_peak</p><p>MP4: ----:com.apple.iTunes:replaygain_track_peak</p><p>ASF: replaygain_track_peak</p><p>RIFF: IRGP</p><p>Alternatives: --</p></td></tr></tbody></table></div>
+            Note: The mapping is performed case insensitive. The Alternatives are only used, if the regular mapping doesn't find any matching entry.
+            <div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2447.xhtml">Un4seen.Bass.AddOn.Tags Namespace</a></div>
+  </div>
+</body>
+</html>

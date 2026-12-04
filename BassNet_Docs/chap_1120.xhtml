@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSiOSSession Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSiOSSession Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Audio session configuration on iOS (flags for the <a href="chap_1104.xhtml">BASS_CONFIG_IOS_SESSION</a> option).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSiOSSession</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSiOSSession</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_MIX"><span class="selflink">BASS_IOS_SESSION_MIX</span></td><td>1</td><td>
+            Allow other audio to mix with the app's audio (enables kAudioSessionProperty_OverrideCategoryMixWithOthers).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_DUCK"><span class="selflink">BASS_IOS_SESSION_DUCK</span></td><td>2</td><td>
+            Also duck the other audio (enables kAudioSessionProperty_OtherMixableAudioShouldDuck).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_AMBIENT"><span class="selflink">BASS_IOS_SESSION_AMBIENT</span></td><td>4</td><td>
+            Use the ambient category (enables kAudioSessionCategory_SoloAmbientSound/AmbientSound instead of kAudioSessionCategory_MediaPlayback).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_SPEAKER"><span class="selflink">BASS_IOS_SESSION_SPEAKER</span></td><td>8</td><td>
+            Route the output to the speaker instead of the receiver. Enables AVAudioSessionCategoryOptionDefaultToSpeaker.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_DISABLE"><span class="selflink">BASS_IOS_SESSION_DISABLE</span></td><td>16</td><td>
+            BASS's audio session configuration management so that the app can handle that itself.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_DEACTIVATE"><span class="selflink">BASS_IOS_SESSION_DEACTIVATE</span></td><td>32</td><td>
+            Deactivate the audio session when nothing is playing or recording. It is otherwise only deactivated when there are no initialized devices and during interruptions.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_AIRPLAY"><span class="selflink">BASS_IOS_SESSION_AIRPLAY</span></td><td>64</td><td>
+            Allow playback on Airplay devices when recording (Airplay is always allowed when only playing). Enables AVAudioSessionCategoryOptionAllowAirPlay.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_BTHFP"><span class="selflink">BASS_IOS_SESSION_BTHFP</span></td><td>128</td><td>
+            Allow Bluetooth HFP (hands-free) devices when recording (Bluetooth is always allowed when only playing). Enables AVAudioSessionCategoryOptionAllowBluetooth.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSiOSSession.BASS_IOS_SESSION_BTA2DP"><span class="selflink">BASS_IOS_SESSION_BTA2DP</span></td><td>256</td><td>
+            Allow Bluetooth A2DP devices when recording (Bluetooth is always allowed when only playing). Enables AVAudioSessionCategoryOptionAllowBluetoothA2DP. 
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>By default, the audio session category is set to AVAudioSessionCategoryPlayback. If BASS_IOS_SESSION_AMBIENT is set then the category will be set to AVAudioSessionCategorySoloAmbient instead, or AVAudioSessionCategoryAmbient if BASS_IOS_SESSION_MIX or BASS_IOS_SESSION_DUCK is also set. If BASS_IOS_SESSION_SPEAKER is set or BASS_RecordInit has been called then the category will be set to AVAudioSessionCategoryPlayAndRecord (regardless of BASS_IOS_SESSION_AMBIENT). Descriptions of these categories and other options can be found in Apple's AVAudioSession documentation.</p><p>When BASS's audio session configuration management is disabled (BASS_IOS_SESSION_DISABLE is set), BASS will still activate the session during initialization and after an interruption but do nothing else. Except for the "No Sound" device, the BASS_CONFIG_DEV_PERIOD option is disabled by this; the AVAudioSession setPreferredIOBufferDuration method can be used instead.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

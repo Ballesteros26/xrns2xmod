@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderMPC Class</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderMPC Class</h1>
+<span class="introStyle"></span> <div class="summary">
+            Encoder class implementation for MusePack MPC encoding using "mppenc.exe" resp. "mpcenc.exe".
+            </div><div class="OH_CollapsibleAreaRegion"><h2>Inheritance Hierarchy</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><a href="http://msdn2.microsoft.com/en-us/library/e5kfa45b">System<span id="LST3DDFD713_0">.</span>Object</a><br />&#160;&#160;<a href="chap_2911.xhtml">Un4seen.Bass.Misc<span id="LST3DDFD713_1">.</span>BaseEncoder</a><br />&#160;&#160;&#160;&#160;<span class="selflink">Un4seen.Bass.Misc<span id="LST3DDFD713_2">.</span>EncoderMPC</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">SerializableAttribute</span>]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">EncoderMPC</span> : <span class="identifier">BaseEncoder</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">SerializableAttribute</span>&gt;
+<span class="keyword">Public</span> <span class="keyword">NotInheritable</span> <span class="keyword">Class</span> <span class="identifier">EncoderMPC</span>
+	<span class="keyword">Inherits</span> <span class="identifier">BaseEncoder</span></pre></div></div><p>The <span class="selflink">EncoderMPC</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><h2>Constructors</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3518.xhtml">EncoderMPC</a></td><td><div class="summary">
+            Creates an instance of a MPC encoder implementation.
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Properties</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2914.xhtml">ChannelBitwidth</a></td><td><div class="summary">
+            This property returns the actual bitwidth of the sample data of the channel (e.g. 8, 16, 32).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2915.xhtml">ChannelHandle</a></td><td><div class="summary">
+            Gets or Sets the channel handle which is used to create the broadcast encoder class.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2916.xhtml">ChannelInfo</a></td><td><div class="summary">
+            Returns the general channel info.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2917.xhtml">ChannelNumChans</a></td><td><div class="summary">
+            This property returns the actual number of channles of the sample data BASS is using with the channel (e.g. 1=mono, 2=stereo, etc.).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2918.xhtml">ChannelSampleRate</a></td><td><div class="summary">
+            This property returns the actual sample rate in Hz of the sample data BASS is using with the channel (e.g. 44100).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3520.xhtml">DefaultOutputExtension</a></td><td><div class="summary">
+            This return the default extension of an output file for this encoder (".mpc").
+            </div> (Overrides <a href="chap_2919.xhtml">BaseEncoder<span id="LST3DDFD713_3">.</span>DefaultOutputExtension</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3521.xhtml">EffectiveBitrate</a></td><td><div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div> (Overrides <a href="chap_2920.xhtml">BaseEncoder<span id="LST3DDFD713_4">.</span>EffectiveBitrate</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3522.xhtml">EncoderCommandLine</a></td><td><div class="summary">
+            Gets the actual encoder command-line string (using all MPC_xxx properties).
+            </div> (Overrides <a href="chap_2921.xhtml">BaseEncoder<span id="LST3DDFD713_5">.</span>EncoderCommandLine</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2922.xhtml">EncoderDirectory</a></td><td><div class="summary">
+            Gets or Sets the encoder's base directory.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3523.xhtml">EncoderExists</a></td><td><div class="summary">
+            This property return <span class="keyword"><span id="LST3DDFD713_6"></span></span>, if the file "mppenc.exe" exists in the <a href="chap_2922.xhtml">EncoderDirectory</a> - else <span class="keyword"><span id="LST3DDFD713_7"></span></span> is returned.
+            </div> (Overrides <a href="chap_2923.xhtml">BaseEncoder<span id="LST3DDFD713_8">.</span>EncoderExists</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2924.xhtml">EncoderHandle</a></td><td><div class="summary">
+            Gets or sets the current HENCODE encoder handle.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3524.xhtml">EncoderType</a></td><td><div class="summary">
+            Gets a value indicating the type of content. Here BASS_CTYPE_STREAM_MPC is always returned.
+            </div> (Overrides <a href="chap_2925.xhtml">BaseEncoder<span id="LST3DDFD713_9">.</span>EncoderType</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2926.xhtml">Force16Bit</a></td><td><div class="summary">
+            Gets or Sets if a encoding in 16-bit sample data should be forced (default is <span class="keyword"><span id="LST3DDFD713_10"></span></span>).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2927.xhtml">InputFile</a></td><td><div class="summary">
+            Gets or Sets the input file name to be processed by the encoder (null = STDIN, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2928.xhtml">IsActive</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been started (see <a href="chap_2950.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>) and is active - else <span class="keyword"><span id="LST3DDFD713_11"></span></span> will be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2929.xhtml">IsPaused</a></td><td><div class="summary">
+            Gets a value indicating if the encoder has been paused (see <a href="chap_2948.xhtml">Pause(Boolean)</a>) - else <span class="keyword"><span id="LST3DDFD713_12"></span></span> must be returned.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2930.xhtml">IsStreaming</a></td><td><div class="summary">
+            Is this instance used for streaming? When set to true, some internal encoder options might be set.
+            Default is false.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2931.xhtml">NoLimit</a></td><td><div class="summary">
+            Gets or Sets if encoding should use the CAST_NOLIMIT flag (which is only needed, if the encoder is used for streaming).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2932.xhtml">OutputFile</a></td><td><div class="summary">
+            Gets or Sets the output file name to be processed by the encoder (null = STDOUT, default).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_3525.xhtml">SupportsSTDOUT</a></td><td><div class="summary">
+            MusePack does implement STDOUT, so <span class="keyword"><span id="LST3DDFD713_13"></span></span> is always returned.
+            </div> (Overrides <a href="chap_2933.xhtml">BaseEncoder<span id="LST3DDFD713_14">.</span>SupportsSTDOUT</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2934.xhtml">TAGs</a></td><td><div class="summary">
+            Gets or Sets the <a href="chap_2464.xhtml">TAG_INFO</a> structure associated with the encoder.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public property" title="Public property" src="images/a14.gif" /></td><td><a href="chap_2935.xhtml">UseAsyncQueue</a></td><td><div class="summary">
+            Gets or Sets if encoding should use an async queue (i.e. the BASS_ENCODE_QUEUE flag).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Methods</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2937.xhtml">Dispose</a></td><td><div class="summary">
+            Implement IDisposable.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Protected method" title="Protected method" src="images/a16.gif" /></td><td><a href="chap_2947.xhtml">Finalize</a></td><td><div class="summary">
+            Finalization code.
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2948.xhtml">Pause</a></td><td><div class="summary">
+            Pauses or resumes an encoder. 
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3527.xhtml">SettingsString</a></td><td><div class="summary">
+            Returns the string representation of the current encoder settings.
+            </div> (Overrides <a href="chap_2949.xhtml">BaseEncoder<span id="LST3DDFD713_15">.</span>SettingsString<span id="LST3DDFD713_16">()</span></a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3528.xhtml">Start</a></td><td><div class="summary">
+            This method starts the actual MPC encoder. 
+            After the encoder was started successfully the <a href="chap_2924.xhtml">EncoderHandle</a> returns a valid HENCODE handle.
+            </div> (Overrides <a href="chap_2950.xhtml">BaseEncoder<span id="LST3DDFD713_17">.</span>Start(ENCODEPROC, IntPtr, Boolean)</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2952.xhtml">Stop<span id="LST3DDFD713_18">()</span></a></td><td><div class="summary">
+            Stops the encoder immediately (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_2953.xhtml">Stop(Boolean)</a></td><td><div class="summary">
+            Stops the encoder (if started).
+            </div> (Inherited from <a href="chap_2911.xhtml">BaseEncoder</a>.)</td></tr><tr><td><img alt="Public method" title="Public method" src="images/a12.gif" /></td><td><a href="chap_3529.xhtml">ToString</a></td><td><div class="summary">
+            Returns the name of the Encoder.
+            </div> (Overrides <a href="http://msdn2.microsoft.com/en-us/library/7bxwbwt2">Object<span id="LST3DDFD713_19">.</span>ToString<span id="LST3DDFD713_20">()</span></a>.)</td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Fields</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="fieldList"><tbody><tr><th class="ps_iconColumn">
+								&#160;
+							</th><th>Name</th><th>Description</th></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3531.xhtml">MPC_CustomOptions</a></td><td><div class="summary">
+            The custom parameter string, which should be used, if the <a href="chap_3538.xhtml">MPC_UseCustomOptionsOnly</a> property is set to <span class="keyword"><span id="LST3DDFD713_21"></span></span>.
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3532.xhtml">MPC_NMT</a></td><td><div class="summary">
+            --nmt: Set NMT value to x dB (default is 6.5).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3533.xhtml">MPC_PNS</a></td><td><div class="summary">
+            --pns: Set PNS value to x dB (default is 0.0).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3534.xhtml">MPC_Preset</a></td><td><div class="summary">
+            Quality preset (use one of the <a href="chap_3540.xhtml">EncoderMPC<span id="LST3DDFD713_22">.</span>MPCPreset</a> values, default is "standard").
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3535.xhtml">MPC_Quality</a></td><td><div class="summary">
+            --quality: Set Quality to x (default is 5, between 0 and 10).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3536.xhtml">MPC_Scale</a></td><td><div class="summary">
+            --scale: Scale input signal by x (default: 1.00000, no scaling).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3537.xhtml">MPC_TMN</a></td><td><div class="summary">
+            --tmn: Set TMN value to x dB (default is 18.0).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3538.xhtml">MPC_UseCustomOptionsOnly</a></td><td><div class="summary">
+            Use the <a href="chap_3531.xhtml">MPC_CustomOptions</a> parameter string only (default=<span class="keyword"><span id="LST3DDFD713_23"></span></span>).
+            </div></td></tr><tr><td><img alt="Public field" title="Public field" src="images/a15.gif" /></td><td><a href="chap_3539.xhtml">MPC_UseVersion7</a></td><td><div class="summary">
+            Use "mppenc.exe" (Stream Version 7)?
+            </div></td></tr></tbody></table><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This class uses the <a href="chap_1103.xhtml">BASS_CTYPE_STREAM_MPC</a> encoder type.
+            <p>"mppenc.exe" or "mpcenc.exe" must be downloaded separately (e.g. from <a href="http://www.musepack.net/">www.musepack.net</a>).</p><p>Note: "mpcenc.exe" is the default MusePack Stream Version 8 encoder. "mppenc.exe" is the MusePack Stream Version 7 encoder.
+            Use the <a href="chap_3539.xhtml">MPC_UseVersion7</a> property, if you want to use "mppenc.exe". By default "mpcenc.exe" (Stream Version 8) will be used.</p><p>Make sure to set the MPC_xxx flags before retrieving the <a href="chap_3522.xhtml">EncoderCommandLine</a> or calling <a href="chap_3528.xhtml">Start(ENCODEPROC, IntPtr, Boolean)</a>.</p><p>This implementation uses the automatic DSP system for encoding. 
+            Meaning the sending of sample data to the encoder is done automatically when you play the channel (<a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>) or call <a href="chap_0326.xhtml">BASS_ChannelGetData(Int32, IntPtr, Int32)</a> (if it's a decoding channel).
+            So there is no need to call <a href="chap_1608.xhtml">BASS_Encode_Write(Int32, IntPtr, Int32)</a> manually!
+            </p><p>If you simply want to encode a physical file please also take a look to the <a href="chap_2941.xhtml">EncodeFile(String, String, BaseEncoder, BaseEncoder<span id="LST3DDFD713_24">.</span>ENCODEFILEPROC, Boolean, Boolean)</a>.</p><p>This implementation does not use all possible tweaking switches, since they are mostly not recommended ny MusePack and since the default settings are already pretty much optimized.
+            However, if you for what ever reason need to add you swicth, you can make use of the <a href="chap_3531.xhtml">MPC_CustomOptions</a> property.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

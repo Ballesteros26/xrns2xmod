@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassLoudness Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassLoudness Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            Loudness flags to be used within the <a href="chap_2096.xhtml">BASS_Loudness_Start(Int32, BassLoudness, Int32)</a> and <a href="chap_2089.xhtml">BASS_Loudness_GetLevel(Int32, BassLoudness, Single<span id="LSTA33036E7_0"></span>)</a> method.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BassLoudness</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BassLoudness</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_CURRENT"><span class="selflink">BASS_LOUDNESS_CURRENT</span></td><td>0</td><td>
+            Enable loudness measurement of the last 400ms or up to the duration (in milliseconds) specified in the HIWORD (use <a href="chap_1255.xhtml">MakeLong(Int16, Int16)</a>). This is always enabled with a duration of at least 400ms even if not specified.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_INTEGRATED"><span class="selflink">BASS_LOUDNESS_INTEGRATED</span></td><td>1</td><td>
+            Enable integrated loudness measurement.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_RANGE"><span class="selflink">BASS_LOUDNESS_RANGE</span></td><td>2</td><td>
+            Enable loudness range measurement.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_PEAK"><span class="selflink">BASS_LOUDNESS_PEAK</span></td><td>4</td><td>
+            Enable peak level measurement.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_TRUEPEAK"><span class="selflink">BASS_LOUDNESS_TRUEPEAK</span></td><td>8</td><td>
+            Enable true peak level measurement.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.AddOn.Loud.BassLoudness.BASS_LOUDNESS_AUTOFREE"><span class="selflink">BASS_LOUDNESS_AUTOFREE</span></td><td>32768</td><td>
+            Automatically free the measurement when the channel is freed.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2085.xhtml">Un4seen.Bass.AddOn.Loud Namespace</a></div>
+  </div>
+</body>
+</html>

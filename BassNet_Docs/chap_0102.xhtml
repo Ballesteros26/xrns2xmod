@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIINPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIINPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            Represents the general callback delegate for handling Midi Input messages.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">MIDIINPROC</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">handle</span>,
+	<span class="identifier">MIDIMessage</span> <span class="parameter">msg</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">instance</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">param1</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">param2</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">MIDIINPROC</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">msg</span> <span class="keyword">As</span> <span class="identifier">MIDIMessage</span>,
+	<span class="parameter">instance</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">param1</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">param2</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTFBDB719B_0">.</span>IntPtr</a><br />Handle to the MIDI input device.</dd><dt><span class="parameter">msg</span></dt><dd>Type:&#160;<a href="chap_0141.xhtml">radio42.Multimedia.Midi<span id="LSTFBDB719B_1">.</span>MIDIMessage</a><br />MIDI input message (one of the MIM_xxx values, see <a href="chap_0141.xhtml">MIDIMessage</a>).</dd><dt><span class="parameter">instance</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTFBDB719B_2">.</span>IntPtr</a><br />Instance data supplied with the <a href="chap_0018.xhtml">MIDI_InOpen(IntPtr<span id="LSTFBDB719B_3"></span>, Int32, MIDIINPROC, IntPtr, MIDIFlags)</a> method.</dd><dt><span class="parameter">param1</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTFBDB719B_4">.</span>IntPtr</a><br />Message parameter 1.</dd><dt><span class="parameter">param2</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTFBDB719B_5">.</span>IntPtr</a><br />Message parameter 2.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>NOTE: <span class="parameter">instance</span>, <span class="parameter">param1</span> and <span class="parameter">param2</span> are implemented here as IntPtr values for maximum Win32 and Win64 compatibility.
+            If the parameters are actually numerial values you might use the ToInt32() resp. ToInt64() members to convert to these values.</p><p>The meaning of the <span class="parameter">param1</span> and <span class="parameter">param2</span> parameters is specific to the message type. For more info see <a href="chap_0141.xhtml">MIM_DATA</a>.
+            The <a href="chap_0141.xhtml">MIM_DATA</a> or <a href="chap_0141.xhtml">MIM_ERROR</a> message might be used with the <a href="chap_0189.xhtml">MidiShortMessage</a> class to construct and unpack the message into it's components.
+            The <a href="chap_0141.xhtml">MIM_LONGDATA</a> or <a href="chap_0141.xhtml">MIM_LONGERROR</a> message might be used with the <a href="chap_0249.xhtml">MidiSysExMessage</a> class to construct and unpack the message into it's components.</p><p>If param1 contains a pointer to a <a href="chap_0035.xhtml">MIDI_HEADER</a> structure you might use the <a href="chap_0035.xhtml">MIDI_HEADER</a> constructor overload taking a headerPtr in order to create an instance of a MIDI_HEADER in such case.</p><p>Applications should not call any system-defined functions from inside a callback function, except for <a href="chap_0028.xhtml">MIDI_OutLongMsg(IntPtr, IntPtr)</a>, <a href="chap_0033.xhtml">MIDI_OutShortMsg(IntPtr, Int32)</a>.</p><p>Also note, that you should not make any GUI control changes within this procedure. If needed use an Invoke to make sure to execute GUI changes in the related GUI thread.</p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIINPROC _midiProc;
+<span class="highlight-keyword">private</span> IntPtr _midiInHandle;
+...
+<span class="highlight-comment">// Open the Midi device #2</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIINPROC(MyMidiProc);
+MIDIError ret = Midi.MIDI_InOpen(<span class="highlight-keyword">ref</span> _midiInHandle, <span class="highlight-number">2</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS);
+<span class="highlight-keyword">if</span> (ret == MIDIError.MIDI_OK)
+{
+  <span class="highlight-comment">// supply the device with 2 buffers</span>
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>);
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>);
+  <span class="highlight-comment">// Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle);
+}
+...
+<span class="highlight-comment">// Stop the device</span>
+Midi.MIDI_InReset(_midiInHandle);
+<span class="highlight-comment">// when not needed anymore...close the device</span>
+Midi.MIDI_InClose(_midiInHandle);
+...
+<span class="highlight-comment">// prepare receiving system-exclusive messages</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> AddSysExBuffer(IntPtr handle, <span class="highlight-keyword">int</span> size)
+{
+  <span class="highlight-comment">// prepare a empty midi header</span>
+  MIDI_HEADER header = <span class="highlight-keyword">new</span> MIDI_HEADER(size);
+  header.Prepare(<span class="highlight-keyword">true</span>, handle);
+  <span class="highlight-comment">// If the header was perpared successfully.</span>
+  <span class="highlight-keyword">if</span> (header.HeaderPtr != IntPtr.Zero)
+  {
+    <span class="highlight-comment">// Add the buffer to the InputDevice.</span>
+    Midi.MIDI_InAddBuffer(handle, header.HeaderPtr);
+  }
+}
+
+<span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-comment">// handle all Midi messages here</span>
+  <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_OPEN)
+  {
+    <span class="highlight-comment">// nothing to do</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_CLOSE)
+  {
+    <span class="highlight-comment">// handle is from now on invalid</span>
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_DATA)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    <span class="highlight-keyword">int</span> p1 = param1.ToInt32();
+    <span class="highlight-keyword">int</span> p2 = param2.ToInt32();
+    ...
+    <span class="highlight-comment">// or</span>
+    MidiShortMessage shortMsg = <span class="highlight-keyword">new</span> MidiShortMessage(param1, param2);
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_MOREDATA)
+  {
+    <span class="highlight-comment">// we are not fast enough in this callback to keep up</span>
+    <span class="highlight-comment">// the input device is sending messages to fast</span>
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_LONGDATA)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    <span class="highlight-comment">// param1 will contain the pointer to the MIDI_HEADER</span>
+    MIDI_HEADER header = MIDI_HEADER(param1);
+    <span class="highlight-keyword">byte</span>[] data = header.Data;
+    ...
+    header.Unprepare(<span class="highlight-keyword">true</span>, handle);
+    <span class="highlight-comment">// add a new buffer</span>
+    <span class="highlight-comment">// since we should constantly provide new buffers until we finished recording</span>
+    AddSysExBuffer(handle, <span class="highlight-number">1024</span>);
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_ERROR)
+  {
+    <span class="highlight-comment">// process the invalid message...</span>
+    MidiShortMessage errorMsg = <span class="highlight-keyword">new</span> MidiShortMessage(param1, param2);
+    ...
+  }
+  <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_LONGERROR)
+  {
+    <span class="highlight-comment">// process the invalid message...</span>
+    <span class="highlight-comment">// param1 will contain the pointer to the MIDI_HEADER</span>
+    MidiSysExMessage errorSysExMsg = <span class="highlight-keyword">new</span> MidiSysExMessage(<span class="highlight-keyword">true</span>, handle, param1);
+    ...
+    <span class="highlight-comment">// add a new buffer</span>
+    <span class="highlight-comment">// since we should constantly provide new buffers until we finished recording</span>
+    AddSysExBuffer(handle, <span class="highlight-number">1024</span>);
+  }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIINPROC
+<span class="highlight-keyword">Private</span> _midiInHandle <span class="highlight-keyword">As</span> IntPtr
+...
+<span class="highlight-comment">' Open the Midi device #2</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIINPROC(<span class="highlight-keyword">AddressOf</span> MyMidiProc)
+<span class="highlight-keyword">Dim</span> ret <span class="highlight-keyword">As</span> MIDIError = Midi.MIDI_InOpen(_midiInHandle, <span class="highlight-number">2</span>, _midiProc, IntPtr.Zero, MIDIFlags.MIDI_IO_STATUS)
+<span class="highlight-keyword">If</span> ret = MIDIError.MIDI_OK <span class="highlight-keyword">Then</span>
+  <span class="highlight-comment">' supply the device with 2 buffers</span>
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>)
+  AddSysExBuffer(_midiInHandle, <span class="highlight-number">1024</span>)
+  <span class="highlight-comment">' Start the device</span>
+  ret = Midi.MIDI_InStart(_midiInHandle)
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+...
+<span class="highlight-comment">' Stop the device</span>
+Midi.MIDI_InReset(_midiInHandle)
+<span class="highlight-comment">' when not needed anymore...close the device</span>
+Midi.MIDI_InClose(_midiInHandle)
+...
+<span class="highlight-comment">' prepare receiving system-exclusive messages</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> AddSysExBuffer(handle <span class="highlight-keyword">As</span> IntPtr, size <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>)
+  <span class="highlight-comment">' prepare a empty midi header</span>
+  <span class="highlight-keyword">Dim</span> header <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MIDI_HEADER(size)
+  header.Prepare(<span class="highlight-keyword">True</span>, handle)
+  <span class="highlight-comment">' If the header was perpared successfully.</span>
+  <span class="highlight-keyword">If</span> header.HeaderPtr &lt;&gt; IntPtr.Zero <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' Add the buffer to the InputDevice.</span>
+    Midi.MIDI_InAddBuffer(handle, header.HeaderPtr)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span>
+
+<span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-comment">' handle all Midi messages here</span>
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_OPEN <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' nothing to do</span>
+  <span class="highlight-keyword">Else</span>
+    <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_CLOSE <span class="highlight-keyword">Then</span>
+      <span class="highlight-comment">' handle is from now on invalid</span>
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_DATA <span class="highlight-keyword">Then</span>
+        <span class="highlight-comment">' process the message...</span>
+        <span class="highlight-keyword">Dim</span> p1 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = param1.ToInt32()
+        <span class="highlight-keyword">Dim</span> p2 <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = param2.ToInt32()
+        ...
+        <span class="highlight-comment">' or</span>
+        <span class="highlight-keyword">Dim</span> shortMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiShortMessage(param1, param2)
+        ...
+      <span class="highlight-keyword">Else</span>
+        <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_MOREDATA <span class="highlight-keyword">Then</span>
+          <span class="highlight-comment">' we are not fast enough in this callback to keep up</span>
+          <span class="highlight-comment">' the input device is sending messages to fast</span>
+          ...
+        <span class="highlight-keyword">Else</span>
+          <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_LONGDATA <span class="highlight-keyword">Then</span>
+            <span class="highlight-comment">' process the message...</span>
+            <span class="highlight-comment">' param1 will contain the pointer to the MIDI_HEADER</span>
+            <span class="highlight-keyword">Dim</span> header <span class="highlight-keyword">As</span> MIDI_HEADER = MIDI_HEADER(param1)
+            <span class="highlight-keyword">Dim</span> data <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>() = header.Data
+            ...
+            header.Unprepare(<span class="highlight-keyword">True</span>, handle)
+            <span class="highlight-comment">' add a new buffer</span>
+            <span class="highlight-comment">' since we should constantly provide new buffers until we finished recording</span>
+            AddSysExBuffer(handle, <span class="highlight-number">1024</span>)
+          <span class="highlight-keyword">Else</span>
+            <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_ERROR <span class="highlight-keyword">Then</span>
+              <span class="highlight-comment">' process the invalid message...</span>
+              <span class="highlight-keyword">Dim</span> errorMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiShortMessage(param1, param2)
+              ...
+            <span class="highlight-keyword">Else</span>
+              <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_LONGERROR <span class="highlight-keyword">Then</span>
+                <span class="highlight-comment">' process the invalid message...</span>
+                <span class="highlight-comment">' param1 will contain the pointer to the MIDI_HEADER</span>
+                <span class="highlight-keyword">Dim</span> errorSysExMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiSysExMessage(<span class="highlight-keyword">True</span>, handle, param1)
+                ...
+                <span class="highlight-comment">' add a new buffer</span>
+                <span class="highlight-comment">' since we should constantly provide new buffers until we finished recording</span>
+                AddSysExBuffer(handle, <span class="highlight-number">1024</span>)
+              <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+            <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+          <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+        <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

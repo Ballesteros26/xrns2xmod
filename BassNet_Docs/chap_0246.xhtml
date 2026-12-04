@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.ToString Method (String)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.ToString Method (String)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the string representation of the Midi short message.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">string</span> <span class="identifier">ToString</span>(
+	<span class="identifier">string</span> <span class="parameter">format</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">ToString</span> ( 
+	<span class="parameter">format</span> <span class="keyword">As</span> <span class="identifier">String</span>
+) <span class="keyword">As</span> <span class="identifier">String</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">format</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">System<span id="LST1D52E6E1_1">.</span>String</a><br />The format to use (one of the following):
+            <div class="tableSection"><table><tbody><tr><td>"G"</td><td>Combi-Format: Timestamp, Type, Channel, Status, Data in full text - same as "{T}\t{M} {C}\t{S}\t{D}" (for Channel messages) resp. "{T}\t{M}\t{S}\t{D}" (for other messages).</td></tr><tr><td>"g"</td><td>Combi-Format: Timestamp, Type, Channel, Status, Data as numerical values - same as "{t}\t{m} {C}\t{s}\t{d}" (for Channel messages) resp. "{t}\t{m}\t{s}\t{d}" (for other messages).</td></tr><tr><td>"X"</td><td>Combi-Format: Timespan and Message as hexadecimal values (big hex) - same as "{U} {A} {H}".</td></tr><tr><td>"x"</td><td>Combi-Format: Timespan and Message as hexadecimal values (small hex) - same as "{u} {a} {h}".</td></tr><tr><td>"Y"</td><td>Combi-Format: Message as hexadecimal values (big hex) - same as "{A} {H}".</td></tr><tr><td>"y"</td><td>Combi-Format: Message as hexadecimal values (small hex) - same as "{a} {h}".</td></tr><tr><td>"T"</td><td>Timespan only.</td></tr><tr><td>"t"</td><td>Timestamp only.</td></tr><tr><td>"U"</td><td>Timestamp only as hexadecimal values (big hex).</td></tr><tr><td>"u"</td><td>Timestamp only as hexadecimal values (small hex).</td></tr><tr><td>"M"</td><td>MessageType only in full text.</td></tr><tr><td>"m"</td><td>MessageType as numerical values.</td></tr><tr><td>"S"</td><td>StatusType only in full text.</td></tr><tr><td>"s"</td><td>StatusType only as numerical value.</td></tr><tr><td>"A"</td><td>Status only as hexadecimal values (big hex).</td></tr><tr><td>"a"</td><td>Status only as hexadecimal values (small hex).</td></tr><tr><td>"C"</td><td>Channel only as numerical value.</td></tr><tr><td>"D"</td><td>Data only in full text.</td></tr><tr><td>"d"</td><td>Data only as numerical value.</td></tr><tr><td>"H"</td><td>Data only as hexadecimal values (big hex).</td></tr><tr><td>"h"</td><td>Data only as hexadecimal values (small hex).</td></tr></tbody></table></div><p>You might also combine the single values into a full format string when enclosed in brackets (e.g. "Time={T}: Msg={M}, Chan={C}, Status={S}, Data={D}").
+            In such case all the format values enclosed in brackets will be replaced by the above value representations. This allows you to format your individual message string.</p></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf">String</a><br />The string representing the Midi short message.<div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">void</span> MyMidiProc(IntPtr handle, MIDIMessage msg, IntPtr instance, IntPtr param1, IntPtr param2)
+{
+  <span class="highlight-keyword">if</span> (msg == MIDIMessage.MIM_DATA)
+  {
+    <span class="highlight-comment">// process the message...</span>
+    MidiShortMessage shortMsg = <span class="highlight-keyword">new</span> MidiShortMessage(param1, param2);
+    <span class="highlight-keyword">if</span> (shortMsg.MessageType == MIDIMessageType.Channel)
+      Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"Time={T}: Msg={M}, Chan={C}, Status={S}, {D}"</span>));
+    <span class="highlight-keyword">else</span> <span class="highlight-keyword">if</span> (shortMsg.MessageType == MIDIMessageType.SystemCommon)
+      Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"Time={T}: Msg={M}, Status={S}, {D}"</span>));
+    <span class="highlight-keyword">else</span>
+      Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"G"</span>));
+    ...
+  }
+  ...
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Public</span> <span class="highlight-keyword">Sub</span> MyMidiProc(handle <span class="highlight-keyword">As</span> IntPtr, msg <span class="highlight-keyword">As</span> MIDIMessage, instance <span class="highlight-keyword">As</span> IntPtr, param1 <span class="highlight-keyword">As</span> IntPtr, param2 <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> msg = MIDIMessage.MIM_DATA <span class="highlight-keyword">Then</span>
+    <span class="highlight-comment">' process the message...</span>
+    <span class="highlight-keyword">Dim</span> shortMsg <span class="highlight-keyword">As</span> <span class="highlight-keyword">New</span> MidiShortMessage(param1, param2)
+    <span class="highlight-keyword">If</span> shortMsg.MessageType = MIDIMessageType.Channel <span class="highlight-keyword">Then</span>
+      Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"Time={T}: Msg={M}, Chan={C}, Status={S}, {D}"</span>))
+    <span class="highlight-keyword">Else</span>
+      <span class="highlight-keyword">If</span> shortMsg.MessageType = MIDIMessageType.SystemCommon <span class="highlight-keyword">Then</span>
+        Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"Time={T}: Msg={M}, Status={S}, {D}"</span>))
+      <span class="highlight-keyword">Else</span>
+        Console.WriteLine(shortMsg.ToString(<span class="highlight-literal">"G"</span>))
+      <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+    ...
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span> 
+  ...
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0244.xhtml">ToString Overload</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

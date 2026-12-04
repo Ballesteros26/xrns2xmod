@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSError Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSError Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            BASS error codes as returned e.g. by <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6F9E2116_0">()</span></a> (int)
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSError</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSError</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_OK"><span class="selflink">BASS_OK</span></td><td>0</td><td>
+            All is OK
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_MEM"><span class="selflink">BASS_ERROR_MEM</span></td><td>1</td><td>
+            Memory error
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_FILEOPEN"><span class="selflink">BASS_ERROR_FILEOPEN</span></td><td>2</td><td>
+            Can't open the file
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_DRIVER"><span class="selflink">BASS_ERROR_DRIVER</span></td><td>3</td><td>
+            Can't find a free/valid driver
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_BUFLOST"><span class="selflink">BASS_ERROR_BUFLOST</span></td><td>4</td><td>
+            The sample buffer was lost
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_HANDLE"><span class="selflink">BASS_ERROR_HANDLE</span></td><td>5</td><td>
+            Invalid handle
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_FORMAT"><span class="selflink">BASS_ERROR_FORMAT</span></td><td>6</td><td>
+            Unsupported sample format
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_POSITION"><span class="selflink">BASS_ERROR_POSITION</span></td><td>7</td><td>
+            Invalid playback position
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_INIT"><span class="selflink">BASS_ERROR_INIT</span></td><td>8</td><td>
+            BASS_Init has not been successfully called
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_START"><span class="selflink">BASS_ERROR_START</span></td><td>9</td><td>
+            BASS_Start has not been successfully called
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_SSL"><span class="selflink">BASS_ERROR_SSL</span></td><td>10</td><td>
+            SSL/HTTPS support isn't available
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_REINIT"><span class="selflink">BASS_ERROR_REINIT</span></td><td>11</td><td>
+            device needs to be reinitialized
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOCD"><span class="selflink">BASS_ERROR_NOCD</span></td><td>12</td><td>
+            No CD in drive
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_CDTRACK"><span class="selflink">BASS_ERROR_CDTRACK</span></td><td>13</td><td>
+            Invalid track number
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_ALREADY"><span class="selflink">BASS_ERROR_ALREADY</span></td><td>14</td><td>
+            Already initialized/paused/whatever
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOPAUSE"><span class="selflink">BASS_ERROR_NOPAUSE</span></td><td>16</td><td>
+            Not paused
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOTAUDIO"><span class="selflink">BASS_ERROR_NOTAUDIO</span></td><td>17</td><td>
+            Not an audio track
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOCHAN"><span class="selflink">BASS_ERROR_NOCHAN</span></td><td>18</td><td>
+            Can't get a free channel
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_ILLTYPE"><span class="selflink">BASS_ERROR_ILLTYPE</span></td><td>19</td><td>
+            An illegal type was specified
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_ILLPARAM"><span class="selflink">BASS_ERROR_ILLPARAM</span></td><td>20</td><td>
+            An illegal parameter was specified
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NO3D"><span class="selflink">BASS_ERROR_NO3D</span></td><td>21</td><td>
+            No 3D support
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOEAX"><span class="selflink">BASS_ERROR_NOEAX</span></td><td>22</td><td>
+            No EAX support
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_DEVICE"><span class="selflink">BASS_ERROR_DEVICE</span></td><td>23</td><td>
+            Illegal device number
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOPLAY"><span class="selflink">BASS_ERROR_NOPLAY</span></td><td>24</td><td>
+            Not playing
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_FREQ"><span class="selflink">BASS_ERROR_FREQ</span></td><td>25</td><td>
+            Illegal sample rate
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOTFILE"><span class="selflink">BASS_ERROR_NOTFILE</span></td><td>27</td><td>
+            The stream is not a file stream
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOHW"><span class="selflink">BASS_ERROR_NOHW</span></td><td>29</td><td>
+            No hardware voices available
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_EMPTY"><span class="selflink">BASS_ERROR_EMPTY</span></td><td>31</td><td>
+            The MOD music has no sequence data
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NONET"><span class="selflink">BASS_ERROR_NONET</span></td><td>32</td><td>
+            No internet connection could be opened
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_CREATE"><span class="selflink">BASS_ERROR_CREATE</span></td><td>33</td><td>
+            Couldn't create the file
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOFX"><span class="selflink">BASS_ERROR_NOFX</span></td><td>34</td><td>
+            Effects are not available
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_PLAYING"><span class="selflink">BASS_ERROR_PLAYING</span></td><td>35</td><td>
+            The channel is playing
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_NOTAVAIL"><span class="selflink">BASS_ERROR_NOTAVAIL</span></td><td>37</td><td>
+            Requested data is not available
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_DECODE"><span class="selflink">BASS_ERROR_DECODE</span></td><td>38</td><td>
+            The channel is a 'decoding channel'
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_DX"><span class="selflink">BASS_ERROR_DX</span></td><td>39</td><td>
+            A sufficient DirectX version is not installed
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_TIMEOUT"><span class="selflink">BASS_ERROR_TIMEOUT</span></td><td>40</td><td>
+            Connection timedout
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_FILEFORM"><span class="selflink">BASS_ERROR_FILEFORM</span></td><td>41</td><td>
+            Unsupported file format
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_SPEAKER"><span class="selflink">BASS_ERROR_SPEAKER</span></td><td>42</td><td>
+            Unavailable speaker
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_VERSION"><span class="selflink">BASS_ERROR_VERSION</span></td><td>43</td><td>
+            Invalid BASS version (used by add-ons)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_CODEC"><span class="selflink">BASS_ERROR_CODEC</span></td><td>44</td><td>
+            Codec is not available/supported
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_ENDED"><span class="selflink">BASS_ERROR_ENDED</span></td><td>45</td><td>
+            The channel/file has ended
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_BUSY"><span class="selflink">BASS_ERROR_BUSY</span></td><td>46</td><td>
+            The device is busy (eg. in "exclusive" use by another process)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_UNSTREAMABLE"><span class="selflink">BASS_ERROR_UNSTREAMABLE</span></td><td>47</td><td>
+            Unstreamable file
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_PROTOCOL"><span class="selflink">BASS_ERROR_PROTOCOL</span></td><td>48</td><td>
+            unsupported protocol
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_DENIED"><span class="selflink">BASS_ERROR_DENIED</span></td><td>49</td><td>
+            access denied
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_FREEING"><span class="selflink">BASS_ERROR_FREEING</span></td><td>50</td><td>
+            being freed
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_CANCEL"><span class="selflink">BASS_ERROR_CANCEL</span></td><td>51</td><td>
+            cancelled
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_UNKNOWN"><span class="selflink">BASS_ERROR_UNKNOWN</span></td><td>-1</td><td>
+            Some other mystery error
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WMA_LICENSE"><span class="selflink">BASS_ERROR_WMA_LICENSE</span></td><td>1000</td><td>
+            BassWma: the file is protected
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WMA_WM9"><span class="selflink">BASS_ERROR_WMA_WM9</span></td><td>1001</td><td>
+            BassWma: WM9 is required
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WMA_DENIED"><span class="selflink">BASS_ERROR_WMA_DENIED</span></td><td>1002</td><td>
+            BassWma: access denied (user/pass is invalid)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WMA_CODEC"><span class="selflink">BASS_ERROR_WMA_CODEC</span></td><td>1003</td><td>
+            BassWma: no appropriate codec is installed
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WMA_INDIVIDUAL"><span class="selflink">BASS_ERROR_WMA_INDIVIDUAL</span></td><td>1004</td><td>
+            BassWma: individualization is needed
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_ACM_CANCEL"><span class="selflink">BASS_ERROR_ACM_CANCEL</span></td><td>2000</td><td>
+            BassEnc: ACM codec selection cancelled
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_CAST_DENIED"><span class="selflink">BASS_ERROR_CAST_DENIED</span></td><td>2100</td><td>
+            BassEnc: Access denied (invalid password)
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_SERVER_CERT"><span class="selflink">BASS_ERROR_SERVER_CERT</span></td><td>2101</td><td>
+            missing/invalid certificate
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_VST_ERROR_NOINPUTS"><span class="selflink">BASS_VST_ERROR_NOINPUTS</span></td><td>3000</td><td>
+            BassVst: the given effect has no inputs and is probably a VST instrument and no effect
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_VST_ERROR_NOOUTPUTS"><span class="selflink">BASS_VST_ERROR_NOOUTPUTS</span></td><td>3001</td><td>
+            BassVst:  the given effect has no outputs
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_VST_ERROR_NOREALTIME"><span class="selflink">BASS_VST_ERROR_NOREALTIME</span></td><td>3002</td><td>
+            BassVst: the given effect does not support realtime processing
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WASAPI"><span class="selflink">BASS_ERROR_WASAPI</span></td><td>5000</td><td>
+            BASSWASAPI: no WASAPI available
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WASAPI_BUFFER"><span class="selflink">BASS_ERROR_WASAPI_BUFFER</span></td><td>5001</td><td>
+            BASSWASAPI: buffer size is invalid
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WASAPI_CATEGORY"><span class="selflink">BASS_ERROR_WASAPI_CATEGORY</span></td><td>5002</td><td>
+            BASSWASAPI: can't set category
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_MP4_NOSTREAM"><span class="selflink">BASS_ERROR_MP4_NOSTREAM</span></td><td>6000</td><td>
+            BASS_AAC: non-streamable due to MP4 atom order ('mdat' before 'moov')
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_MIDI_INCLUDE"><span class="selflink">BASS_ERROR_MIDI_INCLUDE</span></td><td>7000</td><td>
+            BASSMIDI: SFZ include file could not be opened
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WEBM_NOTAUDIO"><span class="selflink">BASS_ERROR_WEBM_NOTAUDIO</span></td><td>8000</td><td>
+            BASSWEBM: non-streamable WebM audio
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSError.BASS_ERROR_WEBM_TRACK"><span class="selflink">BASS_ERROR_WEBM_TRACK</span></td><td>8001</td><td>
+            BASSWEBM: invalid track number
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

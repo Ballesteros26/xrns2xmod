@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>WaveForm.SyncPlayback Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>WaveForm.SyncPlayback Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets a playback channel to synchronize the wave form positions.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SyncPlayback</span>(
+	<span class="identifier">int</span> <span class="parameter">channel</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SyncPlayback</span> ( 
+	<span class="parameter">channel</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">channel</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST3B801E19_1">.</span>Int32</a><br />The playback channel which should be used to synchronize the WaveForm position members.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br /><span class="keyword"><span id="LST3B801E19_2"></span></span> on success - else <span class="keyword"><span id="LST3B801E19_3"></span></span> (e.g. channel is an invalid stream) will be returned.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>If you intend to use the wave form in parallel while already playing out a stream, it is recommended to specify the same flags as for your playing stream (see e.g. <a href="chap_4160.xhtml">RenderStart(Int32, Boolean)</a>).
+            This is because <a href="chap_0334.xhtml">BASS_ChannelGetLength(Int32, BASSMode)</a>, <a href="chap_0346.xhtml">BASS_ChannelGetPosition(Int32, BASSMode)</a>, <a href="chap_0400.xhtml">BASS_ChannelSetPosition(Int32, Int64, BASSMode)</a>, <a href="chap_0312.xhtml">BASS_ChannelBytes2Seconds(Int32, Int64)</a> etc. would return different values if you specified different resolutions for your playing stream and your rendering stream (eg. a stream with BASS_SAMPLE_FLOAT would return twice as much bytes as a stream created with the default 16-bit resolution).</p><p>If your playing stream and and the rendering process uses different flags, you might use this method, so that the members <a href="chap_4141.xhtml">Position2Frames(Int64)</a>, <a href="chap_4106.xhtml">Frame2Bytes(Int32)</a>, <a href="chap_4108.xhtml">GetBytePositionFromX(Int32, Int32, Int32, Int32)</a><a href="chap_4091.xhtml">AddMarker(String, Int64)</a> and <a href="chap_4124.xhtml">GetMarker(String)</a>
+            will return converted values according to your playing stream.</p><p>Note: The <a href="chap_4083.xhtml">TempoFactor</a> will be reset to 0% when calling this method!</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4041.xhtml">WaveForm Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWma.BASS_WMA_EncodeSetNotify Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWma.BASS_WMA_EncodeSetNotify Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets a client connection notification callback on a network encoder.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">[<span class="identifier">DllImportAttribute</span>("basswma")]
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">BASS_WMA_EncodeSetNotify</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">CLIENTCONNECTPROC</span> <span class="parameter">proc</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">&lt;<span class="identifier">DllImportAttribute</span>("basswma"&gt;]
+<span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_WMA_EncodeSetNotify</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">proc</span> <span class="keyword">As</span> <span class="identifier">CLIENTCONNECTPROC</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST6B99A2B1_1">.</span>Int32</a><br />The encoder handle.</dd><dt><span class="parameter">proc</span></dt><dd>Type:&#160;<a href="chap_2862.xhtml">Un4seen.Bass.AddOn.Wma<span id="LST6B99A2B1_2">.</span>CLIENTCONNECTPROC</a><br />User defined notification function... <span class="keyword"><span id="LST6B99A2B1_3"></span></span> = disable notifications.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST6B99A2B1_4">.</span>IntPtr</a><br />User instance data to pass to the callback function.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />If succesful, <span class="keyword"><span id="LST6B99A2B1_5"></span></span> is returned, else <span class="keyword"><span id="LST6B99A2B1_6"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST6B99A2B1_7">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>A previously set notification callback can be changed (or removed) at any time, by calling this function again.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOTAVAIL</td><td>The encoder is not a network encoder, so no port is being used.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> CLIENTCONNECTPROC _myClientConnectProc;
+...
+<span class="highlight-comment">// set the notification callback</span>
+_myClientConnectProc = <span class="highlight-keyword">new</span> CLIENTCONNECTPROC(MyClientConnectNotify);
+BassWma.BASS_WMA_EncodeSetNotify(encoder, _myClientConnectProc, IntPtr.Zero);
+...
+<span class="highlight-comment">// the recording callback</span>
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyClientConnectNotify(<span class="highlight-keyword">int</span> handle, <span class="highlight-keyword">bool</span> connect, <span class="highlight-keyword">string</span> ip, IntPtr user)
+{
+  <span class="highlight-keyword">if</span> (connect)
+    Console.Writeln( <span class="highlight-literal">"Connected: {0} at {1}"</span>, ip, DateTime.Now );
+  <span class="highlight-keyword">else</span>
+    Console.Writeln( <span class="highlight-literal">"Disconnected: {0} at {1}"</span>, ip, DateTime.Now );
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _myClientConnectProc <span class="highlight-keyword">As</span> CLIENTCONNECTPROC
+...
+<span class="highlight-comment">' set the notification callback</span>
+_myClientConnectProc = <span class="highlight-keyword">New</span> CLIENTCONNECTPROC(<span class="highlight-keyword">AddressOf</span> MyClientConnectNotify)
+BassWma.BASS_WMA_EncodeSetNotify(encoder, _myClientConnectProc, IntPtr.Zero)
+...
+<span class="highlight-comment">' the recording callback</span>
+<span class="highlight-keyword">Private</span> <span class="highlight-keyword">Sub</span> MyClientConnectNotify(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, connect <span class="highlight-keyword">As</span> <span class="highlight-keyword">Boolean</span>, ip <span class="highlight-keyword">As</span> <span class="highlight-keyword">String</span>, user <span class="highlight-keyword">As</span> IntPtr)
+  <span class="highlight-keyword">If</span> connect <span class="highlight-keyword">Then</span>
+    Console.Writeln(<span class="highlight-literal">"Connected: {0} at {1}"</span>, ip, DateTime.Now)
+  <span class="highlight-keyword">Else</span>
+    Console.Writeln(<span class="highlight-literal">"Disconnected: {0} at {1}"</span>, ip, DateTime.Now)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Sub</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2813.xhtml">BassWma Class</a></div><div class="seeAlsoStyle"><a href="chap_2812.xhtml">Un4seen.Bass.AddOn.Wma Namespace</a></div>
+  </div>
+</body>
+</html>

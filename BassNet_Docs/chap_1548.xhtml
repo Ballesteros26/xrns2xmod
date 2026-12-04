@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>ACMFORMAT Constructor (IntPtr)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>ACMFORMAT Constructor (IntPtr)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Creates an instance of a generic audio codec format from the given format buffer pointer.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">ACMFORMAT</span>(
+	<span class="identifier">IntPtr</span> <span class="parameter">codec</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Sub</span> <span class="identifier">New</span> ( 
+	<span class="parameter">codec</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">codec</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LST69B5E8AA_0">.</span>IntPtr</a><br />A pointer to an ACM codec format structure as returned by <a href="chap_1575.xhtml">BASS_Encode_GetACMFormat(Int32, IntPtr, Int32, String, BASSACMFormat)</a>.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">ACMFORMAT codec = <span class="highlight-keyword">null</span>;
+<span class="highlight-comment">// get the maximum codec format length</span>
+<span class="highlight-keyword">int</span> formlen = BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">null</span>, BASSACMFormat.BASS_ACM_NONE);
+<span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[formlen];
+GCHandle hGC = GCHandle.Alloc( buffer, GCHandleType.Pinned );
+<span class="highlight-keyword">try</span>
+{
+  IntPtr codecPtr = hGC.AddrOfPinnedObject();
+  <span class="highlight-keyword">if</span> ( BassEnc.BASS_Encode_GetACMFormat( handle, codecPtr, formlen, title, flags) &gt; <span class="highlight-number">0</span> )
+  {
+    codec = <span class="highlight-keyword">new</span> ACMFORMAT(codecPtr);
+  }
+}
+<span class="highlight-keyword">catch</span> { codec = <span class="highlight-keyword">null</span>; }
+<span class="highlight-keyword">finally</span>
+{
+  hGC.Free();
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBCABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> codec <span class="highlight-keyword">As</span> ACMFORMAT = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-comment">' get the maximum codec format length</span>
+<span class="highlight-keyword">Dim</span> formlen <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">Nothing</span>, BASSACMFormat.BASS_ACM_NONE)
+<span class="highlight-keyword">Dim</span> buffer(formlen - <span class="highlight-number">1</span>) <span class="highlight-keyword">As</span> <span class="highlight-keyword">Byte</span>
+<span class="highlight-keyword">Dim</span> hGC <span class="highlight-keyword">As</span> GCHandle = GCHandle.Alloc(buffer, GCHandleType.Pinned)
+<span class="highlight-keyword">Try</span>
+  <span class="highlight-keyword">Dim</span> codecPtr <span class="highlight-keyword">As</span> IntPtr = hGC.AddrOfPinnedObject()
+  <span class="highlight-keyword">If</span> BassEnc.BASS_Encode_GetACMFormat(handle, codecPtr, formlen, title, flags) &gt; <span class="highlight-number">0</span> <span class="highlight-keyword">Then</span>
+    codec = <span class="highlight-keyword">New</span> ACMFORMAT(codecPtr)
+  <span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span>
+<span class="highlight-keyword">Catch</span>
+  codec = <span class="highlight-keyword">Nothing</span>
+<span class="highlight-keyword">Finally</span>
+  hGC.Free()
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">Try</span></pre></div></div>
+            If you are into C# you might also use native pointers in an unsafe codeblock:
+            <div class="codeSnippet"><div class="codeLang">Code 1</div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">ACMFORMAT codec = <span class="highlight-keyword">null</span>;
+<span class="highlight-comment">// get the maximum codec format length</span>
+<span class="highlight-keyword">int</span> formlen = BASS_Encode_GetACMFormat(<span class="highlight-number">0</span>, IntPtr.Zero, <span class="highlight-number">0</span>, <span class="highlight-keyword">null</span>, BASSACMFormat.BASS_ACM_NONE);
+<span class="highlight-keyword">byte</span>[] buffer = <span class="highlight-keyword">new</span> <span class="highlight-keyword">byte</span>[formlen];
+<span class="highlight-keyword">unsafe</span>
+{
+  <span class="highlight-keyword">fixed</span> (<span class="highlight-keyword">byte</span>* p = buffer)
+  {
+    <span class="highlight-keyword">if</span> ( BassEnc.BASS_Encode_GetACMFormat( handle, (IntPtr)p, formlen, title, flags) &gt; <span class="highlight-number">0</span> )
+    {
+      codec = <span class="highlight-keyword">new</span> ACMFORMAT((IntPtr)p);
+    }
+  }
+}</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1544.xhtml">ACMFORMAT Class</a></div><div class="seeAlsoStyle"><a href="chap_1545.xhtml">ACMFORMAT Overload</a></div><div class="seeAlsoStyle"><a href="chap_1543.xhtml">Un4seen.Bass.AddOn.Enc Namespace</a></div>
+  </div>
+</body>
+</html>

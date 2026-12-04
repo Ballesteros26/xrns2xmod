@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>EncoderWavPack.EffectiveBitrate Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>EncoderWavPack.EffectiveBitrate Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Returns the effective encoder bitrate (in kbps) of the output.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">override</span> <span class="identifier">int</span> <span class="identifier">EffectiveBitrate</span> { <span class="keyword">get</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Overrides</span> <span class="keyword">ReadOnly</span> <span class="keyword">Property</span> <span class="identifier">EffectiveBitrate</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+	<span class="keyword">Get</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><h4 class="subHeading">Implements</h4><a href="chap_3853.xhtml">IBaseEncoder<span id="LST9C91B118_1">.</span>EffectiveBitrate</a><br /><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>Since WavPack can be used as a hybrid lossy or fully lossless encoder, the <a href="chap_3773.xhtml">WV_UseHybrid</a> will be used to determine the bitrate in kbps.</p><p>If the <a href="chap_3773.xhtml">WV_UseHybrid</a> is set to <span class="keyword"><span id="LST9C91B118_2"></span></span> (lossy), the bitrate is directly taken from the <a href="chap_3764.xhtml">WV_HybridBitrate</a> property.</p><p>If the <a href="chap_3773.xhtml">WV_UseHybrid</a> is set to <span class="keyword"><span id="LST9C91B118_3"></span></span> (lossless), the the original <a href="chap_2918.xhtml">ChannelSampleRate</a>, <a href="chap_2914.xhtml">ChannelBitwidth</a> and the <a href="chap_2917.xhtml">ChannelNumChans</a> will be evaluated in order to calculate the effective bitrate.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3742.xhtml">EncoderWavPack Class</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

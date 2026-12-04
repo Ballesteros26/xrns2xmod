@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>IBaseEncoder.Pause Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>IBaseEncoder.Pause Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            This method must implement the actual pauseing of the encoder. 
+            After the encoder was paused successfully the <a href="chap_3857.xhtml">EncoderHandle</a> must still return a valid HENCODE handle (non-zero).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2879.xhtml">Un4seen.Bass.Misc</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="identifier">bool</span> <span class="identifier">Pause</span>(
+	<span class="identifier">bool</span> <span class="parameter">paused</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Function</span> <span class="identifier">Pause</span> ( 
+	<span class="parameter">paused</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">paused</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST8D78455E_1">.</span>Boolean</a><br />Pause the encoder (<span class="keyword"><span id="LST8D78455E_2"></span></span>) or unpause (<span class="keyword"><span id="LST8D78455E_3"></span></span>).</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />Should return <span class="keyword"><span id="LST8D78455E_4"></span></span>, if the encoder was successfully paused - else <span class="keyword"><span id="LST8D78455E_5"></span></span> must be returned and an <a href="chap_3857.xhtml">EncoderHandle</a> must stay as before.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>An imlementation of this method should internally call <a href="chap_1588.xhtml">BASS_Encode_SetPaused(Int32, Boolean)</a> accordingly using the <a href="chap_3857.xhtml">EncoderHandle</a>.
+            After the encoder was paused successfully the <a href="chap_3857.xhtml">EncoderHandle</a> must still return a valid HENCODE handle (non-zero).
+            If the encoder was not started successfully or was stopped <a href="chap_3857.xhtml">EncoderHandle</a> must return 0 (zero).<div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_3846.xhtml">IBaseEncoder Interface</a></div><div class="seeAlsoStyle"><a href="chap_2879.xhtml">Un4seen.Bass.Misc Namespace</a></div>
+  </div>
+</body>
+</html>

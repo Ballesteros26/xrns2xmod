@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MidiShortMessage.Data Property</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MidiShortMessage.Data Property</h1>
+<span class="introStyle"></span> <div class="summary">
+            Gets or Sets the combined <a href="chap_0206.xhtml">Data1</a>, <a href="chap_0207.xhtml">Data2</a> and possibly <a href="chap_0208.xhtml">Data3</a> values as an integer.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0007.xhtml">radio42.Multimedia.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">int</span> <span class="identifier">Data</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Property</span> <span class="identifier">Data</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+	<span class="keyword">Get</span>
+	<span class="keyword">Set</span></pre></div></div><h4 class="subHeading">Property Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The full data value ranges from 0 to 16383 (128*128 values, default) resp. from 0 to 2097151 (128*128*128 values, in case of <a href="chap_0224.xhtml">StatusType</a> is <a href="chap_0248.xhtml">None</a>).
+            <p>The <a href="chap_0206.xhtml">Data1</a> byte will contain the LSB value (single steps), the <a href="chap_0207.xhtml">Data2</a> byte the MSB1 value (128th steps) and the <a href="chap_0208.xhtml">Data3</a> byte the MSB2 value (16384th steps) all ranging from 0 to 127.</p><p>Only in case that the <a href="chap_0224.xhtml">StatusType</a> is <a href="chap_0248.xhtml">None</a> the <a href="chap_0208.xhtml">Data3</a> byte will be used, since for all recognized <a href="chap_0224.xhtml">StatusType</a>s the <a href="chap_0208.xhtml">Data3</a> byte will not be used and set to 0 (zero).</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0189.xhtml">MidiShortMessage Class</a></div><div class="seeAlsoStyle"><a href="chap_0007.xhtml">radio42.Multimedia.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

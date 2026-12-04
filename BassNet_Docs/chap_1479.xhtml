@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassCd.BASS_CD_GetTOC Method (Int32, BASSCDTOCMode)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassCd.BASS_CD_GetTOC Method (Int32, BASSCDTOCMode)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the TOC from the CD in a drive.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASS_CD_TOC</span> <span class="identifier">BASS_CD_GetTOC</span>(
+	<span class="identifier">int</span> <span class="parameter">drive</span>,
+	<span class="identifier">BASSCDTOCMode</span> <span class="parameter">mode</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_CD_GetTOC</span> ( 
+	<span class="parameter">drive</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">mode</span> <span class="keyword">As</span> <span class="identifier">BASSCDTOCMode</span>
+) <span class="keyword">As</span> <span class="identifier">BASS_CD_TOC</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">drive</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTD8F5BF62_1">.</span>Int32</a><br />The drive to get info on... 0 = the first drive.</dd><dt><span class="parameter">mode</span></dt><dd>Type:&#160;<a href="chap_1512.xhtml">Un4seen.Bass.AddOn.Cd<span id="LSTD8F5BF62_2">.</span>BASSCDTOCMode</a><br />Optionally, the following (see <a href="chap_1512.xhtml">BASSCDTOCMode</a>):
+            <div class="tableSection"><table><tbody><tr><td>BASS_CD_TOC_LBA</td><td>Get the track start address in LBA form.</td></tr><tr><td>BASS_CD_TOC_TIME</td><td>Get the track start address in time form.</td></tr><tr><td>BASS_CD_TOC_INDEX <i>+track number (0=first)</i>i&gt;</td><td>Get the position of a track's indexes.</td></tr></tbody></table></div></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_1422.xhtml">BASS_CD_TOC</a><br />If successful, an instance of the <a href="chap_1422.xhtml">BASS_CD_TOC</a> class is returned, else <span class="keyword"><span id="LSTD8F5BF62_3"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTD8F5BF62_4">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This function gives the TOC in the form that it is delivered by the drive, except that the byte order may be changed to match the system's native byte order (the TOC is originally big-endian). 
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_DEVICE</td><td><span class="parameter">drive</span> is not valid.</td></tr><tr><td>BASS_ERROR_NOCD</td><td>There's no CD in the drive.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Get a CD's TOC:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve">BASS_CD_TOC toc = BassCd.BASS_CD_GetTOC(<span class="highlight-number">0</span>, BASSCDTOCMode.BASS_CD_TOC_TIME);
+<span class="highlight-keyword">if</span> (toc != <span class="highlight-keyword">null</span>)
+{
+    Console.WriteLine(toc.ToString());
+    <span class="highlight-comment">// list the TOC_TRACKs</span>
+    <span class="highlight-keyword">foreach</span> (BASS_CD_TOC_TRACK track <span class="highlight-keyword">in</span> toc.tracks)
+    {
+        Console.WriteLine(track.ToString());
+    }
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> toc <span class="highlight-keyword">As</span> BASS_CD_TOC = BassCd.BASS_CD_GetTOC(<span class="highlight-number">0</span>, BASSCDTOCMode.BASS_CD_TOC_TIME)
+<span class="highlight-keyword">If</span> toc <span class="highlight-keyword">IsNot</span> <span class="highlight-keyword">Nothing</span> <span class="highlight-keyword">Then</span>
+    Console.WriteLine(toc.ToString())
+    <span class="highlight-comment">' list the TOC_TRACKs</span>
+    <span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> track <span class="highlight-keyword">As</span> BASS_CD_TOC_TRACK <span class="highlight-keyword">In</span> toc.tracks
+        Console.WriteLine(track.ToString())
+    <span class="highlight-keyword">Next</span>
+<span class="highlight-keyword">End</span> <span class="highlight-keyword">If</span></pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_1446.xhtml">BassCd Class</a></div><div class="seeAlsoStyle"><a href="chap_1478.xhtml">BASS_CD_GetTOC Overload</a></div><div class="seeAlsoStyle"><a href="chap_1404.xhtml">Un4seen.Bass.AddOn.Cd Namespace</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bass.BASS_PluginGetInfo Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>Bass.BASS_PluginGetInfo Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves information on a plugin.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">BASS_PLUGININFO</span> <span class="identifier">BASS_PluginGetInfo</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_PluginGetInfo</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">BASS_PLUGININFO</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC035CE9C_1">.</span>Int32</a><br />The plugin handle - or 0 to retrieve native BASS information.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="chap_0843.xhtml">BASS_PLUGININFO</a><br />If successful, an instance of <a href="chap_0843.xhtml">BASS_PLUGININFO</a> is returned, else <span class="keyword"><span id="LSTC035CE9C_2"></span></span> is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTC035CE9C_3">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The plugin information does not change, so the returned info remains valid for as long as the plugin is loaded.
+            <p>Note: There is no guarantee that the check is complete or might contain formats not being supported on your particular OS/machine (due to additional or missing audio codecs).</p><p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>List the formats supported by a plugin:
+            <div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> pluginFlac = Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>);
+BASS_PLUGININFO info = Bass.BASS_PluginGetInfo(pluginFlac);
+<span class="highlight-keyword">foreach</span> (BASS_PLUGINFORM f <span class="highlight-keyword">in</span> info.formats)
+  Console.WriteLine(<span class="highlight-literal">"Type={0}, Name={1}, Exts={2}"</span>, f.ctype, f.name, f.exts);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> pluginFlac <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = Bass.BASS_PluginLoad(<span class="highlight-literal">"bassflac.dll"</span>)
+<span class="highlight-keyword">Dim</span> info <span class="highlight-keyword">As</span> BASS_PLUGININFO = Bass.BASS_PluginGetInfo(pluginFlac)
+<span class="highlight-keyword">Dim</span> f <span class="highlight-keyword">As</span> BASS_PLUGINFORM
+<span class="highlight-keyword">For</span> <span class="highlight-keyword">Each</span> f <span class="highlight-keyword">In</span> info.formats
+  Console.WriteLine(<span class="highlight-literal">"Type={0}, Name={1}, Exts={2}"</span>, f.<span class="highlight-keyword">ctype</span>, f.name, f.exts)
+<span class="highlight-keyword">Next</span> f</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0305.xhtml">Bass Class</a></div><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>

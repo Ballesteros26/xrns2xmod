@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MIDIINPROC Delegate</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>MIDIINPROC Delegate</h1>
+<span class="introStyle"></span> <div class="summary">
+            User defined callback delegate to receive MIDI data (to be used with <a href="chap_2215.xhtml">BASS_MIDI_InInit(Int32, MIDIINPROC, IntPtr)</a>).
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> <span class="identifier">MIDIINPROC</span>(
+	<span class="identifier">int</span> <span class="parameter">device</span>,
+	<span class="identifier">double</span> <span class="parameter">time</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">buffer</span>,
+	<span class="identifier">int</span> <span class="parameter">length</span>,
+	<span class="identifier">IntPtr</span> <span class="parameter">user</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Delegate</span> <span class="keyword">Sub</span> <span class="identifier">MIDIINPROC</span> ( 
+	<span class="parameter">device</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">time</span> <span class="keyword">As</span> <span class="identifier">Double</span>,
+	<span class="parameter">buffer</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>,
+	<span class="parameter">length</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">user</span> <span class="keyword">As</span> <span class="identifier">IntPtr</span>
+)</pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">device</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTDA7A5C06_0">.</span>Int32</a><br />The MIDI input device that the data is from.</dd><dt><span class="parameter">time</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/643eft0t">System<span id="LSTDA7A5C06_1">.</span>Double</a><br />Timestamp, in seconds since <a href="chap_2216.xhtml">BASS_MIDI_InStart(Int32)</a> was called.</dd><dt><span class="parameter">buffer</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTDA7A5C06_2">.</span>IntPtr</a><br />Pointer to the MIDI data.</dd><dt><span class="parameter">length</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTDA7A5C06_3">.</span>Int32</a><br />The amount of data in bytes.</dd><dt><span class="parameter">user</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/5he14kz8">System<span id="LSTDA7A5C06_4">.</span>IntPtr</a><br />The user instance data given when <a href="chap_2215.xhtml">BASS_MIDI_InInit(Int32, MIDIINPROC, IntPtr)</a> was called.</dd></dl><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">private</span> MIDIINPROC _midiProc;
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">int</span> _midiStream;
+...
+<span class="highlight-comment">// create a MIDI input callback delegate</span>
+_midiProc = <span class="highlight-keyword">new</span> MIDIINPROC(MyMidiInProc);
+BassMidi.BASS_MIDI_InInit(<span class="highlight-number">0</span>, _midiProc, IntPtr.Zero);
+...
+<span class="highlight-comment">// create a MIDI stream to play the MIDI data</span>
+_midiStream = BassMidi.BASS_MIDI_StreamCreate(<span class="highlight-number">16</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">44100</span>);
+...
+<span class="highlight-keyword">private</span> <span class="highlight-keyword">void</span> MyMidiInProc(<span class="highlight-keyword">int</span> device, <span class="highlight-keyword">double</span> time, IntPtr buffer, <span class="highlight-keyword">int</span> length, IntPtr user)
+{
+    <span class="highlight-comment">// forward the data to the MIDI stream</span>
+    BassMidi.BASS_MIDI_StreamEvents(_midiStream, BASSMIDIEventMode.BASS_MIDI_EVENTS_NONE, <span class="highlight-number">0</span>, buffer, length);
+}</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Private</span> _midiProc <span class="highlight-keyword">As</span> MIDIINPROC
+<span class="highlight-keyword">Private</span> _midiStream <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>
+...
+<span class="highlight-comment">' create a MIDI input callback delegate</span>
+_midiProc = <span class="highlight-keyword">New</span> MIDIINPROC(<span class="highlight-keyword">AddressOf</span> MyMidiInProc)
+BassMidi.BASS_MIDI_InInit(<span class="highlight-number">0</span>, _midiProc, IntPtr.Zero);
+...
+<span class="highlight-comment">' create a MIDI input callback delegate</span>
+_midiStream = BassMidi.BASS_MIDI_StreamCreate(<span class="highlight-number">16</span>, BASSFlag.BASS_DEFAULT, <span class="highlight-number">44100</span>)
+...
+<span class="highlight-keyword">Private</span> Procedure MyMidiInProc(handle <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, buffer <span class="highlight-keyword">As</span> IntPtr, length <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span>, user <span class="highlight-keyword">As</span> IntPtr)
+    <span class="highlight-comment">' forward the data to the MIDI stream</span>
+    BassMidi.BASS_MIDI_StreamEvents(_midiStream, BASSMIDIEventMode.BASS_MIDI_EVENTS_NONE, <span class="highlight-number">0</span>, buffer, length)
+<span class="highlight-keyword">End</span> Procedure</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

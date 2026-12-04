@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassWasapiHandler.SetFullDuplex Method</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassWasapiHandler.SetFullDuplex Method</h1>
+<span class="introStyle"></span> <div class="summary">
+            Sets the full-duplex option for WASAPI input using the given BASS output device.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4453.xhtml">Un4seen.BassWasapi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SetFullDuplex</span>(
+	<span class="identifier">int</span> <span class="parameter">bassDevice</span>,
+	<span class="identifier">BASSFlag</span> <span class="parameter">flags</span>,
+	<span class="identifier">bool</span> <span class="parameter">buffered</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Function</span> <span class="identifier">SetFullDuplex</span> ( 
+	<span class="parameter">bassDevice</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	<span class="parameter">flags</span> <span class="keyword">As</span> <span class="identifier">BASSFlag</span>,
+	<span class="parameter">buffered</span> <span class="keyword">As</span> <span class="identifier">Boolean</span>
+) <span class="keyword">As</span> <span class="identifier">Boolean</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">bassDevice</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LST99C27EA3_1">.</span>Int32</a><br />The BASS output device which should be used for full-duplex monitoring.</dd><dt><span class="parameter">flags</span></dt><dd>Type:&#160;<a href="chap_1112.xhtml">Un4seen.Bass<span id="LST99C27EA3_2">.</span>BASSFlag</a><br />The optional <a href="chap_1112.xhtml">BASSFlag</a> flags to be used to create the full-duplex monitoring <a href="chap_4559.xhtml">OutputChannel</a>.
+            Typically only the following flags should be used: BASS_STREAM_DECODE, BASS_SAMPLE_SOFTWARE or BASS_SPEAKER_xxx.</dd><dt><span class="parameter">buffered</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">System<span id="LST99C27EA3_3">.</span>Boolean</a><br /><span class="keyword"><span id="LST99C27EA3_4"></span></span>, if the <a href="chap_4559.xhtml">OutputChannel</a> should be (pre)buffered - else <span class="keyword"><span id="LST99C27EA3_5"></span></span>.
+            <p>Prebuffering of sample data is often requied for buffered output to enable a constant playback. So even if you are using a BASS_STREAM_DECODE flag you might need to prebuffer it's data.</p></dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/a28wyd50">Boolean</a><br />On success <span class="keyword"><span id="LST99C27EA3_6"></span></span> is returned, else <span class="keyword"><span id="LST99C27EA3_7"></span></span> will be returned (use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LST99C27EA3_8">()</span></a> to retrieve the error code).<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><p>The following will be done internally:</p><p>1. The BASS output <span class="parameter">bassDevice</span> will be used.</p><p>2. A custom push stream (see <a href="chap_4559.xhtml">OutputChannel</a>) will be created (using the given <span class="parameter">flags</span>) with an internal WASAPI callback feeding the stream with the sample data from the input.</p><p>3. The samplerate, format and number of channels will not be changed for WASAPI input, since this will be used as already specified in the constructor.</p><p>4. The custom push stream will be started playing (via <a href="chap_0378.xhtml">BASS_ChannelPlay(Int32, Boolean)</a>) - unless the <a href="chap_1112.xhtml">BASS_STREAM_DECODE</a> flag has been specified.</p><p>This method can not be used with WASAPI output (see <a href="chap_4556.xhtml">IsInput</a>). It will immediately return with no effect.</p><p>To disable and remove the full-duplex option call <a href="chap_4573.xhtml">RemoveFullDuplex<span id="LST99C27EA3_9">()</span></a>.</p><p>The full-duplex BASS output is provided by the internal custom push stream <a href="chap_4559.xhtml">OutputChannel</a>. You might use this stream to set up DSPs or FX on it so that these are applied on the BASS output.</p><p>You might use the 0 (no-sound) bass device together with the BASS_STREAM_DECODE flag in order to create a custom decoding <a href="chap_4559.xhtml">OutputChannel</a> which might for example be used with an <a href="chap_2911.xhtml">BaseEncoder</a> or <a href="chap_4218.xhtml">WaveWriter</a> or 
+            as a source for a <a href="chap_2325.xhtml">mixer channel</a>.</p><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4541.xhtml">BassWasapiHandler Class</a></div><div class="seeAlsoStyle"><a href="chap_4453.xhtml">Un4seen.BassWasapi Namespace</a></div>
+  </div>
+</body>
+</html>

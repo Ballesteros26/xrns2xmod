@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BassMidi.BASS_MIDI_StreamGetFonts Method (Int32, BASS_MIDI_FONTEX[], Int32)</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BassMidi.BASS_MIDI_StreamGetFonts Method (Int32, BASS_MIDI_FONTEX[], Int32)</h1>
+<span class="introStyle"></span> <div class="summary">
+            Retrieves the soundfont configuration of a MIDI stream, or the default soundfont configuration.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">int</span> <span class="identifier">BASS_MIDI_StreamGetFonts</span>(
+	<span class="identifier">int</span> <span class="parameter">handle</span>,
+	<span class="identifier">BASS_MIDI_FONTEX</span>[] <span class="parameter">fonts</span>,
+	<span class="identifier">int</span> <span class="parameter">count</span>
+)</pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Shared</span> <span class="keyword">Function</span> <span class="identifier">BASS_MIDI_StreamGetFonts</span> ( 
+	<span class="parameter">handle</span> <span class="keyword">As</span> <span class="identifier">Integer</span>,
+	&lt;<span class="identifier">OutAttribute</span>&gt; <span class="parameter">fonts</span> <span class="keyword">As</span> <span class="identifier">BASS_MIDI_FONTEX</span>(),
+	<span class="parameter">count</span> <span class="keyword">As</span> <span class="identifier">Integer</span>
+) <span class="keyword">As</span> <span class="identifier">Integer</span></pre></div></div><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">handle</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC4D901EA_3">.</span>Int32</a><br />The MIDI stream to retrieve the soundfont configuration of... 0 = get default soundfont configuration.</dd><dt><span class="parameter">fonts</span></dt><dd>Type:&#160;<span id="LSTC4D901EA_4"></span><a href="chap_2137.xhtml">Un4seen.Bass.AddOn.Midi<span id="LSTC4D901EA_5">.</span>BASS_MIDI_FONTEX</a><span id="LSTC4D901EA_6"></span><br />An array to retrieve the soundfont configuration.</dd><dt><span class="parameter">count</span></dt><dd>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">System<span id="LSTC4D901EA_7">.</span>Int32</a><br />The maximum number of elements to retrieve in the fonts array. This and fonts can be 0, to get the number of elements in the soundfont configuration.</dd></dl><h4 class="subHeading">Return Value</h4>Type:&#160;<a href="http://msdn2.microsoft.com/en-us/library/td2s409d">Int32</a><br />If successful, the number of soundfonts in the configuration (which can be higher than count) is returned, else -1 is returned. Use <a href="chap_0406.xhtml">BASS_ErrorGetCode<span id="LSTC4D901EA_8">()</span></a> to get the error code.<div class="OH_CollapsibleAreaRegion"><h2>Remarks</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>When a soundfont matching the MIDI file is loaded, it will be the first element in the returned configuration.
+            <p></p><div class="tableSection"><table><tbody><tr><th><a href="chap_1110.xhtml">ERROR CODE</a></th><th>Description</th></tr><tr><td>BASS_ERROR_HANDLE</td><td><span class="parameter">handle</span> is not valid.</td></tr></tbody></table></div><p></p><div class="OH_CollapsibleAreaRegion"><h2>Examples</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBAABA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">int</span> fontCount = BassMidi.BASS_MIDI_StreamGetFontsCount(_stream);
+BASS_MIDI_FONTEX[] fonts = <span class="highlight-keyword">new</span> BASS_MIDI_FONTEX[fontCount];
+<span class="highlight-keyword">int</span> count = BassMidi.BASS_MIDI_StreamGetFonts(_stream, fonts, fontCount);</pre></div><div class="codeLang">VB</div><div id="ID0EBAABA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="highlight-keyword">Dim</span> fontCount <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMidi.BASS_MIDI_StreamGetFontsCount(_stream)
+<span class="highlight-keyword">Dim</span> fonts(fontCount) <span class="highlight-keyword">As</span> BASS_MIDI_FONTEX
+<span class="highlight-keyword">Dim</span> count <span class="highlight-keyword">As</span> <span class="highlight-keyword">Integer</span> = BassMidi.BASS_MIDI_StreamGetFonts(_stream, fonts, fontCount)</pre></div></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_2183.xhtml">BassMidi Class</a></div><div class="seeAlsoStyle"><a href="chap_2240.xhtml">BASS_MIDI_StreamGetFonts Overload</a></div><div class="seeAlsoStyle"><a href="chap_2106.xhtml">Un4seen.Bass.AddOn.Midi Namespace</a></div>
+  </div>
+</body>
+</html>

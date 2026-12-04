@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSASIOFormat Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSASIOFormat Enumeration</h1>
+<span class="introStyle"></span> <div class="summary">
+            BassAsio sample formats to be used with <a href="chap_4298.xhtml">BASS_ASIO_CHANNELINFO</a> and <a href="chap_4336.xhtml">BASS_ASIO_ChannelGetInfo(Boolean, Int32, BASS_ASIO_CHANNELINFO)</a>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_4266.xhtml">Un4seen.BassAsio</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSASIOFormat</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSASIOFormat</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_UNKNOWN"><span class="selflink">BASS_ASIO_FORMAT_UNKNOWN</span></td><td>-1</td><td>
+            Unknown format. Error.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_16BIT"><span class="selflink">BASS_ASIO_FORMAT_16BIT</span></td><td>16</td><td>
+            16-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_24BIT"><span class="selflink">BASS_ASIO_FORMAT_24BIT</span></td><td>17</td><td>
+            24-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_32BIT"><span class="selflink">BASS_ASIO_FORMAT_32BIT</span></td><td>18</td><td>
+            32-bit integer.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_FLOAT"><span class="selflink">BASS_ASIO_FORMAT_FLOAT</span></td><td>19</td><td>
+            32-bit floating-point.
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_DSD_LSB"><span class="selflink">BASS_ASIO_FORMAT_DSD_LSB</span></td><td>32</td><td>
+            DSD (LSB 1st)
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_DSD_MSB"><span class="selflink">BASS_ASIO_FORMAT_DSD_MSB</span></td><td>33</td><td>
+            DSD (MSB 1st)
+            </td></tr><tr><td></td><td target="F:Un4seen.BassAsio.BASSASIOFormat.BASS_ASIO_FORMAT_DITHER"><span class="selflink">BASS_ASIO_FORMAT_DITHER</span></td><td>256</td><td>
+            Flag: apply dither (TPDF) when converting from floating-point to integer.
+            <p>Dither is optional rather than automatic because it destroys bit-perfect output; you probably don't want to enable it unless you're applying DSP (including volume changes).
+            When the output is floating-point (eg. in shared mode), the flag will have no effect.</p></td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_4266.xhtml">Un4seen.BassAsio Namespace</a></div>
+  </div>
+</body>
+</html>

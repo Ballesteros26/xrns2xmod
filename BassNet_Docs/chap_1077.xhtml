@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BASSActive Enumeration</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <div class="chapter">
+    <h1>BASSActive Enumeration</h1>
+<span class="introStyle"></span> <div class="summary"><a href="chap_0374.xhtml">BASS_ChannelIsActive(Int32)</a> return values.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+  &#160;<a href="chap_0304.xhtml">Un4seen.Bass</a><br />
+    <strong>Assembly:</strong>
+  &#160;Bass.Net (in Bass.Net.dll) Version: 2.4.18.2<div class="OH_CollapsibleAreaRegion"><h2>Syntax</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="codeSnippet"><div class="codeLang">C#</div><div id="ID0EBCA_code_Div1" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">BASSActive</span></pre></div><div class="codeLang">VB</div><div id="ID0EBCA_code_Div2" class="OH_CodeSnippetContainerCode"><pre xml:space="preserve"><span class="keyword">Public</span> <span class="keyword">Enumeration</span> <span class="identifier">BASSActive</span></pre></div></div><div id="enumerationSection"><div class="OH_CollapsibleAreaRegion"><h2>Members</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table id="enumMemberList" class="members"><tbody><tr><th class="ps_iconColumn">
+									&#160;
+								</th><th>Member name</th><th>Value</th><th>Description</th></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_STOPPED"><span class="selflink">BASS_ACTIVE_STOPPED</span></td><td>0</td><td>
+            The channel is not active, or handle is not a valid channel.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_PLAYING"><span class="selflink">BASS_ACTIVE_PLAYING</span></td><td>1</td><td>
+            The channel is playing (or recording).
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_STALLED"><span class="selflink">BASS_ACTIVE_STALLED</span></td><td>2</td><td>
+            Playback of the stream has been stalled due to there not being enough sample data to continue playing. The playback will automatically resume once there's sufficient data to do so.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_PAUSED"><span class="selflink">BASS_ACTIVE_PAUSED</span></td><td>3</td><td>
+            The channel is paused.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_PAUSED_DEVICE"><span class="selflink">BASS_ACTIVE_PAUSED_DEVICE</span></td><td>4</td><td>
+            The channel's device is paused.
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_WAITING"><span class="selflink">BASS_ACTIVE_WAITING</span></td><td>5</td><td>
+            BassMix: The channel is waiting to start because it was delayed by <a href="chap_2324.xhtml">BASS_Mixer_StreamAddChannelEx(Int32, Int32, BASSFlag, Int64, Int64)</a>. 
+            </td></tr><tr><td></td><td target="F:Un4seen.Bass.BASSActive.BASS_ACTIVE_QUEUED"><span class="selflink">BASS_ACTIVE_QUEUED</span></td><td>6</td><td>
+            BassMix: The channel is waiting in a queue.
+            </td></tr></tbody></table></div><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><h2>See Also</h2><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="chap_0304.xhtml">Un4seen.Bass Namespace</a></div>
+  </div>
+</body>
+</html>
